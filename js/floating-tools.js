@@ -236,13 +236,20 @@
     }
   }
 
+  // Hover sudah membuka menu; klik pertama sesudahnya tidak boleh langsung menutupnya.
+  let openedByHover = false;
   trigger.addEventListener('click', event => {
+    if (openedByHover) { openedByHover = false; setMenuOpen(true); return; }
     const next = !dock.classList.contains('is-open');
     setMenuOpen(next);
     if (!next) trigger.blur();
     if (event.detail === 0) setMenuOpen(true);
   });
-  dock.addEventListener('mouseenter', () => { if (window.matchMedia?.('(hover: hover) and (pointer: fine)').matches) setMenuOpen(true); });
+  dock.addEventListener('mouseenter', () => {
+    if (!window.matchMedia?.('(hover: hover) and (pointer: fine)').matches) return;
+    openedByHover = !dock.classList.contains('is-open');
+    setMenuOpen(true);
+  });
   dock.addEventListener('mouseleave', () => { if (!dock.contains(document.activeElement)) setMenuOpen(false); });
   dock.addEventListener('focusin', event => {
     if (dock.classList.contains('panel-open')) return;

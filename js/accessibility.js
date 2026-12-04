@@ -81,15 +81,18 @@
     panel.id = 'a11yPanel';
     panel.hidden = true;
     panel.setAttribute('aria-label', 'Pengaturan aksesibilitas');
-    panel.innerHTML = `<h2>Aksesibilitas</h2>
+    const choice = (name, label, options) => `<div class="a11y-field"><span>${label}</span><div class="a11y-seg" role="group" aria-label="${label}">${options.map(([value, text]) => `<button type="button" data-set="${name}" data-value="${value}">${text}</button>`).join('')}</div></div>`;
+    panel.innerHTML = `<header class="a11y-head"><h2>Aksesibilitas</h2><button type="button" class="a11y-close" data-act="close" aria-label="Tutup aksesibilitas">&times;</button></header>
+      <div class="a11y-group">
       ${check('dot', 'Kursor titik')}
       ${check('dyslexic', 'Font ramah disleksia')}
       ${check('spacing', 'Jarak baca longgar')}
-      <label>Ukuran isi<select data-a11y="size"><option value="0">Normal</option><option value="1">Besar</option><option value="2">Sangat besar</option></select></label>
       ${check('contrast', 'Kontras lebih tinggi')}
       ${check('links', 'Garis bawahi tautan')}
       ${check('calm', 'Kurangi gerak')}
-      <label>Kecepatan suara<select data-a11y="rate"><option value="0.8">Pelan</option><option value="1">Normal</option><option value="1.25">Cepat</option></select></label>
+      </div>
+      ${choice('size', 'Ukuran isi', [['0', 'Normal'], ['1', 'Besar'], ['2', 'Ekstra']])}
+      ${choice('rate', 'Kecepatan suara', [['0.8', 'Pelan'], ['1', 'Normal'], ['1.25', 'Cepat']])}
       <div class="a11y-actions"><button type="button" data-act="read">Bacakan</button><button type="button" data-act="stop">Berhenti</button><button type="button" data-act="reset">Atur ulang</button></div>
       <p class="a11y-status" role="status"></p>`;
     document.body.append(panel, toggle, dot);
@@ -98,10 +101,11 @@
       panel.querySelector('[data-act="read"]').disabled = true;
       status.textContent = 'Browser ini tidak mendukung pembaca teks.';
     }
-    const sync = () => panel.querySelectorAll('[data-a11y]').forEach(input => {
-      if (input.type === 'checkbox') input.checked = prefs[input.dataset.a11y] === true;
-      else input.value = prefs[input.dataset.a11y];
-    });
+    const sync = () => {
+      panel.querySelectorAll('[data-a11y]').forEach(input => { input.checked = prefs[input.dataset.a11y] === true; });
+      panel.querySelectorAll('[data-set]').forEach(button => button.setAttribute('aria-pressed', String(prefs[button.dataset.set] === button.dataset.value)));
+    };
+    const focusOpener = () => (getComputedStyle(toggle).display === 'none' ? document.getElementById('ahFloatingTrigger') : toggle)?.focus();
     const open = value => { panel.hidden = !value; toggle.setAttribute('aria-expanded', String(value)); };
     toggle.addEventListener('click', () => open(panel.hidden));
     // Mencegah klik tombol Bacakan menghapus teks yang sedang dipilih.
@@ -109,16 +113,23 @@
     panel.addEventListener('change', event => {
       const name = event.target.dataset.a11y;
       if (!name) return;
-      prefs[name] = event.target.type === 'checkbox' ? event.target.checked : event.target.value;
+      prefs[name] = event.target.checked;
       save();
     });
     panel.addEventListener('click', event => {
       const act = event.target.closest('[data-act]')?.dataset.act;
+      const option = event.target.closest('[data-set]');
+      if (option) { prefs[option.dataset.set] = option.dataset.value; save(); sync(); }
+      if (act === 'close') { open(false); focusOpener(); }
       if (act === 'read') read();
       if (act === 'stop') stop('Dihentikan.');
       if (act === 'reset') { stop(); prefs = { ...defaults }; save(); sync(); }
     });
-    document.addEventListener('keydown', event => { if (event.key === 'Escape' && !panel.hidden) { open(false); (getComputedStyle(toggle).display === 'none' ? document.getElementById('ahFloatingTrigger') : toggle)?.focus(); } });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && !panel.hidden) { open(false); focusOpener(); } });
+    // Klik atau ketuk di luar panel menutupnya. Tombol pembuka mengatur sendiri.
+    document.addEventListener('pointerdown', event => {
+      if (!panel.hidden && !event.target.closest?.('.a11y-panel, .a11y-toggle, #ahOpenAccessibility')) open(false);
+    });
     window.addEventListener('hashchange', () => stop());
     window.addEventListener('pagehide', () => stop());
     sync();
