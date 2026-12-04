@@ -1,0 +1,242 @@
+{
+  "courseId": "PBD2",
+  "meetingNo": 13,
+  "version": 2,
+  "title": "LEFT JOIN: Buku dan Kategori",
+  "provenance": "Rangkaian pembelajaran disusun dari modul dosen PPT PERTEMUAN 13 PBD 2 (8 slide, Merlin Diana) dan RPS Perancangan Basis Data 2 halaman PDF 7. Latihan SQL adalah Latihan tambahan Academic Hub.",
+  "sourcePage": 7,
+  "objective": "Gunakan LEFT JOIN untuk mempertahankan semua baris tabel kiri, kenali nilai NULL pada baris tanpa pasangan, dan cari data yang tidak berpasangan.",
+  "sections": [
+    {
+      "title": "Database db_join_buku",
+      "text": "Latihan memakai dua tabel: buku (id_buku, judul, tahun_terbit, id_kategori) dan kategori_buku (id_kategori, nm_kategori). Kolom id_kategori di buku mengacu ke kategori_buku. Slide menulis create db_join_buku; yang salah, perintah yang benar adalah create database db_join_buku; dan sebuah use db_join_buku; sesudahnya."
+    },
+    {
+      "title": "Data dengan satu baris tanpa pasangan",
+      "text": "Enam buku diisi (PTIK, SIM, APSI, RPL, LINUX, SO) dan lima kategori (Manajemen Informatika, Sistem Informasi, Ilmu Komputer, Teknik Komputer, Jaringan Komputer). Buku SO memakai id_kategori 6 padahal kategori hanya sampai 5, dan kategori Jaringan Komputer (5) tidak dipakai buku mana pun. Dua kasus inilah yang membedakan jenis join."
+    },
+    {
+      "title": "LEFT JOIN",
+      "text": "select * from buku left join kategori_buku on buku.id_kategori = kategori_buku.id_kategori; Tabel kiri (yang disebut setelah from, yaitu buku) ditampilkan seluruhnya. Jika sebuah buku tidak punya pasangan di kategori_buku, kolom milik kategori_buku berisi NULL. Hasilnya enam baris dan buku SO punya nm_kategori NULL."
+    },
+    {
+      "title": "Mencari baris tanpa pasangan",
+      "text": "Tambahkan where kategori_buku.id_kategori is null untuk menemukan buku tanpa kategori. Pakai is null, bukan = null, karena NULL berarti tidak ada nilai dan tidak bisa dibandingkan dengan tanda sama dengan. Slide juga menunjukkan right join pada kueri yang sama; pertemuan berikut membahasnya lebih jauh."
+    }
+  ],
+  "formula": "select ... from tabel_kiri left join tabel_kanan on kiri.kunci = kanan.kunci [where kanan.kunci is null];",
+  "labs": [
+    {
+      "title": "Bangun db_join_buku",
+      "task": "Buat tabel buku dan kategori_buku di database db_join_buku yang sudah ada, lalu isi datanya: 6 buku dan 5 kategori. Struktur kolom ada di petunjuk.",
+      "starter": "use db_join_buku;\n\n-- create table buku ...\n-- create table kategori_buku ...\n\n-- insert data\n",
+      "solution": "use db_join_buku;\ncreate table buku (id_buku int auto_increment, judul varchar(30), tahun_terbit year, id_kategori int, primary key (id_buku));\ncreate table kategori_buku (id_kategori int auto_increment, nm_kategori varchar(30), primary key (id_kategori));\ninsert into buku values\n('1','PTIK','2017','1'),('2','SIM','2015','2'),('3','APSI','2014','2'),\n('4','RPL','2016','3'),('5','LINUX','2014','4'),('6','SO','2013','6');\ninsert into kategori_buku values\n('1','Manajemen Informatika'),('2','Sistem Informasi'),('3','Ilmu Komputer'),\n('4','Teknik Komputer'),('5','Jaringan Komputer');\n",
+      "checks": [
+        {
+          "type": "table",
+          "name": "buku",
+          "columns": [
+            "id_buku",
+            "judul",
+            "tahun_terbit",
+            "id_kategori"
+          ],
+          "label": "Tabel buku punya empat kolom"
+        },
+        {
+          "type": "table",
+          "name": "kategori_buku",
+          "columns": [
+            "id_kategori",
+            "nm_kategori"
+          ],
+          "label": "Tabel kategori_buku punya dua kolom"
+        },
+        {
+          "type": "rows",
+          "table": "buku",
+          "count": 6,
+          "label": "Tabel buku berisi 6 baris"
+        },
+        {
+          "type": "rows",
+          "table": "kategori_buku",
+          "count": 5,
+          "label": "Tabel kategori_buku berisi 5 baris"
+        }
+      ],
+      "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli.",
+      "setup": "create database db_join_buku;",
+      "hint": "buku (id_buku int auto_increment pk, judul varchar(30), tahun_terbit year, id_kategori int); kategori_buku (id_kategori int auto_increment pk, nm_kategori varchar(30)). Buku: PTIK 2017 k1, SIM 2015 k2, APSI 2014 k2, RPL 2016 k3, LINUX 2014 k4, SO 2013 k6."
+    },
+    {
+      "title": "Semua buku beserta kategorinya",
+      "task": "Tampilkan judul dan nm_kategori untuk semua buku, termasuk buku yang tidak punya kategori. Urutkan berdasarkan id_buku.",
+      "starter": "use db_join_buku;\n\n",
+      "solution": "use db_join_buku;\n\nselect buku.judul, kategori_buku.nm_kategori\nfrom buku\nleft join kategori_buku on buku.id_kategori = kategori_buku.id_kategori\norder by buku.id_buku;",
+      "checks": [
+        {
+          "type": "output",
+          "columns": [
+            "judul",
+            "nm_kategori"
+          ],
+          "rows": [
+            [
+              "PTIK",
+              "Manajemen Informatika"
+            ],
+            [
+              "SIM",
+              "Sistem Informasi"
+            ],
+            [
+              "APSI",
+              "Sistem Informasi"
+            ],
+            [
+              "RPL",
+              "Ilmu Komputer"
+            ],
+            [
+              "LINUX",
+              "Teknik Komputer"
+            ],
+            [
+              "SO",
+              "NULL"
+            ]
+          ],
+          "label": "Enam baris, buku SO berkategori NULL"
+        }
+      ],
+      "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli.",
+      "setup": "create database db_join_buku;\nuse db_join_buku;\ncreate table buku (id_buku int auto_increment, judul varchar(30), tahun_terbit year, id_kategori int, primary key (id_buku));\ncreate table kategori_buku (id_kategori int auto_increment, nm_kategori varchar(30), primary key (id_kategori));\ninsert into buku values\n('1','PTIK','2017','1'),('2','SIM','2015','2'),('3','APSI','2014','2'),\n('4','RPL','2016','3'),('5','LINUX','2014','4'),('6','SO','2013','6');\ninsert into kategori_buku values\n('1','Manajemen Informatika'),('2','Sistem Informasi'),('3','Ilmu Komputer'),\n('4','Teknik Komputer'),('5','Jaringan Komputer');\n",
+      "hint": "Tabel kiri adalah buku. Semua barisnya muncul, yang tidak berpasangan diberi NULL."
+    },
+    {
+      "title": "Buku tanpa kategori",
+      "task": "Tampilkan judul buku yang tidak punya pasangan di tabel kategori_buku.",
+      "starter": "use db_join_buku;\n\n",
+      "solution": "use db_join_buku;\n\nselect buku.judul\nfrom buku\nleft join kategori_buku on buku.id_kategori = kategori_buku.id_kategori\nwhere kategori_buku.id_kategori is null;",
+      "checks": [
+        {
+          "type": "output",
+          "columns": [
+            "judul"
+          ],
+          "rows": [
+            [
+              "SO"
+            ]
+          ],
+          "label": "Hanya buku SO"
+        }
+      ],
+      "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli. Soal ini tambahan dan tidak ada di slide.",
+      "setup": "create database db_join_buku;\nuse db_join_buku;\ncreate table buku (id_buku int auto_increment, judul varchar(30), tahun_terbit year, id_kategori int, primary key (id_buku));\ncreate table kategori_buku (id_kategori int auto_increment, nm_kategori varchar(30), primary key (id_kategori));\ninsert into buku values\n('1','PTIK','2017','1'),('2','SIM','2015','2'),('3','APSI','2014','2'),\n('4','RPL','2016','3'),('5','LINUX','2014','4'),('6','SO','2013','6');\ninsert into kategori_buku values\n('1','Manajemen Informatika'),('2','Sistem Informasi'),('3','Ilmu Komputer'),\n('4','Teknik Komputer'),('5','Jaringan Komputer');\n",
+      "hint": "Gunakan is null, bukan = null."
+    },
+    {
+      "title": "Kategori tanpa buku (RIGHT JOIN)",
+      "task": "Tampilkan nm_kategori yang belum dipakai oleh buku mana pun, memakai RIGHT JOIN dari buku ke kategori_buku.",
+      "starter": "use db_join_buku;\n\n",
+      "solution": "use db_join_buku;\n\nselect kategori_buku.nm_kategori\nfrom buku\nright join kategori_buku on buku.id_kategori = kategori_buku.id_kategori\nwhere buku.id_buku is null;",
+      "checks": [
+        {
+          "type": "output",
+          "columns": [
+            "nm_kategori"
+          ],
+          "rows": [
+            [
+              "Jaringan Komputer"
+            ]
+          ],
+          "label": "Hanya Jaringan Komputer"
+        }
+      ],
+      "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli. Soal ini tambahan dan tidak ada di slide.",
+      "setup": "create database db_join_buku;\nuse db_join_buku;\ncreate table buku (id_buku int auto_increment, judul varchar(30), tahun_terbit year, id_kategori int, primary key (id_buku));\ncreate table kategori_buku (id_kategori int auto_increment, nm_kategori varchar(30), primary key (id_kategori));\ninsert into buku values\n('1','PTIK','2017','1'),('2','SIM','2015','2'),('3','APSI','2014','2'),\n('4','RPL','2016','3'),('5','LINUX','2014','4'),('6','SO','2013','6');\ninsert into kategori_buku values\n('1','Manajemen Informatika'),('2','Sistem Informasi'),('3','Ilmu Komputer'),\n('4','Teknik Komputer'),('5','Jaringan Komputer');\n",
+      "hint": "Pada RIGHT JOIN yang dipertahankan adalah tabel kanan (kategori_buku)."
+    }
+  ],
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "LEFT JOIN selalu mempertahankan...",
+        "choices": [
+          [
+            "a",
+            "semua baris tabel kiri"
+          ],
+          [
+            "b",
+            "semua baris tabel kanan"
+          ],
+          [
+            "c",
+            "hanya baris yang berpasangan"
+          ],
+          [
+            "d",
+            "baris dengan id terkecil"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Tabel kiri adalah tabel yang disebut sebelum kata left join."
+      },
+      {
+        "id": "q2",
+        "prompt": "Buku SO berkategori NULL pada hasil LEFT JOIN karena...",
+        "choices": [
+          [
+            "a",
+            "id_kategori 6 tidak ada di tabel kategori_buku"
+          ],
+          [
+            "b",
+            "judulnya terlalu pendek"
+          ],
+          [
+            "c",
+            "tahun terbitnya paling lama"
+          ],
+          [
+            "d",
+            "tabel kategori_buku kosong"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Tanpa pasangan, kolom tabel kanan diisi NULL."
+      },
+      {
+        "id": "q3",
+        "prompt": "Cara benar mencari baris tanpa pasangan pada hasil LEFT JOIN adalah...",
+        "choices": [
+          [
+            "a",
+            "where kategori_buku.id_kategori is null"
+          ],
+          [
+            "b",
+            "where kategori_buku.id_kategori = null"
+          ],
+          [
+            "c",
+            "where kategori_buku.id_kategori = 0"
+          ],
+          [
+            "d",
+            "order by kategori_buku.id_kategori null"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "NULL diuji dengan is null karena perbandingan dengan = null tidak pernah benar."
+      }
+    ]
+  }
+}

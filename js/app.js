@@ -576,6 +576,7 @@
       if (block.type === 'snippet') return renderSnippetBlock(block, key, index);
       if (block.type === 'php-playground') return renderPhpPlaygroundBlock(block, key, index);
       if (block.type === 'code') return renderCodeBlock(block, key, index);
+      if (block.type === 'sql-lab') return window.AH_SQL_LAB_VIEW?.render(block, key, index) || '<p class="callout">Latihan SQL belum tersedia pada build ini.</p>';
       if (block.type === 'multi-file') {
         const exerciseKey = `${key}:multi-file:${index}`;
         return window.JWL_MULTI_FILE_PLAYGROUND?.render(block, exerciseKey)
@@ -990,6 +991,7 @@
       button.addEventListener('click', () => copyCodeExercise(button.dataset.codeCopy));
     });
     if ($('mainContent').querySelector('[data-php-runtime-status]')) ensurePhpRuntimeStatus();
+    window.AH_SQL_LAB_VIEW?.bind($('mainContent'));
     $('mainContent').querySelectorAll('[data-run]').forEach(button => {
       button.addEventListener('click', () => runExercise(button.dataset.run));
     });

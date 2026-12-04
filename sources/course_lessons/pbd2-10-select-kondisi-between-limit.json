@@ -1,0 +1,244 @@
+{
+  "courseId": "PBD2",
+  "meetingNo": 10,
+  "version": 2,
+  "title": "SELECT: NOT, BETWEEN, AND, dan LIMIT",
+  "provenance": "Rangkaian pembelajaran disusun dari modul dosen PPT PERTEMUAN 10 PBD 2 (5 slide, Merlin Diana) dan RPS Perancangan Basis Data 2 halaman PDF 5. Latihan SQL adalah Latihan tambahan Academic Hub.",
+  "sourcePage": 5,
+  "objective": "Susun kondisi WHERE yang lebih kaya dengan NOT, BETWEEN, AND, dan LIKE pada tabel anggota_perpus, lalu batasi hasil dengan LIMIT.",
+  "sections": [
+    {
+      "title": "Kondisi pada tabel buku",
+      "text": "Contoh dari slide: select judul, pengarang, tahun_terbit from buku where tahun_terbit < 2005 order by tahun_terbit desc; dan select judul, pengarang, tahun_terbit from buku where pengarang = 'Andrea'; Urutan klausanya selalu where dulu, baru order by."
+    },
+    {
+      "title": "NOT dan BETWEEN",
+      "text": "where not nama = 'gazi' menampilkan semua anggota kecuali gazi. between a and b mengambil nilai dari a sampai b, kedua batas ikut: select nama, semester, usia from anggota_perpus where usia between 21 and 22; menghasilkan usia 21 dan 22."
+    },
+    {
+      "title": "Menggabungkan kondisi dengan AND",
+      "text": "AND mensyaratkan semua kondisi benar: where usia > 21 and semester > 3 hanya meloloskan anggota yang usianya di atas 21 dan semesternya di atas 3. Kondisi alternatif memakai OR, dan NOT membalik sebuah kondisi."
+    },
+    {
+      "title": "LIKE, ORDER BY, dan LIMIT",
+      "text": "select nama, alamat from anggota_perpus where nama like 'G%' order by nama; menampilkan nama berawalan G secara urut. limit membatasi jumlah baris: select * from anggota_perpus order by semester desc limit 3; menampilkan tiga baris dengan semester terbesar. LIMIT ditulis paling akhir."
+    }
+  ],
+  "formula": "select ... from tabel where kondisi1 and kondisi2 order by kolom [desc] limit n;",
+  "labs": [
+    {
+      "title": "Buku sebelum 2005, terbaru dulu",
+      "task": "Tampilkan judul, pengarang, dan tahun_terbit untuk buku yang terbit sebelum 2005, urutkan dari tahun terbaru.",
+      "starter": "use dbpustaka;\n\n",
+      "solution": "use dbpustaka;\n\nselect judul, pengarang, tahun_terbit from buku where tahun_terbit < 2005 order by tahun_terbit desc;",
+      "checks": [
+        {
+          "type": "output",
+          "columns": [
+            "judul",
+            "pengarang",
+            "tahun_terbit"
+          ],
+          "rows": [
+            [
+              "statistika 1",
+              "JK rowling",
+              "2004"
+            ],
+            [
+              "data mining",
+              "andrea",
+              "2003"
+            ]
+          ],
+          "label": "Dua buku, tahun menurun"
+        }
+      ],
+      "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli. Tiga anggota tambahan (gazi, gita, doni) ditambahkan agar kondisi di soal punya hasil.",
+      "setup": "create database dbpustaka;\nuse dbpustaka;\ncreate table anggota_perpus (id_anggota char(3) primary key, nama varchar(30), alamat varchar(50), semester int, usia int);\ncreate table buku (id_buku char(3) primary key, judul varchar(40), pengarang varchar(30), tahun_terbit year, penerbit varchar(30));\ncreate table transaksi (no_pinjam int primary key, id_anggota char(3), id_buku char(3), jumlah int);\ninsert into anggota_perpus (id_anggota, nama, alamat, semester, usia) values\n('A01','ahmad','jl. serpong raya no 11',3,21),\n('A02','suci','jl. cilenggang no 20',3,22),\n('A03','erni','jl. sarijadi no 32',3,20),\n('A04','rere','jl. ahmad yani no 01',3,21),\n('A05','riki','jl. gegerkalong no 167',3,20);\ninsert into anggota_perpus values\n('A06','gazi','jl. kebon jeruk no 5',5,22),\n('A07','gita','jl. veteran no 9',5,23),\n('A08','doni','jl. melati no 3',7,24);\ninsert into buku (id_buku, judul, pengarang, tahun_terbit, penerbit) values\n('B01','pengantar basis data 1','dewi lestari','2007','abadi jaya'),\n('B02','perancangan basis data 2','dewi lestari','2009','abadi jaya'),\n('B03','statistika 1','JK rowling','2004','wacana ria'),\n('B04','statistika 2','DR. nena','2005','wacana ria'),\n('B05','data mining','andrea','2003','indo karya');\ninsert into transaksi (no_pinjam, id_anggota, id_buku, jumlah) values\n(1,'A03','B04',2),\n(2,'A01','B02',1),\n(3,'A04','B05',1);\n",
+      "hint": "Kondisi where ditulis sebelum order by."
+    },
+    {
+      "title": "Usia antara 21 dan 22",
+      "task": "Tampilkan nama, semester, dan usia anggota yang usianya antara 21 dan 22, urut berdasarkan nama.",
+      "starter": "use dbpustaka;\n\n",
+      "solution": "use dbpustaka;\n\nselect nama, semester, usia from anggota_perpus where usia between 21 and 22 order by nama;",
+      "checks": [
+        {
+          "type": "output",
+          "columns": [
+            "nama",
+            "semester",
+            "usia"
+          ],
+          "rows": [
+            [
+              "ahmad",
+              "3",
+              "21"
+            ],
+            [
+              "gazi",
+              "5",
+              "22"
+            ],
+            [
+              "rere",
+              "3",
+              "21"
+            ],
+            [
+              "suci",
+              "3",
+              "22"
+            ]
+          ],
+          "label": "Empat anggota berusia 21 atau 22"
+        }
+      ],
+      "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli. Tiga anggota tambahan (gazi, gita, doni) ditambahkan agar kondisi di soal punya hasil.",
+      "setup": "create database dbpustaka;\nuse dbpustaka;\ncreate table anggota_perpus (id_anggota char(3) primary key, nama varchar(30), alamat varchar(50), semester int, usia int);\ncreate table buku (id_buku char(3) primary key, judul varchar(40), pengarang varchar(30), tahun_terbit year, penerbit varchar(30));\ncreate table transaksi (no_pinjam int primary key, id_anggota char(3), id_buku char(3), jumlah int);\ninsert into anggota_perpus (id_anggota, nama, alamat, semester, usia) values\n('A01','ahmad','jl. serpong raya no 11',3,21),\n('A02','suci','jl. cilenggang no 20',3,22),\n('A03','erni','jl. sarijadi no 32',3,20),\n('A04','rere','jl. ahmad yani no 01',3,21),\n('A05','riki','jl. gegerkalong no 167',3,20);\ninsert into anggota_perpus values\n('A06','gazi','jl. kebon jeruk no 5',5,22),\n('A07','gita','jl. veteran no 9',5,23),\n('A08','doni','jl. melati no 3',7,24);\ninsert into buku (id_buku, judul, pengarang, tahun_terbit, penerbit) values\n('B01','pengantar basis data 1','dewi lestari','2007','abadi jaya'),\n('B02','perancangan basis data 2','dewi lestari','2009','abadi jaya'),\n('B03','statistika 1','JK rowling','2004','wacana ria'),\n('B04','statistika 2','DR. nena','2005','wacana ria'),\n('B05','data mining','andrea','2003','indo karya');\ninsert into transaksi (no_pinjam, id_anggota, id_buku, jumlah) values\n(1,'A03','B04',2),\n(2,'A01','B02',1),\n(3,'A04','B05',1);\n",
+      "hint": "between sudah mencakup 21 dan 22."
+    },
+    {
+      "title": "Usia dan semester sekaligus",
+      "task": "Tampilkan nama dan semester anggota yang usianya di atas 21 dan semesternya di atas 3. Urutkan semester menurun, lalu nama.",
+      "starter": "use dbpustaka;\n\n",
+      "solution": "use dbpustaka;\n\nselect nama, semester from anggota_perpus where usia > 21 and semester > 3 order by semester desc, nama;",
+      "checks": [
+        {
+          "type": "output",
+          "columns": [
+            "nama",
+            "semester"
+          ],
+          "rows": [
+            [
+              "doni",
+              "7"
+            ],
+            [
+              "gazi",
+              "5"
+            ],
+            [
+              "gita",
+              "5"
+            ]
+          ],
+          "label": "Tiga anggota memenuhi kedua syarat"
+        }
+      ],
+      "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli. Tiga anggota tambahan (gazi, gita, doni) ditambahkan agar kondisi di soal punya hasil.",
+      "setup": "create database dbpustaka;\nuse dbpustaka;\ncreate table anggota_perpus (id_anggota char(3) primary key, nama varchar(30), alamat varchar(50), semester int, usia int);\ncreate table buku (id_buku char(3) primary key, judul varchar(40), pengarang varchar(30), tahun_terbit year, penerbit varchar(30));\ncreate table transaksi (no_pinjam int primary key, id_anggota char(3), id_buku char(3), jumlah int);\ninsert into anggota_perpus (id_anggota, nama, alamat, semester, usia) values\n('A01','ahmad','jl. serpong raya no 11',3,21),\n('A02','suci','jl. cilenggang no 20',3,22),\n('A03','erni','jl. sarijadi no 32',3,20),\n('A04','rere','jl. ahmad yani no 01',3,21),\n('A05','riki','jl. gegerkalong no 167',3,20);\ninsert into anggota_perpus values\n('A06','gazi','jl. kebon jeruk no 5',5,22),\n('A07','gita','jl. veteran no 9',5,23),\n('A08','doni','jl. melati no 3',7,24);\ninsert into buku (id_buku, judul, pengarang, tahun_terbit, penerbit) values\n('B01','pengantar basis data 1','dewi lestari','2007','abadi jaya'),\n('B02','perancangan basis data 2','dewi lestari','2009','abadi jaya'),\n('B03','statistika 1','JK rowling','2004','wacana ria'),\n('B04','statistika 2','DR. nena','2005','wacana ria'),\n('B05','data mining','andrea','2003','indo karya');\ninsert into transaksi (no_pinjam, id_anggota, id_buku, jumlah) values\n(1,'A03','B04',2),\n(2,'A01','B02',1),\n(3,'A04','B05',1);\n",
+      "hint": "order by boleh memakai lebih dari satu kolom, dipisah koma."
+    },
+    {
+      "title": "Dua anggota tertua",
+      "task": "Tampilkan nama dan usia dua anggota dengan usia terbesar.",
+      "starter": "use dbpustaka;\n\n",
+      "solution": "use dbpustaka;\n\nselect nama, usia from anggota_perpus order by usia desc limit 2;",
+      "checks": [
+        {
+          "type": "output",
+          "columns": [
+            "nama",
+            "usia"
+          ],
+          "rows": [
+            [
+              "doni",
+              "24"
+            ],
+            [
+              "gita",
+              "23"
+            ]
+          ],
+          "label": "doni dan gita"
+        }
+      ],
+      "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli. Tiga anggota tambahan (gazi, gita, doni) ditambahkan agar kondisi di soal punya hasil.",
+      "setup": "create database dbpustaka;\nuse dbpustaka;\ncreate table anggota_perpus (id_anggota char(3) primary key, nama varchar(30), alamat varchar(50), semester int, usia int);\ncreate table buku (id_buku char(3) primary key, judul varchar(40), pengarang varchar(30), tahun_terbit year, penerbit varchar(30));\ncreate table transaksi (no_pinjam int primary key, id_anggota char(3), id_buku char(3), jumlah int);\ninsert into anggota_perpus (id_anggota, nama, alamat, semester, usia) values\n('A01','ahmad','jl. serpong raya no 11',3,21),\n('A02','suci','jl. cilenggang no 20',3,22),\n('A03','erni','jl. sarijadi no 32',3,20),\n('A04','rere','jl. ahmad yani no 01',3,21),\n('A05','riki','jl. gegerkalong no 167',3,20);\ninsert into anggota_perpus values\n('A06','gazi','jl. kebon jeruk no 5',5,22),\n('A07','gita','jl. veteran no 9',5,23),\n('A08','doni','jl. melati no 3',7,24);\ninsert into buku (id_buku, judul, pengarang, tahun_terbit, penerbit) values\n('B01','pengantar basis data 1','dewi lestari','2007','abadi jaya'),\n('B02','perancangan basis data 2','dewi lestari','2009','abadi jaya'),\n('B03','statistika 1','JK rowling','2004','wacana ria'),\n('B04','statistika 2','DR. nena','2005','wacana ria'),\n('B05','data mining','andrea','2003','indo karya');\ninsert into transaksi (no_pinjam, id_anggota, id_buku, jumlah) values\n(1,'A03','B04',2),\n(2,'A01','B02',1),\n(3,'A04','B05',1);\n",
+      "hint": "Urutkan menurun dulu, baru batasi dengan limit."
+    }
+  ],
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "where usia between 21 and 22 meloloskan usia...",
+        "choices": [
+          [
+            "a",
+            "21 dan 22 (kedua batas ikut)"
+          ],
+          [
+            "b",
+            "hanya 22"
+          ],
+          [
+            "c",
+            "hanya di antara 21 dan 22 tanpa batas"
+          ],
+          [
+            "d",
+            "21 sampai 23"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "BETWEEN bersifat inklusif."
+      },
+      {
+        "id": "q2",
+        "prompt": "where usia > 21 and semester > 3 meloloskan baris yang...",
+        "choices": [
+          [
+            "a",
+            "memenuhi kedua kondisi sekaligus"
+          ],
+          [
+            "b",
+            "memenuhi salah satu kondisi"
+          ],
+          [
+            "c",
+            "tidak memenuhi kondisi apa pun"
+          ],
+          [
+            "d",
+            "hanya memenuhi kondisi usia"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "AND mensyaratkan semua kondisi benar. Untuk salah satu saja dipakai OR."
+      },
+      {
+        "id": "q3",
+        "prompt": "select * from anggota_perpus order by semester desc limit 3; menghasilkan...",
+        "choices": [
+          [
+            "a",
+            "tiga baris dengan semester terbesar"
+          ],
+          [
+            "b",
+            "tiga baris pertama menurut urutan input"
+          ],
+          [
+            "c",
+            "semua baris diurutkan naik"
+          ],
+          [
+            "d",
+            "tiga kolom pertama"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Urutan desc diterapkan dulu, lalu limit memotong jadi tiga baris teratas."
+      }
+    ]
+  }
+}

@@ -1,0 +1,258 @@
+{
+  "courseId": "PBD2",
+  "meetingNo": 14,
+  "version": 2,
+  "title": "RIGHT JOIN: Siswa dan Ekstrakurikuler",
+  "provenance": "Rangkaian pembelajaran disusun dari modul dosen PPT PERTEMUAN 14 PBD 2 (9 slide, Merlin Diana) dan RPS Perancangan Basis Data 2 halaman PDF 7. Latihan SQL adalah Latihan tambahan Academic Hub.",
+  "sourcePage": 7,
+  "objective": "Gunakan RIGHT JOIN untuk mempertahankan semua baris tabel kanan, gabungkan tiga tabel dengan tabel keanggotaan, dan hitung anggota termasuk yang berjumlah nol.",
+  "sections": [
+    {
+      "title": "Database dbEkskul",
+      "text": "Soal pertemuan ini membuat database dbEkskul dengan tiga tabel: siswa, ekstrakurikuler, dan keanggotaan, lalu mengisi data dan menampilkannya. Skema dan data di slide berupa gambar, jadi Academic Hub memakai versi sendiri: siswa (id_siswa, nama, kelas, jenis_kelamin), ekstrakurikuler (id_eks, nama_eks), dan keanggotaan (id_siswa, id_eks) sebagai tabel penghubung."
+    },
+    {
+      "title": "Soal SELECT dasar",
+      "text": "Soal dari slide: tampilkan isi tabel siswa, tabel ekstrakurikuler, dan keanggotaan; tampilkan siswa dengan urutan nama; tampilkan hanya kolom nama, kelas, dan jenis kelamin; tampilkan siswa dengan nama belakang berakhiran huruf i (pola like '%i'); tampilkan ekstrakurikuler yang namanya mengandung huruf tertentu dengan pola like '%k%'."
+    },
+    {
+      "title": "RIGHT JOIN",
+      "text": "RIGHT JOIN adalah cermin LEFT JOIN: semua baris tabel kanan dipertahankan, baris tanpa pasangan di kiri berisi NULL. Dengan tabel penghubung: select ekstrakurikuler.nama_eks, siswa.nama from siswa inner join keanggotaan on siswa.id_siswa = keanggotaan.id_siswa right join ekstrakurikuler on keanggotaan.id_eks = ekstrakurikuler.id_eks; Ekskul tanpa anggota tetap muncul dengan nama NULL."
+    },
+    {
+      "title": "Menghitung termasuk nol",
+      "text": "Untuk menghitung anggota tiap ekskul, kelompokkan per ekskul dan hitung kolom tabel kiri: count(keanggotaan.id_siswa). count(*) menghitung baris, sehingga ekskul tanpa anggota yang tetap berisi satu baris NULL akan salah terhitung satu. count(kolom) melewatkan nilai NULL, jadi hasilnya nol dengan benar. LEFT JOIN dan RIGHT JOIN ekuivalen jika urutan tabelnya ditukar."
+    }
+  ],
+  "formula": "select ... from tabel_kiri right join tabel_kanan on kiri.kunci = kanan.kunci;   count(kolom_kiri) menghitung hanya yang berpasangan",
+  "labs": [
+    {
+      "title": "Siswa berakhiran i",
+      "task": "Tampilkan nama, kelas, dan jenis_kelamin untuk siswa yang namanya diakhiri huruf i, urut berdasarkan nama.",
+      "starter": "use dbEkskul;\n\n",
+      "solution": "use dbEkskul;\n\nselect nama, kelas, jenis_kelamin from siswa where nama like '%i' order by nama;",
+      "checks": [
+        {
+          "type": "output",
+          "columns": [
+            "nama",
+            "kelas",
+            "jenis_kelamin"
+          ],
+          "rows": [
+            [
+              "Dewi Lestari",
+              "X-B",
+              "P"
+            ],
+            [
+              "Rani Pratami",
+              "X-A",
+              "P"
+            ],
+            [
+              "Sinta Maharani",
+              "XI-A",
+              "P"
+            ]
+          ],
+          "label": "Tiga siswa berakhiran i"
+        }
+      ],
+      "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli. Skema dan data dbEkskul disusun ulang oleh Academic Hub karena tabel di slide berupa gambar.",
+      "setup": "create database dbEkskul;\nuse dbEkskul;\ncreate table siswa (id_siswa char(3) primary key, nama varchar(30), kelas varchar(5), jenis_kelamin char(1));\ncreate table ekstrakurikuler (id_eks char(3) primary key, nama_eks varchar(30));\ncreate table keanggotaan (id_siswa char(3), id_eks char(3));\ninsert into siswa values\n('S01','Rani Pratami','X-A','P'),('S02','Budi Hartono','X-A','L'),('S03','Dewi Lestari','X-B','P'),\n('S04','Fajar Nugroho','X-B','L'),('S05','Sinta Maharani','XI-A','P');\ninsert into ekstrakurikuler values\n('E01','Pramuka'),('E02','Basket'),('E03','Karate'),('E04','Paduan Suara'),('E05','Robotik');\ninsert into keanggotaan values\n('S01','E01'),('S01','E04'),('S02','E02'),('S03','E01'),('S04','E02'),('S04','E05');\n",
+      "hint": "Akhiran huruf i ditulis '%i'."
+    },
+    {
+      "title": "Anggota semua ekskul",
+      "task": "Tampilkan nama_eks dan nama siswa untuk semua ekskul, termasuk ekskul tanpa anggota. Gabungkan siswa dan keanggotaan dengan INNER JOIN, lalu RIGHT JOIN ke ekstrakurikuler. Urutkan berdasarkan id_eks lalu id_siswa.",
+      "starter": "use dbEkskul;\n\n",
+      "solution": "use dbEkskul;\n\nselect ekstrakurikuler.nama_eks, siswa.nama\nfrom siswa\ninner join keanggotaan on siswa.id_siswa = keanggotaan.id_siswa\nright join ekstrakurikuler on keanggotaan.id_eks = ekstrakurikuler.id_eks\norder by ekstrakurikuler.id_eks, siswa.id_siswa;",
+      "checks": [
+        {
+          "type": "output",
+          "columns": [
+            "nama_eks",
+            "nama"
+          ],
+          "rows": [
+            [
+              "Pramuka",
+              "Rani Pratami"
+            ],
+            [
+              "Pramuka",
+              "Dewi Lestari"
+            ],
+            [
+              "Basket",
+              "Budi Hartono"
+            ],
+            [
+              "Basket",
+              "Fajar Nugroho"
+            ],
+            [
+              "Karate",
+              "NULL"
+            ],
+            [
+              "Paduan Suara",
+              "Rani Pratami"
+            ],
+            [
+              "Robotik",
+              "Fajar Nugroho"
+            ]
+          ],
+          "label": "Tujuh baris, Karate bernama NULL"
+        }
+      ],
+      "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli. Skema dan data dbEkskul disusun ulang oleh Academic Hub karena tabel di slide berupa gambar.",
+      "setup": "create database dbEkskul;\nuse dbEkskul;\ncreate table siswa (id_siswa char(3) primary key, nama varchar(30), kelas varchar(5), jenis_kelamin char(1));\ncreate table ekstrakurikuler (id_eks char(3) primary key, nama_eks varchar(30));\ncreate table keanggotaan (id_siswa char(3), id_eks char(3));\ninsert into siswa values\n('S01','Rani Pratami','X-A','P'),('S02','Budi Hartono','X-A','L'),('S03','Dewi Lestari','X-B','P'),\n('S04','Fajar Nugroho','X-B','L'),('S05','Sinta Maharani','XI-A','P');\ninsert into ekstrakurikuler values\n('E01','Pramuka'),('E02','Basket'),('E03','Karate'),('E04','Paduan Suara'),('E05','Robotik');\ninsert into keanggotaan values\n('S01','E01'),('S01','E04'),('S02','E02'),('S03','E01'),('S04','E02'),('S04','E05');\n",
+      "hint": "Tabel kanan pada join terakhir adalah ekstrakurikuler, jadi semua ekskul dipertahankan."
+    },
+    {
+      "title": "Ekskul tanpa anggota",
+      "task": "Tampilkan nama_eks yang belum punya anggota sama sekali, memakai RIGHT JOIN dari keanggotaan ke ekstrakurikuler.",
+      "starter": "use dbEkskul;\n\n",
+      "solution": "use dbEkskul;\n\nselect ekstrakurikuler.nama_eks\nfrom keanggotaan\nright join ekstrakurikuler on keanggotaan.id_eks = ekstrakurikuler.id_eks\nwhere keanggotaan.id_siswa is null;",
+      "checks": [
+        {
+          "type": "output",
+          "columns": [
+            "nama_eks"
+          ],
+          "rows": [
+            [
+              "Karate"
+            ]
+          ],
+          "label": "Hanya Karate"
+        }
+      ],
+      "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli. Skema dan data dbEkskul disusun ulang oleh Academic Hub karena tabel di slide berupa gambar. Soal ini tambahan dan tidak ada di slide.",
+      "setup": "create database dbEkskul;\nuse dbEkskul;\ncreate table siswa (id_siswa char(3) primary key, nama varchar(30), kelas varchar(5), jenis_kelamin char(1));\ncreate table ekstrakurikuler (id_eks char(3) primary key, nama_eks varchar(30));\ncreate table keanggotaan (id_siswa char(3), id_eks char(3));\ninsert into siswa values\n('S01','Rani Pratami','X-A','P'),('S02','Budi Hartono','X-A','L'),('S03','Dewi Lestari','X-B','P'),\n('S04','Fajar Nugroho','X-B','L'),('S05','Sinta Maharani','XI-A','P');\ninsert into ekstrakurikuler values\n('E01','Pramuka'),('E02','Basket'),('E03','Karate'),('E04','Paduan Suara'),('E05','Robotik');\ninsert into keanggotaan values\n('S01','E01'),('S01','E04'),('S02','E02'),('S03','E01'),('S04','E02'),('S04','E05');\n",
+      "hint": "Uji tabel kiri dengan is null."
+    },
+    {
+      "title": "Jumlah anggota per ekskul",
+      "task": "Tampilkan nama_eks dan jumlah anggota (alias jumlah) untuk semua ekskul termasuk yang berjumlah nol, urut berdasarkan id_eks.",
+      "starter": "use dbEkskul;\n\n",
+      "solution": "use dbEkskul;\n\nselect ekstrakurikuler.nama_eks, count(keanggotaan.id_siswa) as jumlah\nfrom keanggotaan\nright join ekstrakurikuler on keanggotaan.id_eks = ekstrakurikuler.id_eks\ngroup by ekstrakurikuler.id_eks, ekstrakurikuler.nama_eks\norder by ekstrakurikuler.id_eks;",
+      "checks": [
+        {
+          "type": "output",
+          "columns": [
+            "nama_eks",
+            "jumlah"
+          ],
+          "rows": [
+            [
+              "Pramuka",
+              "2"
+            ],
+            [
+              "Basket",
+              "2"
+            ],
+            [
+              "Karate",
+              "0"
+            ],
+            [
+              "Paduan Suara",
+              "1"
+            ],
+            [
+              "Robotik",
+              "1"
+            ]
+          ],
+          "label": "Karate berjumlah 0, bukan 1"
+        }
+      ],
+      "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli. Skema dan data dbEkskul disusun ulang oleh Academic Hub karena tabel di slide berupa gambar. Soal ini tambahan dan tidak ada di slide.",
+      "setup": "create database dbEkskul;\nuse dbEkskul;\ncreate table siswa (id_siswa char(3) primary key, nama varchar(30), kelas varchar(5), jenis_kelamin char(1));\ncreate table ekstrakurikuler (id_eks char(3) primary key, nama_eks varchar(30));\ncreate table keanggotaan (id_siswa char(3), id_eks char(3));\ninsert into siswa values\n('S01','Rani Pratami','X-A','P'),('S02','Budi Hartono','X-A','L'),('S03','Dewi Lestari','X-B','P'),\n('S04','Fajar Nugroho','X-B','L'),('S05','Sinta Maharani','XI-A','P');\ninsert into ekstrakurikuler values\n('E01','Pramuka'),('E02','Basket'),('E03','Karate'),('E04','Paduan Suara'),('E05','Robotik');\ninsert into keanggotaan values\n('S01','E01'),('S01','E04'),('S02','E02'),('S03','E01'),('S04','E02'),('S04','E05');\n",
+      "hint": "Hitung kolom milik tabel kiri, bukan count(*)."
+    }
+  ],
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "RIGHT JOIN selalu mempertahankan...",
+        "choices": [
+          [
+            "a",
+            "semua baris tabel kanan"
+          ],
+          [
+            "b",
+            "semua baris tabel kiri"
+          ],
+          [
+            "c",
+            "hanya baris yang berpasangan"
+          ],
+          [
+            "d",
+            "baris pertama tiap tabel"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Tabel kanan adalah yang disebut sesudah kata right join."
+      },
+      {
+        "id": "q2",
+        "prompt": "A left join B menghasilkan hasil yang sama dengan...",
+        "choices": [
+          [
+            "a",
+            "B right join A (tabel ditukar)"
+          ],
+          [
+            "b",
+            "A inner join B"
+          ],
+          [
+            "c",
+            "B inner join A tanpa on"
+          ],
+          [
+            "d",
+            "A cross join B"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Left dan right join adalah cermin; menukar urutan tabel menukar arahnya."
+      },
+      {
+        "id": "q3",
+        "prompt": "Mengapa count(keanggotaan.id_siswa) lebih tepat daripada count(*) saat menghitung anggota ekskul pada RIGHT JOIN?",
+        "choices": [
+          [
+            "a",
+            "count(kolom) melewatkan NULL sehingga ekskul tanpa anggota berjumlah 0"
+          ],
+          [
+            "b",
+            "count(*) tidak bisa dipakai dengan group by"
+          ],
+          [
+            "c",
+            "count(kolom) lebih cepat selalu"
+          ],
+          [
+            "d",
+            "count(*) menghitung kolom, bukan baris"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Ekskul tanpa anggota tetap punya satu baris dengan kolom kiri NULL. count(*) menghitungnya satu, count(kolom) mengabaikan NULL."
+      }
+    ]
+  }
+}

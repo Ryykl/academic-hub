@@ -1,0 +1,186 @@
+{
+  "courseId": "PBD2",
+  "meetingNo": 8,
+  "version": 2,
+  "title": "INSERT: Mengisi Data Perpustakaan",
+  "provenance": "Rangkaian pembelajaran disusun dari modul dosen PPT PERTEMUAN 8 PBD 2 (7 slide, Merlin Diana) dan RPS Perancangan Basis Data 2 halaman PDF 5. Latihan SQL adalah Latihan tambahan Academic Hub.",
+  "sourcePage": 5,
+  "objective": "Isi tabel anggota_perpus, buku, dan transaksi dengan INSERT INTO ... VALUES, lalu lihat isinya dengan SELECT *.",
+  "sections": [
+    {
+      "title": "Melanjutkan database dbpustaka",
+      "text": "Pertemuan ini melanjutkan materi sebelumnya dan memakai database dbpustaka dengan tiga tabel: anggota_perpus, buku, dan transaksi. Sebelum mengisi data, pilih database dengan use dbpustaka; supaya perintah berikutnya bekerja pada database yang benar."
+    },
+    {
+      "title": "INSERT ke anggota_perpus",
+      "text": "Bentuk perintahnya: insert into nama_tabel (daftar_kolom) values (nilai_baris_1), (nilai_baris_2); Beberapa baris bisa diisi dalam satu perintah dengan memisahkannya pakai koma. Contoh dari slide: insert into anggota_perpus (id_anggota, nama, alamat, semester, usia) values ('A01','ahmad','jl. serpong raya no 11',3,21), ('A02','suci','jl. cilenggang no 20',3,22); dan seterusnya sampai A05. Nilai teks ditulis di antara tanda kutip, angka seperti semester dan usia tanpa kutip."
+    },
+    {
+      "title": "INSERT ke buku dan transaksi",
+      "text": "Tabel buku diisi lima judul (B01 sampai B05) dengan kolom id_buku, judul, pengarang, tahun_terbit, dan penerbit. Tabel transaksi diisi tiga baris pinjam: (1,'A03','B04',2), (2,'A01','B02',1), dan (3,'A04','B05',1) dengan kolom no_pinjam, id_anggota, id_buku, dan jumlah. Jumlah nilai di setiap baris harus sama dengan jumlah kolom yang disebut, kalau tidak MySQL menolak dengan galat Column count doesn't match value count."
+    },
+    {
+      "title": "Melihat isi tabel dengan SELECT *",
+      "text": "Setelah mengisi, periksa hasilnya: select * from anggota_perpus; select * from buku; select * from transaksi; Tanda * berarti semua kolom. Kebiasaan yang baik adalah selalu SELECT setelah INSERT untuk memastikan jumlah dan isi barisnya sesuai."
+    }
+  ],
+  "formula": "insert into tabel (kolom1, kolom2) values (nilai1, nilai2), (nilai1, nilai2);  lalu  select * from tabel;",
+  "labs": [
+    {
+      "title": "Isi tabel anggota_perpus",
+      "task": "Database dbpustaka dan tabelnya sudah dibuat. Lengkapi INSERT sampai kelima anggota (A01 sampai A05) masuk, lalu tampilkan isinya dengan SELECT.",
+      "starter": "use dbpustaka;\n\ninsert into anggota_perpus (id_anggota, nama, alamat, semester, usia) values\n('A01','ahmad','jl. serpong raya no 11',3,21);\n-- tambahkan A02 sampai A05 di sini\n\nselect * from anggota_perpus;",
+      "solution": "use dbpustaka;\n\ninsert into anggota_perpus (id_anggota, nama, alamat, semester, usia) values\n('A01','ahmad','jl. serpong raya no 11',3,21),\n('A02','suci','jl. cilenggang no 20',3,22),\n('A03','erni','jl. sarijadi no 32',3,20),\n('A04','rere','jl. ahmad yani no 01',3,21),\n('A05','riki','jl. gegerkalong no 167',3,20);\n\nselect * from anggota_perpus;",
+      "checks": [
+        {
+          "type": "rows",
+          "table": "anggota_perpus",
+          "count": 5,
+          "label": "Tabel anggota_perpus berisi 5 baris"
+        },
+        {
+          "type": "query",
+          "sql": "select nama from anggota_perpus order by id_anggota",
+          "rows": [
+            [
+              "ahmad"
+            ],
+            [
+              "suci"
+            ],
+            [
+              "erni"
+            ],
+            [
+              "rere"
+            ],
+            [
+              "riki"
+            ]
+          ],
+          "label": "Nama anggota A01 sampai A05 sesuai"
+        },
+        {
+          "type": "output",
+          "count": 5,
+          "label": "SELECT terakhir menampilkan 5 baris"
+        }
+      ],
+      "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli.",
+      "setup": "create database dbpustaka;\nuse dbpustaka;\ncreate table anggota_perpus (id_anggota char(3) primary key, nama varchar(30), alamat varchar(50), semester int, usia int);\ncreate table buku (id_buku char(3) primary key, judul varchar(40), pengarang varchar(30), tahun_terbit year, penerbit varchar(30));\ncreate table transaksi (no_pinjam int primary key, id_anggota char(3), id_buku char(3), jumlah int);\n",
+      "hint": "Salin pola baris pertama. Pisahkan setiap baris dengan koma, dan akhiri seluruh perintah dengan titik koma."
+    },
+    {
+      "title": "Isi tabel buku dan transaksi",
+      "task": "Anggota sudah terisi. Masukkan lima buku dan tiga transaksi pinjam, lalu tampilkan isi tabel transaksi.",
+      "starter": "use dbpustaka;\n\n-- isi tabel buku (B01 sampai B05)\n\n-- isi tabel transaksi (3 baris)\n\n-- tampilkan isi tabel transaksi\n",
+      "solution": "use dbpustaka;\n\ninsert into buku (id_buku, judul, pengarang, tahun_terbit, penerbit) values\n('B01','pengantar basis data 1','dewi lestari','2007','abadi jaya'),\n('B02','perancangan basis data 2','dewi lestari','2009','abadi jaya'),\n('B03','statistika 1','JK rowling','2004','wacana ria'),\n('B04','statistika 2','DR. nena','2005','wacana ria'),\n('B05','data mining','andrea','2003','indo karya');\n\ninsert into transaksi (no_pinjam, id_anggota, id_buku, jumlah) values\n(1,'A03','B04',2),\n(2,'A01','B02',1),\n(3,'A04','B05',1);\n\nselect * from transaksi;",
+      "checks": [
+        {
+          "type": "rows",
+          "table": "buku",
+          "count": 5,
+          "label": "Tabel buku berisi 5 baris"
+        },
+        {
+          "type": "rows",
+          "table": "transaksi",
+          "count": 3,
+          "label": "Tabel transaksi berisi 3 baris"
+        },
+        {
+          "type": "output",
+          "count": 3,
+          "columns": [
+            "no_pinjam",
+            "id_anggota",
+            "id_buku",
+            "jumlah"
+          ],
+          "label": "SELECT menampilkan 3 baris transaksi"
+        }
+      ],
+      "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli.",
+      "setup": "create database dbpustaka;\nuse dbpustaka;\ncreate table anggota_perpus (id_anggota char(3) primary key, nama varchar(30), alamat varchar(50), semester int, usia int);\ncreate table buku (id_buku char(3) primary key, judul varchar(40), pengarang varchar(30), tahun_terbit year, penerbit varchar(30));\ncreate table transaksi (no_pinjam int primary key, id_anggota char(3), id_buku char(3), jumlah int);\ninsert into anggota_perpus (id_anggota, nama, alamat, semester, usia) values\n('A01','ahmad','jl. serpong raya no 11',3,21),\n('A02','suci','jl. cilenggang no 20',3,22),\n('A03','erni','jl. sarijadi no 32',3,20),\n('A04','rere','jl. ahmad yani no 01',3,21),\n('A05','riki','jl. gegerkalong no 167',3,20);\n",
+      "hint": "Data buku: B01 pengantar basis data 1 (dewi lestari, 2007, abadi jaya); B02 perancangan basis data 2 (dewi lestari, 2009, abadi jaya); B03 statistika 1 (JK rowling, 2004, wacana ria); B04 statistika 2 (DR. nena, 2005, wacana ria); B05 data mining (andrea, 2003, indo karya)."
+    }
+  ],
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Perintah SQL yang dipakai untuk menambah baris baru ke sebuah tabel adalah...",
+        "choices": [
+          [
+            "a",
+            "insert into ... values ..."
+          ],
+          [
+            "b",
+            "update ... set ..."
+          ],
+          [
+            "c",
+            "alter table ... add ..."
+          ],
+          [
+            "d",
+            "select * from ..."
+          ]
+        ],
+        "answer": "a",
+        "explanation": "INSERT INTO menambah baris. UPDATE mengubah baris yang ada, ALTER TABLE mengubah struktur, SELECT hanya menampilkan."
+      },
+      {
+        "id": "q2",
+        "prompt": "Manakah cara yang benar mengisi dua baris sekaligus ke tabel transaksi?",
+        "choices": [
+          [
+            "a",
+            "insert into transaksi (no_pinjam, id_anggota, id_buku, jumlah) values (1,'A03','B04',2), (2,'A01','B02',1);"
+          ],
+          [
+            "b",
+            "insert into transaksi values (1,'A03','B04',2) and (2,'A01','B02',1);"
+          ],
+          [
+            "c",
+            "insert transaksi (1,'A03','B04',2) (2,'A01','B02',1);"
+          ],
+          [
+            "d",
+            "insert into transaksi (no_pinjam, id_anggota) values (1,'A03','B04',2);"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Beberapa baris dipisah koma dalam satu VALUES. Opsi terakhir salah karena menyebut 2 kolom tetapi memberi 4 nilai."
+      },
+      {
+        "id": "q3",
+        "prompt": "Mengapa 'A01' ditulis dengan tanda kutip, sedangkan 3 pada kolom semester tidak?",
+        "choices": [
+          [
+            "a",
+            "Nilai teks (char atau varchar) diapit kutip, angka tidak"
+          ],
+          [
+            "b",
+            "Kutip hanya dipakai untuk kolom primary key"
+          ],
+          [
+            "c",
+            "Angka selalu dibaca sebagai teks sehingga kutip opsional"
+          ],
+          [
+            "d",
+            "Kutip dipakai agar nilai tidak bisa diubah"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Teks harus dikutip, angka ditulis langsung."
+      }
+    ]
+  }
+}

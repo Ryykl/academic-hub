@@ -1,0 +1,289 @@
+{
+  "courseId": "PBD2",
+  "meetingNo": 11,
+  "version": 2,
+  "title": "CREATE, INSERT, dan SELECT: Database Kursus",
+  "provenance": "Rangkaian pembelajaran disusun dari modul dosen PPT PERTEMUAN 11 PBD 2 (8 slide, Merlin Diana) dan RPS Perancangan Basis Data 2 halaman PDF 6. Latihan SQL adalah Latihan tambahan Academic Hub.",
+  "sourcePage": 6,
+  "objective": "Bangun database Kursus dari nol (CREATE DATABASE dan CREATE TABLE), isi datanya, lalu jawab soal tampilan data dengan SELECT.",
+  "sections": [
+    {
+      "title": "Alur latihan",
+      "text": "Soal pertemuan ini: buat database bernama Kursus, buat beberapa tabel, isi data ke tabel, lalu tampilkan data dengan berbagai kondisi. Alur kerjanya selalu sama: create database, use, create table, insert into, select. Skema tabel di slide berupa gambar; Academic Hub memakai tabel peserta, instruktur, dan course yang sama dengan latihan pertemuan 7."
+    },
+    {
+      "title": "Membuat database dan tabel",
+      "text": "create database Kursus; use Kursus; lalu create table untuk tiap tabel. Contoh: create table peserta (kode_pst char(10) primary key, nama_pst varchar(40), alamat varchar(40), email varchar(40)); Primary key memastikan tiap baris unik. Periksa hasilnya dengan show tables; dan desc peserta;"
+    },
+    {
+      "title": "Soal tampilan data (1)",
+      "text": "Dari slide: tampilkan seluruh isi tabel peserta; tampilkan seluruh isi tabel instruktur dan course; tampilkan isi tabel peserta dengan urutan berdasarkan nama_pst; tampilkan hanya field nama_pst, alamat, dan email dari tabel peserta; tampilkan peserta bernama depan huruf A."
+    },
+    {
+      "title": "Soal tampilan data (2)",
+      "text": "Dari slide: tampilkan instruktur yang namanya mengandung kata man; tampilkan hanya field nama_cs dan harga lalu urutkan harga dari terbesar; tampilkan semua course kecuali yang bernama Java. Pola yang dipakai: LIKE untuk pola teks, ORDER BY ... DESC untuk urutan turun, dan NOT atau <> untuk mengecualikan."
+    }
+  ],
+  "formula": "create database -> use -> create table -> insert into -> select (where / like / order by)",
+  "labs": [
+    {
+      "title": "Bangun database Kursus",
+      "task": "Buat tiga tabel (peserta, instruktur, course) di database Kursus yang sudah ada, lalu isi minimal satu baris per tabel menurut kolom yang diminta pemeriksaan. Struktur kolom ada di petunjuk.",
+      "starter": "use Kursus;\n\n-- create table peserta ...\n-- create table instruktur ...\n-- create table course ...\n\n-- insert data\n",
+      "solution": "use Kursus;\ncreate table peserta (kode_pst char(10) primary key, nama_pst varchar(40), alamat varchar(40), email varchar(40));\ncreate table instruktur (kode_inst char(10) primary key, nama_inst varchar(40), no_hp varchar(12));\ncreate table course (kode_cs char(10) primary key, nama_cs varchar(40), harga integer, kode_inst char(10));\n\ninsert into peserta values\n('P01','Andi Saputra','Serpong','andi@mail.com'),\n('P02','Budi Hartono','Ciputat','budi@mail.com'),\n('P03','Ayu Lestari','Pamulang','ayu@mail.com'),\n('P04','Citra Dewi','Serang','citra@mail.com');\ninsert into instruktur values\n('I01','Herman Wijaya','081234567801'),\n('I02','Sari Lestari','081234567802'),\n('I03','Rahman Hakim','081234567803');\ninsert into course values\n('C01','Java',1500000,'I01'),\n('C02','Python',1200000,'I02'),\n('C03','Basis Data',1000000,'I03'),\n('C04','Web Design',1300000,'I02');\n",
+      "checks": [
+        {
+          "type": "table",
+          "name": "peserta",
+          "columns": [
+            "kode_pst",
+            "nama_pst",
+            "alamat",
+            "email"
+          ],
+          "label": "Tabel peserta punya empat kolom"
+        },
+        {
+          "type": "table",
+          "name": "instruktur",
+          "columns": [
+            "kode_inst",
+            "nama_inst",
+            "no_hp"
+          ],
+          "label": "Tabel instruktur punya tiga kolom"
+        },
+        {
+          "type": "table",
+          "name": "course",
+          "columns": [
+            "kode_cs",
+            "nama_cs",
+            "harga",
+            "kode_inst"
+          ],
+          "label": "Tabel course punya empat kolom"
+        },
+        {
+          "type": "query",
+          "sql": "select case when count(*) > 0 then 1 else 0 end from peserta",
+          "rows": [
+            [
+              "1"
+            ]
+          ],
+          "label": "Tabel peserta sudah berisi data"
+        }
+      ],
+      "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli.",
+      "setup": "create database Kursus;",
+      "hint": "peserta (kode_pst char(10) primary key, nama_pst varchar(40), alamat varchar(40), email varchar(40)); instruktur (kode_inst char(10) primary key, nama_inst varchar(40), no_hp varchar(12)); course (kode_cs char(10) primary key, nama_cs varchar(40), harga integer, kode_inst char(10)). Isi minimal satu baris pada tabel peserta."
+    },
+    {
+      "title": "Peserta urut nama",
+      "task": "Tampilkan nama_pst, alamat, dan email dari tabel peserta, urutkan berdasarkan nama_pst.",
+      "starter": "use Kursus;\n\n",
+      "solution": "use Kursus;\n\nselect nama_pst, alamat, email from peserta order by nama_pst;",
+      "checks": [
+        {
+          "type": "output",
+          "columns": [
+            "nama_pst",
+            "alamat",
+            "email"
+          ],
+          "rows": [
+            [
+              "Andi Saputra",
+              "Serpong",
+              "andi@mail.com"
+            ],
+            [
+              "Ayu Lestari",
+              "Pamulang",
+              "ayu@mail.com"
+            ],
+            [
+              "Budi Hartono",
+              "Ciputat",
+              "budi@mail.com"
+            ],
+            [
+              "Citra Dewi",
+              "Serang",
+              "citra@mail.com"
+            ]
+          ],
+          "label": "Empat peserta, urut nama"
+        }
+      ],
+      "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli. Skema dan data Kursus disusun ulang mengikuti latihan pertemuan 7.",
+      "setup": "create database Kursus;\nuse Kursus;\ncreate table peserta (kode_pst char(10) primary key, nama_pst varchar(40), alamat varchar(40), email varchar(40));\ncreate table instruktur (kode_inst char(10) primary key, nama_inst varchar(40), no_hp varchar(12));\ncreate table course (kode_cs char(10) primary key, nama_cs varchar(40), harga integer, kode_inst char(10));\ninsert into peserta values\n('P01','Andi Saputra','Serpong','andi@mail.com'),\n('P02','Budi Hartono','Ciputat','budi@mail.com'),\n('P03','Ayu Lestari','Pamulang','ayu@mail.com'),\n('P04','Citra Dewi','Serang','citra@mail.com');\ninsert into instruktur values\n('I01','Herman Wijaya','081234567801'),\n('I02','Sari Lestari','081234567802'),\n('I03','Rahman Hakim','081234567803');\ninsert into course values\n('C01','Java',1500000,'I01'),\n('C02','Python',1200000,'I02'),\n('C03','Basis Data',1000000,'I03'),\n('C04','Web Design',1300000,'I02');\n"
+    },
+    {
+      "title": "Peserta bernama depan A",
+      "task": "Tampilkan nama_pst peserta yang namanya diawali huruf A.",
+      "starter": "use Kursus;\n\n",
+      "solution": "use Kursus;\n\nselect nama_pst from peserta where nama_pst like 'A%';",
+      "checks": [
+        {
+          "type": "output",
+          "columns": [
+            "nama_pst"
+          ],
+          "rows": [
+            [
+              "Andi Saputra"
+            ],
+            [
+              "Ayu Lestari"
+            ]
+          ],
+          "ordered": false,
+          "label": "Dua peserta berawalan A"
+        }
+      ],
+      "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli. Skema dan data Kursus disusun ulang mengikuti latihan pertemuan 7.",
+      "setup": "create database Kursus;\nuse Kursus;\ncreate table peserta (kode_pst char(10) primary key, nama_pst varchar(40), alamat varchar(40), email varchar(40));\ncreate table instruktur (kode_inst char(10) primary key, nama_inst varchar(40), no_hp varchar(12));\ncreate table course (kode_cs char(10) primary key, nama_cs varchar(40), harga integer, kode_inst char(10));\ninsert into peserta values\n('P01','Andi Saputra','Serpong','andi@mail.com'),\n('P02','Budi Hartono','Ciputat','budi@mail.com'),\n('P03','Ayu Lestari','Pamulang','ayu@mail.com'),\n('P04','Citra Dewi','Serang','citra@mail.com');\ninsert into instruktur values\n('I01','Herman Wijaya','081234567801'),\n('I02','Sari Lestari','081234567802'),\n('I03','Rahman Hakim','081234567803');\ninsert into course values\n('C01','Java',1500000,'I01'),\n('C02','Python',1200000,'I02'),\n('C03','Basis Data',1000000,'I03'),\n('C04','Web Design',1300000,'I02');\n",
+      "hint": "Pola LIKE untuk awalan adalah 'A%'."
+    },
+    {
+      "title": "Instruktur dengan kata man",
+      "task": "Tampilkan nama_inst instruktur yang namanya mengandung kata man.",
+      "starter": "use Kursus;\n\n",
+      "solution": "use Kursus;\n\nselect nama_inst from instruktur where nama_inst like '%man%';",
+      "checks": [
+        {
+          "type": "output",
+          "columns": [
+            "nama_inst"
+          ],
+          "rows": [
+            [
+              "Herman Wijaya"
+            ],
+            [
+              "Rahman Hakim"
+            ]
+          ],
+          "ordered": false,
+          "label": "Herman dan Rahman"
+        }
+      ],
+      "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli. Skema dan data Kursus disusun ulang mengikuti latihan pertemuan 7.",
+      "setup": "create database Kursus;\nuse Kursus;\ncreate table peserta (kode_pst char(10) primary key, nama_pst varchar(40), alamat varchar(40), email varchar(40));\ncreate table instruktur (kode_inst char(10) primary key, nama_inst varchar(40), no_hp varchar(12));\ncreate table course (kode_cs char(10) primary key, nama_cs varchar(40), harga integer, kode_inst char(10));\ninsert into peserta values\n('P01','Andi Saputra','Serpong','andi@mail.com'),\n('P02','Budi Hartono','Ciputat','budi@mail.com'),\n('P03','Ayu Lestari','Pamulang','ayu@mail.com'),\n('P04','Citra Dewi','Serang','citra@mail.com');\ninsert into instruktur values\n('I01','Herman Wijaya','081234567801'),\n('I02','Sari Lestari','081234567802'),\n('I03','Rahman Hakim','081234567803');\ninsert into course values\n('C01','Java',1500000,'I01'),\n('C02','Python',1200000,'I02'),\n('C03','Basis Data',1000000,'I03'),\n('C04','Web Design',1300000,'I02');\n",
+      "hint": "Persen di kedua sisi artinya kata boleh muncul di mana saja."
+    },
+    {
+      "title": "Course selain Java, termahal dulu",
+      "task": "Tampilkan nama_cs dan harga semua course kecuali Java, urutkan harga dari terbesar.",
+      "starter": "use Kursus;\n\n",
+      "solution": "use Kursus;\n\nselect nama_cs, harga from course where not nama_cs = 'Java' order by harga desc;",
+      "checks": [
+        {
+          "type": "output",
+          "columns": [
+            "nama_cs",
+            "harga"
+          ],
+          "rows": [
+            [
+              "Web Design",
+              "1300000"
+            ],
+            [
+              "Python",
+              "1200000"
+            ],
+            [
+              "Basis Data",
+              "1000000"
+            ]
+          ],
+          "label": "Tiga course, harga menurun"
+        }
+      ],
+      "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli. Skema dan data Kursus disusun ulang mengikuti latihan pertemuan 7.",
+      "setup": "create database Kursus;\nuse Kursus;\ncreate table peserta (kode_pst char(10) primary key, nama_pst varchar(40), alamat varchar(40), email varchar(40));\ncreate table instruktur (kode_inst char(10) primary key, nama_inst varchar(40), no_hp varchar(12));\ncreate table course (kode_cs char(10) primary key, nama_cs varchar(40), harga integer, kode_inst char(10));\ninsert into peserta values\n('P01','Andi Saputra','Serpong','andi@mail.com'),\n('P02','Budi Hartono','Ciputat','budi@mail.com'),\n('P03','Ayu Lestari','Pamulang','ayu@mail.com'),\n('P04','Citra Dewi','Serang','citra@mail.com');\ninsert into instruktur values\n('I01','Herman Wijaya','081234567801'),\n('I02','Sari Lestari','081234567802'),\n('I03','Rahman Hakim','081234567803');\ninsert into course values\n('C01','Java',1500000,'I01'),\n('C02','Python',1200000,'I02'),\n('C03','Basis Data',1000000,'I03'),\n('C04','Web Design',1300000,'I02');\n",
+      "hint": "Pakai where not nama_cs = '...' atau nama_cs <> '...'."
+    }
+  ],
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Urutan kerja yang benar untuk latihan database baru adalah...",
+        "choices": [
+          [
+            "a",
+            "create database, use, create table, insert into, select"
+          ],
+          [
+            "b",
+            "select, insert into, create table, create database"
+          ],
+          [
+            "c",
+            "create table, create database, select, use"
+          ],
+          [
+            "d",
+            "use, select, insert into, create database"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Database harus ada sebelum dipilih, tabel harus ada sebelum diisi, dan data baru bisa ditampilkan."
+      },
+      {
+        "id": "q2",
+        "prompt": "select nama_pst from peserta where nama_pst like 'A%'; mengambil peserta yang...",
+        "choices": [
+          [
+            "a",
+            "namanya diawali A"
+          ],
+          [
+            "b",
+            "namanya diakhiri A"
+          ],
+          [
+            "c",
+            "namanya mengandung A saja"
+          ],
+          [
+            "d",
+            "kode pesertanya A"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Persen sesudah A mengizinkan karakter apa pun mengikutinya."
+      },
+      {
+        "id": "q3",
+        "prompt": "Cara menampilkan semua course kecuali Java adalah...",
+        "choices": [
+          [
+            "a",
+            "where not nama_cs = 'Java'"
+          ],
+          [
+            "b",
+            "where nama_cs = 'Java'"
+          ],
+          [
+            "c",
+            "where nama_cs like 'Java'"
+          ],
+          [
+            "d",
+            "order by nama_cs 'Java'"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "NOT membalik kondisi. nama_cs <> 'Java' juga memberi hasil sama."
+      }
+    ]
+  }
+}

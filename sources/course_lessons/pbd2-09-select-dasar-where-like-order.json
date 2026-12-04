@@ -1,0 +1,229 @@
+{
+  "courseId": "PBD2",
+  "meetingNo": 9,
+  "version": 2,
+  "title": "SELECT: WHERE, LIKE, ORDER BY, dan GROUP BY",
+  "provenance": "Rangkaian pembelajaran disusun dari modul dosen PPT PERTEMUAN 9 PBD 2 (5 slide, Merlin Diana) dan RPS Perancangan Basis Data 2 halaman PDF 5. Latihan SQL adalah Latihan tambahan Academic Hub.",
+  "sourcePage": 5,
+  "objective": "Saring dan urutkan data tabel buku memakai WHERE, LIKE, ORDER BY, pilihan kolom, dan GROUP BY.",
+  "sections": [
+    {
+      "title": "Memilih kolom dan menyaring baris",
+      "text": "select * from buku where penerbit = 'Abadi Jaya'; menampilkan semua kolom hanya untuk buku terbitan Abadi Jaya. Untuk memilih kolom tertentu, sebut namanya: select judul, pengarang, tahun_terbit from buku; Klausa WHERE menyaring baris sebelum ditampilkan."
+    },
+    {
+      "title": "Mencari pola dengan LIKE",
+      "text": "LIKE dipakai untuk pencarian sebagian teks dengan tanda persen sebagai pengganti sembarang karakter. pengarang like 'A%' berarti pengarang berawalan huruf A. judul like '%data%' berarti judul mengandung kata data di posisi mana pun. Operator pembanding biasa juga bisa dipakai, misalnya tahun_terbit < 2005 atau pengarang = 'dewi lestari'."
+    },
+    {
+      "title": "Mengurutkan dengan ORDER BY",
+      "text": "select * from buku order by pengarang; mengurutkan naik (A ke Z). Tambahkan desc untuk urutan turun: select judul, pengarang from buku order by pengarang desc; Tanpa ORDER BY, urutan baris tidak dijamin."
+    },
+    {
+      "title": "GROUP BY mengelompokkan baris",
+      "text": "Slide menulis select * from buku group by penerbit; untuk menunjukkan data penerbit yang sama tidak diulang. Di MySQL modern dengan mode ketat, select * bersama group by sering ditolak karena kolom lain ambigu. Cara yang aman adalah memilih kolom pengelompokan dan fungsi agregat: select penerbit, count(*) as jumlah_buku from buku group by penerbit;"
+    }
+  ],
+  "formula": "select kolom from tabel where kondisi group by kolom order by kolom [desc];",
+  "labs": [
+    {
+      "title": "Buku terbitan Abadi Jaya",
+      "task": "Tampilkan hanya kolom judul dan pengarang untuk buku yang penerbitnya Abadi Jaya.",
+      "starter": "use dbpustaka;\n\nselect * from buku;",
+      "solution": "use dbpustaka;\n\nselect judul, pengarang from buku where penerbit = 'Abadi Jaya';",
+      "checks": [
+        {
+          "type": "output",
+          "columns": [
+            "judul",
+            "pengarang"
+          ],
+          "rows": [
+            [
+              "pengantar basis data 1",
+              "dewi lestari"
+            ],
+            [
+              "perancangan basis data 2",
+              "dewi lestari"
+            ]
+          ],
+          "ordered": false,
+          "label": "Dua buku Abadi Jaya, kolom judul dan pengarang"
+        }
+      ],
+      "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli. Tiga anggota tambahan (gazi, gita, doni) ditambahkan agar kondisi di soal punya hasil.",
+      "setup": "create database dbpustaka;\nuse dbpustaka;\ncreate table anggota_perpus (id_anggota char(3) primary key, nama varchar(30), alamat varchar(50), semester int, usia int);\ncreate table buku (id_buku char(3) primary key, judul varchar(40), pengarang varchar(30), tahun_terbit year, penerbit varchar(30));\ncreate table transaksi (no_pinjam int primary key, id_anggota char(3), id_buku char(3), jumlah int);\ninsert into anggota_perpus (id_anggota, nama, alamat, semester, usia) values\n('A01','ahmad','jl. serpong raya no 11',3,21),\n('A02','suci','jl. cilenggang no 20',3,22),\n('A03','erni','jl. sarijadi no 32',3,20),\n('A04','rere','jl. ahmad yani no 01',3,21),\n('A05','riki','jl. gegerkalong no 167',3,20);\ninsert into anggota_perpus values\n('A06','gazi','jl. kebon jeruk no 5',5,22),\n('A07','gita','jl. veteran no 9',5,23),\n('A08','doni','jl. melati no 3',7,24);\ninsert into buku (id_buku, judul, pengarang, tahun_terbit, penerbit) values\n('B01','pengantar basis data 1','dewi lestari','2007','abadi jaya'),\n('B02','perancangan basis data 2','dewi lestari','2009','abadi jaya'),\n('B03','statistika 1','JK rowling','2004','wacana ria'),\n('B04','statistika 2','DR. nena','2005','wacana ria'),\n('B05','data mining','andrea','2003','indo karya');\ninsert into transaksi (no_pinjam, id_anggota, id_buku, jumlah) values\n(1,'A03','B04',2),\n(2,'A01','B02',1),\n(3,'A04','B05',1);\n",
+      "hint": "Ganti tanda * dengan nama kolom, lalu tambahkan where penerbit = '...'."
+    },
+    {
+      "title": "Pengarang berawalan A",
+      "task": "Tampilkan judul dan pengarang untuk pengarang yang namanya diawali huruf A.",
+      "starter": "use dbpustaka;\n\n",
+      "solution": "use dbpustaka;\n\nselect judul, pengarang from buku where pengarang like 'A%';",
+      "checks": [
+        {
+          "type": "output",
+          "columns": [
+            "judul",
+            "pengarang"
+          ],
+          "rows": [
+            [
+              "data mining",
+              "andrea"
+            ]
+          ],
+          "label": "Hanya buku karya andrea"
+        }
+      ],
+      "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli. Tiga anggota tambahan (gazi, gita, doni) ditambahkan agar kondisi di soal punya hasil.",
+      "setup": "create database dbpustaka;\nuse dbpustaka;\ncreate table anggota_perpus (id_anggota char(3) primary key, nama varchar(30), alamat varchar(50), semester int, usia int);\ncreate table buku (id_buku char(3) primary key, judul varchar(40), pengarang varchar(30), tahun_terbit year, penerbit varchar(30));\ncreate table transaksi (no_pinjam int primary key, id_anggota char(3), id_buku char(3), jumlah int);\ninsert into anggota_perpus (id_anggota, nama, alamat, semester, usia) values\n('A01','ahmad','jl. serpong raya no 11',3,21),\n('A02','suci','jl. cilenggang no 20',3,22),\n('A03','erni','jl. sarijadi no 32',3,20),\n('A04','rere','jl. ahmad yani no 01',3,21),\n('A05','riki','jl. gegerkalong no 167',3,20);\ninsert into anggota_perpus values\n('A06','gazi','jl. kebon jeruk no 5',5,22),\n('A07','gita','jl. veteran no 9',5,23),\n('A08','doni','jl. melati no 3',7,24);\ninsert into buku (id_buku, judul, pengarang, tahun_terbit, penerbit) values\n('B01','pengantar basis data 1','dewi lestari','2007','abadi jaya'),\n('B02','perancangan basis data 2','dewi lestari','2009','abadi jaya'),\n('B03','statistika 1','JK rowling','2004','wacana ria'),\n('B04','statistika 2','DR. nena','2005','wacana ria'),\n('B05','data mining','andrea','2003','indo karya');\ninsert into transaksi (no_pinjam, id_anggota, id_buku, jumlah) values\n(1,'A03','B04',2),\n(2,'A01','B02',1),\n(3,'A04','B05',1);\n",
+      "hint": "Pola awalan huruf A ditulis 'A%'. LIKE di sini tidak membedakan huruf besar dan kecil."
+    },
+    {
+      "title": "Judul mengandung kata data, terbaru dulu",
+      "task": "Tampilkan judul dan tahun_terbit untuk buku yang judulnya mengandung kata data, urutkan dari tahun terbit terbaru.",
+      "starter": "use dbpustaka;\n\n",
+      "solution": "use dbpustaka;\n\nselect judul, tahun_terbit from buku where judul like '%data%' order by tahun_terbit desc;",
+      "checks": [
+        {
+          "type": "output",
+          "columns": [
+            "judul",
+            "tahun_terbit"
+          ],
+          "rows": [
+            [
+              "perancangan basis data 2",
+              "2009"
+            ],
+            [
+              "pengantar basis data 1",
+              "2007"
+            ],
+            [
+              "data mining",
+              "2003"
+            ]
+          ],
+          "label": "Tiga buku, urut tahun menurun"
+        }
+      ],
+      "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli. Tiga anggota tambahan (gazi, gita, doni) ditambahkan agar kondisi di soal punya hasil.",
+      "setup": "create database dbpustaka;\nuse dbpustaka;\ncreate table anggota_perpus (id_anggota char(3) primary key, nama varchar(30), alamat varchar(50), semester int, usia int);\ncreate table buku (id_buku char(3) primary key, judul varchar(40), pengarang varchar(30), tahun_terbit year, penerbit varchar(30));\ncreate table transaksi (no_pinjam int primary key, id_anggota char(3), id_buku char(3), jumlah int);\ninsert into anggota_perpus (id_anggota, nama, alamat, semester, usia) values\n('A01','ahmad','jl. serpong raya no 11',3,21),\n('A02','suci','jl. cilenggang no 20',3,22),\n('A03','erni','jl. sarijadi no 32',3,20),\n('A04','rere','jl. ahmad yani no 01',3,21),\n('A05','riki','jl. gegerkalong no 167',3,20);\ninsert into anggota_perpus values\n('A06','gazi','jl. kebon jeruk no 5',5,22),\n('A07','gita','jl. veteran no 9',5,23),\n('A08','doni','jl. melati no 3',7,24);\ninsert into buku (id_buku, judul, pengarang, tahun_terbit, penerbit) values\n('B01','pengantar basis data 1','dewi lestari','2007','abadi jaya'),\n('B02','perancangan basis data 2','dewi lestari','2009','abadi jaya'),\n('B03','statistika 1','JK rowling','2004','wacana ria'),\n('B04','statistika 2','DR. nena','2005','wacana ria'),\n('B05','data mining','andrea','2003','indo karya');\ninsert into transaksi (no_pinjam, id_anggota, id_buku, jumlah) values\n(1,'A03','B04',2),\n(2,'A01','B02',1),\n(3,'A04','B05',1);\n",
+      "hint": "Pakai like '%data%' lalu order by tahun_terbit desc."
+    },
+    {
+      "title": "Jumlah buku per penerbit",
+      "task": "Tampilkan setiap penerbit beserta jumlah bukunya (beri alias jumlah_buku), urut berdasarkan nama penerbit.",
+      "starter": "use dbpustaka;\n\n",
+      "solution": "use dbpustaka;\n\nselect penerbit, count(*) as jumlah_buku from buku group by penerbit order by penerbit;",
+      "checks": [
+        {
+          "type": "output",
+          "columns": [
+            "penerbit",
+            "jumlah_buku"
+          ],
+          "rows": [
+            [
+              "abadi jaya",
+              "2"
+            ],
+            [
+              "indo karya",
+              "1"
+            ],
+            [
+              "wacana ria",
+              "2"
+            ]
+          ],
+          "label": "Tiga penerbit dengan jumlah buku yang benar"
+        }
+      ],
+      "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli. Tiga anggota tambahan (gazi, gita, doni) ditambahkan agar kondisi di soal punya hasil.",
+      "setup": "create database dbpustaka;\nuse dbpustaka;\ncreate table anggota_perpus (id_anggota char(3) primary key, nama varchar(30), alamat varchar(50), semester int, usia int);\ncreate table buku (id_buku char(3) primary key, judul varchar(40), pengarang varchar(30), tahun_terbit year, penerbit varchar(30));\ncreate table transaksi (no_pinjam int primary key, id_anggota char(3), id_buku char(3), jumlah int);\ninsert into anggota_perpus (id_anggota, nama, alamat, semester, usia) values\n('A01','ahmad','jl. serpong raya no 11',3,21),\n('A02','suci','jl. cilenggang no 20',3,22),\n('A03','erni','jl. sarijadi no 32',3,20),\n('A04','rere','jl. ahmad yani no 01',3,21),\n('A05','riki','jl. gegerkalong no 167',3,20);\ninsert into anggota_perpus values\n('A06','gazi','jl. kebon jeruk no 5',5,22),\n('A07','gita','jl. veteran no 9',5,23),\n('A08','doni','jl. melati no 3',7,24);\ninsert into buku (id_buku, judul, pengarang, tahun_terbit, penerbit) values\n('B01','pengantar basis data 1','dewi lestari','2007','abadi jaya'),\n('B02','perancangan basis data 2','dewi lestari','2009','abadi jaya'),\n('B03','statistika 1','JK rowling','2004','wacana ria'),\n('B04','statistika 2','DR. nena','2005','wacana ria'),\n('B05','data mining','andrea','2003','indo karya');\ninsert into transaksi (no_pinjam, id_anggota, id_buku, jumlah) values\n(1,'A03','B04',2),\n(2,'A01','B02',1),\n(3,'A04','B05',1);\n",
+      "hint": "count(*) menghitung baris dalam tiap kelompok. Alias dibuat dengan as."
+    }
+  ],
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "select * from buku where pengarang like 'A%'; menampilkan buku yang...",
+        "choices": [
+          [
+            "a",
+            "pengarangnya berawalan huruf A"
+          ],
+          [
+            "b",
+            "pengarangnya berakhiran huruf A"
+          ],
+          [
+            "c",
+            "pengarangnya mengandung huruf A di tengah saja"
+          ],
+          [
+            "d",
+            "judulnya berawalan huruf A"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Persen setelah A berarti apa pun boleh mengikuti, jadi hanya awalan yang dikunci."
+      },
+      {
+        "id": "q2",
+        "prompt": "select * from buku where tahun_terbit < 2005; menampilkan buku yang terbit...",
+        "choices": [
+          [
+            "a",
+            "sebelum 2005 (2005 tidak termasuk)"
+          ],
+          [
+            "b",
+            "pada 2005 atau sebelumnya"
+          ],
+          [
+            "c",
+            "setelah 2005"
+          ],
+          [
+            "d",
+            "tepat pada 2005"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Operator < tidak mencakup nilai batas."
+      },
+      {
+        "id": "q3",
+        "prompt": "Bagaimana mengurutkan judul dan pengarang dari pengarang Z ke A?",
+        "choices": [
+          [
+            "a",
+            "select judul, pengarang from buku order by pengarang desc;"
+          ],
+          [
+            "b",
+            "select judul, pengarang from buku order by pengarang;"
+          ],
+          [
+            "c",
+            "select judul, pengarang from buku group by pengarang;"
+          ],
+          [
+            "d",
+            "select judul, pengarang from buku where pengarang desc;"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "ORDER BY dengan desc mengurutkan turun. Tanpa desc urutannya naik."
+      }
+    ]
+  }
+}

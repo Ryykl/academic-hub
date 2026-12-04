@@ -967,49 +967,157 @@ window.PBD2_COURSE_DATA = [
     "id": 408,
     "courseId": "PBD2",
     "group": "Perancangan Basis Data 2",
-    "title": "ALTER TABLE dan SELECT",
-    "description": "Ubah struktur tabel yang sudah ada dengan ALTER TABLE lalu verifikasi isi kolom hasilnya menggunakan kueri SELECT.",
+    "title": "INSERT: Mengisi Data Perpustakaan",
+    "description": "Isi tabel anggota_perpus, buku, dan transaksi dengan INSERT INTO ... VALUES, lalu lihat isinya dengan SELECT *.",
     "steps": [
       {
-        "title": "Mengubah struktur tabel tanpa menghapus data",
+        "title": "Melanjutkan database dbpustaka",
         "type": "READING",
         "duration": "2 min read",
         "blocks": [
           {
             "type": "p",
-            "text": "Perintah ALTER TABLE dipakai untuk menambah kolom (ADD), mengubah tipe data atau batasan kolom (MODIFY/ALTER COLUMN), mengganti nama kolom, atau menghapus kolom (DROP COLUMN) pada tabel yang sudah terisi data."
+            "text": "Pertemuan ini melanjutkan materi sebelumnya dan memakai database dbpustaka dengan tiga tabel: anggota_perpus, buku, dan transaksi. Sebelum mengisi data, pilih database dengan use dbpustaka; supaya perintah berikutnya bekerja pada database yang benar."
           }
         ],
         "id": "m408-s01"
       },
       {
-        "title": "Memeriksa hasil perubahan dengan SELECT",
+        "title": "INSERT ke anggota_perpus",
         "type": "CONCEPT",
         "duration": "2 min read",
         "blocks": [
           {
             "type": "p",
-            "text": "Setelah struktur diubah, jalankan kueri SELECT dengan daftar kolom eksplisit dan LIMIT kecil untuk memeriksa apakah baris lama mendapat nilai default atau NULL sesuai rancangan."
+            "text": "Bentuk perintahnya: insert into nama_tabel (daftar_kolom) values (nilai_baris_1), (nilai_baris_2); Beberapa baris bisa diisi dalam satu perintah dengan memisahkannya pakai koma. Contoh dari slide: insert into anggota_perpus (id_anggota, nama, alamat, semester, usia) values ('A01','ahmad','jl. serpong raya no 11',3,21), ('A02','suci','jl. cilenggang no 20',3,22); dan seterusnya sampai A05. Nilai teks ditulis di antara tanda kutip, angka seperti semester dan usia tanpa kutip."
           }
         ],
         "id": "m408-s02"
       },
       {
-        "title": "Risiko perubahan skema pada data aktif",
+        "title": "INSERT ke buku dan transaksi",
         "type": "READING",
         "duration": "2 min read",
         "blocks": [
           {
             "type": "p",
-            "text": "Menambahkan batasan NOT NULL pada tabel yang sudah berisi baris memerlukan nilai DEFAULT agar perintah tidak gagal. Memperpendek panjang tipe VARCHAR juga berisiko memotong data lama."
+            "text": "Tabel buku diisi lima judul (B01 sampai B05) dengan kolom id_buku, judul, pengarang, tahun_terbit, dan penerbit. Tabel transaksi diisi tiga baris pinjam: (1,'A03','B04',2), (2,'A01','B02',1), dan (3,'A04','B05',1) dengan kolom no_pinjam, id_anggota, id_buku, dan jumlah. Jumlah nilai di setiap baris harus sama dengan jumlah kolom yang disebut, kalau tidak MySQL menolak dengan galat Column count doesn't match value count."
+          }
+        ],
+        "id": "m408-s03"
+      },
+      {
+        "title": "Melihat isi tabel dengan SELECT *",
+        "type": "CONCEPT",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Setelah mengisi, periksa hasilnya: select * from anggota_perpus; select * from buku; select * from transaksi; Tanda * berarti semua kolom. Kebiasaan yang baik adalah selalu SELECT setelah INSERT untuk memastikan jumlah dan isi barisnya sesuai."
           },
           {
             "type": "callout",
             "title": "Rumus",
-            "text": "ALTER TABLE mahasiswa ADD COLUMN status VARCHAR(20) NOT NULL DEFAULT 'aktif'; SELECT id, status FROM mahasiswa;"
+            "text": "insert into tabel (kolom1, kolom2) values (nilai1, nilai2), (nilai1, nilai2);  lalu  select * from tabel;"
           }
         ],
-        "id": "m408-s03"
+        "id": "m408-s04"
+      },
+      {
+        "title": "Latihan SQL 1/2: Isi tabel anggota_perpus",
+        "type": "GUIDED",
+        "duration": "6 min",
+        "blocks": [
+          {
+            "type": "sql-lab",
+            "title": "Isi tabel anggota_perpus",
+            "task": "Database dbpustaka dan tabelnya sudah dibuat. Lengkapi INSERT sampai kelima anggota (A01 sampai A05) masuk, lalu tampilkan isinya dengan SELECT.",
+            "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli.",
+            "setup": "create database dbpustaka;\nuse dbpustaka;\ncreate table anggota_perpus (id_anggota char(3) primary key, nama varchar(30), alamat varchar(50), semester int, usia int);\ncreate table buku (id_buku char(3) primary key, judul varchar(40), pengarang varchar(30), tahun_terbit year, penerbit varchar(30));\ncreate table transaksi (no_pinjam int primary key, id_anggota char(3), id_buku char(3), jumlah int);\n",
+            "starter": "use dbpustaka;\n\ninsert into anggota_perpus (id_anggota, nama, alamat, semester, usia) values\n('A01','ahmad','jl. serpong raya no 11',3,21);\n-- tambahkan A02 sampai A05 di sini\n\nselect * from anggota_perpus;",
+            "solution": "use dbpustaka;\n\ninsert into anggota_perpus (id_anggota, nama, alamat, semester, usia) values\n('A01','ahmad','jl. serpong raya no 11',3,21),\n('A02','suci','jl. cilenggang no 20',3,22),\n('A03','erni','jl. sarijadi no 32',3,20),\n('A04','rere','jl. ahmad yani no 01',3,21),\n('A05','riki','jl. gegerkalong no 167',3,20);\n\nselect * from anggota_perpus;",
+            "hint": "Salin pola baris pertama. Pisahkan setiap baris dengan koma, dan akhiri seluruh perintah dengan titik koma.",
+            "checks": [
+              {
+                "type": "rows",
+                "table": "anggota_perpus",
+                "count": 5,
+                "label": "Tabel anggota_perpus berisi 5 baris"
+              },
+              {
+                "type": "query",
+                "sql": "select nama from anggota_perpus order by id_anggota",
+                "rows": [
+                  [
+                    "ahmad"
+                  ],
+                  [
+                    "suci"
+                  ],
+                  [
+                    "erni"
+                  ],
+                  [
+                    "rere"
+                  ],
+                  [
+                    "riki"
+                  ]
+                ],
+                "label": "Nama anggota A01 sampai A05 sesuai"
+              },
+              {
+                "type": "output",
+                "count": 5,
+                "label": "SELECT terakhir menampilkan 5 baris"
+              }
+            ]
+          }
+        ],
+        "id": "m408-s05"
+      },
+      {
+        "title": "Latihan SQL 2/2: Isi tabel buku dan transaksi",
+        "type": "GUIDED",
+        "duration": "6 min",
+        "blocks": [
+          {
+            "type": "sql-lab",
+            "title": "Isi tabel buku dan transaksi",
+            "task": "Anggota sudah terisi. Masukkan lima buku dan tiga transaksi pinjam, lalu tampilkan isi tabel transaksi.",
+            "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli.",
+            "setup": "create database dbpustaka;\nuse dbpustaka;\ncreate table anggota_perpus (id_anggota char(3) primary key, nama varchar(30), alamat varchar(50), semester int, usia int);\ncreate table buku (id_buku char(3) primary key, judul varchar(40), pengarang varchar(30), tahun_terbit year, penerbit varchar(30));\ncreate table transaksi (no_pinjam int primary key, id_anggota char(3), id_buku char(3), jumlah int);\ninsert into anggota_perpus (id_anggota, nama, alamat, semester, usia) values\n('A01','ahmad','jl. serpong raya no 11',3,21),\n('A02','suci','jl. cilenggang no 20',3,22),\n('A03','erni','jl. sarijadi no 32',3,20),\n('A04','rere','jl. ahmad yani no 01',3,21),\n('A05','riki','jl. gegerkalong no 167',3,20);\n",
+            "starter": "use dbpustaka;\n\n-- isi tabel buku (B01 sampai B05)\n\n-- isi tabel transaksi (3 baris)\n\n-- tampilkan isi tabel transaksi\n",
+            "solution": "use dbpustaka;\n\ninsert into buku (id_buku, judul, pengarang, tahun_terbit, penerbit) values\n('B01','pengantar basis data 1','dewi lestari','2007','abadi jaya'),\n('B02','perancangan basis data 2','dewi lestari','2009','abadi jaya'),\n('B03','statistika 1','JK rowling','2004','wacana ria'),\n('B04','statistika 2','DR. nena','2005','wacana ria'),\n('B05','data mining','andrea','2003','indo karya');\n\ninsert into transaksi (no_pinjam, id_anggota, id_buku, jumlah) values\n(1,'A03','B04',2),\n(2,'A01','B02',1),\n(3,'A04','B05',1);\n\nselect * from transaksi;",
+            "hint": "Data buku: B01 pengantar basis data 1 (dewi lestari, 2007, abadi jaya); B02 perancangan basis data 2 (dewi lestari, 2009, abadi jaya); B03 statistika 1 (JK rowling, 2004, wacana ria); B04 statistika 2 (DR. nena, 2005, wacana ria); B05 data mining (andrea, 2003, indo karya).",
+            "checks": [
+              {
+                "type": "rows",
+                "table": "buku",
+                "count": 5,
+                "label": "Tabel buku berisi 5 baris"
+              },
+              {
+                "type": "rows",
+                "table": "transaksi",
+                "count": 3,
+                "label": "Tabel transaksi berisi 3 baris"
+              },
+              {
+                "type": "output",
+                "count": 3,
+                "columns": [
+                  "no_pinjam",
+                  "id_anggota",
+                  "id_buku",
+                  "jumlah"
+                ],
+                "label": "SELECT menampilkan 3 baris transaksi"
+              }
+            ]
+          }
+        ],
+        "id": "m408-s06"
       },
       {
         "title": "Cek konsep",
@@ -1024,42 +1132,42 @@ window.PBD2_COURSE_DATA = [
             "type": "quiz",
             "questions": [
               {
-                "question": "Mengapa penambahan kolom NOT NULL pada tabel yang sudah memiliki baris sebaiknya disertai klausa DEFAULT?",
+                "question": "Perintah SQL yang dipakai untuk menambah baris baru ke sebuah tabel adalah...",
                 "options": [
-                  "Untuk menghapus indeks lama",
-                  "Agar baris lama otomatis terisi nilai bawaan dan perintah ALTER tidak ditolak",
-                  "Agar tabel otomatis memiliki primary key baru",
-                  "Karena SELECT tidak bisa membaca nilai NULL"
+                  "select * from ...",
+                  "insert into ... values ...",
+                  "update ... set ...",
+                  "alter table ... add ..."
                 ],
                 "answer": 1,
-                "explanation": "Tanpa nilai DEFAULT, DBMS tidak punya nilai sah untuk mengisi kolom NOT NULL pada baris yang sudah ada."
+                "explanation": "INSERT INTO menambah baris. UPDATE mengubah baris yang ada, ALTER TABLE mengubah struktur, SELECT hanya menampilkan."
               },
               {
-                "question": "Klausa ALTER TABLE mana yang digunakan untuk menghapus sebuah kolom dari tabel?",
+                "question": "Manakah cara yang benar mengisi dua baris sekaligus ke tabel transaksi?",
                 "options": [
-                  "DROP COLUMN",
-                  "TRUNCATE COLUMN",
-                  "DELETE COLUMN",
-                  "REMOVE FIELD"
+                  "insert transaksi (1,'A03','B04',2) (2,'A01','B02',1);",
+                  "insert into transaksi (no_pinjam, id_anggota) values (1,'A03','B04',2);",
+                  "insert into transaksi (no_pinjam, id_anggota, id_buku, jumlah) values (1,'A03','B04',2), (2,'A01','B02',1);",
+                  "insert into transaksi values (1,'A03','B04',2) and (2,'A01','B02',1);"
                 ],
-                "answer": 0,
-                "explanation": "DROP COLUMN adalah sintaks standar DDL untuk menghapus definisi kolom beserta nilainya."
+                "answer": 2,
+                "explanation": "Beberapa baris dipisah koma dalam satu VALUES. Opsi terakhir salah karena menyebut 2 kolom tetapi memberi 4 nilai."
               },
               {
-                "question": "Mengapa memilih nama kolom secara eksplisit pada SELECT lebih baik daripada memakai SELECT *?",
+                "question": "Mengapa 'A01' ditulis dengan tanda kutip, sedangkan 3 pada kolom semester tidak?",
                 "options": [
-                  "SELECT * tidak bisa digabung dengan WHERE",
-                  "SELECT dengan nama kolom tidak pernah memakai indeks",
-                  "SELECT * selalu menghapus baris duplikat",
-                  "Lebih jelas, hemat jaringan, dan tidak rusak saat urutan atau jumlah kolom tabel berubah"
+                  "Kutip hanya dipakai untuk kolom primary key",
+                  "Angka selalu dibaca sebagai teks sehingga kutip opsional",
+                  "Kutip dipakai agar nilai tidak bisa diubah",
+                  "Nilai teks (char atau varchar) diapit kutip, angka tidak"
                 ],
                 "answer": 3,
-                "explanation": "Menyebut kolom eksplisit menjaga kontrak data aplikasi tetap stabil meski struktur tabel berkembang."
+                "explanation": "Teks harus dikutip, angka ditulis langsung."
               }
             ]
           }
         ],
-        "id": "m408-s04"
+        "id": "m408-s07"
       }
     ]
   },
@@ -1067,49 +1175,218 @@ window.PBD2_COURSE_DATA = [
     "id": 409,
     "courseId": "PBD2",
     "group": "Perancangan Basis Data 2",
-    "title": "SELECT",
-    "description": "Susun kueri SELECT menggunakan WHERE, ORDER BY, DISTINCT, GROUP BY, dan HAVING secara tepat.",
+    "title": "SELECT: WHERE, LIKE, ORDER BY, dan GROUP BY",
+    "description": "Saring dan urutkan data tabel buku memakai WHERE, LIKE, ORDER BY, pilihan kolom, dan GROUP BY.",
     "steps": [
       {
-        "title": "Urutan eksekusi logis kueri SELECT",
+        "title": "Memilih kolom dan menyaring baris",
         "type": "READING",
         "duration": "2 min read",
         "blocks": [
           {
             "type": "p",
-            "text": "Meskipun kita menulis SELECT di baris pertama, DBMS memprosesnya dengan urutan logis: FROM, WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY, lalu LIMIT. Memahami urutan ini menjelaskan mengapa alias kolom di SELECT tidak bisa dipakai di WHERE."
+            "text": "select * from buku where penerbit = 'Abadi Jaya'; menampilkan semua kolom hanya untuk buku terbitan Abadi Jaya. Untuk memilih kolom tertentu, sebut namanya: select judul, pengarang, tahun_terbit from buku; Klausa WHERE menyaring baris sebelum ditampilkan."
           }
         ],
         "id": "m409-s01"
       },
       {
-        "title": "Perbedaan WHERE dan HAVING",
+        "title": "Mencari pola dengan LIKE",
         "type": "CONCEPT",
         "duration": "2 min read",
         "blocks": [
           {
             "type": "p",
-            "text": "WHERE menyaring baris mentah sebelum pengelompokan (GROUP BY). HAVING menyaring hasil kelompok setelah fungsi agregasi seperti COUNT, SUM, atau AVG dihitung."
+            "text": "LIKE dipakai untuk pencarian sebagian teks dengan tanda persen sebagai pengganti sembarang karakter. pengarang like 'A%' berarti pengarang berawalan huruf A. judul like '%data%' berarti judul mengandung kata data di posisi mana pun. Operator pembanding biasa juga bisa dipakai, misalnya tahun_terbit < 2005 atau pengarang = 'dewi lestari'."
           }
         ],
         "id": "m409-s02"
       },
       {
-        "title": "Menghindari ambiguitas agregasi",
+        "title": "Mengurutkan dengan ORDER BY",
         "type": "READING",
         "duration": "2 min read",
         "blocks": [
           {
             "type": "p",
-            "text": "Saat memakai GROUP BY, setiap kolom non-agregat pada daftar SELECT harus tercantum dalam klausa GROUP BY agar hasil pengelompokan deterministik dan sah di mode SQL ketat."
+            "text": "select * from buku order by pengarang; mengurutkan naik (A ke Z). Tambahkan desc untuk urutan turun: select judul, pengarang from buku order by pengarang desc; Tanpa ORDER BY, urutan baris tidak dijamin."
+          }
+        ],
+        "id": "m409-s03"
+      },
+      {
+        "title": "GROUP BY mengelompokkan baris",
+        "type": "CONCEPT",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Slide menulis select * from buku group by penerbit; untuk menunjukkan data penerbit yang sama tidak diulang. Di MySQL modern dengan mode ketat, select * bersama group by sering ditolak karena kolom lain ambigu. Cara yang aman adalah memilih kolom pengelompokan dan fungsi agregat: select penerbit, count(*) as jumlah_buku from buku group by penerbit;"
           },
           {
             "type": "callout",
             "title": "Rumus",
-            "text": "SELECT prodi, COUNT(*) AS total FROM mahasiswa WHERE status='aktif' GROUP BY prodi HAVING COUNT(*) >= 10 ORDER BY total DESC;"
+            "text": "select kolom from tabel where kondisi group by kolom order by kolom [desc];"
           }
         ],
-        "id": "m409-s03"
+        "id": "m409-s04"
+      },
+      {
+        "title": "Latihan SQL 1/4: Buku terbitan Abadi Jaya",
+        "type": "GUIDED",
+        "duration": "6 min",
+        "blocks": [
+          {
+            "type": "sql-lab",
+            "title": "Buku terbitan Abadi Jaya",
+            "task": "Tampilkan hanya kolom judul dan pengarang untuk buku yang penerbitnya Abadi Jaya.",
+            "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli. Tiga anggota tambahan (gazi, gita, doni) ditambahkan agar kondisi di soal punya hasil.",
+            "setup": "create database dbpustaka;\nuse dbpustaka;\ncreate table anggota_perpus (id_anggota char(3) primary key, nama varchar(30), alamat varchar(50), semester int, usia int);\ncreate table buku (id_buku char(3) primary key, judul varchar(40), pengarang varchar(30), tahun_terbit year, penerbit varchar(30));\ncreate table transaksi (no_pinjam int primary key, id_anggota char(3), id_buku char(3), jumlah int);\ninsert into anggota_perpus (id_anggota, nama, alamat, semester, usia) values\n('A01','ahmad','jl. serpong raya no 11',3,21),\n('A02','suci','jl. cilenggang no 20',3,22),\n('A03','erni','jl. sarijadi no 32',3,20),\n('A04','rere','jl. ahmad yani no 01',3,21),\n('A05','riki','jl. gegerkalong no 167',3,20);\ninsert into anggota_perpus values\n('A06','gazi','jl. kebon jeruk no 5',5,22),\n('A07','gita','jl. veteran no 9',5,23),\n('A08','doni','jl. melati no 3',7,24);\ninsert into buku (id_buku, judul, pengarang, tahun_terbit, penerbit) values\n('B01','pengantar basis data 1','dewi lestari','2007','abadi jaya'),\n('B02','perancangan basis data 2','dewi lestari','2009','abadi jaya'),\n('B03','statistika 1','JK rowling','2004','wacana ria'),\n('B04','statistika 2','DR. nena','2005','wacana ria'),\n('B05','data mining','andrea','2003','indo karya');\ninsert into transaksi (no_pinjam, id_anggota, id_buku, jumlah) values\n(1,'A03','B04',2),\n(2,'A01','B02',1),\n(3,'A04','B05',1);\n",
+            "starter": "use dbpustaka;\n\nselect * from buku;",
+            "solution": "use dbpustaka;\n\nselect judul, pengarang from buku where penerbit = 'Abadi Jaya';",
+            "hint": "Ganti tanda * dengan nama kolom, lalu tambahkan where penerbit = '...'.",
+            "checks": [
+              {
+                "type": "output",
+                "columns": [
+                  "judul",
+                  "pengarang"
+                ],
+                "rows": [
+                  [
+                    "pengantar basis data 1",
+                    "dewi lestari"
+                  ],
+                  [
+                    "perancangan basis data 2",
+                    "dewi lestari"
+                  ]
+                ],
+                "ordered": false,
+                "label": "Dua buku Abadi Jaya, kolom judul dan pengarang"
+              }
+            ]
+          }
+        ],
+        "id": "m409-s05"
+      },
+      {
+        "title": "Latihan SQL 2/4: Pengarang berawalan A",
+        "type": "GUIDED",
+        "duration": "6 min",
+        "blocks": [
+          {
+            "type": "sql-lab",
+            "title": "Pengarang berawalan A",
+            "task": "Tampilkan judul dan pengarang untuk pengarang yang namanya diawali huruf A.",
+            "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli. Tiga anggota tambahan (gazi, gita, doni) ditambahkan agar kondisi di soal punya hasil.",
+            "setup": "create database dbpustaka;\nuse dbpustaka;\ncreate table anggota_perpus (id_anggota char(3) primary key, nama varchar(30), alamat varchar(50), semester int, usia int);\ncreate table buku (id_buku char(3) primary key, judul varchar(40), pengarang varchar(30), tahun_terbit year, penerbit varchar(30));\ncreate table transaksi (no_pinjam int primary key, id_anggota char(3), id_buku char(3), jumlah int);\ninsert into anggota_perpus (id_anggota, nama, alamat, semester, usia) values\n('A01','ahmad','jl. serpong raya no 11',3,21),\n('A02','suci','jl. cilenggang no 20',3,22),\n('A03','erni','jl. sarijadi no 32',3,20),\n('A04','rere','jl. ahmad yani no 01',3,21),\n('A05','riki','jl. gegerkalong no 167',3,20);\ninsert into anggota_perpus values\n('A06','gazi','jl. kebon jeruk no 5',5,22),\n('A07','gita','jl. veteran no 9',5,23),\n('A08','doni','jl. melati no 3',7,24);\ninsert into buku (id_buku, judul, pengarang, tahun_terbit, penerbit) values\n('B01','pengantar basis data 1','dewi lestari','2007','abadi jaya'),\n('B02','perancangan basis data 2','dewi lestari','2009','abadi jaya'),\n('B03','statistika 1','JK rowling','2004','wacana ria'),\n('B04','statistika 2','DR. nena','2005','wacana ria'),\n('B05','data mining','andrea','2003','indo karya');\ninsert into transaksi (no_pinjam, id_anggota, id_buku, jumlah) values\n(1,'A03','B04',2),\n(2,'A01','B02',1),\n(3,'A04','B05',1);\n",
+            "starter": "use dbpustaka;\n\n",
+            "solution": "use dbpustaka;\n\nselect judul, pengarang from buku where pengarang like 'A%';",
+            "hint": "Pola awalan huruf A ditulis 'A%'. LIKE di sini tidak membedakan huruf besar dan kecil.",
+            "checks": [
+              {
+                "type": "output",
+                "columns": [
+                  "judul",
+                  "pengarang"
+                ],
+                "rows": [
+                  [
+                    "data mining",
+                    "andrea"
+                  ]
+                ],
+                "label": "Hanya buku karya andrea"
+              }
+            ]
+          }
+        ],
+        "id": "m409-s06"
+      },
+      {
+        "title": "Latihan SQL 3/4: Judul mengandung kata data, terbaru dulu",
+        "type": "GUIDED",
+        "duration": "6 min",
+        "blocks": [
+          {
+            "type": "sql-lab",
+            "title": "Judul mengandung kata data, terbaru dulu",
+            "task": "Tampilkan judul dan tahun_terbit untuk buku yang judulnya mengandung kata data, urutkan dari tahun terbit terbaru.",
+            "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli. Tiga anggota tambahan (gazi, gita, doni) ditambahkan agar kondisi di soal punya hasil.",
+            "setup": "create database dbpustaka;\nuse dbpustaka;\ncreate table anggota_perpus (id_anggota char(3) primary key, nama varchar(30), alamat varchar(50), semester int, usia int);\ncreate table buku (id_buku char(3) primary key, judul varchar(40), pengarang varchar(30), tahun_terbit year, penerbit varchar(30));\ncreate table transaksi (no_pinjam int primary key, id_anggota char(3), id_buku char(3), jumlah int);\ninsert into anggota_perpus (id_anggota, nama, alamat, semester, usia) values\n('A01','ahmad','jl. serpong raya no 11',3,21),\n('A02','suci','jl. cilenggang no 20',3,22),\n('A03','erni','jl. sarijadi no 32',3,20),\n('A04','rere','jl. ahmad yani no 01',3,21),\n('A05','riki','jl. gegerkalong no 167',3,20);\ninsert into anggota_perpus values\n('A06','gazi','jl. kebon jeruk no 5',5,22),\n('A07','gita','jl. veteran no 9',5,23),\n('A08','doni','jl. melati no 3',7,24);\ninsert into buku (id_buku, judul, pengarang, tahun_terbit, penerbit) values\n('B01','pengantar basis data 1','dewi lestari','2007','abadi jaya'),\n('B02','perancangan basis data 2','dewi lestari','2009','abadi jaya'),\n('B03','statistika 1','JK rowling','2004','wacana ria'),\n('B04','statistika 2','DR. nena','2005','wacana ria'),\n('B05','data mining','andrea','2003','indo karya');\ninsert into transaksi (no_pinjam, id_anggota, id_buku, jumlah) values\n(1,'A03','B04',2),\n(2,'A01','B02',1),\n(3,'A04','B05',1);\n",
+            "starter": "use dbpustaka;\n\n",
+            "solution": "use dbpustaka;\n\nselect judul, tahun_terbit from buku where judul like '%data%' order by tahun_terbit desc;",
+            "hint": "Pakai like '%data%' lalu order by tahun_terbit desc.",
+            "checks": [
+              {
+                "type": "output",
+                "columns": [
+                  "judul",
+                  "tahun_terbit"
+                ],
+                "rows": [
+                  [
+                    "perancangan basis data 2",
+                    "2009"
+                  ],
+                  [
+                    "pengantar basis data 1",
+                    "2007"
+                  ],
+                  [
+                    "data mining",
+                    "2003"
+                  ]
+                ],
+                "label": "Tiga buku, urut tahun menurun"
+              }
+            ]
+          }
+        ],
+        "id": "m409-s07"
+      },
+      {
+        "title": "Latihan SQL 4/4: Jumlah buku per penerbit",
+        "type": "GUIDED",
+        "duration": "6 min",
+        "blocks": [
+          {
+            "type": "sql-lab",
+            "title": "Jumlah buku per penerbit",
+            "task": "Tampilkan setiap penerbit beserta jumlah bukunya (beri alias jumlah_buku), urut berdasarkan nama penerbit.",
+            "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli. Tiga anggota tambahan (gazi, gita, doni) ditambahkan agar kondisi di soal punya hasil.",
+            "setup": "create database dbpustaka;\nuse dbpustaka;\ncreate table anggota_perpus (id_anggota char(3) primary key, nama varchar(30), alamat varchar(50), semester int, usia int);\ncreate table buku (id_buku char(3) primary key, judul varchar(40), pengarang varchar(30), tahun_terbit year, penerbit varchar(30));\ncreate table transaksi (no_pinjam int primary key, id_anggota char(3), id_buku char(3), jumlah int);\ninsert into anggota_perpus (id_anggota, nama, alamat, semester, usia) values\n('A01','ahmad','jl. serpong raya no 11',3,21),\n('A02','suci','jl. cilenggang no 20',3,22),\n('A03','erni','jl. sarijadi no 32',3,20),\n('A04','rere','jl. ahmad yani no 01',3,21),\n('A05','riki','jl. gegerkalong no 167',3,20);\ninsert into anggota_perpus values\n('A06','gazi','jl. kebon jeruk no 5',5,22),\n('A07','gita','jl. veteran no 9',5,23),\n('A08','doni','jl. melati no 3',7,24);\ninsert into buku (id_buku, judul, pengarang, tahun_terbit, penerbit) values\n('B01','pengantar basis data 1','dewi lestari','2007','abadi jaya'),\n('B02','perancangan basis data 2','dewi lestari','2009','abadi jaya'),\n('B03','statistika 1','JK rowling','2004','wacana ria'),\n('B04','statistika 2','DR. nena','2005','wacana ria'),\n('B05','data mining','andrea','2003','indo karya');\ninsert into transaksi (no_pinjam, id_anggota, id_buku, jumlah) values\n(1,'A03','B04',2),\n(2,'A01','B02',1),\n(3,'A04','B05',1);\n",
+            "starter": "use dbpustaka;\n\n",
+            "solution": "use dbpustaka;\n\nselect penerbit, count(*) as jumlah_buku from buku group by penerbit order by penerbit;",
+            "hint": "count(*) menghitung baris dalam tiap kelompok. Alias dibuat dengan as.",
+            "checks": [
+              {
+                "type": "output",
+                "columns": [
+                  "penerbit",
+                  "jumlah_buku"
+                ],
+                "rows": [
+                  [
+                    "abadi jaya",
+                    "2"
+                  ],
+                  [
+                    "indo karya",
+                    "1"
+                  ],
+                  [
+                    "wacana ria",
+                    "2"
+                  ]
+                ],
+                "label": "Tiga penerbit dengan jumlah buku yang benar"
+              }
+            ]
+          }
+        ],
+        "id": "m409-s08"
       },
       {
         "title": "Cek konsep",
@@ -1124,42 +1401,42 @@ window.PBD2_COURSE_DATA = [
             "type": "quiz",
             "questions": [
               {
-                "question": "Klausa mana yang dipakai untuk menyaring hasil kelompok berdasarkan nilai fungsi agregasi seperti COUNT(*) > 5?",
+                "question": "select * from buku where pengarang like 'A%'; menampilkan buku yang...",
                 "options": [
-                  "ORDER BY",
-                  "WHERE",
-                  "HAVING",
-                  "DISTINCT"
+                  "judulnya berawalan huruf A",
+                  "pengarangnya berawalan huruf A",
+                  "pengarangnya berakhiran huruf A",
+                  "pengarangnya mengandung huruf A di tengah saja"
                 ],
-                "answer": 2,
-                "explanation": "HAVING dievaluasi setelah GROUP BY sehingga dapat menyaring berdasarkan hasil fungsi agregasi."
+                "answer": 1,
+                "explanation": "Persen setelah A berarti apa pun boleh mengikuti, jadi hanya awalan yang dikunci."
               },
               {
-                "question": "Dalam urutan eksekusi logis SQL, klausa mana yang dijalankan lebih dulu antara WHERE dan GROUP BY?",
+                "question": "select * from buku where tahun_terbit < 2005; menampilkan buku yang terbit...",
                 "options": [
-                  "ORDER BY lebih dulu daripada keduanya",
-                  "LIMIT lebih dulu daripada FROM",
-                  "WHERE lebih dulu daripada GROUP BY",
-                  "GROUP BY lebih dulu daripada WHERE"
+                  "setelah 2005",
+                  "tepat pada 2005",
+                  "sebelum 2005 (2005 tidak termasuk)",
+                  "pada 2005 atau sebelumnya"
                 ],
                 "answer": 2,
-                "explanation": "WHERE menyaring baris individu terlebih dahulu sebelum baris yang lolos dikelompokkan oleh GROUP BY."
+                "explanation": "Operator < tidak mencakup nilai batas."
               },
               {
-                "question": "Fungsi kata kunci DISTINCT pada SELECT adalah?",
+                "question": "Bagaimana mengurutkan judul dan pengarang dari pengarang Z ke A?",
                 "options": [
-                  "Menghilangkan baris hasil yang duplikat",
-                  "Mengubah nilai NULL menjadi nol",
-                  "Menghitung rata-rata kolom",
-                  "Mengurutkan baris dari terbesar ke terkecil"
+                  "select judul, pengarang from buku order by pengarang;",
+                  "select judul, pengarang from buku group by pengarang;",
+                  "select judul, pengarang from buku where pengarang desc;",
+                  "select judul, pengarang from buku order by pengarang desc;"
                 ],
-                "answer": 0,
-                "explanation": "DISTINCT menyaring keluaran kueri agar hanya menampilkan kombinasi nilai yang unik."
+                "answer": 3,
+                "explanation": "ORDER BY dengan desc mengurutkan turun. Tanpa desc urutannya naik."
               }
             ]
           }
         ],
-        "id": "m409-s04"
+        "id": "m409-s09"
       }
     ]
   },
@@ -1167,49 +1444,233 @@ window.PBD2_COURSE_DATA = [
     "id": 410,
     "courseId": "PBD2",
     "group": "Perancangan Basis Data 2",
-    "title": "Data Manipulation Language",
-    "description": "Terapkan operasi DML (INSERT, UPDATE, DELETE) secara aman dengan filter WHERE dan transaksi.",
+    "title": "SELECT: NOT, BETWEEN, AND, dan LIMIT",
+    "description": "Susun kondisi WHERE yang lebih kaya dengan NOT, BETWEEN, AND, dan LIKE pada tabel anggota_perpus, lalu batasi hasil dengan LIMIT.",
     "steps": [
       {
-        "title": "Tiga operasi utama DML pengubah data",
+        "title": "Kondisi pada tabel buku",
         "type": "READING",
         "duration": "2 min read",
         "blocks": [
           {
             "type": "p",
-            "text": "INSERT menambahkan baris baru, UPDATE mengubah nilai kolom pada baris yang ada, dan DELETE menghapus baris tertentu. Ketiganya bekerja pada isi data, berbeda dengan DDL yang mengubah struktur tabel."
+            "text": "Contoh dari slide: select judul, pengarang, tahun_terbit from buku where tahun_terbit < 2005 order by tahun_terbit desc; dan select judul, pengarang, tahun_terbit from buku where pengarang = 'Andrea'; Urutan klausanya selalu where dulu, baru order by."
           }
         ],
         "id": "m410-s01"
       },
       {
-        "title": "Pengaman wajib untuk UPDATE dan DELETE",
+        "title": "NOT dan BETWEEN",
         "type": "CONCEPT",
         "duration": "2 min read",
         "blocks": [
           {
             "type": "p",
-            "text": "Menjalankan UPDATE atau DELETE tanpa klausa WHERE akan mengubah atau menghapus seluruh isi tabel. Biasakan menguji kondisi WHERE terlebih dulu memakai SELECT sebelum menjalankan perintah modifikasi."
+            "text": "where not nama = 'gazi' menampilkan semua anggota kecuali gazi. between a and b mengambil nilai dari a sampai b, kedua batas ikut: select nama, semester, usia from anggota_perpus where usia between 21 and 22; menghasilkan usia 21 dan 22."
           }
         ],
         "id": "m410-s02"
       },
       {
-        "title": "Transaksi untuk menjaga konsistensi",
+        "title": "Menggabungkan kondisi dengan AND",
         "type": "READING",
         "duration": "2 min read",
         "blocks": [
           {
             "type": "p",
-            "text": "Saat beberapa perintah DML harus sukses bersamaan (misalnya transfer saldo atau pencatatan KRS), bungkus dalam transaksi (BEGIN, COMMIT, ROLLBACK). Jika satu langkah gagal, ROLLBACK mengembalikan data ke kondisi awal."
+            "text": "AND mensyaratkan semua kondisi benar: where usia > 21 and semester > 3 hanya meloloskan anggota yang usianya di atas 21 dan semesternya di atas 3. Kondisi alternatif memakai OR, dan NOT membalik sebuah kondisi."
+          }
+        ],
+        "id": "m410-s03"
+      },
+      {
+        "title": "LIKE, ORDER BY, dan LIMIT",
+        "type": "CONCEPT",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "select nama, alamat from anggota_perpus where nama like 'G%' order by nama; menampilkan nama berawalan G secara urut. limit membatasi jumlah baris: select * from anggota_perpus order by semester desc limit 3; menampilkan tiga baris dengan semester terbesar. LIMIT ditulis paling akhir."
           },
           {
             "type": "callout",
             "title": "Rumus",
-            "text": "BEGIN; UPDATE nilai SET skor = 85 WHERE id = 42; COMMIT; (atau ROLLBACK jika gagal)"
+            "text": "select ... from tabel where kondisi1 and kondisi2 order by kolom [desc] limit n;"
           }
         ],
-        "id": "m410-s03"
+        "id": "m410-s04"
+      },
+      {
+        "title": "Latihan SQL 1/4: Buku sebelum 2005, terbaru dulu",
+        "type": "GUIDED",
+        "duration": "6 min",
+        "blocks": [
+          {
+            "type": "sql-lab",
+            "title": "Buku sebelum 2005, terbaru dulu",
+            "task": "Tampilkan judul, pengarang, dan tahun_terbit untuk buku yang terbit sebelum 2005, urutkan dari tahun terbaru.",
+            "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli. Tiga anggota tambahan (gazi, gita, doni) ditambahkan agar kondisi di soal punya hasil.",
+            "setup": "create database dbpustaka;\nuse dbpustaka;\ncreate table anggota_perpus (id_anggota char(3) primary key, nama varchar(30), alamat varchar(50), semester int, usia int);\ncreate table buku (id_buku char(3) primary key, judul varchar(40), pengarang varchar(30), tahun_terbit year, penerbit varchar(30));\ncreate table transaksi (no_pinjam int primary key, id_anggota char(3), id_buku char(3), jumlah int);\ninsert into anggota_perpus (id_anggota, nama, alamat, semester, usia) values\n('A01','ahmad','jl. serpong raya no 11',3,21),\n('A02','suci','jl. cilenggang no 20',3,22),\n('A03','erni','jl. sarijadi no 32',3,20),\n('A04','rere','jl. ahmad yani no 01',3,21),\n('A05','riki','jl. gegerkalong no 167',3,20);\ninsert into anggota_perpus values\n('A06','gazi','jl. kebon jeruk no 5',5,22),\n('A07','gita','jl. veteran no 9',5,23),\n('A08','doni','jl. melati no 3',7,24);\ninsert into buku (id_buku, judul, pengarang, tahun_terbit, penerbit) values\n('B01','pengantar basis data 1','dewi lestari','2007','abadi jaya'),\n('B02','perancangan basis data 2','dewi lestari','2009','abadi jaya'),\n('B03','statistika 1','JK rowling','2004','wacana ria'),\n('B04','statistika 2','DR. nena','2005','wacana ria'),\n('B05','data mining','andrea','2003','indo karya');\ninsert into transaksi (no_pinjam, id_anggota, id_buku, jumlah) values\n(1,'A03','B04',2),\n(2,'A01','B02',1),\n(3,'A04','B05',1);\n",
+            "starter": "use dbpustaka;\n\n",
+            "solution": "use dbpustaka;\n\nselect judul, pengarang, tahun_terbit from buku where tahun_terbit < 2005 order by tahun_terbit desc;",
+            "hint": "Kondisi where ditulis sebelum order by.",
+            "checks": [
+              {
+                "type": "output",
+                "columns": [
+                  "judul",
+                  "pengarang",
+                  "tahun_terbit"
+                ],
+                "rows": [
+                  [
+                    "statistika 1",
+                    "JK rowling",
+                    "2004"
+                  ],
+                  [
+                    "data mining",
+                    "andrea",
+                    "2003"
+                  ]
+                ],
+                "label": "Dua buku, tahun menurun"
+              }
+            ]
+          }
+        ],
+        "id": "m410-s05"
+      },
+      {
+        "title": "Latihan SQL 2/4: Usia antara 21 dan 22",
+        "type": "GUIDED",
+        "duration": "6 min",
+        "blocks": [
+          {
+            "type": "sql-lab",
+            "title": "Usia antara 21 dan 22",
+            "task": "Tampilkan nama, semester, dan usia anggota yang usianya antara 21 dan 22, urut berdasarkan nama.",
+            "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli. Tiga anggota tambahan (gazi, gita, doni) ditambahkan agar kondisi di soal punya hasil.",
+            "setup": "create database dbpustaka;\nuse dbpustaka;\ncreate table anggota_perpus (id_anggota char(3) primary key, nama varchar(30), alamat varchar(50), semester int, usia int);\ncreate table buku (id_buku char(3) primary key, judul varchar(40), pengarang varchar(30), tahun_terbit year, penerbit varchar(30));\ncreate table transaksi (no_pinjam int primary key, id_anggota char(3), id_buku char(3), jumlah int);\ninsert into anggota_perpus (id_anggota, nama, alamat, semester, usia) values\n('A01','ahmad','jl. serpong raya no 11',3,21),\n('A02','suci','jl. cilenggang no 20',3,22),\n('A03','erni','jl. sarijadi no 32',3,20),\n('A04','rere','jl. ahmad yani no 01',3,21),\n('A05','riki','jl. gegerkalong no 167',3,20);\ninsert into anggota_perpus values\n('A06','gazi','jl. kebon jeruk no 5',5,22),\n('A07','gita','jl. veteran no 9',5,23),\n('A08','doni','jl. melati no 3',7,24);\ninsert into buku (id_buku, judul, pengarang, tahun_terbit, penerbit) values\n('B01','pengantar basis data 1','dewi lestari','2007','abadi jaya'),\n('B02','perancangan basis data 2','dewi lestari','2009','abadi jaya'),\n('B03','statistika 1','JK rowling','2004','wacana ria'),\n('B04','statistika 2','DR. nena','2005','wacana ria'),\n('B05','data mining','andrea','2003','indo karya');\ninsert into transaksi (no_pinjam, id_anggota, id_buku, jumlah) values\n(1,'A03','B04',2),\n(2,'A01','B02',1),\n(3,'A04','B05',1);\n",
+            "starter": "use dbpustaka;\n\n",
+            "solution": "use dbpustaka;\n\nselect nama, semester, usia from anggota_perpus where usia between 21 and 22 order by nama;",
+            "hint": "between sudah mencakup 21 dan 22.",
+            "checks": [
+              {
+                "type": "output",
+                "columns": [
+                  "nama",
+                  "semester",
+                  "usia"
+                ],
+                "rows": [
+                  [
+                    "ahmad",
+                    "3",
+                    "21"
+                  ],
+                  [
+                    "gazi",
+                    "5",
+                    "22"
+                  ],
+                  [
+                    "rere",
+                    "3",
+                    "21"
+                  ],
+                  [
+                    "suci",
+                    "3",
+                    "22"
+                  ]
+                ],
+                "label": "Empat anggota berusia 21 atau 22"
+              }
+            ]
+          }
+        ],
+        "id": "m410-s06"
+      },
+      {
+        "title": "Latihan SQL 3/4: Usia dan semester sekaligus",
+        "type": "GUIDED",
+        "duration": "6 min",
+        "blocks": [
+          {
+            "type": "sql-lab",
+            "title": "Usia dan semester sekaligus",
+            "task": "Tampilkan nama dan semester anggota yang usianya di atas 21 dan semesternya di atas 3. Urutkan semester menurun, lalu nama.",
+            "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli. Tiga anggota tambahan (gazi, gita, doni) ditambahkan agar kondisi di soal punya hasil.",
+            "setup": "create database dbpustaka;\nuse dbpustaka;\ncreate table anggota_perpus (id_anggota char(3) primary key, nama varchar(30), alamat varchar(50), semester int, usia int);\ncreate table buku (id_buku char(3) primary key, judul varchar(40), pengarang varchar(30), tahun_terbit year, penerbit varchar(30));\ncreate table transaksi (no_pinjam int primary key, id_anggota char(3), id_buku char(3), jumlah int);\ninsert into anggota_perpus (id_anggota, nama, alamat, semester, usia) values\n('A01','ahmad','jl. serpong raya no 11',3,21),\n('A02','suci','jl. cilenggang no 20',3,22),\n('A03','erni','jl. sarijadi no 32',3,20),\n('A04','rere','jl. ahmad yani no 01',3,21),\n('A05','riki','jl. gegerkalong no 167',3,20);\ninsert into anggota_perpus values\n('A06','gazi','jl. kebon jeruk no 5',5,22),\n('A07','gita','jl. veteran no 9',5,23),\n('A08','doni','jl. melati no 3',7,24);\ninsert into buku (id_buku, judul, pengarang, tahun_terbit, penerbit) values\n('B01','pengantar basis data 1','dewi lestari','2007','abadi jaya'),\n('B02','perancangan basis data 2','dewi lestari','2009','abadi jaya'),\n('B03','statistika 1','JK rowling','2004','wacana ria'),\n('B04','statistika 2','DR. nena','2005','wacana ria'),\n('B05','data mining','andrea','2003','indo karya');\ninsert into transaksi (no_pinjam, id_anggota, id_buku, jumlah) values\n(1,'A03','B04',2),\n(2,'A01','B02',1),\n(3,'A04','B05',1);\n",
+            "starter": "use dbpustaka;\n\n",
+            "solution": "use dbpustaka;\n\nselect nama, semester from anggota_perpus where usia > 21 and semester > 3 order by semester desc, nama;",
+            "hint": "order by boleh memakai lebih dari satu kolom, dipisah koma.",
+            "checks": [
+              {
+                "type": "output",
+                "columns": [
+                  "nama",
+                  "semester"
+                ],
+                "rows": [
+                  [
+                    "doni",
+                    "7"
+                  ],
+                  [
+                    "gazi",
+                    "5"
+                  ],
+                  [
+                    "gita",
+                    "5"
+                  ]
+                ],
+                "label": "Tiga anggota memenuhi kedua syarat"
+              }
+            ]
+          }
+        ],
+        "id": "m410-s07"
+      },
+      {
+        "title": "Latihan SQL 4/4: Dua anggota tertua",
+        "type": "GUIDED",
+        "duration": "6 min",
+        "blocks": [
+          {
+            "type": "sql-lab",
+            "title": "Dua anggota tertua",
+            "task": "Tampilkan nama dan usia dua anggota dengan usia terbesar.",
+            "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli. Tiga anggota tambahan (gazi, gita, doni) ditambahkan agar kondisi di soal punya hasil.",
+            "setup": "create database dbpustaka;\nuse dbpustaka;\ncreate table anggota_perpus (id_anggota char(3) primary key, nama varchar(30), alamat varchar(50), semester int, usia int);\ncreate table buku (id_buku char(3) primary key, judul varchar(40), pengarang varchar(30), tahun_terbit year, penerbit varchar(30));\ncreate table transaksi (no_pinjam int primary key, id_anggota char(3), id_buku char(3), jumlah int);\ninsert into anggota_perpus (id_anggota, nama, alamat, semester, usia) values\n('A01','ahmad','jl. serpong raya no 11',3,21),\n('A02','suci','jl. cilenggang no 20',3,22),\n('A03','erni','jl. sarijadi no 32',3,20),\n('A04','rere','jl. ahmad yani no 01',3,21),\n('A05','riki','jl. gegerkalong no 167',3,20);\ninsert into anggota_perpus values\n('A06','gazi','jl. kebon jeruk no 5',5,22),\n('A07','gita','jl. veteran no 9',5,23),\n('A08','doni','jl. melati no 3',7,24);\ninsert into buku (id_buku, judul, pengarang, tahun_terbit, penerbit) values\n('B01','pengantar basis data 1','dewi lestari','2007','abadi jaya'),\n('B02','perancangan basis data 2','dewi lestari','2009','abadi jaya'),\n('B03','statistika 1','JK rowling','2004','wacana ria'),\n('B04','statistika 2','DR. nena','2005','wacana ria'),\n('B05','data mining','andrea','2003','indo karya');\ninsert into transaksi (no_pinjam, id_anggota, id_buku, jumlah) values\n(1,'A03','B04',2),\n(2,'A01','B02',1),\n(3,'A04','B05',1);\n",
+            "starter": "use dbpustaka;\n\n",
+            "solution": "use dbpustaka;\n\nselect nama, usia from anggota_perpus order by usia desc limit 2;",
+            "hint": "Urutkan menurun dulu, baru batasi dengan limit.",
+            "checks": [
+              {
+                "type": "output",
+                "columns": [
+                  "nama",
+                  "usia"
+                ],
+                "rows": [
+                  [
+                    "doni",
+                    "24"
+                  ],
+                  [
+                    "gita",
+                    "23"
+                  ]
+                ],
+                "label": "doni dan gita"
+              }
+            ]
+          }
+        ],
+        "id": "m410-s08"
       },
       {
         "title": "Cek konsep",
@@ -1224,42 +1685,42 @@ window.PBD2_COURSE_DATA = [
             "type": "quiz",
             "questions": [
               {
-                "question": "Apa akibat menjalankan perintah DELETE FROM mahasiswa; tanpa klausa WHERE?",
+                "question": "where usia between 21 and 22 meloloskan usia...",
                 "options": [
-                  "Perintah tidak melakukan apa pun",
-                  "Hanya baris pertama yang terhapus",
-                  "Seluruh baris di tabel mahasiswa terhapus",
-                  "Struktur tabel ikut terhapus seperti DROP TABLE"
+                  "21 sampai 23",
+                  "21 dan 22 (kedua batas ikut)",
+                  "hanya 22",
+                  "hanya di antara 21 dan 22 tanpa batas"
+                ],
+                "answer": 1,
+                "explanation": "BETWEEN bersifat inklusif."
+              },
+              {
+                "question": "where usia > 21 and semester > 3 meloloskan baris yang...",
+                "options": [
+                  "tidak memenuhi kondisi apa pun",
+                  "hanya memenuhi kondisi usia",
+                  "memenuhi kedua kondisi sekaligus",
+                  "memenuhi salah satu kondisi"
                 ],
                 "answer": 2,
-                "explanation": "Tanpa WHERE, DELETE berlaku pada semua baris tabel, sementara definisi tabelnya tetap ada."
+                "explanation": "AND mensyaratkan semua kondisi benar. Untuk salah satu saja dipakai OR."
               },
               {
-                "question": "Manakah yang termasuk kelompok perintah DML?",
+                "question": "select * from anggota_perpus order by semester desc limit 3; menghasilkan...",
                 "options": [
-                  "GRANT, REVOKE",
-                  "COMMIT, SAVEPOINT",
-                  "CREATE, ALTER, DROP",
-                  "INSERT, UPDATE, DELETE, SELECT"
+                  "tiga baris pertama menurut urutan input",
+                  "semua baris diurutkan naik",
+                  "tiga kolom pertama",
+                  "tiga baris dengan semester terbesar"
                 ],
                 "answer": 3,
-                "explanation": "DML mencakup perintah manipulasi isi baris data: INSERT, UPDATE, DELETE, dan SELECT."
-              },
-              {
-                "question": "Perintah transaksi apa yang membatalkan seluruh perubahan DML sejak BEGIN karena terjadi galat di tengah proses?",
-                "options": [
-                  "ROLLBACK",
-                  "TRUNCATE",
-                  "MERGE",
-                  "COMMIT"
-                ],
-                "answer": 0,
-                "explanation": "ROLLBACK mengembalikan basis data ke keadaan sebelum transaksi dimulai."
+                "explanation": "Urutan desc diterapkan dulu, lalu limit memotong jadi tiga baris teratas."
               }
             ]
           }
         ],
-        "id": "m410-s04"
+        "id": "m410-s09"
       }
     ]
   },
@@ -1267,49 +1728,287 @@ window.PBD2_COURSE_DATA = [
     "id": 411,
     "courseId": "PBD2",
     "group": "Perancangan Basis Data 2",
-    "title": "Kombinasi CREATE, INSERT, dan SELECT",
-    "description": "Gabungkan pembuatan tabel, penyalinan data dengan INSERT INTO ... SELECT, dan pemeriksaan integritas relasional.",
+    "title": "CREATE, INSERT, dan SELECT: Database Kursus",
+    "description": "Bangun database Kursus dari nol (CREATE DATABASE dan CREATE TABLE), isi datanya, lalu jawab soal tampilan data dengan SELECT.",
     "steps": [
       {
-        "title": "Menyalin data antartabel dengan INSERT ... SELECT",
+        "title": "Alur latihan",
         "type": "READING",
         "duration": "2 min read",
         "blocks": [
           {
             "type": "p",
-            "text": "SQL memungkinkan kita mengisi tabel baru atau tabel arsip langsung dari hasil kueri tabel lain menggunakan INSERT INTO tabel_tujuan (kolom...) SELECT ... FROM tabel_asal WHERE ...."
+            "text": "Soal pertemuan ini: buat database bernama Kursus, buat beberapa tabel, isi data ke tabel, lalu tampilkan data dengan berbagai kondisi. Alur kerjanya selalu sama: create database, use, create table, insert into, select. Skema tabel di slide berupa gambar; Academic Hub memakai tabel peserta, instruktur, dan course yang sama dengan latihan pertemuan 7."
           }
         ],
         "id": "m411-s01"
       },
       {
-        "title": "Kesesuaian tipe data dan urutan kolom",
+        "title": "Membuat database dan tabel",
         "type": "CONCEPT",
         "duration": "2 min read",
         "blocks": [
           {
             "type": "p",
-            "text": "Jumlah dan tipe data kolom pada daftar INSERT harus selaras dengan kolom yang dihasilkan SELECT. Menuliskan nama kolom secara eksplisit mencegah kesalahan pemetaan ketika struktur kedua tabel berbeda."
+            "text": "create database Kursus; use Kursus; lalu create table untuk tiap tabel. Contoh: create table peserta (kode_pst char(10) primary key, nama_pst varchar(40), alamat varchar(40), email varchar(40)); Primary key memastikan tiap baris unik. Periksa hasilnya dengan show tables; dan desc peserta;"
           }
         ],
         "id": "m411-s02"
       },
       {
-        "title": "Menjaga batasan kunci saat mengisi data",
+        "title": "Soal tampilan data (1)",
         "type": "READING",
         "duration": "2 min read",
         "blocks": [
           {
             "type": "p",
-            "text": "Saat mengisi tabel anak yang memiliki foreign key, pastikan nilai kunci induknya sudah ada di tabel induk. Jika melanggar integritas referensial atau unique constraint, seluruh pernyataan INSERT akan ditolak."
+            "text": "Dari slide: tampilkan seluruh isi tabel peserta; tampilkan seluruh isi tabel instruktur dan course; tampilkan isi tabel peserta dengan urutan berdasarkan nama_pst; tampilkan hanya field nama_pst, alamat, dan email dari tabel peserta; tampilkan peserta bernama depan huruf A."
+          }
+        ],
+        "id": "m411-s03"
+      },
+      {
+        "title": "Soal tampilan data (2)",
+        "type": "CONCEPT",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Dari slide: tampilkan instruktur yang namanya mengandung kata man; tampilkan hanya field nama_cs dan harga lalu urutkan harga dari terbesar; tampilkan semua course kecuali yang bernama Java. Pola yang dipakai: LIKE untuk pola teks, ORDER BY ... DESC untuk urutan turun, dan NOT atau <> untuk mengecualikan."
           },
           {
             "type": "callout",
             "title": "Rumus",
-            "text": "INSERT INTO arsip_nilai (nim, kode_mk, nilai) SELECT nim, kode_mk, nilai FROM nilai WHERE semester = '2025-2';"
+            "text": "create database -> use -> create table -> insert into -> select (where / like / order by)"
           }
         ],
-        "id": "m411-s03"
+        "id": "m411-s04"
+      },
+      {
+        "title": "Latihan SQL 1/5: Bangun database Kursus",
+        "type": "GUIDED",
+        "duration": "6 min",
+        "blocks": [
+          {
+            "type": "sql-lab",
+            "title": "Bangun database Kursus",
+            "task": "Buat tiga tabel (peserta, instruktur, course) di database Kursus yang sudah ada, lalu isi minimal satu baris per tabel menurut kolom yang diminta pemeriksaan. Struktur kolom ada di petunjuk.",
+            "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli.",
+            "setup": "create database Kursus;",
+            "starter": "use Kursus;\n\n-- create table peserta ...\n-- create table instruktur ...\n-- create table course ...\n\n-- insert data\n",
+            "solution": "use Kursus;\ncreate table peserta (kode_pst char(10) primary key, nama_pst varchar(40), alamat varchar(40), email varchar(40));\ncreate table instruktur (kode_inst char(10) primary key, nama_inst varchar(40), no_hp varchar(12));\ncreate table course (kode_cs char(10) primary key, nama_cs varchar(40), harga integer, kode_inst char(10));\n\ninsert into peserta values\n('P01','Andi Saputra','Serpong','andi@mail.com'),\n('P02','Budi Hartono','Ciputat','budi@mail.com'),\n('P03','Ayu Lestari','Pamulang','ayu@mail.com'),\n('P04','Citra Dewi','Serang','citra@mail.com');\ninsert into instruktur values\n('I01','Herman Wijaya','081234567801'),\n('I02','Sari Lestari','081234567802'),\n('I03','Rahman Hakim','081234567803');\ninsert into course values\n('C01','Java',1500000,'I01'),\n('C02','Python',1200000,'I02'),\n('C03','Basis Data',1000000,'I03'),\n('C04','Web Design',1300000,'I02');\n",
+            "hint": "peserta (kode_pst char(10) primary key, nama_pst varchar(40), alamat varchar(40), email varchar(40)); instruktur (kode_inst char(10) primary key, nama_inst varchar(40), no_hp varchar(12)); course (kode_cs char(10) primary key, nama_cs varchar(40), harga integer, kode_inst char(10)). Isi minimal satu baris pada tabel peserta.",
+            "checks": [
+              {
+                "type": "table",
+                "name": "peserta",
+                "columns": [
+                  "kode_pst",
+                  "nama_pst",
+                  "alamat",
+                  "email"
+                ],
+                "label": "Tabel peserta punya empat kolom"
+              },
+              {
+                "type": "table",
+                "name": "instruktur",
+                "columns": [
+                  "kode_inst",
+                  "nama_inst",
+                  "no_hp"
+                ],
+                "label": "Tabel instruktur punya tiga kolom"
+              },
+              {
+                "type": "table",
+                "name": "course",
+                "columns": [
+                  "kode_cs",
+                  "nama_cs",
+                  "harga",
+                  "kode_inst"
+                ],
+                "label": "Tabel course punya empat kolom"
+              },
+              {
+                "type": "query",
+                "sql": "select case when count(*) > 0 then 1 else 0 end from peserta",
+                "rows": [
+                  [
+                    "1"
+                  ]
+                ],
+                "label": "Tabel peserta sudah berisi data"
+              }
+            ]
+          }
+        ],
+        "id": "m411-s05"
+      },
+      {
+        "title": "Latihan SQL 2/5: Peserta urut nama",
+        "type": "GUIDED",
+        "duration": "6 min",
+        "blocks": [
+          {
+            "type": "sql-lab",
+            "title": "Peserta urut nama",
+            "task": "Tampilkan nama_pst, alamat, dan email dari tabel peserta, urutkan berdasarkan nama_pst.",
+            "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli. Skema dan data Kursus disusun ulang mengikuti latihan pertemuan 7.",
+            "setup": "create database Kursus;\nuse Kursus;\ncreate table peserta (kode_pst char(10) primary key, nama_pst varchar(40), alamat varchar(40), email varchar(40));\ncreate table instruktur (kode_inst char(10) primary key, nama_inst varchar(40), no_hp varchar(12));\ncreate table course (kode_cs char(10) primary key, nama_cs varchar(40), harga integer, kode_inst char(10));\ninsert into peserta values\n('P01','Andi Saputra','Serpong','andi@mail.com'),\n('P02','Budi Hartono','Ciputat','budi@mail.com'),\n('P03','Ayu Lestari','Pamulang','ayu@mail.com'),\n('P04','Citra Dewi','Serang','citra@mail.com');\ninsert into instruktur values\n('I01','Herman Wijaya','081234567801'),\n('I02','Sari Lestari','081234567802'),\n('I03','Rahman Hakim','081234567803');\ninsert into course values\n('C01','Java',1500000,'I01'),\n('C02','Python',1200000,'I02'),\n('C03','Basis Data',1000000,'I03'),\n('C04','Web Design',1300000,'I02');\n",
+            "starter": "use Kursus;\n\n",
+            "solution": "use Kursus;\n\nselect nama_pst, alamat, email from peserta order by nama_pst;",
+            "checks": [
+              {
+                "type": "output",
+                "columns": [
+                  "nama_pst",
+                  "alamat",
+                  "email"
+                ],
+                "rows": [
+                  [
+                    "Andi Saputra",
+                    "Serpong",
+                    "andi@mail.com"
+                  ],
+                  [
+                    "Ayu Lestari",
+                    "Pamulang",
+                    "ayu@mail.com"
+                  ],
+                  [
+                    "Budi Hartono",
+                    "Ciputat",
+                    "budi@mail.com"
+                  ],
+                  [
+                    "Citra Dewi",
+                    "Serang",
+                    "citra@mail.com"
+                  ]
+                ],
+                "label": "Empat peserta, urut nama"
+              }
+            ]
+          }
+        ],
+        "id": "m411-s06"
+      },
+      {
+        "title": "Latihan SQL 3/5: Peserta bernama depan A",
+        "type": "GUIDED",
+        "duration": "6 min",
+        "blocks": [
+          {
+            "type": "sql-lab",
+            "title": "Peserta bernama depan A",
+            "task": "Tampilkan nama_pst peserta yang namanya diawali huruf A.",
+            "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli. Skema dan data Kursus disusun ulang mengikuti latihan pertemuan 7.",
+            "setup": "create database Kursus;\nuse Kursus;\ncreate table peserta (kode_pst char(10) primary key, nama_pst varchar(40), alamat varchar(40), email varchar(40));\ncreate table instruktur (kode_inst char(10) primary key, nama_inst varchar(40), no_hp varchar(12));\ncreate table course (kode_cs char(10) primary key, nama_cs varchar(40), harga integer, kode_inst char(10));\ninsert into peserta values\n('P01','Andi Saputra','Serpong','andi@mail.com'),\n('P02','Budi Hartono','Ciputat','budi@mail.com'),\n('P03','Ayu Lestari','Pamulang','ayu@mail.com'),\n('P04','Citra Dewi','Serang','citra@mail.com');\ninsert into instruktur values\n('I01','Herman Wijaya','081234567801'),\n('I02','Sari Lestari','081234567802'),\n('I03','Rahman Hakim','081234567803');\ninsert into course values\n('C01','Java',1500000,'I01'),\n('C02','Python',1200000,'I02'),\n('C03','Basis Data',1000000,'I03'),\n('C04','Web Design',1300000,'I02');\n",
+            "starter": "use Kursus;\n\n",
+            "solution": "use Kursus;\n\nselect nama_pst from peserta where nama_pst like 'A%';",
+            "hint": "Pola LIKE untuk awalan adalah 'A%'.",
+            "checks": [
+              {
+                "type": "output",
+                "columns": [
+                  "nama_pst"
+                ],
+                "rows": [
+                  [
+                    "Andi Saputra"
+                  ],
+                  [
+                    "Ayu Lestari"
+                  ]
+                ],
+                "ordered": false,
+                "label": "Dua peserta berawalan A"
+              }
+            ]
+          }
+        ],
+        "id": "m411-s07"
+      },
+      {
+        "title": "Latihan SQL 4/5: Instruktur dengan kata man",
+        "type": "GUIDED",
+        "duration": "6 min",
+        "blocks": [
+          {
+            "type": "sql-lab",
+            "title": "Instruktur dengan kata man",
+            "task": "Tampilkan nama_inst instruktur yang namanya mengandung kata man.",
+            "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli. Skema dan data Kursus disusun ulang mengikuti latihan pertemuan 7.",
+            "setup": "create database Kursus;\nuse Kursus;\ncreate table peserta (kode_pst char(10) primary key, nama_pst varchar(40), alamat varchar(40), email varchar(40));\ncreate table instruktur (kode_inst char(10) primary key, nama_inst varchar(40), no_hp varchar(12));\ncreate table course (kode_cs char(10) primary key, nama_cs varchar(40), harga integer, kode_inst char(10));\ninsert into peserta values\n('P01','Andi Saputra','Serpong','andi@mail.com'),\n('P02','Budi Hartono','Ciputat','budi@mail.com'),\n('P03','Ayu Lestari','Pamulang','ayu@mail.com'),\n('P04','Citra Dewi','Serang','citra@mail.com');\ninsert into instruktur values\n('I01','Herman Wijaya','081234567801'),\n('I02','Sari Lestari','081234567802'),\n('I03','Rahman Hakim','081234567803');\ninsert into course values\n('C01','Java',1500000,'I01'),\n('C02','Python',1200000,'I02'),\n('C03','Basis Data',1000000,'I03'),\n('C04','Web Design',1300000,'I02');\n",
+            "starter": "use Kursus;\n\n",
+            "solution": "use Kursus;\n\nselect nama_inst from instruktur where nama_inst like '%man%';",
+            "hint": "Persen di kedua sisi artinya kata boleh muncul di mana saja.",
+            "checks": [
+              {
+                "type": "output",
+                "columns": [
+                  "nama_inst"
+                ],
+                "rows": [
+                  [
+                    "Herman Wijaya"
+                  ],
+                  [
+                    "Rahman Hakim"
+                  ]
+                ],
+                "ordered": false,
+                "label": "Herman dan Rahman"
+              }
+            ]
+          }
+        ],
+        "id": "m411-s08"
+      },
+      {
+        "title": "Latihan SQL 5/5: Course selain Java, termahal dulu",
+        "type": "GUIDED",
+        "duration": "6 min",
+        "blocks": [
+          {
+            "type": "sql-lab",
+            "title": "Course selain Java, termahal dulu",
+            "task": "Tampilkan nama_cs dan harga semua course kecuali Java, urutkan harga dari terbesar.",
+            "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli. Skema dan data Kursus disusun ulang mengikuti latihan pertemuan 7.",
+            "setup": "create database Kursus;\nuse Kursus;\ncreate table peserta (kode_pst char(10) primary key, nama_pst varchar(40), alamat varchar(40), email varchar(40));\ncreate table instruktur (kode_inst char(10) primary key, nama_inst varchar(40), no_hp varchar(12));\ncreate table course (kode_cs char(10) primary key, nama_cs varchar(40), harga integer, kode_inst char(10));\ninsert into peserta values\n('P01','Andi Saputra','Serpong','andi@mail.com'),\n('P02','Budi Hartono','Ciputat','budi@mail.com'),\n('P03','Ayu Lestari','Pamulang','ayu@mail.com'),\n('P04','Citra Dewi','Serang','citra@mail.com');\ninsert into instruktur values\n('I01','Herman Wijaya','081234567801'),\n('I02','Sari Lestari','081234567802'),\n('I03','Rahman Hakim','081234567803');\ninsert into course values\n('C01','Java',1500000,'I01'),\n('C02','Python',1200000,'I02'),\n('C03','Basis Data',1000000,'I03'),\n('C04','Web Design',1300000,'I02');\n",
+            "starter": "use Kursus;\n\n",
+            "solution": "use Kursus;\n\nselect nama_cs, harga from course where not nama_cs = 'Java' order by harga desc;",
+            "hint": "Pakai where not nama_cs = '...' atau nama_cs <> '...'.",
+            "checks": [
+              {
+                "type": "output",
+                "columns": [
+                  "nama_cs",
+                  "harga"
+                ],
+                "rows": [
+                  [
+                    "Web Design",
+                    "1300000"
+                  ],
+                  [
+                    "Python",
+                    "1200000"
+                  ],
+                  [
+                    "Basis Data",
+                    "1000000"
+                  ]
+                ],
+                "label": "Tiga course, harga menurun"
+              }
+            ]
+          }
+        ],
+        "id": "m411-s09"
       },
       {
         "title": "Cek konsep",
@@ -1324,42 +2023,42 @@ window.PBD2_COURSE_DATA = [
             "type": "quiz",
             "questions": [
               {
-                "question": "Kapan pola INSERT INTO tabel_a (...) SELECT ... FROM tabel_b paling bermanfaat?",
+                "question": "Urutan kerja yang benar untuk latihan database baru adalah...",
                 "options": [
-                  "Saat membuat indeks baru",
-                  "Saat memindahkan atau mengarsipkan banyak baris yang memenuhi syarat dari satu tabel ke tabel lain",
-                  "Saat ingin mengganti nama database",
-                  "Saat menghapus foreign key"
+                  "use, select, insert into, create database",
+                  "create database, use, create table, insert into, select",
+                  "select, insert into, create table, create database",
+                  "create table, create database, select, use"
                 ],
                 "answer": 1,
-                "explanation": "INSERT ... SELECT menyalin kumpulan baris dalam satu pernyataan SQL tanpa perlu memasukkan baris satu per satu."
+                "explanation": "Database harus ada sebelum dipilih, tabel harus ada sebelum diisi, dan data baru bisa ditampilkan."
               },
               {
-                "question": "Apa syarat utama agar perintah INSERT INTO ... SELECT berjalan tanpa galat pemetaan?",
+                "question": "select nama_pst from peserta where nama_pst like 'A%'; mengambil peserta yang...",
                 "options": [
-                  "Tabel tujuan tidak boleh memiliki primary key",
-                  "Tabel asal harus kosong",
-                  "Nama kedua tabel harus sama",
-                  "Jumlah dan tipe data kolom tujuan cocok dengan kolom hasil SELECT"
+                  "namanya mengandung A saja",
+                  "kode pesertanya A",
+                  "namanya diawali A",
+                  "namanya diakhiri A"
                 ],
-                "answer": 3,
-                "explanation": "DBMS mencocokkan posisi dan kompatibilitas tipe data antara daftar kolom tujuan dan keluaran SELECT."
+                "answer": 2,
+                "explanation": "Persen sesudah A mengizinkan karakter apa pun mengikutinya."
               },
               {
-                "question": "Mengapa INSERT ke tabel anak bisa gagal karena foreign key constraint?",
+                "question": "Cara menampilkan semua course kecuali Java adalah...",
                 "options": [
-                  "Tabel induk memiliki terlalu banyak baris",
-                  "Kolom tidak memakai huruf kapital",
-                  "Kueri tidak memakai ORDER BY",
-                  "Nilai kunci rujukan yang dimasukkan belum terdaftar di tabel induk"
+                  "where nama_cs = 'Java'",
+                  "where nama_cs like 'Java'",
+                  "order by nama_cs 'Java'",
+                  "where not nama_cs = 'Java'"
                 ],
                 "answer": 3,
-                "explanation": "Integritas referensial mewajibkan setiap nilai foreign key merujuk pada kunci yang sah di tabel induk."
+                "explanation": "NOT membalik kondisi. nama_cs <> 'Java' juga memberi hasil sama."
               }
             ]
           }
         ],
-        "id": "m411-s04"
+        "id": "m411-s10"
       }
     ]
   },
@@ -1367,49 +2066,288 @@ window.PBD2_COURSE_DATA = [
     "id": 412,
     "courseId": "PBD2",
     "group": "Perancangan Basis Data 2",
-    "title": "JOIN Beberapa Tabel",
-    "description": "Gabungkan data lintas tabel relasional dengan INNER JOIN, LEFT JOIN, dan RIGHT JOIN secara akurat.",
+    "title": "INNER JOIN: Dosen, Mata Kuliah, dan Mengajar",
+    "description": "Gabungkan tiga tabel dengan INNER JOIN lewat tabel penghubung mengajar, dan gunakan alias kolom serta ORDER BY pada hasil gabungan.",
     "steps": [
       {
-        "title": "Menghubungkan tabel lewat kunci relasi",
+        "title": "Tiga tabel dan satu tabel penghubung",
         "type": "READING",
         "duration": "2 min read",
         "blocks": [
           {
             "type": "p",
-            "text": "Basis data yang ternormalisasi memecah entitas ke beberapa tabel, misalnya mahasiswa, krs, dan matakuliah. Klausa JOIN menggabungkan kembali baris-baris terkait berdasarkan kecocokan primary key dan foreign key pada kondisi ON."
+            "text": "Database db_join_kampus punya tiga tabel: dosen (nip, nm_dosen, thn_masuk, alamat), mt_kuliah (kd_mtkul, nm_mtkul, sks), dan mengajar (id, nip, kd_mtkul). Tabel mengajar tidak menyimpan nama; ia hanya menyimpan pasangan nip dan kd_mtkul sehingga satu dosen bisa mengajar banyak mata kuliah dan satu mata kuliah bisa diajar banyak dosen. Kolom id memakai auto_increment sehingga nomornya terisi otomatis."
           }
         ],
         "id": "m412-s01"
       },
       {
-        "title": "INNER JOIN vs LEFT JOIN",
+        "title": "Mengisi data",
         "type": "CONCEPT",
         "duration": "2 min read",
         "blocks": [
           {
             "type": "p",
-            "text": "INNER JOIN hanya mengembalikan baris yang punya pasangan cocok di kedua tabel. LEFT JOIN mempertahankan semua baris dari tabel kiri dan mengisi kolom tabel kanan dengan NULL bila tidak ada pasangan cocok."
+            "text": "Slide mengisi lima dosen, lima mata kuliah (Algoritma, PTIK, SIM, Basis Data, Java), dan sepuluh baris mengajar. Untuk tabel mengajar, kolom id sengaja tidak disebut: insert into mengajar (nip, kd_mtkul) values ('01011','101'), ... sehingga id dibuat otomatis. Periksa dengan select * dari ketiga tabel."
           }
         ],
         "id": "m412-s02"
       },
       {
-        "title": "Waspadai Cartesian Product",
+        "title": "Sintaks INNER JOIN",
         "type": "READING",
         "duration": "2 min read",
         "blocks": [
           {
             "type": "p",
-            "text": "Menggabungkan tabel tanpa kondisi ON yang tepat akan menghasilkan perkalian silang semua baris (Cartesian Product). Gunakan alias tabel singkat (misalnya m, k, mk) agar kueri multi-tabel tetap ringkas dan tidak ambigu."
+            "text": "INNER JOIN hanya menampilkan baris yang punya pasangan di kedua tabel. Pola tiga tabel dari slide: select * from mengajar inner join dosen on mengajar.nip = dosen.nip inner join mt_kuliah on mengajar.kd_mtkul = mt_kuliah.kd_mtkul where mt_kuliah.nm_mtkul = 'SIM'; Klausa ON menyebut kolom penghubung. Karena nama kolom bisa sama di beberapa tabel, tulis nama kolom lengkap dengan nama tabelnya."
+          }
+        ],
+        "id": "m412-s03"
+      },
+      {
+        "title": "Memilih kolom, alias, dan urutan",
+        "type": "CONCEPT",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Pilih kolom dari tabel mana pun: select dosen.nm_dosen, dosen.thn_masuk, mt_kuliah.nm_mtkul ... where mt_kuliah.nm_mtkul = 'Basis Data' order by dosen.thn_masuk; Alias memberi nama kolom hasil yang lebih ramah: dosen.nm_dosen as 'Nama Dosen', mt_kuliah.nm_mtkul as 'Mengajar'. Alias hanya mengubah judul kolom di hasil, bukan isi tabel."
           },
           {
             "type": "callout",
             "title": "Rumus",
-            "text": "SELECT m.nama, mk.judul FROM mahasiswa m JOIN krs k ON k.nim = m.nim JOIN matakuliah mk ON mk.kode = k.kode_mk;"
+            "text": "select kolom from tabel_penghubung inner join tabel_a on penghubung.kunci = a.kunci inner join tabel_b on penghubung.kunci2 = b.kunci2 where ... order by ...;"
           }
         ],
-        "id": "m412-s03"
+        "id": "m412-s04"
+      },
+      {
+        "title": "Latihan SQL 1/5: Bangun db_join_kampus",
+        "type": "GUIDED",
+        "duration": "6 min",
+        "blocks": [
+          {
+            "type": "sql-lab",
+            "title": "Bangun db_join_kampus",
+            "task": "Buat tiga tabel dosen, mt_kuliah, dan mengajar di database db_join_kampus yang sudah ada lalu isi datanya. Kolom dan jumlah baris yang diminta ada di petunjuk.",
+            "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli.",
+            "setup": "create database db_join_kampus;",
+            "starter": "use db_join_kampus;\n\n-- create table dosen ...\n-- create table mt_kuliah ...\n-- create table mengajar ...\n\n-- insert data\n",
+            "solution": "use db_join_kampus;\ncreate table dosen (nip char(5), nm_dosen varchar(35), thn_masuk year, alamat varchar(50), primary key (nip));\ncreate table mt_kuliah (kd_mtkul char(3), nm_mtkul varchar(30), sks int(2), primary key (kd_mtkul));\ncreate table mengajar (id int(3) auto_increment, nip char(5), kd_mtkul char(3), primary key (id));\ninsert into dosen values\n('01011','Budi Santoso','2003','Tanggerang'),\n('01012','Rio Hermawan','2009','Jakarta'),\n('01013','Tio Sadewa','2005','Jakarta'),\n('01014','Agus Supandi','2013','Bogor'),\n('01015','Nurlaela','2011','Depok');\ninsert into mt_kuliah values\n('101','Algoritma','4'),('202','PTIK','3'),('303','SIM','4'),('404','Basis Data','2'),('505','Java','3');\ninsert into mengajar (nip, kd_mtkul) values\n('01011','101'),('01011','303'),('01012','202'),('01012','404'),('01012','303'),\n('01013','505'),('01013','101'),('01014','404'),('01015','202'),('01015','303');\n",
+            "hint": "dosen (nip char(5) pk, nm_dosen varchar(35), thn_masuk year, alamat varchar(50)); mt_kuliah (kd_mtkul char(3) pk, nm_mtkul varchar(30), sks int(2)); mengajar (id int(3) auto_increment pk, nip char(5), kd_mtkul char(3)). Data lengkap ada di slide pertemuan 12.",
+            "checks": [
+              {
+                "type": "table",
+                "name": "dosen",
+                "columns": [
+                  "nip",
+                  "nm_dosen",
+                  "thn_masuk",
+                  "alamat"
+                ],
+                "label": "Tabel dosen punya empat kolom"
+              },
+              {
+                "type": "table",
+                "name": "mt_kuliah",
+                "columns": [
+                  "kd_mtkul",
+                  "nm_mtkul",
+                  "sks"
+                ],
+                "label": "Tabel mt_kuliah punya tiga kolom"
+              },
+              {
+                "type": "table",
+                "name": "mengajar",
+                "columns": [
+                  "id",
+                  "nip",
+                  "kd_mtkul"
+                ],
+                "label": "Tabel mengajar punya tiga kolom"
+              },
+              {
+                "type": "rows",
+                "table": "dosen",
+                "count": 5,
+                "label": "Tabel dosen berisi 5 baris"
+              },
+              {
+                "type": "rows",
+                "table": "mt_kuliah",
+                "count": 5,
+                "label": "Tabel mt_kuliah berisi 5 baris"
+              },
+              {
+                "type": "rows",
+                "table": "mengajar",
+                "count": 10,
+                "label": "Tabel mengajar berisi 10 baris"
+              }
+            ]
+          }
+        ],
+        "id": "m412-s05"
+      },
+      {
+        "title": "Latihan SQL 2/5: Dosen pengampu SIM",
+        "type": "GUIDED",
+        "duration": "6 min",
+        "blocks": [
+          {
+            "type": "sql-lab",
+            "title": "Dosen pengampu SIM",
+            "task": "Tampilkan nm_dosen semua dosen yang mengajar mata kuliah SIM, urut berdasarkan nm_dosen.",
+            "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli.",
+            "setup": "create database db_join_kampus;\nuse db_join_kampus;\ncreate table dosen (nip char(5), nm_dosen varchar(35), thn_masuk year, alamat varchar(50), primary key (nip));\ncreate table mt_kuliah (kd_mtkul char(3), nm_mtkul varchar(30), sks int(2), primary key (kd_mtkul));\ncreate table mengajar (id int(3) auto_increment, nip char(5), kd_mtkul char(3), primary key (id));\ninsert into dosen values\n('01011','Budi Santoso','2003','Tanggerang'),\n('01012','Rio Hermawan','2009','Jakarta'),\n('01013','Tio Sadewa','2005','Jakarta'),\n('01014','Agus Supandi','2013','Bogor'),\n('01015','Nurlaela','2011','Depok');\ninsert into mt_kuliah values\n('101','Algoritma','4'),('202','PTIK','3'),('303','SIM','4'),('404','Basis Data','2'),('505','Java','3');\ninsert into mengajar (nip, kd_mtkul) values\n('01011','101'),('01011','303'),('01012','202'),('01012','404'),('01012','303'),\n('01013','505'),('01013','101'),('01014','404'),('01015','202'),('01015','303');\n",
+            "starter": "use db_join_kampus;\n\n",
+            "solution": "use db_join_kampus;\n\nselect dosen.nm_dosen\nfrom mengajar\ninner join dosen on mengajar.nip=dosen.nip\ninner join mt_kuliah on mengajar.kd_mtkul=mt_kuliah.kd_mtkul\nwhere mt_kuliah.nm_mtkul = 'SIM'\norder by dosen.nm_dosen;",
+            "hint": "Mulai dari tabel mengajar, gabungkan ke dosen dan mt_kuliah, lalu saring nm_mtkul.",
+            "checks": [
+              {
+                "type": "output",
+                "columns": [
+                  "nm_dosen"
+                ],
+                "rows": [
+                  [
+                    "Budi Santoso"
+                  ],
+                  [
+                    "Nurlaela"
+                  ],
+                  [
+                    "Rio Hermawan"
+                  ]
+                ],
+                "label": "Tiga dosen pengampu SIM, urut nama"
+              }
+            ]
+          }
+        ],
+        "id": "m412-s06"
+      },
+      {
+        "title": "Latihan SQL 3/5: Pengampu Basis Data menurut tahun masuk",
+        "type": "GUIDED",
+        "duration": "6 min",
+        "blocks": [
+          {
+            "type": "sql-lab",
+            "title": "Pengampu Basis Data menurut tahun masuk",
+            "task": "Tampilkan nm_dosen, thn_masuk, dan nm_mtkul untuk mata kuliah Basis Data, urut berdasarkan thn_masuk.",
+            "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli.",
+            "setup": "create database db_join_kampus;\nuse db_join_kampus;\ncreate table dosen (nip char(5), nm_dosen varchar(35), thn_masuk year, alamat varchar(50), primary key (nip));\ncreate table mt_kuliah (kd_mtkul char(3), nm_mtkul varchar(30), sks int(2), primary key (kd_mtkul));\ncreate table mengajar (id int(3) auto_increment, nip char(5), kd_mtkul char(3), primary key (id));\ninsert into dosen values\n('01011','Budi Santoso','2003','Tanggerang'),\n('01012','Rio Hermawan','2009','Jakarta'),\n('01013','Tio Sadewa','2005','Jakarta'),\n('01014','Agus Supandi','2013','Bogor'),\n('01015','Nurlaela','2011','Depok');\ninsert into mt_kuliah values\n('101','Algoritma','4'),('202','PTIK','3'),('303','SIM','4'),('404','Basis Data','2'),('505','Java','3');\ninsert into mengajar (nip, kd_mtkul) values\n('01011','101'),('01011','303'),('01012','202'),('01012','404'),('01012','303'),\n('01013','505'),('01013','101'),('01014','404'),('01015','202'),('01015','303');\n",
+            "starter": "use db_join_kampus;\n\n",
+            "solution": "use db_join_kampus;\n\nselect dosen.nm_dosen, dosen.thn_masuk, mt_kuliah.nm_mtkul\nfrom mengajar\ninner join dosen on mengajar.nip=dosen.nip\ninner join mt_kuliah on mengajar.kd_mtkul=mt_kuliah.kd_mtkul\nwhere mt_kuliah.nm_mtkul = 'Basis Data'\norder by dosen.thn_masuk;",
+            "checks": [
+              {
+                "type": "output",
+                "columns": [
+                  "nm_dosen",
+                  "thn_masuk",
+                  "nm_mtkul"
+                ],
+                "rows": [
+                  [
+                    "Rio Hermawan",
+                    "2009",
+                    "Basis Data"
+                  ],
+                  [
+                    "Agus Supandi",
+                    "2013",
+                    "Basis Data"
+                  ]
+                ],
+                "label": "Dua pengampu, urut tahun masuk"
+              }
+            ]
+          }
+        ],
+        "id": "m412-s07"
+      },
+      {
+        "title": "Latihan SQL 4/5: Alias kolom",
+        "type": "GUIDED",
+        "duration": "6 min",
+        "blocks": [
+          {
+            "type": "sql-lab",
+            "title": "Alias kolom",
+            "task": "Tampilkan nip, nm_dosen dengan alias 'Nama Dosen', dan nm_mtkul dengan alias 'Mengajar' untuk semua pasangan dosen dan mata kuliah, urut berdasarkan nm_mtkul. Hasilnya harus 10 baris.",
+            "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli.",
+            "setup": "create database db_join_kampus;\nuse db_join_kampus;\ncreate table dosen (nip char(5), nm_dosen varchar(35), thn_masuk year, alamat varchar(50), primary key (nip));\ncreate table mt_kuliah (kd_mtkul char(3), nm_mtkul varchar(30), sks int(2), primary key (kd_mtkul));\ncreate table mengajar (id int(3) auto_increment, nip char(5), kd_mtkul char(3), primary key (id));\ninsert into dosen values\n('01011','Budi Santoso','2003','Tanggerang'),\n('01012','Rio Hermawan','2009','Jakarta'),\n('01013','Tio Sadewa','2005','Jakarta'),\n('01014','Agus Supandi','2013','Bogor'),\n('01015','Nurlaela','2011','Depok');\ninsert into mt_kuliah values\n('101','Algoritma','4'),('202','PTIK','3'),('303','SIM','4'),('404','Basis Data','2'),('505','Java','3');\ninsert into mengajar (nip, kd_mtkul) values\n('01011','101'),('01011','303'),('01012','202'),('01012','404'),('01012','303'),\n('01013','505'),('01013','101'),('01014','404'),('01015','202'),('01015','303');\n",
+            "starter": "use db_join_kampus;\n\n",
+            "solution": "use db_join_kampus;\n\nselect dosen.nip, dosen.nm_dosen as 'Nama Dosen', mt_kuliah.nm_mtkul as 'Mengajar'\nfrom mengajar\ninner join dosen on mengajar.nip=dosen.nip\ninner join mt_kuliah on mengajar.kd_mtkul=mt_kuliah.kd_mtkul\norder by mt_kuliah.nm_mtkul;",
+            "hint": "Alias ditulis setelah kolom: kolom as 'Judul'.",
+            "checks": [
+              {
+                "type": "output",
+                "columns": [
+                  "nip",
+                  "Nama Dosen",
+                  "Mengajar"
+                ],
+                "count": 10,
+                "label": "10 baris dengan judul kolom beralias"
+              }
+            ]
+          }
+        ],
+        "id": "m412-s08"
+      },
+      {
+        "title": "Latihan SQL 5/5: Jumlah mata kuliah per dosen",
+        "type": "GUIDED",
+        "duration": "6 min",
+        "blocks": [
+          {
+            "type": "sql-lab",
+            "title": "Jumlah mata kuliah per dosen",
+            "task": "Tampilkan nm_dosen dan jumlah mata kuliah yang diajar (alias jumlah), urut berdasarkan nm_dosen.",
+            "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli. Soal ini tambahan dan tidak ada di slide.",
+            "setup": "create database db_join_kampus;\nuse db_join_kampus;\ncreate table dosen (nip char(5), nm_dosen varchar(35), thn_masuk year, alamat varchar(50), primary key (nip));\ncreate table mt_kuliah (kd_mtkul char(3), nm_mtkul varchar(30), sks int(2), primary key (kd_mtkul));\ncreate table mengajar (id int(3) auto_increment, nip char(5), kd_mtkul char(3), primary key (id));\ninsert into dosen values\n('01011','Budi Santoso','2003','Tanggerang'),\n('01012','Rio Hermawan','2009','Jakarta'),\n('01013','Tio Sadewa','2005','Jakarta'),\n('01014','Agus Supandi','2013','Bogor'),\n('01015','Nurlaela','2011','Depok');\ninsert into mt_kuliah values\n('101','Algoritma','4'),('202','PTIK','3'),('303','SIM','4'),('404','Basis Data','2'),('505','Java','3');\ninsert into mengajar (nip, kd_mtkul) values\n('01011','101'),('01011','303'),('01012','202'),('01012','404'),('01012','303'),\n('01013','505'),('01013','101'),('01014','404'),('01015','202'),('01015','303');\n",
+            "starter": "use db_join_kampus;\n\n",
+            "solution": "use db_join_kampus;\n\nselect dosen.nm_dosen, count(*) as jumlah\nfrom mengajar\ninner join dosen on mengajar.nip=dosen.nip\ninner join mt_kuliah on mengajar.kd_mtkul=mt_kuliah.kd_mtkul\ngroup by dosen.nip, dosen.nm_dosen\norder by dosen.nm_dosen;",
+            "hint": "Gabungkan dulu, kelompokkan per dosen dengan group by, lalu hitung dengan count(*).",
+            "checks": [
+              {
+                "type": "output",
+                "columns": [
+                  "nm_dosen",
+                  "jumlah"
+                ],
+                "rows": [
+                  [
+                    "Agus Supandi",
+                    "1"
+                  ],
+                  [
+                    "Budi Santoso",
+                    "2"
+                  ],
+                  [
+                    "Nurlaela",
+                    "2"
+                  ],
+                  [
+                    "Rio Hermawan",
+                    "3"
+                  ],
+                  [
+                    "Tio Sadewa",
+                    "2"
+                  ]
+                ],
+                "label": "Jumlah mata kuliah tiap dosen"
+              }
+            ]
+          }
+        ],
+        "id": "m412-s09"
       },
       {
         "title": "Cek konsep",
@@ -1424,42 +2362,42 @@ window.PBD2_COURSE_DATA = [
             "type": "quiz",
             "questions": [
               {
-                "question": "Jenis JOIN mana yang dipakai jika kita ingin menampilkan semua mahasiswa, termasuk yang belum mengambil mata kuliah di tabel KRS?",
+                "question": "INNER JOIN menampilkan...",
                 "options": [
-                  "SELF JOIN tanpa ON",
-                  "INNER JOIN",
-                  "LEFT JOIN dari tabel mahasiswa ke KRS",
-                  "CROSS JOIN"
+                  "semua baris kedua tabel tanpa syarat",
+                  "hanya baris yang punya pasangan di kedua tabel",
+                  "semua baris tabel kiri",
+                  "semua baris tabel kanan"
+                ],
+                "answer": 1,
+                "explanation": "Baris tanpa pasangan di salah satu tabel tidak ikut."
+              },
+              {
+                "question": "Apa fungsi tabel mengajar pada contoh dosen dan mata kuliah?",
+                "options": [
+                  "Menyimpan jumlah SKS",
+                  "Menggantikan primary key dosen",
+                  "Menghubungkan dosen dengan mata kuliah yang diajarnya",
+                  "Menyimpan alamat dosen"
                 ],
                 "answer": 2,
-                "explanation": "LEFT JOIN mempertahankan semua baris mahasiswa dan mengisi kolom KRS dengan NULL bagi yang belum punya pasangan."
+                "explanation": "Tabel penghubung menyimpan pasangan kunci sehingga hubungan banyak-ke-banyak bisa direpresentasikan."
               },
               {
-                "question": "Apa yang terjadi jika kita menggabungkan dua tabel masing-masing 100 baris tanpa kondisi ON?",
+                "question": "dosen.nm_dosen as 'Nama Dosen' berfungsi untuk...",
                 "options": [
-                  "Menghasilkan 0 baris",
-                  "DBMS otomatis mencari primary key",
-                  "Menghasilkan 100 baris",
-                  "Menghasilkan 10.000 baris kombinasi silang (Cartesian Product)"
+                  "mengubah nama kolom di tabel dosen",
+                  "menyaring dosen bernama Nama Dosen",
+                  "membuat tabel baru",
+                  "memberi judul kolom di hasil kueri"
                 ],
                 "answer": 3,
-                "explanation": "Tanpa syarat pencocokan, setiap baris tabel pertama dipasangkan dengan seluruh baris tabel kedua."
-              },
-              {
-                "question": "Mengapa kolom yang namanya sama di dua tabel wajib diberi prefiks alias tabel saat melakukan JOIN?",
-                "options": [
-                  "Agar kueri otomatis menjadi LEFT JOIN",
-                  "Supaya nilai NULL hilang",
-                  "Karena SQL melarang nama kolom id",
-                  "Untuk menghindari galat ambiguous column name"
-                ],
-                "answer": 3,
-                "explanation": "Prefiks alias (seperti m.id dan k.id) memberi tahu DBMS kolom milik tabel mana yang dimaksud."
+                "explanation": "Alias hanya berlaku pada hasil kueri itu."
               }
             ]
           }
         ],
-        "id": "m412-s04"
+        "id": "m412-s10"
       }
     ]
   },
@@ -1467,49 +2405,231 @@ window.PBD2_COURSE_DATA = [
     "id": 413,
     "courseId": "PBD2",
     "group": "Perancangan Basis Data 2",
-    "title": "SELECT dan JOIN Beberapa Tabel Lanjutan",
-    "description": "Kombinasikan JOIN multi-tabel dengan agregasi GROUP BY, filter WHERE, dan pencarian baris tanpa pasangan.",
+    "title": "LEFT JOIN: Buku dan Kategori",
+    "description": "Gunakan LEFT JOIN untuk mempertahankan semua baris tabel kiri, kenali nilai NULL pada baris tanpa pasangan, dan cari data yang tidak berpasangan.",
     "steps": [
       {
-        "title": "Menggabungkan JOIN dengan agregasi",
+        "title": "Database db_join_buku",
         "type": "READING",
         "duration": "2 min read",
         "blocks": [
           {
             "type": "p",
-            "text": "Untuk menghitung total SKS per mahasiswa atau jumlah peserta per mata kuliah, gabungkan tabel terkait lebih dulu dengan JOIN lalu kelompokkan hasilnya dengan GROUP BY. Perhatikan bahwa LEFT JOIN + COUNT(kolom_kanan) menghitung pasangan nyata, sedangkan COUNT(*) menghitung baris NULL juga."
+            "text": "Latihan memakai dua tabel: buku (id_buku, judul, tahun_terbit, id_kategori) dan kategori_buku (id_kategori, nm_kategori). Kolom id_kategori di buku mengacu ke kategori_buku. Slide menulis create db_join_buku; yang salah, perintah yang benar adalah create database db_join_buku; dan sebuah use db_join_buku; sesudahnya."
           }
         ],
         "id": "m413-s01"
       },
       {
-        "title": "Mencari data yang tidak berpasangan (anti-join)",
+        "title": "Data dengan satu baris tanpa pasangan",
         "type": "CONCEPT",
         "duration": "2 min read",
         "blocks": [
           {
             "type": "p",
-            "text": "Pola LEFT JOIN diikuti WHERE tabel_kanan.id IS NULL berguna untuk menemukan entitas yang belum punya relasi, misalnya mata kuliah yang belum punya pendaftar atau mahasiswa yang belum mengumpulkan tugas."
+            "text": "Enam buku diisi (PTIK, SIM, APSI, RPL, LINUX, SO) dan lima kategori (Manajemen Informatika, Sistem Informasi, Ilmu Komputer, Teknik Komputer, Jaringan Komputer). Buku SO memakai id_kategori 6 padahal kategori hanya sampai 5, dan kategori Jaringan Komputer (5) tidak dipakai buku mana pun. Dua kasus inilah yang membedakan jenis join."
           }
         ],
         "id": "m413-s02"
       },
       {
-        "title": "Menghindari penggandaan angka agregasi",
+        "title": "LEFT JOIN",
         "type": "READING",
         "duration": "2 min read",
         "blocks": [
           {
             "type": "p",
-            "text": "Menggabungkan satu tabel induk ke dua tabel anak sekaligus dalam satu JOIN dapat menggandakan baris sehingga SUM menjadi berlipat. Lakukan agregasi di subquery atau CTE terpisah sebelum digabungkan."
+            "text": "select * from buku left join kategori_buku on buku.id_kategori = kategori_buku.id_kategori; Tabel kiri (yang disebut setelah from, yaitu buku) ditampilkan seluruhnya. Jika sebuah buku tidak punya pasangan di kategori_buku, kolom milik kategori_buku berisi NULL. Hasilnya enam baris dan buku SO punya nm_kategori NULL."
+          }
+        ],
+        "id": "m413-s03"
+      },
+      {
+        "title": "Mencari baris tanpa pasangan",
+        "type": "CONCEPT",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Tambahkan where kategori_buku.id_kategori is null untuk menemukan buku tanpa kategori. Pakai is null, bukan = null, karena NULL berarti tidak ada nilai dan tidak bisa dibandingkan dengan tanda sama dengan. Slide juga menunjukkan right join pada kueri yang sama; pertemuan berikut membahasnya lebih jauh."
           },
           {
             "type": "callout",
             "title": "Rumus",
-            "text": "SELECT mk.kode, COUNT(k.nim) AS peserta FROM matakuliah mk LEFT JOIN krs k ON k.kode_mk = mk.kode GROUP BY mk.kode;"
+            "text": "select ... from tabel_kiri left join tabel_kanan on kiri.kunci = kanan.kunci [where kanan.kunci is null];"
           }
         ],
-        "id": "m413-s03"
+        "id": "m413-s04"
+      },
+      {
+        "title": "Latihan SQL 1/4: Bangun db_join_buku",
+        "type": "GUIDED",
+        "duration": "6 min",
+        "blocks": [
+          {
+            "type": "sql-lab",
+            "title": "Bangun db_join_buku",
+            "task": "Buat tabel buku dan kategori_buku di database db_join_buku yang sudah ada, lalu isi datanya: 6 buku dan 5 kategori. Struktur kolom ada di petunjuk.",
+            "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli.",
+            "setup": "create database db_join_buku;",
+            "starter": "use db_join_buku;\n\n-- create table buku ...\n-- create table kategori_buku ...\n\n-- insert data\n",
+            "solution": "use db_join_buku;\ncreate table buku (id_buku int auto_increment, judul varchar(30), tahun_terbit year, id_kategori int, primary key (id_buku));\ncreate table kategori_buku (id_kategori int auto_increment, nm_kategori varchar(30), primary key (id_kategori));\ninsert into buku values\n('1','PTIK','2017','1'),('2','SIM','2015','2'),('3','APSI','2014','2'),\n('4','RPL','2016','3'),('5','LINUX','2014','4'),('6','SO','2013','6');\ninsert into kategori_buku values\n('1','Manajemen Informatika'),('2','Sistem Informasi'),('3','Ilmu Komputer'),\n('4','Teknik Komputer'),('5','Jaringan Komputer');\n",
+            "hint": "buku (id_buku int auto_increment pk, judul varchar(30), tahun_terbit year, id_kategori int); kategori_buku (id_kategori int auto_increment pk, nm_kategori varchar(30)). Buku: PTIK 2017 k1, SIM 2015 k2, APSI 2014 k2, RPL 2016 k3, LINUX 2014 k4, SO 2013 k6.",
+            "checks": [
+              {
+                "type": "table",
+                "name": "buku",
+                "columns": [
+                  "id_buku",
+                  "judul",
+                  "tahun_terbit",
+                  "id_kategori"
+                ],
+                "label": "Tabel buku punya empat kolom"
+              },
+              {
+                "type": "table",
+                "name": "kategori_buku",
+                "columns": [
+                  "id_kategori",
+                  "nm_kategori"
+                ],
+                "label": "Tabel kategori_buku punya dua kolom"
+              },
+              {
+                "type": "rows",
+                "table": "buku",
+                "count": 6,
+                "label": "Tabel buku berisi 6 baris"
+              },
+              {
+                "type": "rows",
+                "table": "kategori_buku",
+                "count": 5,
+                "label": "Tabel kategori_buku berisi 5 baris"
+              }
+            ]
+          }
+        ],
+        "id": "m413-s05"
+      },
+      {
+        "title": "Latihan SQL 2/4: Semua buku beserta kategorinya",
+        "type": "GUIDED",
+        "duration": "6 min",
+        "blocks": [
+          {
+            "type": "sql-lab",
+            "title": "Semua buku beserta kategorinya",
+            "task": "Tampilkan judul dan nm_kategori untuk semua buku, termasuk buku yang tidak punya kategori. Urutkan berdasarkan id_buku.",
+            "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli.",
+            "setup": "create database db_join_buku;\nuse db_join_buku;\ncreate table buku (id_buku int auto_increment, judul varchar(30), tahun_terbit year, id_kategori int, primary key (id_buku));\ncreate table kategori_buku (id_kategori int auto_increment, nm_kategori varchar(30), primary key (id_kategori));\ninsert into buku values\n('1','PTIK','2017','1'),('2','SIM','2015','2'),('3','APSI','2014','2'),\n('4','RPL','2016','3'),('5','LINUX','2014','4'),('6','SO','2013','6');\ninsert into kategori_buku values\n('1','Manajemen Informatika'),('2','Sistem Informasi'),('3','Ilmu Komputer'),\n('4','Teknik Komputer'),('5','Jaringan Komputer');\n",
+            "starter": "use db_join_buku;\n\n",
+            "solution": "use db_join_buku;\n\nselect buku.judul, kategori_buku.nm_kategori\nfrom buku\nleft join kategori_buku on buku.id_kategori = kategori_buku.id_kategori\norder by buku.id_buku;",
+            "hint": "Tabel kiri adalah buku. Semua barisnya muncul, yang tidak berpasangan diberi NULL.",
+            "checks": [
+              {
+                "type": "output",
+                "columns": [
+                  "judul",
+                  "nm_kategori"
+                ],
+                "rows": [
+                  [
+                    "PTIK",
+                    "Manajemen Informatika"
+                  ],
+                  [
+                    "SIM",
+                    "Sistem Informasi"
+                  ],
+                  [
+                    "APSI",
+                    "Sistem Informasi"
+                  ],
+                  [
+                    "RPL",
+                    "Ilmu Komputer"
+                  ],
+                  [
+                    "LINUX",
+                    "Teknik Komputer"
+                  ],
+                  [
+                    "SO",
+                    "NULL"
+                  ]
+                ],
+                "label": "Enam baris, buku SO berkategori NULL"
+              }
+            ]
+          }
+        ],
+        "id": "m413-s06"
+      },
+      {
+        "title": "Latihan SQL 3/4: Buku tanpa kategori",
+        "type": "GUIDED",
+        "duration": "6 min",
+        "blocks": [
+          {
+            "type": "sql-lab",
+            "title": "Buku tanpa kategori",
+            "task": "Tampilkan judul buku yang tidak punya pasangan di tabel kategori_buku.",
+            "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli. Soal ini tambahan dan tidak ada di slide.",
+            "setup": "create database db_join_buku;\nuse db_join_buku;\ncreate table buku (id_buku int auto_increment, judul varchar(30), tahun_terbit year, id_kategori int, primary key (id_buku));\ncreate table kategori_buku (id_kategori int auto_increment, nm_kategori varchar(30), primary key (id_kategori));\ninsert into buku values\n('1','PTIK','2017','1'),('2','SIM','2015','2'),('3','APSI','2014','2'),\n('4','RPL','2016','3'),('5','LINUX','2014','4'),('6','SO','2013','6');\ninsert into kategori_buku values\n('1','Manajemen Informatika'),('2','Sistem Informasi'),('3','Ilmu Komputer'),\n('4','Teknik Komputer'),('5','Jaringan Komputer');\n",
+            "starter": "use db_join_buku;\n\n",
+            "solution": "use db_join_buku;\n\nselect buku.judul\nfrom buku\nleft join kategori_buku on buku.id_kategori = kategori_buku.id_kategori\nwhere kategori_buku.id_kategori is null;",
+            "hint": "Gunakan is null, bukan = null.",
+            "checks": [
+              {
+                "type": "output",
+                "columns": [
+                  "judul"
+                ],
+                "rows": [
+                  [
+                    "SO"
+                  ]
+                ],
+                "label": "Hanya buku SO"
+              }
+            ]
+          }
+        ],
+        "id": "m413-s07"
+      },
+      {
+        "title": "Latihan SQL 4/4: Kategori tanpa buku (RIGHT JOIN)",
+        "type": "GUIDED",
+        "duration": "6 min",
+        "blocks": [
+          {
+            "type": "sql-lab",
+            "title": "Kategori tanpa buku (RIGHT JOIN)",
+            "task": "Tampilkan nm_kategori yang belum dipakai oleh buku mana pun, memakai RIGHT JOIN dari buku ke kategori_buku.",
+            "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli. Soal ini tambahan dan tidak ada di slide.",
+            "setup": "create database db_join_buku;\nuse db_join_buku;\ncreate table buku (id_buku int auto_increment, judul varchar(30), tahun_terbit year, id_kategori int, primary key (id_buku));\ncreate table kategori_buku (id_kategori int auto_increment, nm_kategori varchar(30), primary key (id_kategori));\ninsert into buku values\n('1','PTIK','2017','1'),('2','SIM','2015','2'),('3','APSI','2014','2'),\n('4','RPL','2016','3'),('5','LINUX','2014','4'),('6','SO','2013','6');\ninsert into kategori_buku values\n('1','Manajemen Informatika'),('2','Sistem Informasi'),('3','Ilmu Komputer'),\n('4','Teknik Komputer'),('5','Jaringan Komputer');\n",
+            "starter": "use db_join_buku;\n\n",
+            "solution": "use db_join_buku;\n\nselect kategori_buku.nm_kategori\nfrom buku\nright join kategori_buku on buku.id_kategori = kategori_buku.id_kategori\nwhere buku.id_buku is null;",
+            "hint": "Pada RIGHT JOIN yang dipertahankan adalah tabel kanan (kategori_buku).",
+            "checks": [
+              {
+                "type": "output",
+                "columns": [
+                  "nm_kategori"
+                ],
+                "rows": [
+                  [
+                    "Jaringan Komputer"
+                  ]
+                ],
+                "label": "Hanya Jaringan Komputer"
+              }
+            ]
+          }
+        ],
+        "id": "m413-s08"
       },
       {
         "title": "Cek konsep",
@@ -1524,42 +2644,42 @@ window.PBD2_COURSE_DATA = [
             "type": "quiz",
             "questions": [
               {
-                "question": "Pada kueri LEFT JOIN dari tabel matakuliah ke krs, mengapa COUNT(k.nim) lebih tepat daripada COUNT(*) untuk menghitung jumlah peserta?",
+                "question": "LEFT JOIN selalu mempertahankan...",
                 "options": [
-                  "COUNT(*) selalu menghasilkan galat sintaks",
-                  "COUNT(k.nim) mengabaikan NULL sehingga matkul tanpa peserta bernilai 0, bukan 1",
-                  "COUNT(*) tidak boleh dipakai bersama GROUP BY",
-                  "COUNT(k.nim) otomatis mengurutkan hasil"
+                  "baris dengan id terkecil",
+                  "semua baris tabel kiri",
+                  "semua baris tabel kanan",
+                  "hanya baris yang berpasangan"
                 ],
                 "answer": 1,
-                "explanation": "Baris hasil LEFT JOIN yang tidak punya pasangan tetap memiliki 1 baris dengan k.nim bernilai NULL; COUNT(kolom) tidak menghitung NULL."
+                "explanation": "Tabel kiri adalah tabel yang disebut sebelum kata left join."
               },
               {
-                "question": "Pola kueri mana yang tepat untuk mencari mata kuliah yang belum diambil mahasiswa mana pun?",
+                "question": "Buku SO berkategori NULL pada hasil LEFT JOIN karena...",
                 "options": [
-                  "CROSS JOIN lalu LIMIT 1",
-                  "SELECT DISTINCT kode_mk FROM krs",
-                  "INNER JOIN lalu WHERE k.nim IS NOT NULL",
-                  "LEFT JOIN dari matakuliah ke krs lalu WHERE k.nim IS NULL"
+                  "tahun terbitnya paling lama",
+                  "tabel kategori_buku kosong",
+                  "id_kategori 6 tidak ada di tabel kategori_buku",
+                  "judulnya terlalu pendek"
                 ],
-                "answer": 3,
-                "explanation": "LEFT JOIN diikuti pengecekan IS NULL pada kunci tabel kanan menyaring baris yang tidak memiliki pasangan."
+                "answer": 2,
+                "explanation": "Tanpa pasangan, kolom tabel kanan diisi NULL."
               },
               {
-                "question": "Bagaimana cara mencegah nilai SUM berlipat ganda saat menggabungkan satu tabel induk ke dua tabel anak independen?",
+                "question": "Cara benar mencari baris tanpa pasangan pada hasil LEFT JOIN adalah...",
                 "options": [
-                  "Ganti semua INNER JOIN menjadi CROSS JOIN",
-                  "Hapus klausa GROUP BY",
-                  "Tambahkan ORDER BY DESC",
-                  "Hitung agregasi masing-masing tabel anak di subquery atau CTE sebelum digabungkan"
+                  "where kategori_buku.id_kategori = null",
+                  "where kategori_buku.id_kategori = 0",
+                  "order by kategori_buku.id_kategori null",
+                  "where kategori_buku.id_kategori is null"
                 ],
                 "answer": 3,
-                "explanation": "Mengagregasi tiap tabel anak lebih dulu menjaga relasi menjadi satu-ke-satu saat digabung ke tabel induk."
+                "explanation": "NULL diuji dengan is null karena perbandingan dengan = null tidak pernah benar."
               }
             ]
           }
         ],
-        "id": "m413-s04"
+        "id": "m413-s09"
       }
     ]
   },
@@ -1567,49 +2687,247 @@ window.PBD2_COURSE_DATA = [
     "id": 414,
     "courseId": "PBD2",
     "group": "Perancangan Basis Data 2",
-    "title": "Optimisasi Kueri SELECT",
-    "description": "Analisis rencana eksekusi kueri (EXPLAIN) dan terapkan indeks serta penulisan predikat yang efisien.",
+    "title": "RIGHT JOIN: Siswa dan Ekstrakurikuler",
+    "description": "Gunakan RIGHT JOIN untuk mempertahankan semua baris tabel kanan, gabungkan tiga tabel dengan tabel keanggotaan, dan hitung anggota termasuk yang berjumlah nol.",
     "steps": [
       {
-        "title": "Membaca rencana eksekusi dengan EXPLAIN",
+        "title": "Database dbEkskul",
         "type": "READING",
         "duration": "2 min read",
         "blocks": [
           {
             "type": "p",
-            "text": "Sebelum mengoptimalkan kueri lambat, jalankan EXPLAIN (atau EXPLAIN QUERY PLAN di SQLite). Periksa apakah DBMS melakukan full table scan pada tabel besar atau sudah memanfaatkan indeks (index lookup/range scan)."
+            "text": "Soal pertemuan ini membuat database dbEkskul dengan tiga tabel: siswa, ekstrakurikuler, dan keanggotaan, lalu mengisi data dan menampilkannya. Skema dan data di slide berupa gambar, jadi Academic Hub memakai versi sendiri: siswa (id_siswa, nama, kelas, jenis_kelamin), ekstrakurikuler (id_eks, nama_eks), dan keanggotaan (id_siswa, id_eks) sebagai tabel penghubung."
           }
         ],
         "id": "m414-s01"
       },
       {
-        "title": "Indeks yang tepat dan predikat sargable",
+        "title": "Soal SELECT dasar",
         "type": "CONCEPT",
         "duration": "2 min read",
         "blocks": [
           {
             "type": "p",
-            "text": "Buat indeks pada kolom yang sering muncul di klausa WHERE, JOIN ON, dan ORDER BY. Hindari membungkus kolom terindeks di dalam fungsi seperti WHERE YEAR(tanggal) = 2026; gunakan rentang tanggal langsung agar indeks tetap terpakai."
+            "text": "Soal dari slide: tampilkan isi tabel siswa, tabel ekstrakurikuler, dan keanggotaan; tampilkan siswa dengan urutan nama; tampilkan hanya kolom nama, kelas, dan jenis kelamin; tampilkan siswa dengan nama belakang berakhiran huruf i (pola like '%i'); tampilkan ekstrakurikuler yang namanya mengandung huruf tertentu dengan pola like '%k%'."
           }
         ],
         "id": "m414-s02"
       },
       {
-        "title": "Batasi data yang dibaca",
+        "title": "RIGHT JOIN",
         "type": "READING",
         "duration": "2 min read",
         "blocks": [
           {
             "type": "p",
-            "text": "Ambil hanya kolom yang dibutuhkan, gunakan LIMIT untuk paginasi, dan hindari indeks berlebihan pada tabel yang sangat sering menerima INSERT/UPDATE karena setiap penulisan harus memperbarui semua indeks."
+            "text": "RIGHT JOIN adalah cermin LEFT JOIN: semua baris tabel kanan dipertahankan, baris tanpa pasangan di kiri berisi NULL. Dengan tabel penghubung: select ekstrakurikuler.nama_eks, siswa.nama from siswa inner join keanggotaan on siswa.id_siswa = keanggotaan.id_siswa right join ekstrakurikuler on keanggotaan.id_eks = ekstrakurikuler.id_eks; Ekskul tanpa anggota tetap muncul dengan nama NULL."
+          }
+        ],
+        "id": "m414-s03"
+      },
+      {
+        "title": "Menghitung termasuk nol",
+        "type": "CONCEPT",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Untuk menghitung anggota tiap ekskul, kelompokkan per ekskul dan hitung kolom tabel kiri: count(keanggotaan.id_siswa). count(*) menghitung baris, sehingga ekskul tanpa anggota yang tetap berisi satu baris NULL akan salah terhitung satu. count(kolom) melewatkan nilai NULL, jadi hasilnya nol dengan benar. LEFT JOIN dan RIGHT JOIN ekuivalen jika urutan tabelnya ditukar."
           },
           {
             "type": "callout",
             "title": "Rumus",
-            "text": "EXPLAIN SELECT id, nama FROM mahasiswa WHERE tanggal_daftar >= '2026-01-01' AND tanggal_daftar < '2027-01-01';"
+            "text": "select ... from tabel_kiri right join tabel_kanan on kiri.kunci = kanan.kunci;   count(kolom_kiri) menghitung hanya yang berpasangan"
           }
         ],
-        "id": "m414-s03"
+        "id": "m414-s04"
+      },
+      {
+        "title": "Latihan SQL 1/4: Siswa berakhiran i",
+        "type": "GUIDED",
+        "duration": "6 min",
+        "blocks": [
+          {
+            "type": "sql-lab",
+            "title": "Siswa berakhiran i",
+            "task": "Tampilkan nama, kelas, dan jenis_kelamin untuk siswa yang namanya diakhiri huruf i, urut berdasarkan nama.",
+            "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli. Skema dan data dbEkskul disusun ulang oleh Academic Hub karena tabel di slide berupa gambar.",
+            "setup": "create database dbEkskul;\nuse dbEkskul;\ncreate table siswa (id_siswa char(3) primary key, nama varchar(30), kelas varchar(5), jenis_kelamin char(1));\ncreate table ekstrakurikuler (id_eks char(3) primary key, nama_eks varchar(30));\ncreate table keanggotaan (id_siswa char(3), id_eks char(3));\ninsert into siswa values\n('S01','Rani Pratami','X-A','P'),('S02','Budi Hartono','X-A','L'),('S03','Dewi Lestari','X-B','P'),\n('S04','Fajar Nugroho','X-B','L'),('S05','Sinta Maharani','XI-A','P');\ninsert into ekstrakurikuler values\n('E01','Pramuka'),('E02','Basket'),('E03','Karate'),('E04','Paduan Suara'),('E05','Robotik');\ninsert into keanggotaan values\n('S01','E01'),('S01','E04'),('S02','E02'),('S03','E01'),('S04','E02'),('S04','E05');\n",
+            "starter": "use dbEkskul;\n\n",
+            "solution": "use dbEkskul;\n\nselect nama, kelas, jenis_kelamin from siswa where nama like '%i' order by nama;",
+            "hint": "Akhiran huruf i ditulis '%i'.",
+            "checks": [
+              {
+                "type": "output",
+                "columns": [
+                  "nama",
+                  "kelas",
+                  "jenis_kelamin"
+                ],
+                "rows": [
+                  [
+                    "Dewi Lestari",
+                    "X-B",
+                    "P"
+                  ],
+                  [
+                    "Rani Pratami",
+                    "X-A",
+                    "P"
+                  ],
+                  [
+                    "Sinta Maharani",
+                    "XI-A",
+                    "P"
+                  ]
+                ],
+                "label": "Tiga siswa berakhiran i"
+              }
+            ]
+          }
+        ],
+        "id": "m414-s05"
+      },
+      {
+        "title": "Latihan SQL 2/4: Anggota semua ekskul",
+        "type": "GUIDED",
+        "duration": "6 min",
+        "blocks": [
+          {
+            "type": "sql-lab",
+            "title": "Anggota semua ekskul",
+            "task": "Tampilkan nama_eks dan nama siswa untuk semua ekskul, termasuk ekskul tanpa anggota. Gabungkan siswa dan keanggotaan dengan INNER JOIN, lalu RIGHT JOIN ke ekstrakurikuler. Urutkan berdasarkan id_eks lalu id_siswa.",
+            "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli. Skema dan data dbEkskul disusun ulang oleh Academic Hub karena tabel di slide berupa gambar.",
+            "setup": "create database dbEkskul;\nuse dbEkskul;\ncreate table siswa (id_siswa char(3) primary key, nama varchar(30), kelas varchar(5), jenis_kelamin char(1));\ncreate table ekstrakurikuler (id_eks char(3) primary key, nama_eks varchar(30));\ncreate table keanggotaan (id_siswa char(3), id_eks char(3));\ninsert into siswa values\n('S01','Rani Pratami','X-A','P'),('S02','Budi Hartono','X-A','L'),('S03','Dewi Lestari','X-B','P'),\n('S04','Fajar Nugroho','X-B','L'),('S05','Sinta Maharani','XI-A','P');\ninsert into ekstrakurikuler values\n('E01','Pramuka'),('E02','Basket'),('E03','Karate'),('E04','Paduan Suara'),('E05','Robotik');\ninsert into keanggotaan values\n('S01','E01'),('S01','E04'),('S02','E02'),('S03','E01'),('S04','E02'),('S04','E05');\n",
+            "starter": "use dbEkskul;\n\n",
+            "solution": "use dbEkskul;\n\nselect ekstrakurikuler.nama_eks, siswa.nama\nfrom siswa\ninner join keanggotaan on siswa.id_siswa = keanggotaan.id_siswa\nright join ekstrakurikuler on keanggotaan.id_eks = ekstrakurikuler.id_eks\norder by ekstrakurikuler.id_eks, siswa.id_siswa;",
+            "hint": "Tabel kanan pada join terakhir adalah ekstrakurikuler, jadi semua ekskul dipertahankan.",
+            "checks": [
+              {
+                "type": "output",
+                "columns": [
+                  "nama_eks",
+                  "nama"
+                ],
+                "rows": [
+                  [
+                    "Pramuka",
+                    "Rani Pratami"
+                  ],
+                  [
+                    "Pramuka",
+                    "Dewi Lestari"
+                  ],
+                  [
+                    "Basket",
+                    "Budi Hartono"
+                  ],
+                  [
+                    "Basket",
+                    "Fajar Nugroho"
+                  ],
+                  [
+                    "Karate",
+                    "NULL"
+                  ],
+                  [
+                    "Paduan Suara",
+                    "Rani Pratami"
+                  ],
+                  [
+                    "Robotik",
+                    "Fajar Nugroho"
+                  ]
+                ],
+                "label": "Tujuh baris, Karate bernama NULL"
+              }
+            ]
+          }
+        ],
+        "id": "m414-s06"
+      },
+      {
+        "title": "Latihan SQL 3/4: Ekskul tanpa anggota",
+        "type": "GUIDED",
+        "duration": "6 min",
+        "blocks": [
+          {
+            "type": "sql-lab",
+            "title": "Ekskul tanpa anggota",
+            "task": "Tampilkan nama_eks yang belum punya anggota sama sekali, memakai RIGHT JOIN dari keanggotaan ke ekstrakurikuler.",
+            "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli. Skema dan data dbEkskul disusun ulang oleh Academic Hub karena tabel di slide berupa gambar. Soal ini tambahan dan tidak ada di slide.",
+            "setup": "create database dbEkskul;\nuse dbEkskul;\ncreate table siswa (id_siswa char(3) primary key, nama varchar(30), kelas varchar(5), jenis_kelamin char(1));\ncreate table ekstrakurikuler (id_eks char(3) primary key, nama_eks varchar(30));\ncreate table keanggotaan (id_siswa char(3), id_eks char(3));\ninsert into siswa values\n('S01','Rani Pratami','X-A','P'),('S02','Budi Hartono','X-A','L'),('S03','Dewi Lestari','X-B','P'),\n('S04','Fajar Nugroho','X-B','L'),('S05','Sinta Maharani','XI-A','P');\ninsert into ekstrakurikuler values\n('E01','Pramuka'),('E02','Basket'),('E03','Karate'),('E04','Paduan Suara'),('E05','Robotik');\ninsert into keanggotaan values\n('S01','E01'),('S01','E04'),('S02','E02'),('S03','E01'),('S04','E02'),('S04','E05');\n",
+            "starter": "use dbEkskul;\n\n",
+            "solution": "use dbEkskul;\n\nselect ekstrakurikuler.nama_eks\nfrom keanggotaan\nright join ekstrakurikuler on keanggotaan.id_eks = ekstrakurikuler.id_eks\nwhere keanggotaan.id_siswa is null;",
+            "hint": "Uji tabel kiri dengan is null.",
+            "checks": [
+              {
+                "type": "output",
+                "columns": [
+                  "nama_eks"
+                ],
+                "rows": [
+                  [
+                    "Karate"
+                  ]
+                ],
+                "label": "Hanya Karate"
+              }
+            ]
+          }
+        ],
+        "id": "m414-s07"
+      },
+      {
+        "title": "Latihan SQL 4/4: Jumlah anggota per ekskul",
+        "type": "GUIDED",
+        "duration": "6 min",
+        "blocks": [
+          {
+            "type": "sql-lab",
+            "title": "Jumlah anggota per ekskul",
+            "task": "Tampilkan nama_eks dan jumlah anggota (alias jumlah) untuk semua ekskul termasuk yang berjumlah nol, urut berdasarkan id_eks.",
+            "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli. Skema dan data dbEkskul disusun ulang oleh Academic Hub karena tabel di slide berupa gambar. Soal ini tambahan dan tidak ada di slide.",
+            "setup": "create database dbEkskul;\nuse dbEkskul;\ncreate table siswa (id_siswa char(3) primary key, nama varchar(30), kelas varchar(5), jenis_kelamin char(1));\ncreate table ekstrakurikuler (id_eks char(3) primary key, nama_eks varchar(30));\ncreate table keanggotaan (id_siswa char(3), id_eks char(3));\ninsert into siswa values\n('S01','Rani Pratami','X-A','P'),('S02','Budi Hartono','X-A','L'),('S03','Dewi Lestari','X-B','P'),\n('S04','Fajar Nugroho','X-B','L'),('S05','Sinta Maharani','XI-A','P');\ninsert into ekstrakurikuler values\n('E01','Pramuka'),('E02','Basket'),('E03','Karate'),('E04','Paduan Suara'),('E05','Robotik');\ninsert into keanggotaan values\n('S01','E01'),('S01','E04'),('S02','E02'),('S03','E01'),('S04','E02'),('S04','E05');\n",
+            "starter": "use dbEkskul;\n\n",
+            "solution": "use dbEkskul;\n\nselect ekstrakurikuler.nama_eks, count(keanggotaan.id_siswa) as jumlah\nfrom keanggotaan\nright join ekstrakurikuler on keanggotaan.id_eks = ekstrakurikuler.id_eks\ngroup by ekstrakurikuler.id_eks, ekstrakurikuler.nama_eks\norder by ekstrakurikuler.id_eks;",
+            "hint": "Hitung kolom milik tabel kiri, bukan count(*).",
+            "checks": [
+              {
+                "type": "output",
+                "columns": [
+                  "nama_eks",
+                  "jumlah"
+                ],
+                "rows": [
+                  [
+                    "Pramuka",
+                    "2"
+                  ],
+                  [
+                    "Basket",
+                    "2"
+                  ],
+                  [
+                    "Karate",
+                    "0"
+                  ],
+                  [
+                    "Paduan Suara",
+                    "1"
+                  ],
+                  [
+                    "Robotik",
+                    "1"
+                  ]
+                ],
+                "label": "Karate berjumlah 0, bukan 1"
+              }
+            ]
+          }
+        ],
+        "id": "m414-s08"
       },
       {
         "title": "Cek konsep",
@@ -1624,42 +2942,42 @@ window.PBD2_COURSE_DATA = [
             "type": "quiz",
             "questions": [
               {
-                "question": "Mengapa menulis WHERE YEAR(tanggal) = 2026 sering membuat indeks pada kolom tanggal tidak terpakai?",
+                "question": "RIGHT JOIN selalu mempertahankan...",
                 "options": [
-                  "Fungsi YEAR otomatis menghapus indeks",
-                  "Membungkus kolom dengan fungsi memaksa DBMS menghitung fungsi untuk setiap baris (full scan)",
-                  "Indeks tidak mendukung tipe data tanggal",
-                  "SQL melarang angka 2026 di klausa WHERE"
+                  "baris pertama tiap tabel",
+                  "semua baris tabel kanan",
+                  "semua baris tabel kiri",
+                  "hanya baris yang berpasangan"
                 ],
                 "answer": 1,
-                "explanation": "Predikat rentang langsung (>= dan <) memungkinkan DBMS memakai B-Tree index tanpa mengevaluasi fungsi per baris."
+                "explanation": "Tabel kanan adalah yang disebut sesudah kata right join."
               },
               {
-                "question": "Alat standar SQL untuk memeriksa apakah kueri memakai indeks atau melakukan full table scan adalah?",
+                "question": "A left join B menghasilkan hasil yang sama dengan...",
                 "options": [
-                  "SHOW GRANTS",
-                  "ALTER INDEX",
-                  "DESCRIBE TABLE",
-                  "EXPLAIN / EXPLAIN QUERY PLAN"
+                  "B inner join A tanpa on",
+                  "A cross join B",
+                  "B right join A (tabel ditukar)",
+                  "A inner join B"
                 ],
-                "answer": 3,
-                "explanation": "EXPLAIN menampilkan rencana eksekusi yang dipilih optimizer DBMS."
+                "answer": 2,
+                "explanation": "Left dan right join adalah cermin; menukar urutan tabel menukar arahnya."
               },
               {
-                "question": "Apa dampak negatif membuat indeks di hampir setiap kolom pada tabel transaksi yang padat penulisan?",
+                "question": "Mengapa count(keanggotaan.id_siswa) lebih tepat daripada count(*) saat menghitung anggota ekskul pada RIGHT JOIN?",
                 "options": [
-                  "Kueri SELECT tidak bisa dijalankan lagi",
-                  "Primary key otomatis berubah",
-                  "Transaksi tidak bisa di-rollback",
-                  "Operasi INSERT, UPDATE, dan DELETE melambat serta pemakaian ruang disk meningkat"
+                  "count(*) tidak bisa dipakai dengan group by",
+                  "count(kolom) lebih cepat selalu",
+                  "count(*) menghitung kolom, bukan baris",
+                  "count(kolom) melewatkan NULL sehingga ekskul tanpa anggota berjumlah 0"
                 ],
                 "answer": 3,
-                "explanation": "Setiap perubahan baris memaksa DBMS memperbarui seluruh struktur indeks terkait."
+                "explanation": "Ekskul tanpa anggota tetap punya satu baris dengan kolom kiri NULL. count(*) menghitungnya satu, count(kolom) mengabaikan NULL."
               }
             ]
           }
         ],
-        "id": "m414-s04"
+        "id": "m414-s09"
       }
     ]
   }

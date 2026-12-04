@@ -198,6 +198,19 @@ def practice_step(practice: dict | None) -> dict | None:
     return {"title": "Latihan interpretasi", "type": "CHECKPOINT", "duration": "2 min", "blocks": blocks}
 
 
+def lab_step(lab: dict, number: int, total: int) -> dict:
+    """Ubah satu latihan SQL (labs di berkas JSON) menjadi langkah GUIDED dengan blok sql-lab."""
+    for field in ("title", "task", "starter", "solution", "checks"):
+        if not lab.get(field):
+            raise SystemExit(f"Lab {number} tidak memiliki bidang {field!r}.")
+    block = {"type": "sql-lab"}
+    for field in ("title", "task", "note", "setup", "starter", "solution", "hint", "checks"):
+        if lab.get(field):
+            block[field] = lab[field]
+    suffix = f" {number}/{total}" if total > 1 else ""
+    return {"title": f"Latihan SQL{suffix}: {lab['title']}", "type": "GUIDED", "duration": "6 min", "blocks": [block]}
+
+
 def chapter_from_lesson(lesson: dict, course_id: str | None = None) -> dict:
     course = get_course(course_id or lesson.get("courseId") or COURSE_ID)
     steps = [section_step(section, index) for index, section in enumerate(lesson.get("sections", []))]
@@ -212,6 +225,8 @@ def chapter_from_lesson(lesson: dict, course_id: str | None = None) -> dict:
     if isinstance(dataset, dict):
         steps[-1]["blocks"].extend(dataset_blocks(dataset))
 
+    labs = lesson.get("labs") or []
+    steps.extend(lab_step(lab, number, len(labs)) for number, lab in enumerate(labs, start=1))
     practice = practice_step(lesson.get("practice"))
     if practice:
         steps.append(practice)

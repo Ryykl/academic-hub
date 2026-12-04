@@ -1,0 +1,290 @@
+{
+  "courseId": "PBD2",
+  "meetingNo": 12,
+  "version": 2,
+  "title": "INNER JOIN: Dosen, Mata Kuliah, dan Mengajar",
+  "provenance": "Rangkaian pembelajaran disusun dari modul dosen PPT PERTEMUAN 12 PBD 2 (13 slide, Merlin Diana) dan RPS Perancangan Basis Data 2 halaman PDF 6. Latihan SQL adalah Latihan tambahan Academic Hub.",
+  "sourcePage": 6,
+  "objective": "Gabungkan tiga tabel dengan INNER JOIN lewat tabel penghubung mengajar, dan gunakan alias kolom serta ORDER BY pada hasil gabungan.",
+  "sections": [
+    {
+      "title": "Tiga tabel dan satu tabel penghubung",
+      "text": "Database db_join_kampus punya tiga tabel: dosen (nip, nm_dosen, thn_masuk, alamat), mt_kuliah (kd_mtkul, nm_mtkul, sks), dan mengajar (id, nip, kd_mtkul). Tabel mengajar tidak menyimpan nama; ia hanya menyimpan pasangan nip dan kd_mtkul sehingga satu dosen bisa mengajar banyak mata kuliah dan satu mata kuliah bisa diajar banyak dosen. Kolom id memakai auto_increment sehingga nomornya terisi otomatis."
+    },
+    {
+      "title": "Mengisi data",
+      "text": "Slide mengisi lima dosen, lima mata kuliah (Algoritma, PTIK, SIM, Basis Data, Java), dan sepuluh baris mengajar. Untuk tabel mengajar, kolom id sengaja tidak disebut: insert into mengajar (nip, kd_mtkul) values ('01011','101'), ... sehingga id dibuat otomatis. Periksa dengan select * dari ketiga tabel."
+    },
+    {
+      "title": "Sintaks INNER JOIN",
+      "text": "INNER JOIN hanya menampilkan baris yang punya pasangan di kedua tabel. Pola tiga tabel dari slide: select * from mengajar inner join dosen on mengajar.nip = dosen.nip inner join mt_kuliah on mengajar.kd_mtkul = mt_kuliah.kd_mtkul where mt_kuliah.nm_mtkul = 'SIM'; Klausa ON menyebut kolom penghubung. Karena nama kolom bisa sama di beberapa tabel, tulis nama kolom lengkap dengan nama tabelnya."
+    },
+    {
+      "title": "Memilih kolom, alias, dan urutan",
+      "text": "Pilih kolom dari tabel mana pun: select dosen.nm_dosen, dosen.thn_masuk, mt_kuliah.nm_mtkul ... where mt_kuliah.nm_mtkul = 'Basis Data' order by dosen.thn_masuk; Alias memberi nama kolom hasil yang lebih ramah: dosen.nm_dosen as 'Nama Dosen', mt_kuliah.nm_mtkul as 'Mengajar'. Alias hanya mengubah judul kolom di hasil, bukan isi tabel."
+    }
+  ],
+  "formula": "select kolom from tabel_penghubung inner join tabel_a on penghubung.kunci = a.kunci inner join tabel_b on penghubung.kunci2 = b.kunci2 where ... order by ...;",
+  "labs": [
+    {
+      "title": "Bangun db_join_kampus",
+      "task": "Buat tiga tabel dosen, mt_kuliah, dan mengajar di database db_join_kampus yang sudah ada lalu isi datanya. Kolom dan jumlah baris yang diminta ada di petunjuk.",
+      "starter": "use db_join_kampus;\n\n-- create table dosen ...\n-- create table mt_kuliah ...\n-- create table mengajar ...\n\n-- insert data\n",
+      "solution": "use db_join_kampus;\ncreate table dosen (nip char(5), nm_dosen varchar(35), thn_masuk year, alamat varchar(50), primary key (nip));\ncreate table mt_kuliah (kd_mtkul char(3), nm_mtkul varchar(30), sks int(2), primary key (kd_mtkul));\ncreate table mengajar (id int(3) auto_increment, nip char(5), kd_mtkul char(3), primary key (id));\ninsert into dosen values\n('01011','Budi Santoso','2003','Tanggerang'),\n('01012','Rio Hermawan','2009','Jakarta'),\n('01013','Tio Sadewa','2005','Jakarta'),\n('01014','Agus Supandi','2013','Bogor'),\n('01015','Nurlaela','2011','Depok');\ninsert into mt_kuliah values\n('101','Algoritma','4'),('202','PTIK','3'),('303','SIM','4'),('404','Basis Data','2'),('505','Java','3');\ninsert into mengajar (nip, kd_mtkul) values\n('01011','101'),('01011','303'),('01012','202'),('01012','404'),('01012','303'),\n('01013','505'),('01013','101'),('01014','404'),('01015','202'),('01015','303');\n",
+      "checks": [
+        {
+          "type": "table",
+          "name": "dosen",
+          "columns": [
+            "nip",
+            "nm_dosen",
+            "thn_masuk",
+            "alamat"
+          ],
+          "label": "Tabel dosen punya empat kolom"
+        },
+        {
+          "type": "table",
+          "name": "mt_kuliah",
+          "columns": [
+            "kd_mtkul",
+            "nm_mtkul",
+            "sks"
+          ],
+          "label": "Tabel mt_kuliah punya tiga kolom"
+        },
+        {
+          "type": "table",
+          "name": "mengajar",
+          "columns": [
+            "id",
+            "nip",
+            "kd_mtkul"
+          ],
+          "label": "Tabel mengajar punya tiga kolom"
+        },
+        {
+          "type": "rows",
+          "table": "dosen",
+          "count": 5,
+          "label": "Tabel dosen berisi 5 baris"
+        },
+        {
+          "type": "rows",
+          "table": "mt_kuliah",
+          "count": 5,
+          "label": "Tabel mt_kuliah berisi 5 baris"
+        },
+        {
+          "type": "rows",
+          "table": "mengajar",
+          "count": 10,
+          "label": "Tabel mengajar berisi 10 baris"
+        }
+      ],
+      "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli.",
+      "setup": "create database db_join_kampus;",
+      "hint": "dosen (nip char(5) pk, nm_dosen varchar(35), thn_masuk year, alamat varchar(50)); mt_kuliah (kd_mtkul char(3) pk, nm_mtkul varchar(30), sks int(2)); mengajar (id int(3) auto_increment pk, nip char(5), kd_mtkul char(3)). Data lengkap ada di slide pertemuan 12."
+    },
+    {
+      "title": "Dosen pengampu SIM",
+      "task": "Tampilkan nm_dosen semua dosen yang mengajar mata kuliah SIM, urut berdasarkan nm_dosen.",
+      "starter": "use db_join_kampus;\n\n",
+      "solution": "use db_join_kampus;\n\nselect dosen.nm_dosen\nfrom mengajar\ninner join dosen on mengajar.nip=dosen.nip\ninner join mt_kuliah on mengajar.kd_mtkul=mt_kuliah.kd_mtkul\nwhere mt_kuliah.nm_mtkul = 'SIM'\norder by dosen.nm_dosen;",
+      "checks": [
+        {
+          "type": "output",
+          "columns": [
+            "nm_dosen"
+          ],
+          "rows": [
+            [
+              "Budi Santoso"
+            ],
+            [
+              "Nurlaela"
+            ],
+            [
+              "Rio Hermawan"
+            ]
+          ],
+          "label": "Tiga dosen pengampu SIM, urut nama"
+        }
+      ],
+      "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli.",
+      "setup": "create database db_join_kampus;\nuse db_join_kampus;\ncreate table dosen (nip char(5), nm_dosen varchar(35), thn_masuk year, alamat varchar(50), primary key (nip));\ncreate table mt_kuliah (kd_mtkul char(3), nm_mtkul varchar(30), sks int(2), primary key (kd_mtkul));\ncreate table mengajar (id int(3) auto_increment, nip char(5), kd_mtkul char(3), primary key (id));\ninsert into dosen values\n('01011','Budi Santoso','2003','Tanggerang'),\n('01012','Rio Hermawan','2009','Jakarta'),\n('01013','Tio Sadewa','2005','Jakarta'),\n('01014','Agus Supandi','2013','Bogor'),\n('01015','Nurlaela','2011','Depok');\ninsert into mt_kuliah values\n('101','Algoritma','4'),('202','PTIK','3'),('303','SIM','4'),('404','Basis Data','2'),('505','Java','3');\ninsert into mengajar (nip, kd_mtkul) values\n('01011','101'),('01011','303'),('01012','202'),('01012','404'),('01012','303'),\n('01013','505'),('01013','101'),('01014','404'),('01015','202'),('01015','303');\n",
+      "hint": "Mulai dari tabel mengajar, gabungkan ke dosen dan mt_kuliah, lalu saring nm_mtkul."
+    },
+    {
+      "title": "Pengampu Basis Data menurut tahun masuk",
+      "task": "Tampilkan nm_dosen, thn_masuk, dan nm_mtkul untuk mata kuliah Basis Data, urut berdasarkan thn_masuk.",
+      "starter": "use db_join_kampus;\n\n",
+      "solution": "use db_join_kampus;\n\nselect dosen.nm_dosen, dosen.thn_masuk, mt_kuliah.nm_mtkul\nfrom mengajar\ninner join dosen on mengajar.nip=dosen.nip\ninner join mt_kuliah on mengajar.kd_mtkul=mt_kuliah.kd_mtkul\nwhere mt_kuliah.nm_mtkul = 'Basis Data'\norder by dosen.thn_masuk;",
+      "checks": [
+        {
+          "type": "output",
+          "columns": [
+            "nm_dosen",
+            "thn_masuk",
+            "nm_mtkul"
+          ],
+          "rows": [
+            [
+              "Rio Hermawan",
+              "2009",
+              "Basis Data"
+            ],
+            [
+              "Agus Supandi",
+              "2013",
+              "Basis Data"
+            ]
+          ],
+          "label": "Dua pengampu, urut tahun masuk"
+        }
+      ],
+      "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli.",
+      "setup": "create database db_join_kampus;\nuse db_join_kampus;\ncreate table dosen (nip char(5), nm_dosen varchar(35), thn_masuk year, alamat varchar(50), primary key (nip));\ncreate table mt_kuliah (kd_mtkul char(3), nm_mtkul varchar(30), sks int(2), primary key (kd_mtkul));\ncreate table mengajar (id int(3) auto_increment, nip char(5), kd_mtkul char(3), primary key (id));\ninsert into dosen values\n('01011','Budi Santoso','2003','Tanggerang'),\n('01012','Rio Hermawan','2009','Jakarta'),\n('01013','Tio Sadewa','2005','Jakarta'),\n('01014','Agus Supandi','2013','Bogor'),\n('01015','Nurlaela','2011','Depok');\ninsert into mt_kuliah values\n('101','Algoritma','4'),('202','PTIK','3'),('303','SIM','4'),('404','Basis Data','2'),('505','Java','3');\ninsert into mengajar (nip, kd_mtkul) values\n('01011','101'),('01011','303'),('01012','202'),('01012','404'),('01012','303'),\n('01013','505'),('01013','101'),('01014','404'),('01015','202'),('01015','303');\n"
+    },
+    {
+      "title": "Alias kolom",
+      "task": "Tampilkan nip, nm_dosen dengan alias 'Nama Dosen', dan nm_mtkul dengan alias 'Mengajar' untuk semua pasangan dosen dan mata kuliah, urut berdasarkan nm_mtkul. Hasilnya harus 10 baris.",
+      "starter": "use db_join_kampus;\n\n",
+      "solution": "use db_join_kampus;\n\nselect dosen.nip, dosen.nm_dosen as 'Nama Dosen', mt_kuliah.nm_mtkul as 'Mengajar'\nfrom mengajar\ninner join dosen on mengajar.nip=dosen.nip\ninner join mt_kuliah on mengajar.kd_mtkul=mt_kuliah.kd_mtkul\norder by mt_kuliah.nm_mtkul;",
+      "checks": [
+        {
+          "type": "output",
+          "columns": [
+            "nip",
+            "Nama Dosen",
+            "Mengajar"
+          ],
+          "count": 10,
+          "label": "10 baris dengan judul kolom beralias"
+        }
+      ],
+      "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli.",
+      "setup": "create database db_join_kampus;\nuse db_join_kampus;\ncreate table dosen (nip char(5), nm_dosen varchar(35), thn_masuk year, alamat varchar(50), primary key (nip));\ncreate table mt_kuliah (kd_mtkul char(3), nm_mtkul varchar(30), sks int(2), primary key (kd_mtkul));\ncreate table mengajar (id int(3) auto_increment, nip char(5), kd_mtkul char(3), primary key (id));\ninsert into dosen values\n('01011','Budi Santoso','2003','Tanggerang'),\n('01012','Rio Hermawan','2009','Jakarta'),\n('01013','Tio Sadewa','2005','Jakarta'),\n('01014','Agus Supandi','2013','Bogor'),\n('01015','Nurlaela','2011','Depok');\ninsert into mt_kuliah values\n('101','Algoritma','4'),('202','PTIK','3'),('303','SIM','4'),('404','Basis Data','2'),('505','Java','3');\ninsert into mengajar (nip, kd_mtkul) values\n('01011','101'),('01011','303'),('01012','202'),('01012','404'),('01012','303'),\n('01013','505'),('01013','101'),('01014','404'),('01015','202'),('01015','303');\n",
+      "hint": "Alias ditulis setelah kolom: kolom as 'Judul'."
+    },
+    {
+      "title": "Jumlah mata kuliah per dosen",
+      "task": "Tampilkan nm_dosen dan jumlah mata kuliah yang diajar (alias jumlah), urut berdasarkan nm_dosen.",
+      "starter": "use db_join_kampus;\n\n",
+      "solution": "use db_join_kampus;\n\nselect dosen.nm_dosen, count(*) as jumlah\nfrom mengajar\ninner join dosen on mengajar.nip=dosen.nip\ninner join mt_kuliah on mengajar.kd_mtkul=mt_kuliah.kd_mtkul\ngroup by dosen.nip, dosen.nm_dosen\norder by dosen.nm_dosen;",
+      "checks": [
+        {
+          "type": "output",
+          "columns": [
+            "nm_dosen",
+            "jumlah"
+          ],
+          "rows": [
+            [
+              "Agus Supandi",
+              "1"
+            ],
+            [
+              "Budi Santoso",
+              "2"
+            ],
+            [
+              "Nurlaela",
+              "2"
+            ],
+            [
+              "Rio Hermawan",
+              "3"
+            ],
+            [
+              "Tio Sadewa",
+              "2"
+            ]
+          ],
+          "label": "Jumlah mata kuliah tiap dosen"
+        }
+      ],
+      "note": "Latihan tambahan Academic Hub. Dijalankan di simulator MySQL pada browser (SQLite), bukan MariaDB asli. Soal ini tambahan dan tidak ada di slide.",
+      "setup": "create database db_join_kampus;\nuse db_join_kampus;\ncreate table dosen (nip char(5), nm_dosen varchar(35), thn_masuk year, alamat varchar(50), primary key (nip));\ncreate table mt_kuliah (kd_mtkul char(3), nm_mtkul varchar(30), sks int(2), primary key (kd_mtkul));\ncreate table mengajar (id int(3) auto_increment, nip char(5), kd_mtkul char(3), primary key (id));\ninsert into dosen values\n('01011','Budi Santoso','2003','Tanggerang'),\n('01012','Rio Hermawan','2009','Jakarta'),\n('01013','Tio Sadewa','2005','Jakarta'),\n('01014','Agus Supandi','2013','Bogor'),\n('01015','Nurlaela','2011','Depok');\ninsert into mt_kuliah values\n('101','Algoritma','4'),('202','PTIK','3'),('303','SIM','4'),('404','Basis Data','2'),('505','Java','3');\ninsert into mengajar (nip, kd_mtkul) values\n('01011','101'),('01011','303'),('01012','202'),('01012','404'),('01012','303'),\n('01013','505'),('01013','101'),('01014','404'),('01015','202'),('01015','303');\n",
+      "hint": "Gabungkan dulu, kelompokkan per dosen dengan group by, lalu hitung dengan count(*)."
+    }
+  ],
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "INNER JOIN menampilkan...",
+        "choices": [
+          [
+            "a",
+            "hanya baris yang punya pasangan di kedua tabel"
+          ],
+          [
+            "b",
+            "semua baris tabel kiri"
+          ],
+          [
+            "c",
+            "semua baris tabel kanan"
+          ],
+          [
+            "d",
+            "semua baris kedua tabel tanpa syarat"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Baris tanpa pasangan di salah satu tabel tidak ikut."
+      },
+      {
+        "id": "q2",
+        "prompt": "Apa fungsi tabel mengajar pada contoh dosen dan mata kuliah?",
+        "choices": [
+          [
+            "a",
+            "Menghubungkan dosen dengan mata kuliah yang diajarnya"
+          ],
+          [
+            "b",
+            "Menyimpan alamat dosen"
+          ],
+          [
+            "c",
+            "Menyimpan jumlah SKS"
+          ],
+          [
+            "d",
+            "Menggantikan primary key dosen"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Tabel penghubung menyimpan pasangan kunci sehingga hubungan banyak-ke-banyak bisa direpresentasikan."
+      },
+      {
+        "id": "q3",
+        "prompt": "dosen.nm_dosen as 'Nama Dosen' berfungsi untuk...",
+        "choices": [
+          [
+            "a",
+            "memberi judul kolom di hasil kueri"
+          ],
+          [
+            "b",
+            "mengubah nama kolom di tabel dosen"
+          ],
+          [
+            "c",
+            "menyaring dosen bernama Nama Dosen"
+          ],
+          [
+            "d",
+            "membuat tabel baru"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Alias hanya berlaku pada hasil kueri itu."
+      }
+    ]
+  }
+}
