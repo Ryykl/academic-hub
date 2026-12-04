@@ -174,26 +174,23 @@ body:is([data-theme="mint"], [data-theme="forest"]) .ah-floating-action { border
   box-shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 24px 60px rgba(0, 0, 0, .45);
 }
 :is(.mp-panel, .a11y-panel) h2 { font-family: var(--font-display, inherit); font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
-:is(.mp-panel, .a11y-panel) :is(button, select, input[type="search"]) {
+.a11y-panel :is(button, select) {
   background: var(--ed-surface-2, #23262c); border: 1px solid var(--line-strong, #4b5058);
   color: var(--ed-ink, #fff); border-radius: var(--ah-radius-sm); min-height: 38px;
   transition: border-color var(--ah-dur) var(--ah-ease), background var(--ah-dur) var(--ah-ease);
 }
-:is(.mp-panel, .a11y-panel) button:hover { border-color: var(--ed-accent, #ff8a4c); }
+.a11y-panel button:hover { border-color: var(--ed-accent, #ff8a4c); }
 :is(.mp-panel, .a11y-panel) :is(button, select, input):focus-visible { outline: 2px solid var(--ed-accent, #ff8a4c); outline-offset: 2px; }
-.mp-panel button[aria-pressed="true"], .mp-list .is-current .mp-item { border-color: var(--ed-accent, #ff8a4c); color: var(--ed-accent, #ff8a4c); }
-.mp-panel .mp-play { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 88px; background: var(--ed-accent, #ff8a4c); border-color: var(--ed-accent, #ff8a4c); color: var(--ed-on-accent, #16181c); font-weight: 700; }
-.mp-panel .mp-controls button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
-.mp-panel .mp-controls [data-mp="prev"], .mp-panel .mp-controls [data-mp="next"], .mp-head [data-mp="close"] { width: 38px; padding: 0; }
-.mp-panel .ah-ic { width: 18px; height: 18px; }
-.mp-panel input[type="range"], .a11y-panel input[type="checkbox"] { accent-color: var(--ed-accent, #ff8a4c); }
-.mp-artist, .mp-time, .mp-row > span, .mp-panel summary, .mp-status, .a11y-status { color: var(--ed-muted, #c9ccd2); }
 .a11y-actions { border-top-color: var(--ed-line, #34383f); }
 .mp-toggle, .a11y-toggle { background: var(--ed-surface, #1c1f24); color: var(--ed-ink, #fff); border-color: rgba(255, 255, 255, .16); display: grid; place-items: center; }
 .mp-toggle .ah-ic, .a11y-toggle .ah-ic { width: 22px; height: 22px; }
 .mp-toggle.is-playing { border-color: var(--ed-accent, #ff8a4c); color: var(--ed-accent, #ff8a4c); }
-.mp-panel button.mp-play { background: var(--ed-accent, #ff8a4c); border-color: var(--ed-accent, #ff8a4c); color: var(--ed-on-accent, #16181c); }
-.mp-panel button.mp-play:hover { filter: brightness(1.08); }
 
 /* Subjudul merek di sidebar: huruf biasa agar muat satu baris pada 11px. */
 #appShell .brand-copy span { text-transform: none; letter-spacing: .01em; font-weight: 500; }
+.a11y-panel input[type="checkbox"] { accent-color: var(--ed-accent, #ff8a4c); }
+.a11y-status { color: var(--ed-muted, #c9ccd2); }
+
+/* Kotak menu cepat tidak boleh menangkap klik di area kosongnya (menutupi panel di bawahnya). */
+.ah-floating-tools { pointer-events: none; }
+.ah-floating-trigger, .ah-floating-panel { pointer-events: auto; }
