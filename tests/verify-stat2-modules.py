@@ -180,7 +180,17 @@ def verify_converter_registry():
               "STEP_KEY server menerima ID bab 1-3 digit")
 
 
+def verify_dashboard_progress():
+    app, hubjs, portal = read("js/app.js"), read("js/academic-hub.js"), read("js/role-portal.js")
+    check("getModuleProgress: courseId" in app and "!hasCourseAccess(courseId)" in app,
+          "app.js menyediakan progres modul per mata kuliah dengan pemeriksaan akses")
+    check("getModuleProgress" in hubjs and portal.count("getModuleProgress") >= 1,
+          "Dasbor akademik, beranda, dan analitik membaca progres modul")
+    check(r"#lesson=(\d{1,3}):" in app, "Tautan langsung menerima ID bab tiga digit")
+
+
 def main():
+    verify_dashboard_progress()
     verify_converter_registry()
     verify_data()
     verify_new_courses()

@@ -1758,7 +1758,7 @@
   }
 
   function openLessonReference() {
-    const match = /^#lesson=(\d{1,2}):(\d{1,2})$/.exec(window.location.hash);
+    const match = /^#lesson=(\d{1,3}):(\d{1,2})$/.exec(window.location.hash);
     if (!match || !bootstrap?.authenticated) return false;
     const chapterId = Number(match[1]);
     const stepIndex = Number(match[2]);
@@ -2090,6 +2090,15 @@
         ? meta.completed.filter(key => jwpChapterIds.has(Number(String(key).split(':')[0])))
         : [...meta.completed]
     }),
+    // Progres modul satu mata kuliah. null bila akun tidak punya akses atau mata kuliah belum punya modul.
+    getModuleProgress: courseId => {
+      const list = chapters.filter(chapter => (chapter.courseId || 'JWP') === courseId);
+      if (!list.length || !hasCourseAccess(courseId)) return null;
+      const keys = list.flatMap(chapter => (chapter.steps || []).map((step, index) => activityKey(chapter.id, index)));
+      const completed = new Set(meta.completed.map(String));
+      const done = keys.filter(key => completed.has(key)).length;
+      return { chapters: list.length, done, total: keys.length, pct: keys.length ? Math.round(done / keys.length * 100) : 0 };
+    },
     continueLearning,
     showIndex: () => showIndex(meta.lastActive.chapterId, true),
     returnToAcademicHub,

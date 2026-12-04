@@ -41,6 +41,9 @@
       return { done, total, pct: total ? Math.round(done / total * 100) : 0 };
     } catch (_) { return { done: 0, total: 227, pct: 0 }; }
   }
+  function moduleProgress(courseId) {
+    return courseId === 'JWP' ? null : window.JWL_APP_API?.getModuleProgress?.(courseId) || null;
+  }
   function rpsProgress(course) {
     const slots = agendaSlots(course);
     const done = slots.filter(slot => state.completedMeetings.includes(meetingKey(course.id, slot.meetingNo))).length;
@@ -68,8 +71,9 @@
     const rp = rpsProgress(c);
     const agendaInfo = agendaSummary(c);
     const jp = c.id === 'JWP' ? javaWebProgress() : null;
-    const pct = jp ? jp.pct : rp.pct;
-    const progressLabel = jp ? `Java Web Lab · ${jp.done}/${jp.total} langkah` : `Agenda RPS · ${rp.done}/${rp.total} ditandai selesai`;
+    const mp = moduleProgress(c.id);
+    const pct = jp ? jp.pct : mp ? mp.pct : rp.pct;
+    const progressLabel = jp ? `Java Web Lab · ${jp.done}/${jp.total} langkah` : mp ? `Modul belajar · ${mp.done}/${mp.total} langkah` : `Agenda RPS · ${rp.done}/${rp.total} ditandai selesai`;
     const extra = `<p class="academic-course-extra">${agendaInfo.mapped} entri sumber terpetakan dari ${agendaInfo.expected} slot agenda</p>`;
     return `<button class="academic-course-card" type="button" data-open-course="${c.id}"><span class="academic-course-meta"><span>${safe(c.code || 'KODE TIDAK TERCANTUM')}</span><span>${c.sks} SKS</span></span><strong>${safe(c.name)}</strong><small>${safe(c.lecturer)}</small><span class="academic-course-progress-label">${progressLabel}</span><span class="academic-progress"><i style="width:${pct}%"></i></span>${extra}</button>`;
   }
@@ -92,12 +96,13 @@
     const rp = rpsProgress(c);
     const jp = c.id === 'JWP' ? javaWebProgress() : null;
     const isJwp = c.id === 'JWP';
+    const mp = moduleProgress(c.id);
     const chapterCount = Array.isArray(window.JWL_COURSE_DATA) ? window.JWL_COURSE_DATA.length : 21;
     const stepCount = Array.isArray(window.JWL_COURSE_DATA) ? window.JWL_COURSE_DATA.reduce((n, ch) => n + (Array.isArray(ch.steps) ? ch.steps.length : 0), 0) : 227;
     return head('RUANG MATA KULIAH', c.name, `${c.sks} SKS · ${c.lecturer} · Semester ${c.semester}`,
       `<button class="academic-primary-button" type="button" data-go-page="course-lessons" data-go-course="${safe(c.id)}">Materi per pertemuan</button>
        <button class="academic-secondary-button" type="button" data-go-page="courses">← Kembali ke katalog</button>`) +
-      `<section class="academic-course-hero"><div><p class="academic-kicker">${safe(c.code || 'KODE MATA KULIAH TIDAK TERCANTUM')}</p><h2>${safe(c.name)}</h2><p>${safe(c.lecturer)} · ${c.sks} SKS</p></div><div class="academic-course-hero-stats"><span><strong>${agendaExpected(c)}</strong><small>agenda RPS</small></span>${isJwp ? `<span><strong>${chapterCount}</strong><small>chapter</small></span><span><strong>${stepCount}</strong><small>langkah tersedia</small></span>` : `<span><strong>${rp.done}/${rp.total}</strong><small>agenda selesai</small></span>`}</div></section>` +
+      `<section class="academic-course-hero"><div><p class="academic-kicker">${safe(c.code || 'KODE MATA KULIAH TIDAK TERCANTUM')}</p><h2>${safe(c.name)}</h2><p>${safe(c.lecturer)} · ${c.sks} SKS</p></div><div class="academic-course-hero-stats"><span><strong>${agendaExpected(c)}</strong><small>agenda RPS</small></span>${mp ? `<span><strong>${mp.chapters}</strong><small>bab modul</small></span><span><strong>${mp.done}/${mp.total}</strong><small>langkah selesai</small></span>` : ''}${isJwp ? `<span><strong>${chapterCount}</strong><small>chapter</small></span><span><strong>${stepCount}</strong><small>langkah tersedia</small></span>` : `<span><strong>${rp.done}/${rp.total}</strong><small>agenda selesai</small></span>`}</div></section>` +
       `<div class="academic-detail-grid"><section class="academic-panel"><p class="academic-kicker">CAPAIAN PEMBELAJARAN MATA KULIAH</p><h2>CPMK</h2><p class="academic-panel-copy">${safe(c.cpmk)}</p><h3 class="academic-subheading">CPL pada RPS</h3><p class="academic-panel-copy">${safe(c.cpl)}</p></section><section class="academic-panel"><p class="academic-kicker">AKSES PEMBELAJARAN</p><h2>Ruang belajar</h2>${isJwp ? `<p class="academic-panel-copy">Lanjutkan pembelajaran melalui materi, latihan kode, pratinjau langsung, kuis, dan progres setiap bab.</p><div class="academic-inline-actions"><button class="academic-primary-button" type="button" data-action="continue-jwp">Lanjutkan belajar</button><button class="academic-secondary-button" type="button" data-action="index-jwp">Buka indeks kurikulum</button></div>` : `<p class="academic-panel-copy">Struktur materi untuk mata kuliah ini mengikuti RPS. Materi ajar dosen dapat ditambahkan ketika file atau tautannya tersedia.</p><div class="academic-inline-actions"><button class="academic-primary-button" type="button" data-go-page="planner">Buka rencana pertemuan</button><button class="academic-secondary-button" type="button" data-go-page="materials">Kelola materi</button></div>`}</section></div>` +
       `<section class="academic-panel"><div class="academic-panel-heading"><div><p class="academic-kicker">PETA PEMBELAJARAN</p><h2>Pokok bahasan dan kemampuan akhir</h2></div><button class="academic-text-action" type="button" data-go-page="planner">Buka rencana pertemuan →</button></div><div class="academic-table-wrap"><table class="academic-table"><thead><tr><th>Minggu</th><th>Pertemuan</th><th>Bahan kajian</th><th>Kemampuan akhir yang diharapkan</th></tr></thead><tbody>${agendaSlots(c).map(slot => `<tr><td>${safe(slot.week ?? '—')}</td><td>${slot.meetingNo}</td><td>${slotSourceMarkup(slot, 'topic')}</td><td>${slot.entries.length ? slot.entries.map(row => safe(row[7] || '—')).join('<br>') : '<span class="academic-tag">Belum terpetakan pada sumber RPS</span>'}</td></tr>`).join('')}</tbody></table></div></section>` +
       (c.notes ? `<div class="academic-source-note academic-warning">Catatan verifikasi sumber: ${safe(c.notes)}</div>` : '') +

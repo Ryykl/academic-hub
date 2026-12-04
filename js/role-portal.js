@@ -678,6 +678,10 @@
     </div>`;
   }
 
+  function moduleProgressFor(courseId) {
+    return courseId === 'JWP' ? null : window.JWL_APP_API?.getModuleProgress?.(courseId) || null;
+  }
+
   function readLearnerDashboardProgress(list) {
     let academic = { completedMeetings: [] };
     try { academic = JSON.parse(localStorage.getItem('jwlAcademicHub_state_v1') || '{"completedMeetings":[]}'); } catch (_) {}
@@ -1023,9 +1027,10 @@
     const javaCourse = courses.find(course => course.id === 'JWP');
     const courseRows = courses.map(course => {
       const tracked = progress.byCourse[course.id];
+      const modules = moduleProgressFor(course.id);
       const meta = [course.code, `${course.sks} SKS`, course.lecturer || 'Dosen belum ditetapkan'].filter(Boolean).join(' · ');
       return `<li class="study-course-row">
-        <div class="study-course-info"><h3>${safe(course.name)}</h3><p>${safe(meta)}</p></div>
+        <div class="study-course-info"><h3>${safe(course.name)}</h3><p>${safe(meta)}</p>${modules ? `<p>Modul belajar: ${modules.done}/${modules.total} langkah</p>` : ''}</div>
         ${tracked?.total ? `<div class="study-course-progress"><span data-lh-count="${tracked.pct}" data-lh-suffix="%">${tracked.pct}%</span><progress data-lh-count="${tracked.pct}" value="${tracked.pct}" max="100" aria-label="Progres ${safe(course.name)}"></progress></div>` : '<p class="study-course-progress">Progres belum tersedia</p>'}
         <button type="button" class="p1-control" data-rp-open-course="${safe(course.id)}" aria-label="Buka ${safe(course.name)}">Buka kelas</button>
       </li>`;
@@ -1148,8 +1153,8 @@
     const enrolledCourses=visibleToLearner(user);
     const assignmentCount=state.assignments.filter(a=>a.status==='published'&&enrolled(user.id,a.courseId)).length;
     const submitted=state.submissions.filter(s=>s.userId===user.id).length;
-    const bars=enrolledCourses.map(c=>{const total=expectedAgendaCount(c);const done=Math.min(total,new Set((academic.completedMeetings||[]).filter(k=>String(k).startsWith(`${c.id}|`))).size);return {name:c.name,pct:percent(done,total),done,total};});
-    return pageHead('LEARNING ANALYTICS','Analitik belajar.','Ringkasan aktivitas belajar yang tercatat pada aplikasi ini. Data belum terhubung ke sistem akademik kampus.') + `<div class="academic-stat-grid">${stat('MATA KULIAH AKTIF',enrolledCourses.length,'Enrollment aktif')}${stat('AGENDA DITANDAI',meetingDone,'Checklist RPS pribadi')}${stat('JAVA WEB LAB',`${jwp.done}/${jwp.total}`,'Learning Steps selesai')}${stat('SUBMISSION',submitted,`Dari ${assignmentCount} tugas dan asesmen aktif`)}</div><section class="academic-panel"><div class="academic-panel-heading"><div><p class="academic-kicker">COURSE PROGRESS</p><h2>Progres per mata kuliah</h2></div></div>${bars.map(b=>`<div class="rp-progress-row"><div><strong>${safe(b.name)}</strong><span>${b.done}/${b.total} agenda · ${b.pct}%</span></div><div class="rp-progress-track"><i style="width:${b.pct}%"></i></div></div>`).join('')}</section>`;
+    const bars=enrolledCourses.map(c=>{const total=expectedAgendaCount(c);const done=Math.min(total,new Set((academic.completedMeetings||[]).filter(k=>String(k).startsWith(`${c.id}|`))).size);return {name:c.name,pct:percent(done,total),done,total,modules:moduleProgressFor(c.id)};});
+    return pageHead('LEARNING ANALYTICS','Analitik belajar.','Ringkasan aktivitas belajar yang tercatat pada aplikasi ini. Data belum terhubung ke sistem akademik kampus.') + `<div class="academic-stat-grid">${stat('MATA KULIAH AKTIF',enrolledCourses.length,'Enrollment aktif')}${stat('AGENDA DITANDAI',meetingDone,'Checklist RPS pribadi')}${stat('JAVA WEB LAB',`${jwp.done}/${jwp.total}`,'Learning Steps selesai')}${stat('SUBMISSION',submitted,`Dari ${assignmentCount} tugas dan asesmen aktif`)}</div><section class="academic-panel"><div class="academic-panel-heading"><div><p class="academic-kicker">COURSE PROGRESS</p><h2>Progres per mata kuliah</h2></div></div>${bars.map(b=>`<div class="rp-progress-row"><div><strong>${safe(b.name)}</strong><span>${b.done}/${b.total} agenda · ${b.pct}%${b.modules?` · modul ${b.modules.done}/${b.modules.total} langkah`:''}</span></div><div class="rp-progress-track"><i style="width:${b.pct}%"></i></div></div>`).join('')}</section>`;
   }
 
   function renderLibrary(user) {

@@ -128,7 +128,7 @@
 .rp-progress-row>div:first-child { display:flex; justify-content:space-between; gap:12px; margin-bottom:7px; }
 .rp-progress-row strong { color:var(--ink); font-size:10px; }
 .rp-progress-row span { color:var(--muted); font-size:9px; }
-.rp-progress-track { height:6px; background:#e7e9e2; }
+.rp-progress-track { height:6px; background:var(--ed-line,#e7e9e2); }
 .rp-progress-track i { display:block; height:100%; background:var(--action); }
 .rp-note { display:flex; justify-content:space-between; gap:12px; margin-top:12px; padding:12px; border:1px solid var(--line); background:#fff; }
 .rp-note b,.rp-note small { display:block; }

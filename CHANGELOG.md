@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.9.16 P2.9 · Progres modul di dasbor dan perbaikan track progres
+
+- `js/app.js` menambah `JWL_APP_API.getModuleProgress(courseId)`: jumlah bab, langkah selesai, total langkah, dan persen untuk satu mata kuliah. Hasilnya `null` bila akun tidak punya akses atau mata kuliah belum punya modul.
+- `js/academic-hub.js` memakai progres itu pada kartu mata kuliah dan hero ruang mata kuliah (Statistik II, ADS, JK, OS, PBD2, PBO2). Java Web tetap memakai progres Learning Steps yang sudah ada.
+- `js/role-portal.js` menampilkan "Modul belajar: x/y langkah" di beranda mahasiswa dan jumlah langkah modul di Analitik Belajar.
+- Tautan langsung `#lesson=` kini menerima ID bab tiga digit, karena bab mata kuliah baru memakai blok ID di atas 99.
+- Perbaikan tampilan: track progres pada `.rp-progress-track` dan dua pola serupa di `css/academic-hub.css` memakai `var(--ed-line)` alih-alih warna tetap, sehingga bar di Analitik Belajar tidak lagi tampak penuh pada 0% di tema gelap (ember, mint, forest).
+- `tests/verify-stat2-modules.py` menambah `verify_dashboard_progress`.
+
 ## v0.9.16 P2.8 · Lima mata kuliah baru di pembaca belajar
 
 - `js/app.js` memuat bab dari enam berkas data tambahan (Statistik II, ADS, JK, OS, PBD2, PBO2) dan hanya menampilkan bab milik mata kuliah yang dapat diakses akun. Pola akses, navigasi sebelumnya/berikutnya per mata kuliah, dan penilaian kuis di layar mengikuti Statistik II dari P2.5. Tautan langsung ke bab mata kuliah tanpa akses ditolak dengan aturan yang sama.
