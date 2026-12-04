@@ -1,0 +1,110 @@
+{
+ "courseId": "PBD2",
+ "meetingNo": 7,
+ "version": 1,
+ "title": "Latihan CREATE, INSERT, UPDATE, dan ALTER TABLE: Database Kursus",
+ "provenance": "Rangkaian pembelajaran disusun dari modul dosen PPT PERTEMUAN 7 PBD 2 (6 slide, Merlin Diana) dan RPS Perancangan Basis Data 2 halaman PDF 4.",
+ "sourcePage": 4,
+ "objective": "Menerapkan CREATE, ALTER, INSERT, SELECT, dan UPDATE secara mandiri pada database Kursus yang terdiri dari tabel peserta, instruktur, course, dan sesi.",
+ "sections": [
+  {
+   "title": "Soal: database dan empat tabel",
+   "text": "Buat database bernama Kursus, lalu empat tabel. Peserta: kode_pst char(10) primary key, nama_pst varchar(40), alamat varchar(40), email varchar(40). Instruktur: kode_inst char(10) primary key, nama_inst varchar(40), no_hp varchar(12). Course: kode_cs char(10), nama_cs varchar(40), harga integer, kode_inst char(10). Sesi: kode_pst char(10) primary key, kode_cs char(10), tgl_mulai date, tgl_daftar date, nilai integer."
+  },
+  {
+   "title": "Langkah 1: membuat struktur",
+   "text": "create database Kursus; use Kursus; lalu create table untuk keempat tabel dengan tipe sesuai soal. Tabel course sengaja dibuat tanpa primary key, dan primary key pada sesi ada di kode_pst. Struktur yang sudah dibuat diperiksa dengan show tables; dan desc untuk tiap tabel."
+  },
+  {
+   "title": "Langkah 2: mengubah struktur dengan ALTER TABLE",
+   "text": "Tiga perubahan: tambahkan primary key di kode_cs pada tabel course (alter table course add primary key (kode_cs);), hapus primary key di kode_pst pada tabel sesi (alter table sesi drop primary key;), dan tambahkan kolom status varchar(30) pada tabel sesi (alter table sesi add status varchar(30);). Setelah drop primary key, kolom kode_pst tetap ada, hanya fungsi kuncinya yang hilang."
+  },
+  {
+   "title": "Langkah 3: mengisi data dan menampilkan",
+   "text": "Isikan 3 record ke setiap tabel dengan insert into. Isi tabel induk dulu (peserta, instruktur, course) agar kode yang dirujuk tabel lain sudah ada, lalu sesi. Karena primary key sesi sudah dihapus, kode_pst di sesi sekarang boleh muncul lebih dari sekali. Tampilkan seluruh data dengan select * from peserta; select * from course; select * from instruktur; dan select * from sesi;"
+  },
+  {
+   "title": "Langkah 4: UPDATE dan verifikasi",
+   "text": "Ubah satu data pada tabel peserta dan satu data pada tabel sesi, misalnya update peserta set alamat = 'Serang' where kode_pst = 'P01'; dan update sesi set nilai = 85 where kode_pst = 'P01' and kode_cs = 'C01'; Selalu pakai where yang spesifik, lalu jalankan select lagi untuk membuktikan hanya baris yang dituju yang berubah."
+  }
+ ],
+ "formula": "Alur latihan: create database -> create table x4 -> alter (add/drop primary key, add kolom) -> insert 3 record per tabel -> select -> update + where -> select",
+ "practice": {
+  "type": "quiz",
+  "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+  "questions": [
+   {
+    "id": "q1",
+    "prompt": "Perintah yang menambahkan primary key pada kolom kode_cs di tabel course adalah?",
+    "choices": [
+     [
+      "a",
+      "alter table course add primary key (kode_cs);"
+     ],
+     [
+      "b",
+      "create primary key kode_cs on course;"
+     ],
+     [
+      "c",
+      "update course set primary key = kode_cs;"
+     ],
+     [
+      "d",
+      "drop table course primary key;"
+     ]
+    ],
+    "answer": "a",
+    "explanation": "Primary key pada tabel yang sudah ada ditambahkan dengan ALTER TABLE ... ADD PRIMARY KEY (kolom)."
+   },
+   {
+    "id": "q2",
+    "prompt": "Mengapa data tabel induk (peserta, instruktur, course) sebaiknya diisi sebelum tabel sesi?",
+    "choices": [
+     [
+      "a",
+      "Karena tabel sesi tidak boleh berisi data"
+     ],
+     [
+      "b",
+      "Karena sesi merujuk kode peserta dan course sehingga kode itu perlu sudah ada"
+     ],
+     [
+      "c",
+      "Karena urutan insert menentukan tipe data"
+     ],
+     [
+      "d",
+      "Karena MariaDB menolak insert ke tabel pertama"
+     ]
+    ],
+    "answer": "b",
+    "explanation": "Sesi memuat kode_pst dan kode_cs yang berasal dari tabel lain, jadi tabel yang dirujuk diisi lebih dulu agar data konsisten."
+   },
+   {
+    "id": "q3",
+    "prompt": "Setelah primary key kode_pst pada tabel sesi dihapus, apa dampaknya?",
+    "choices": [
+     [
+      "a",
+      "Kolom kode_pst ikut terhapus"
+     ],
+     [
+      "b",
+      "Kolom tetap ada, tetapi tidak lagi dijamin unik"
+     ],
+     [
+      "c",
+      "Seluruh tabel sesi terhapus"
+     ],
+     [
+      "d",
+      "Tipe data berubah menjadi integer"
+     ]
+    ],
+    "answer": "b",
+    "explanation": "drop primary key hanya melepas aturan kunci, bukan kolom atau datanya, sehingga nilai kode_pst boleh berulang."
+   }
+  ]
+ }
+}

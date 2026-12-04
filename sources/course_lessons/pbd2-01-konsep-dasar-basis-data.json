@@ -1,0 +1,114 @@
+{
+ "courseId": "PBD2",
+ "meetingNo": 1,
+ "version": 1,
+ "title": "Konsep Dasar Basis Data",
+ "provenance": "Rangkaian pembelajaran disusun dari modul dosen PPT PERTEMUAN 1 PBD 2 (8 slide, Merlin Diana) dan RPS Perancangan Basis Data 2 halaman PDF 1.",
+ "sourcePage": 1,
+ "objective": "Jelaskan pengertian basis data dan DBMS, urutkan hierarki struktur data dari karakter sampai database, kenali MySQL dan MariaDB, serta siapkan XAMPP.",
+ "sections": [
+  {
+   "title": "Definisi basis data",
+   "text": "Basis data adalah kumpulan data terhubung yang disimpan bersama pada suatu media dan diorganisasikan berdasarkan skema atau struktur tertentu. Prinsip utamanya adalah pengaturan data, dengan tujuan kemudahan dan kecepatan pengambilan data."
+  },
+  {
+   "title": "DBMS",
+   "text": "DBMS (Database Management System) adalah perangkat lunak untuk penyimpanan dan pengaturan basis data. Contohnya Microsoft Access, MySQL, MariaDB, dan Oracle. Pengguna dan aplikasi tidak membuka file data secara langsung, tetapi meminta DBMS melakukannya."
+  },
+  {
+   "title": "Hierarki struktur basis data",
+   "text": "Urutannya dari yang terkecil: karakter, field, record, tabel, database. Karakter adalah bagian terkecil (angka, huruf, simbol). Field adalah item data sejenis atau kolom, misalnya field NIM dan Nama. Record adalah kumpulan nilai atribut yang menjelaskan sebuah entity secara lengkap, atau baris. Tabel adalah kumpulan record dan field. Database adalah kumpulan tabel yang berelasi sehingga menghasilkan informasi bernilai guna untuk pengambilan keputusan."
+  },
+  {
+   "title": "Entitas, atribut, dan primary key",
+   "text": "Entitas menerapkan integritas pada tingkat tabel: tiap instance (record atau baris) harus unik sehingga dapat dibedakan dari yang lain, dan pembeda itu disebut primary key. Setiap entitas punya atribut yang mendeskripsikan karakteristiknya. Contohnya entitas customer beratribut kd_customer, nama_customer, alamat, dan no_telp."
+  },
+  {
+   "title": "MySQL dan MariaDB",
+   "text": "MySQL adalah DBMS yang memakai SQL (Structured Query Language) untuk mengelola data, bersifat open source dan multiplatform (Windows, Linux, macOS), cepat, dan mudah dipakai. MariaDB adalah pengembangan open source dari MySQL yang menggantikan MySQL pada XAMPP mulai versi 5.5.3, dengan fungsi yang hampir sama yaitu menyimpan dan mengelola data."
+  },
+  {
+   "title": "Instalasi XAMPP",
+   "text": "Unduh XAMPP dari situs apachefriends.org dan pasang di Local Disk C:\\ agar jalurnya pendek. Buka XAMPP Control Panel dan pastikan modul MySQL dan Apache berstatus running. Verifikasi dengan membuka http://localhost/xampp/ di browser; bila halaman XAMPP muncul, instalasi berhasil."
+  }
+ ],
+ "formula": "Hierarki: Karakter -> Field -> Record -> Tabel -> Database | Field = kolom, Record = baris",
+ "practice": {
+  "type": "quiz",
+  "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+  "questions": [
+   {
+    "id": "q1",
+    "prompt": "Urutan struktur basis data dari bagian terkecil ke terbesar yang benar adalah?",
+    "choices": [
+     [
+      "a",
+      "Karakter, field, record, tabel, database"
+     ],
+     [
+      "b",
+      "Field, karakter, tabel, record, database"
+     ],
+     [
+      "c",
+      "Record, field, karakter, database, tabel"
+     ],
+     [
+      "d",
+      "Database, tabel, record, field, karakter"
+     ]
+    ],
+    "answer": "a",
+    "explanation": "Karakter membentuk field (kolom), field membentuk record (baris), record dikumpulkan menjadi tabel, dan tabel yang berelasi membentuk database."
+   },
+   {
+    "id": "q2",
+    "prompt": "Apa fungsi primary key pada sebuah tabel?",
+    "choices": [
+     [
+      "a",
+      "Menyimpan seluruh data dalam satu kolom"
+     ],
+     [
+      "b",
+      "Membuat setiap record unik sehingga dapat dibedakan dari record lain"
+     ],
+     [
+      "c",
+      "Mempercepat koneksi internet"
+     ],
+     [
+      "d",
+      "Menentukan jenis DBMS yang dipakai"
+     ]
+    ],
+    "answer": "b",
+    "explanation": "Primary key menjamin integritas entitas: tidak ada dua baris yang identik pada kolom kuncinya."
+   },
+   {
+    "id": "q3",
+    "prompt": "Bagaimana memastikan instalasi XAMPP berhasil?",
+    "choices": [
+     [
+      "a",
+      "Menghapus folder C:\\xampp"
+     ],
+     [
+      "b",
+      "Memastikan MySQL dan Apache running lalu membuka http://localhost/xampp/"
+     ],
+     [
+      "c",
+      "Mengganti nama database menjadi localhost"
+     ],
+     [
+      "d",
+      "Memasang Microsoft Access"
+     ]
+    ],
+    "answer": "b",
+    "explanation": "Modul MySQL dan Apache harus berjalan di Control Panel, dan halaman localhost/xampp harus terbuka di browser."
+   }
+  ]
+ }
+}

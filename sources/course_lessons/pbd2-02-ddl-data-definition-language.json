@@ -1,0 +1,118 @@
+{
+ "courseId": "PBD2",
+ "meetingNo": 2,
+ "version": 1,
+ "title": "DDL (Data Definition Language)",
+ "provenance": "Rangkaian pembelajaran disusun dari modul dosen PPT PERTEMUAN 2 PBD 2 (13 slide, Merlin Diana) dan RPS Perancangan Basis Data 2 halaman PDF 2.",
+ "sourcePage": 2,
+ "objective": "Bedakan DDL dan DML, jelaskan tiga klausa dasar SQL, dan tulis CREATE DATABASE, CREATE TABLE dengan tipe data dan primary key, serta DROP TABLE.",
+ "sections": [
+  {
+   "title": "Query dan SQL",
+   "text": "Query adalah perintah untuk mengakses data pada sistem basis data. SQL adalah bahasa query baku untuk DBMS dan dijadikan standar sejak 1992. SQL termasuk bahasa tingkat tinggi: pemakai hanya menyebutkan hasil yang diinginkan, sedangkan optimasi pelaksanaan query dilakukan oleh DBMS."
+  },
+  {
+   "title": "DDL dan DML",
+   "text": "SQL terbagi dua bagian besar. DDL (Data Definition Language) mendefinisikan struktur basis data, contohnya CREATE DATABASE dan CREATE TABLE. DML (Data Manipulation Language) memanipulasi isi basis data: mengakses, menambah, mengubah, dan menghapus data, contohnya INSERT, UPDATE, dan DELETE."
+  },
+  {
+   "title": "Tiga klausa dasar SQL",
+   "text": "Struktur dasar SQL terdiri dari SELECT, FROM, dan WHERE. SELECT berkorespondensi dengan operasi projection pada aljabar relasional dan menampilkan daftar atribut hasil query. FROM berkorespondensi dengan cartesian product dan menyebut relasi (tabel) yang diproses. WHERE berkorespondensi dengan selection dan berisi predikat atas atribut relasi pada FROM."
+  },
+  {
+   "title": "Perintah DDL dan CREATE DATABASE",
+   "text": "Tiga perintah definisi data: CREATE untuk membentuk basis data, tabel, atau index; ALTER untuk mengubah struktur tabel; DROP untuk menghapus basis data, tabel, atau index. Membuat basis data memakai CREATE DATABASE nama_database, misalnya CREATE DATABASE COMPANY."
+  },
+  {
+   "title": "Tipe data pada CREATE TABLE",
+   "text": "CREATE TABLE menyebutkan spesifikasi dan batasan tiap atribut. Tipe yang dibahas: char(n) string panjang tetap n karakter (sisa diisi spasi), varchar(n) string panjang fleksibel maksimal n karakter, int atau integer untuk bilangan bulat, smallint untuk bilangan bulat yang lebih kecil, real, double, dan float(n) untuk pecahan floating point, date untuk tanggal (tahun, bulan, hari), dan time untuk waktu (jam, menit, detik)."
+  },
+  {
+   "title": "Membuat tabel dengan primary key",
+   "text": "Contoh tabel SUPPLIER: CREATE TABLE SUPPLIER (SCODE char(3) NOT NULL, SNAME varchar(20), STATUS int, CITY varchar(15), PRIMARY KEY (SCODE)). NOT NULL mewajibkan kolom terisi. Bila kunci bersifat komposit (gabungan), tulis semua atribut di dalam klausa PRIMARY KEY, misalnya PRIMARY KEY (SCODE, SNAME), dengan kedua kolom NOT NULL."
+  },
+  {
+   "title": "Menghapus tabel",
+   "text": "Tabel yang sudah dibuat dapat dibatalkan dengan DROP TABLE nama_tabel, misalnya DROP TABLE SUPPLIER. Perintah ini menghapus struktur sekaligus seluruh isinya, jadi dipakai dengan hati-hati."
+  }
+ ],
+ "formula": "DDL: CREATE | ALTER | DROP | DML: SELECT | INSERT | UPDATE | DELETE | Dasar SQL: SELECT (projection), FROM (cartesian product), WHERE (selection)",
+ "practice": {
+  "type": "quiz",
+  "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+  "questions": [
+   {
+    "id": "q1",
+    "prompt": "Perintah mana yang termasuk DDL?",
+    "choices": [
+     [
+      "a",
+      "INSERT"
+     ],
+     [
+      "b",
+      "UPDATE"
+     ],
+     [
+      "c",
+      "CREATE TABLE"
+     ],
+     [
+      "d",
+      "DELETE"
+     ]
+    ],
+    "answer": "c",
+    "explanation": "CREATE TABLE mendefinisikan struktur. INSERT, UPDATE, dan DELETE adalah DML karena memanipulasi isi data."
+   },
+   {
+    "id": "q2",
+    "prompt": "Klausa SQL yang berkorespondensi dengan operasi selection pada aljabar relasional adalah?",
+    "choices": [
+     [
+      "a",
+      "SELECT"
+     ],
+     [
+      "b",
+      "FROM"
+     ],
+     [
+      "c",
+      "WHERE"
+     ],
+     [
+      "d",
+      "PRIMARY KEY"
+     ]
+    ],
+    "answer": "c",
+    "explanation": "WHERE berisi predikat yang menyaring baris, setara selection. SELECT setara projection dan FROM setara cartesian product."
+   },
+   {
+    "id": "q3",
+    "prompt": "Bagaimana membuat primary key gabungan dua kolom SCODE dan SNAME?",
+    "choices": [
+     [
+      "a",
+      "PRIMARY KEY (SCODE, SNAME)"
+     ],
+     [
+      "b",
+      "PRIMARY KEY SCODE AND SNAME NOT NULL"
+     ],
+     [
+      "c",
+      "Membuat dua tabel terpisah"
+     ],
+     [
+      "d",
+      "Memakai tipe data date"
+     ]
+    ],
+    "answer": "a",
+    "explanation": "Pada kunci komposit, semua atribut penyusun ditulis di dalam satu klausa PRIMARY KEY."
+   }
+  ]
+ }
+}

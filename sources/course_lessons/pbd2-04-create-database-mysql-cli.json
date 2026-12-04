@@ -1,0 +1,114 @@
+{
+ "courseId": "PBD2",
+ "meetingNo": 4,
+ "version": 1,
+ "title": "Praktik CREATE DATABASE lewat MySQL CLI",
+ "provenance": "Rangkaian pembelajaran disusun dari modul dosen PPT PERTEMUAN 4 PBD 2 (9 slide, Merlin Diana) dan RPS Perancangan Basis Data 2 halaman PDF 3.",
+ "sourcePage": 3,
+ "objective": "Masuk ke MariaDB lewat command line XAMPP, membuat dan memakai database, membuat tabel mahasiswa, lalu menjalankan siklus INSERT, UPDATE, DELETE, dan DROP.",
+ "sections": [
+  {
+   "title": "Masuk ke MySQL lewat command line",
+   "text": "Buka Command Prompt, pindah ke folder bin MySQL milik XAMPP (cd xampp\\mysql\\bin pada drive C:), lalu jalankan mysql.exe -u root -p. Prompt berubah menjadi MariaDB [(none)]>, artinya belum ada database yang dipilih. Setiap perintah SQL diakhiri titik koma."
+  },
+  {
+   "title": "Membuat dan memilih database",
+   "text": "Tampilkan database yang ada dengan show databases; lalu buat database dengan create database dbmahasiswa; dan tampilkan lagi untuk memastikan dbmahasiswa muncul. Aktifkan dengan use dbmahasiswa; dan prompt akan berubah menjadi MariaDB [dbmahasiswa]>."
+  },
+  {
+   "title": "Membuat tabel mahasiswa",
+   "text": "create table mahasiswa (nim integer not null, nama varchar(25) not null, alamat varchar(255) not null, primary key (nim)); Prompt -> muncul untuk baris lanjutan sampai perintah ditutup dengan titik koma. nim menjadi primary key sehingga tidak boleh kembar dan tidak boleh kosong."
+  },
+  {
+   "title": "Memeriksa struktur dan mengisi data",
+   "text": "show tables; menampilkan daftar tabel, desc mahasiswa; menampilkan struktur kolom, dan select * from mahasiswa; menampilkan isi (awalnya kosong). Data ditambah dengan insert into mahasiswa (nim, nama, alamat) values (1, 'ahmad', 'serang'); atau tanpa daftar kolom: insert into mahasiswa values (2, 'eka', 'Cilegon'); dengan nilai berurutan sesuai kolom."
+  },
+  {
+   "title": "Mengubah dan menghapus data",
+   "text": "Ubah data dengan update mahasiswa set nama = 'ica', alamat = 'serang' where nim = 2; Klausa where wajib agar hanya record yang dituju yang berubah. Hapus record dengan delete from mahasiswa where nim = 2; lalu periksa lagi dengan select * from mahasiswa;"
+  },
+  {
+   "title": "Membersihkan: DROP TABLE dan DROP DATABASE",
+   "text": "drop table mahasiswa; menghapus tabel beserta isinya, dan show tables; memastikan tabel hilang. drop database dbmahasiswa; menghapus seluruh database, lalu show databases; menunjukkan database sudah tidak ada. Perintah DROP tidak dapat dibatalkan, sehingga di praktik nyata pastikan targetnya benar."
+  }
+ ],
+ "formula": "mysql.exe -u root -p -> show databases -> create database X -> use X -> create table -> insert -> select -> update -> delete -> drop",
+ "practice": {
+  "type": "quiz",
+  "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+  "questions": [
+   {
+    "id": "q1",
+    "prompt": "Perintah apa yang mengaktifkan database dbmahasiswa agar tabel dapat dibuat di dalamnya?",
+    "choices": [
+     [
+      "a",
+      "show dbmahasiswa;"
+     ],
+     [
+      "b",
+      "use dbmahasiswa;"
+     ],
+     [
+      "c",
+      "open dbmahasiswa;"
+     ],
+     [
+      "d",
+      "desc dbmahasiswa;"
+     ]
+    ],
+    "answer": "b",
+    "explanation": "use nama_database mengaktifkan database, dan prompt berubah dari (none) menjadi nama database."
+   },
+   {
+    "id": "q2",
+    "prompt": "Apa yang terjadi bila UPDATE dijalankan tanpa klausa where?",
+    "choices": [
+     [
+      "a",
+      "Tidak ada yang berubah"
+     ],
+     [
+      "b",
+      "Perintah ditolak oleh MariaDB"
+     ],
+     [
+      "c",
+      "Semua record pada tabel ikut berubah"
+     ],
+     [
+      "d",
+      "Hanya record pertama yang berubah"
+     ]
+    ],
+    "answer": "c",
+    "explanation": "Tanpa where, kondisi tidak membatasi baris sehingga seluruh baris terkena perubahan. Karena itu where harus selalu dicek."
+   },
+   {
+    "id": "q3",
+    "prompt": "Perintah mana yang menampilkan struktur kolom sebuah tabel?",
+    "choices": [
+     [
+      "a",
+      "desc mahasiswa;"
+     ],
+     [
+      "b",
+      "select structure mahasiswa;"
+     ],
+     [
+      "c",
+      "show mahasiswa;"
+     ],
+     [
+      "d",
+      "drop mahasiswa;"
+     ]
+    ],
+    "answer": "a",
+    "explanation": "desc (describe) menampilkan nama kolom, tipe, dan kunci. show tables hanya menampilkan daftar tabel."
+   }
+  ]
+ }
+}

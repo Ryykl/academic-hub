@@ -1,5 +1,969 @@
 window.PBD2_COURSE_DATA = [
   {
+    "id": 401,
+    "courseId": "PBD2",
+    "group": "Perancangan Basis Data 2",
+    "title": "Konsep Dasar Basis Data",
+    "description": "Jelaskan pengertian basis data dan DBMS, urutkan hierarki struktur data dari karakter sampai database, kenali MySQL dan MariaDB, serta siapkan XAMPP.",
+    "steps": [
+      {
+        "title": "Definisi basis data",
+        "type": "READING",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Basis data adalah kumpulan data terhubung yang disimpan bersama pada suatu media dan diorganisasikan berdasarkan skema atau struktur tertentu. Prinsip utamanya adalah pengaturan data, dengan tujuan kemudahan dan kecepatan pengambilan data."
+          }
+        ],
+        "id": "m401-s01"
+      },
+      {
+        "title": "DBMS",
+        "type": "CONCEPT",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "DBMS (Database Management System) adalah perangkat lunak untuk penyimpanan dan pengaturan basis data. Contohnya Microsoft Access, MySQL, MariaDB, dan Oracle. Pengguna dan aplikasi tidak membuka file data secara langsung, tetapi meminta DBMS melakukannya."
+          }
+        ],
+        "id": "m401-s02"
+      },
+      {
+        "title": "Hierarki struktur basis data",
+        "type": "READING",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Urutannya dari yang terkecil: karakter, field, record, tabel, database. Karakter adalah bagian terkecil (angka, huruf, simbol). Field adalah item data sejenis atau kolom, misalnya field NIM dan Nama. Record adalah kumpulan nilai atribut yang menjelaskan sebuah entity secara lengkap, atau baris. Tabel adalah kumpulan record dan field. Database adalah kumpulan tabel yang berelasi sehingga menghasilkan informasi bernilai guna untuk pengambilan keputusan."
+          }
+        ],
+        "id": "m401-s03"
+      },
+      {
+        "title": "Entitas, atribut, dan primary key",
+        "type": "CONCEPT",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Entitas menerapkan integritas pada tingkat tabel: tiap instance (record atau baris) harus unik sehingga dapat dibedakan dari yang lain, dan pembeda itu disebut primary key. Setiap entitas punya atribut yang mendeskripsikan karakteristiknya. Contohnya entitas customer beratribut kd_customer, nama_customer, alamat, dan no_telp."
+          }
+        ],
+        "id": "m401-s04"
+      },
+      {
+        "title": "MySQL dan MariaDB",
+        "type": "READING",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "MySQL adalah DBMS yang memakai SQL (Structured Query Language) untuk mengelola data, bersifat open source dan multiplatform (Windows, Linux, macOS), cepat, dan mudah dipakai. MariaDB adalah pengembangan open source dari MySQL yang menggantikan MySQL pada XAMPP mulai versi 5.5.3, dengan fungsi yang hampir sama yaitu menyimpan dan mengelola data."
+          }
+        ],
+        "id": "m401-s05"
+      },
+      {
+        "title": "Instalasi XAMPP",
+        "type": "CONCEPT",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Unduh XAMPP dari situs apachefriends.org dan pasang di Local Disk C:\\ agar jalurnya pendek. Buka XAMPP Control Panel dan pastikan modul MySQL dan Apache berstatus running. Verifikasi dengan membuka http://localhost/xampp/ di browser; bila halaman XAMPP muncul, instalasi berhasil."
+          },
+          {
+            "type": "callout",
+            "title": "Rumus",
+            "text": "Hierarki: Karakter -> Field -> Record -> Tabel -> Database | Field = kolom, Record = baris"
+          }
+        ],
+        "id": "m401-s06"
+      },
+      {
+        "title": "Cek konsep",
+        "type": "CHECKPOINT",
+        "duration": "2 min",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut."
+          },
+          {
+            "type": "quiz",
+            "questions": [
+              {
+                "question": "Urutan struktur basis data dari bagian terkecil ke terbesar yang benar adalah?",
+                "options": [
+                  "Database, tabel, record, field, karakter",
+                  "Karakter, field, record, tabel, database",
+                  "Field, karakter, tabel, record, database",
+                  "Record, field, karakter, database, tabel"
+                ],
+                "answer": 1,
+                "explanation": "Karakter membentuk field (kolom), field membentuk record (baris), record dikumpulkan menjadi tabel, dan tabel yang berelasi membentuk database."
+              },
+              {
+                "question": "Apa fungsi primary key pada sebuah tabel?",
+                "options": [
+                  "Mempercepat koneksi internet",
+                  "Menentukan jenis DBMS yang dipakai",
+                  "Menyimpan seluruh data dalam satu kolom",
+                  "Membuat setiap record unik sehingga dapat dibedakan dari record lain"
+                ],
+                "answer": 3,
+                "explanation": "Primary key menjamin integritas entitas: tidak ada dua baris yang identik pada kolom kuncinya."
+              },
+              {
+                "question": "Bagaimana memastikan instalasi XAMPP berhasil?",
+                "options": [
+                  "Memastikan MySQL dan Apache running lalu membuka http://localhost/xampp/",
+                  "Mengganti nama database menjadi localhost",
+                  "Memasang Microsoft Access",
+                  "Menghapus folder C:\\xampp"
+                ],
+                "answer": 0,
+                "explanation": "Modul MySQL dan Apache harus berjalan di Control Panel, dan halaman localhost/xampp harus terbuka di browser."
+              }
+            ]
+          }
+        ],
+        "id": "m401-s07"
+      }
+    ]
+  },
+  {
+    "id": 402,
+    "courseId": "PBD2",
+    "group": "Perancangan Basis Data 2",
+    "title": "DDL (Data Definition Language)",
+    "description": "Bedakan DDL dan DML, jelaskan tiga klausa dasar SQL, dan tulis CREATE DATABASE, CREATE TABLE dengan tipe data dan primary key, serta DROP TABLE.",
+    "steps": [
+      {
+        "title": "Query dan SQL",
+        "type": "READING",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Query adalah perintah untuk mengakses data pada sistem basis data. SQL adalah bahasa query baku untuk DBMS dan dijadikan standar sejak 1992. SQL termasuk bahasa tingkat tinggi: pemakai hanya menyebutkan hasil yang diinginkan, sedangkan optimasi pelaksanaan query dilakukan oleh DBMS."
+          }
+        ],
+        "id": "m402-s01"
+      },
+      {
+        "title": "DDL dan DML",
+        "type": "CONCEPT",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "SQL terbagi dua bagian besar. DDL (Data Definition Language) mendefinisikan struktur basis data, contohnya CREATE DATABASE dan CREATE TABLE. DML (Data Manipulation Language) memanipulasi isi basis data: mengakses, menambah, mengubah, dan menghapus data, contohnya INSERT, UPDATE, dan DELETE."
+          }
+        ],
+        "id": "m402-s02"
+      },
+      {
+        "title": "Tiga klausa dasar SQL",
+        "type": "READING",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Struktur dasar SQL terdiri dari SELECT, FROM, dan WHERE. SELECT berkorespondensi dengan operasi projection pada aljabar relasional dan menampilkan daftar atribut hasil query. FROM berkorespondensi dengan cartesian product dan menyebut relasi (tabel) yang diproses. WHERE berkorespondensi dengan selection dan berisi predikat atas atribut relasi pada FROM."
+          }
+        ],
+        "id": "m402-s03"
+      },
+      {
+        "title": "Perintah DDL dan CREATE DATABASE",
+        "type": "CONCEPT",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Tiga perintah definisi data: CREATE untuk membentuk basis data, tabel, atau index; ALTER untuk mengubah struktur tabel; DROP untuk menghapus basis data, tabel, atau index. Membuat basis data memakai CREATE DATABASE nama_database, misalnya CREATE DATABASE COMPANY."
+          }
+        ],
+        "id": "m402-s04"
+      },
+      {
+        "title": "Tipe data pada CREATE TABLE",
+        "type": "READING",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "CREATE TABLE menyebutkan spesifikasi dan batasan tiap atribut. Tipe yang dibahas: char(n) string panjang tetap n karakter (sisa diisi spasi), varchar(n) string panjang fleksibel maksimal n karakter, int atau integer untuk bilangan bulat, smallint untuk bilangan bulat yang lebih kecil, real, double, dan float(n) untuk pecahan floating point, date untuk tanggal (tahun, bulan, hari), dan time untuk waktu (jam, menit, detik)."
+          }
+        ],
+        "id": "m402-s05"
+      },
+      {
+        "title": "Membuat tabel dengan primary key",
+        "type": "CONCEPT",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Contoh tabel SUPPLIER: CREATE TABLE SUPPLIER (SCODE char(3) NOT NULL, SNAME varchar(20), STATUS int, CITY varchar(15), PRIMARY KEY (SCODE)). NOT NULL mewajibkan kolom terisi. Bila kunci bersifat komposit (gabungan), tulis semua atribut di dalam klausa PRIMARY KEY, misalnya PRIMARY KEY (SCODE, SNAME), dengan kedua kolom NOT NULL."
+          }
+        ],
+        "id": "m402-s06"
+      },
+      {
+        "title": "Menghapus tabel",
+        "type": "READING",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Tabel yang sudah dibuat dapat dibatalkan dengan DROP TABLE nama_tabel, misalnya DROP TABLE SUPPLIER. Perintah ini menghapus struktur sekaligus seluruh isinya, jadi dipakai dengan hati-hati."
+          },
+          {
+            "type": "callout",
+            "title": "Rumus",
+            "text": "DDL: CREATE | ALTER | DROP | DML: SELECT | INSERT | UPDATE | DELETE | Dasar SQL: SELECT (projection), FROM (cartesian product), WHERE (selection)"
+          }
+        ],
+        "id": "m402-s07"
+      },
+      {
+        "title": "Cek konsep",
+        "type": "CHECKPOINT",
+        "duration": "2 min",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut."
+          },
+          {
+            "type": "quiz",
+            "questions": [
+              {
+                "question": "Perintah mana yang termasuk DDL?",
+                "options": [
+                  "DELETE",
+                  "INSERT",
+                  "UPDATE",
+                  "CREATE TABLE"
+                ],
+                "answer": 3,
+                "explanation": "CREATE TABLE mendefinisikan struktur. INSERT, UPDATE, dan DELETE adalah DML karena memanipulasi isi data."
+              },
+              {
+                "question": "Klausa SQL yang berkorespondensi dengan operasi selection pada aljabar relasional adalah?",
+                "options": [
+                  "WHERE",
+                  "PRIMARY KEY",
+                  "SELECT",
+                  "FROM"
+                ],
+                "answer": 0,
+                "explanation": "WHERE berisi predikat yang menyaring baris, setara selection. SELECT setara projection dan FROM setara cartesian product."
+              },
+              {
+                "question": "Bagaimana membuat primary key gabungan dua kolom SCODE dan SNAME?",
+                "options": [
+                  "PRIMARY KEY SCODE AND SNAME NOT NULL",
+                  "Membuat dua tabel terpisah",
+                  "Memakai tipe data date",
+                  "PRIMARY KEY (SCODE, SNAME)"
+                ],
+                "answer": 3,
+                "explanation": "Pada kunci komposit, semua atribut penyusun ditulis di dalam satu klausa PRIMARY KEY."
+              }
+            ]
+          }
+        ],
+        "id": "m402-s08"
+      }
+    ]
+  },
+  {
+    "id": 403,
+    "courseId": "PBD2",
+    "group": "Perancangan Basis Data 2",
+    "title": "DML (Data Manipulation Language)",
+    "description": "Gunakan SELECT dengan kondisi, pengurutan, join, fungsi agregat, GROUP BY, dan subquery, serta tulis INSERT, UPDATE, dan DELETE pada tabel anggota, kredit, dan angsuran.",
+    "steps": [
+      {
+        "title": "Empat perintah DML dan data contoh",
+        "type": "READING",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "DML terdiri dari SELECT (menampilkan sebagian atau seluruh isi tabel, atau kombinasi beberapa tabel), UPDATE (mengubah atribut), INSERT (menambah baris), dan DELETE (menghapus baris). Materi memakai tiga tabel: ANGGOTA (NOANG, NMANG, ALAMAT, TELEPON), BKREDIT (NOKREDIT, TGKREDIT, JMKREDIT, JKWAKTU, TDLUNAS, NOANG), dan ANGSURAN (NOANGS, TGANGS, JMANGS, ANGSKE, NOKREDIT). NOANG menghubungkan anggota dengan kredit, dan NOKREDIT menghubungkan kredit dengan angsuran."
+          }
+        ],
+        "id": "m403-s01"
+      },
+      {
+        "title": "SELECT dasar: DISTINCT, komputasi, kondisi, urutan",
+        "type": "CONCEPT",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Bentuk umum: select [distinct] field from tabel [where predikat] [group by field [having predikat]] [order by field]. select noang from bkredit dapat menghasilkan duplikat, maka dipakai select distinct noang from bkredit. select * from anggota menampilkan semua kolom. Komputasi sederhana boleh dilakukan di daftar kolom, misalnya jmkredit / 10000. Kondisi memakai where alamat = 'ciledug', dan pengurutan menurun memakai order by nmang desc (klausa order by ditulis setelah where, tanpa titik koma di antaranya). Pembanding dapat digabung dengan and, or, not, dan between mengambil rentang nilai, misalnya jmangs between 500000 and 1000000."
+          }
+        ],
+        "id": "m403-s02"
+      },
+      {
+        "title": "Join beberapa tabel",
+        "type": "READING",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Equijoin mencocokkan kolom kunci dua tabel di where: select anggota.*, bkredit.* from anggota, bkredit where anggota.noang = bkredit.noang. Kondisi majemuk ditambah dengan and, misalnya hanya kredit yang bkredit.tdlunas = 'Lunas'. Join tiga tabel memakai dua kondisi penghubung, contohnya mencari nama anggota dan nomor kredit untuk angsuran T05: c.noangs = 'T05' and c.nokredit = b.nokredit and b.noang = a.noang. Alias tabel (a, b, c) memperpendek penulisan. Pada materi, tiap tuple yang tidak cocok ditentukan oleh join type, dan kecocokan ditentukan oleh join condition."
+          }
+        ],
+        "id": "m403-s03"
+      },
+      {
+        "title": "Fungsi agregat, GROUP BY, dan HAVING",
+        "type": "CONCEPT",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Fungsi yang dibahas: COUNT (banyak nilai), SUM (jumlah), AVG (rata-rata), MAX (terbesar), dan MIN (terkecil). Contoh: select count(*) from anggota; select count(distinct noang) from bkredit; select sum(jmkredit) from bkredit where noang = 'A1'. Untuk hitungan per kelompok pakai group by, misalnya select nokredit, sum(jmangs) from angsuran group by nokredit. Aturannya, atribut di klausa select yang berada di luar fungsi agregat harus muncul di daftar group by. HAVING menyaring kelompok setelah group by terbentuk (misalnya avg(bkredit.jmkredit) > 1000000), sedangkan WHERE menyaring baris sebelum kelompok dibentuk."
+          }
+        ],
+        "id": "m403-s04"
+      },
+      {
+        "title": "LIKE dan NULL",
+        "type": "READING",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "LIKE mencari pola teks: nmang like 'A%' untuk nama yang diawali huruf A, dan nmang like '%n%' untuk nama yang mengandung n. Nilai kosong diuji dengan is null atau is not null. Nilai NULL tidak boleh dicek dengan =, >, >=, <=, atau <>, sehingga where telepon = null tidak benar. Yang benar adalah where telepon is null."
+          }
+        ],
+        "id": "m403-s05"
+      },
+      {
+        "title": "Subquery: IN, NOT IN, EXISTS, SOME, ALL",
+        "type": "CONCEPT",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Subquery adalah query di dalam query. IN memeriksa keanggotaan: nama anggota yang punya kredit adalah select nmang from anggota where noang in (select noang from bkredit). Subquery dapat bertingkat, dan not in dipakai untuk kebalikannya, misalnya kredit yang belum pernah diangsur. EXISTS (ditulis exists) memeriksa apakah subquery menghasilkan baris, dan NOT EXISTS adalah kebalikannya. Operator pembanding bisa memakai some (cukup satu nilai terpenuhi) dan all (semua nilai terpenuhi), misalnya jmkredit > all (select jmkredit from bkredit where noang = 'A2')."
+          }
+        ],
+        "id": "m403-s06"
+      },
+      {
+        "title": "UPDATE dan DELETE",
+        "type": "READING",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "UPDATE: update tabel set field = ekspresi [, field = ekspresi] [where predikat]. Contoh mengisi telepon anggota A6: update anggota set telepon = '021-1111111' where noang = 'A6'. Untuk memberi 'Lunas' pada kredit yang belum lunas: where tdlunas is null. UPDATE dapat memakai subquery di where. DELETE: delete from tabel [where predikat]; menghapus satu record (where noang = 'A5'), beberapa record (where alamat = 'Ciledug'), atau semua record bila where dihilangkan. Selalu cek where sebelum menjalankan UPDATE dan DELETE."
+          }
+        ],
+        "id": "m403-s07"
+      },
+      {
+        "title": "INSERT",
+        "type": "CONCEPT",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Bentuk umum: insert into tabel [(field, ...)] values (konstanta, ...). Dengan nama field disebut, urutan nilai mengikuti daftar itu: insert into anggota (noang, nmang, alamat) values ('A8', 'Budi', 'Jakarta Barat'). Tanpa daftar field, nilai harus lengkap dan berurutan sesuai kolom tabel. INSERT juga dapat mengambil data dari hasil select: insert into anggota select * from anggota1 where noang not in (select noang from anggota), yang berguna untuk menyalin hanya data yang belum ada."
+          },
+          {
+            "type": "callout",
+            "title": "Rumus",
+            "text": "select [distinct] ... from ... [where] [group by ... [having]] [order by] | NULL: is null / is not null | where menyaring baris, having menyaring kelompok"
+          }
+        ],
+        "id": "m403-s08"
+      },
+      {
+        "title": "Cek konsep",
+        "type": "CHECKPOINT",
+        "duration": "2 min",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut."
+          },
+          {
+            "type": "quiz",
+            "questions": [
+              {
+                "question": "Bagaimana cara yang benar menampilkan anggota yang nomor teleponnya kosong?",
+                "options": [
+                  "select noang from anggota where telepon <> null",
+                  "select noang from anggota where telepon = null",
+                  "select noang from anggota where telepon is null",
+                  "select noang from anggota where telepon = 0"
+                ],
+                "answer": 2,
+                "explanation": "NULL tidak dapat dibandingkan dengan =, <>, atau operator lain. Gunakan is null atau is not null."
+              },
+              {
+                "question": "Apa perbedaan WHERE dan HAVING?",
+                "options": [
+                  "Keduanya identik dan dapat saling menggantikan",
+                  "WHERE hanya untuk angka, HAVING hanya untuk teks",
+                  "WHERE menyaring baris sebelum pengelompokan, HAVING menyaring kelompok setelah group by",
+                  "HAVING menyaring baris sebelum pengelompokan, WHERE menyaring kelompok"
+                ],
+                "answer": 2,
+                "explanation": "Predikat WHERE diterapkan sebelum group by terbentuk, sedangkan predikat HAVING diterapkan pada kelompok hasil group by, misalnya avg(...) > 1000000."
+              },
+              {
+                "question": "Query select nokredit, sum(jmangs) from angsuran group by nokredit menghasilkan?",
+                "options": [
+                  "Jumlah angsuran untuk setiap nomor kredit",
+                  "Semua baris angsuran tanpa penjumlahan",
+                  "Hanya angsuran yang pertama",
+                  "Satu angka total seluruh angsuran"
+                ],
+                "answer": 0,
+                "explanation": "group by membentuk satu kelompok per nokredit, dan sum dihitung di tiap kelompok."
+              }
+            ]
+          }
+        ],
+        "id": "m403-s09"
+      }
+    ]
+  },
+  {
+    "id": 404,
+    "courseId": "PBD2",
+    "group": "Perancangan Basis Data 2",
+    "title": "Praktik CREATE DATABASE lewat MySQL CLI",
+    "description": "Masuk ke MariaDB lewat command line XAMPP, membuat dan memakai database, membuat tabel mahasiswa, lalu menjalankan siklus INSERT, UPDATE, DELETE, dan DROP.",
+    "steps": [
+      {
+        "title": "Masuk ke MySQL lewat command line",
+        "type": "READING",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Buka Command Prompt, pindah ke folder bin MySQL milik XAMPP (cd xampp\\mysql\\bin pada drive C:), lalu jalankan mysql.exe -u root -p. Prompt berubah menjadi MariaDB [(none)]>, artinya belum ada database yang dipilih. Setiap perintah SQL diakhiri titik koma."
+          }
+        ],
+        "id": "m404-s01"
+      },
+      {
+        "title": "Membuat dan memilih database",
+        "type": "CONCEPT",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Tampilkan database yang ada dengan show databases; lalu buat database dengan create database dbmahasiswa; dan tampilkan lagi untuk memastikan dbmahasiswa muncul. Aktifkan dengan use dbmahasiswa; dan prompt akan berubah menjadi MariaDB [dbmahasiswa]>."
+          }
+        ],
+        "id": "m404-s02"
+      },
+      {
+        "title": "Membuat tabel mahasiswa",
+        "type": "READING",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "create table mahasiswa (nim integer not null, nama varchar(25) not null, alamat varchar(255) not null, primary key (nim)); Prompt -> muncul untuk baris lanjutan sampai perintah ditutup dengan titik koma. nim menjadi primary key sehingga tidak boleh kembar dan tidak boleh kosong."
+          }
+        ],
+        "id": "m404-s03"
+      },
+      {
+        "title": "Memeriksa struktur dan mengisi data",
+        "type": "CONCEPT",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "show tables; menampilkan daftar tabel, desc mahasiswa; menampilkan struktur kolom, dan select * from mahasiswa; menampilkan isi (awalnya kosong). Data ditambah dengan insert into mahasiswa (nim, nama, alamat) values (1, 'ahmad', 'serang'); atau tanpa daftar kolom: insert into mahasiswa values (2, 'eka', 'Cilegon'); dengan nilai berurutan sesuai kolom."
+          }
+        ],
+        "id": "m404-s04"
+      },
+      {
+        "title": "Mengubah dan menghapus data",
+        "type": "READING",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Ubah data dengan update mahasiswa set nama = 'ica', alamat = 'serang' where nim = 2; Klausa where wajib agar hanya record yang dituju yang berubah. Hapus record dengan delete from mahasiswa where nim = 2; lalu periksa lagi dengan select * from mahasiswa;"
+          }
+        ],
+        "id": "m404-s05"
+      },
+      {
+        "title": "Membersihkan: DROP TABLE dan DROP DATABASE",
+        "type": "CONCEPT",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "drop table mahasiswa; menghapus tabel beserta isinya, dan show tables; memastikan tabel hilang. drop database dbmahasiswa; menghapus seluruh database, lalu show databases; menunjukkan database sudah tidak ada. Perintah DROP tidak dapat dibatalkan, sehingga di praktik nyata pastikan targetnya benar."
+          },
+          {
+            "type": "callout",
+            "title": "Rumus",
+            "text": "mysql.exe -u root -p -> show databases -> create database X -> use X -> create table -> insert -> select -> update -> delete -> drop"
+          }
+        ],
+        "id": "m404-s06"
+      },
+      {
+        "title": "Cek konsep",
+        "type": "CHECKPOINT",
+        "duration": "2 min",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut."
+          },
+          {
+            "type": "quiz",
+            "questions": [
+              {
+                "question": "Perintah apa yang mengaktifkan database dbmahasiswa agar tabel dapat dibuat di dalamnya?",
+                "options": [
+                  "desc dbmahasiswa;",
+                  "show dbmahasiswa;",
+                  "use dbmahasiswa;",
+                  "open dbmahasiswa;"
+                ],
+                "answer": 2,
+                "explanation": "use nama_database mengaktifkan database, dan prompt berubah dari (none) menjadi nama database."
+              },
+              {
+                "question": "Apa yang terjadi bila UPDATE dijalankan tanpa klausa where?",
+                "options": [
+                  "Semua record pada tabel ikut berubah",
+                  "Hanya record pertama yang berubah",
+                  "Tidak ada yang berubah",
+                  "Perintah ditolak oleh MariaDB"
+                ],
+                "answer": 0,
+                "explanation": "Tanpa where, kondisi tidak membatasi baris sehingga seluruh baris terkena perubahan. Karena itu where harus selalu dicek."
+              },
+              {
+                "question": "Perintah mana yang menampilkan struktur kolom sebuah tabel?",
+                "options": [
+                  "select structure mahasiswa;",
+                  "show mahasiswa;",
+                  "drop mahasiswa;",
+                  "desc mahasiswa;"
+                ],
+                "answer": 3,
+                "explanation": "desc (describe) menampilkan nama kolom, tipe, dan kunci. show tables hanya menampilkan daftar tabel."
+              }
+            ]
+          }
+        ],
+        "id": "m404-s07"
+      }
+    ]
+  },
+  {
+    "id": 405,
+    "courseId": "PBD2",
+    "group": "Perancangan Basis Data 2",
+    "title": "CREATE DATABASE: Studi Kasus Perpustakaan",
+    "description": "Rancang dan buat database dbpustaka dengan tiga tabel (anggota, buku, pinjam), pilih tipe data dan primary key yang sesuai, dan periksa strukturnya.",
+    "steps": [
+      {
+        "title": "Membuat database dbpustaka",
+        "type": "READING",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Masuk ke direktori bin MySQL pada XAMPP lalu jalankan mysql -u root -p. Buat database dengan create database dbpustaka; lalu aktifkan dengan use dbpustaka; supaya semua tabel berikutnya dibuat di database ini."
+          }
+        ],
+        "id": "m405-s01"
+      },
+      {
+        "title": "Tabel anggota",
+        "type": "CONCEPT",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "create table anggota (id_anggota char(10) not null, nama varchar(20), alamat varchar(30), semester integer, usia integer, primary key (id_anggota)); Kode anggota berupa char karena panjangnya tetap, nama dan alamat berupa varchar karena panjangnya bervariasi, dan semester serta usia berupa integer."
+          }
+        ],
+        "id": "m405-s02"
+      },
+      {
+        "title": "Tabel buku",
+        "type": "READING",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "create table buku (id_buku char(10) not null, judul varchar(30), pengarang varchar(30), tahun_terbit year, penerbit varchar(30), jenis_buku varchar(20), primary key (id_buku)); Tipe year dipakai untuk tahun terbit, dan id_buku menjadi primary key."
+          }
+        ],
+        "id": "m405-s03"
+      },
+      {
+        "title": "Tabel pinjam",
+        "type": "CONCEPT",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "create table pinjam (no_pinjam integer not null, id_anggota char(10), id_buku char(10), jumlah integer); Tabel ini mencatat transaksi dan memuat id_anggota serta id_buku yang merujuk ke tabel anggota dan buku. Pada tahap ini no_pinjam belum dijadikan primary key; kunci itu ditambahkan di pertemuan berikutnya dengan ALTER TABLE."
+          }
+        ],
+        "id": "m405-s04"
+      },
+      {
+        "title": "Memeriksa hasil",
+        "type": "READING",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "show tables; menampilkan ketiga tabel. desc anggota; desc buku; dan desc pinjam; menampilkan struktur masing-masing, sehingga nama kolom, tipe data, dan kunci dapat dicocokkan dengan rancangan sebelum data diisi."
+          },
+          {
+            "type": "callout",
+            "title": "Rumus",
+            "text": "create database dbpustaka -> use dbpustaka -> create table anggota, buku, pinjam -> show tables -> desc nama_tabel"
+          }
+        ],
+        "id": "m405-s05"
+      },
+      {
+        "title": "Cek konsep",
+        "type": "CHECKPOINT",
+        "duration": "2 min",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut."
+          },
+          {
+            "type": "quiz",
+            "questions": [
+              {
+                "question": "Mengapa id_anggota cocok memakai char(10), bukan varchar(255)?",
+                "options": [
+                  "Karena char otomatis unik",
+                  "Karena char tidak dapat berisi huruf",
+                  "Karena kode anggota berpanjang tetap dan kecil sehingga char(10) cukup dan efisien",
+                  "Karena varchar tidak boleh menjadi primary key"
+                ],
+                "answer": 2,
+                "explanation": "Kode berpanjang tetap cocok dengan char(n). Varchar(255) tidak salah, tetapi berlebihan untuk kode pendek."
+              },
+              {
+                "question": "Tipe data apa yang dipakai pada tabel buku untuk kolom tahun_terbit?",
+                "options": [
+                  "time",
+                  "char(100)",
+                  "date",
+                  "year"
+                ],
+                "answer": 3,
+                "explanation": "Tipe year khusus menyimpan tahun, sehingga lebih sesuai daripada date yang memuat bulan dan hari."
+              },
+              {
+                "question": "Apa fungsi desc pinjam; setelah membuat tabel?",
+                "options": [
+                  "Menambahkan baris ke tabel pinjam",
+                  "Menampilkan struktur kolom tabel pinjam",
+                  "Mengganti nama tabel pinjam",
+                  "Menghapus tabel pinjam"
+                ],
+                "answer": 1,
+                "explanation": "desc menampilkan kolom, tipe data, dan kunci, sehingga rancangan dapat diverifikasi."
+              }
+            ]
+          }
+        ],
+        "id": "m405-s06"
+      }
+    ]
+  },
+  {
+    "id": 406,
+    "courseId": "PBD2",
+    "group": "Perancangan Basis Data 2",
+    "title": "ALTER TABLE",
+    "description": "Ubah struktur tabel dengan ALTER TABLE (tambah, ubah, hapus kolom dan primary key), ganti nama tabel dengan RENAME, lalu isi data dengan INSERT beberapa baris.",
+    "steps": [
+      {
+        "title": "Melanjutkan database dbpustaka",
+        "type": "READING",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Pertemuan ini memakai tabel dari pertemuan 5. Masuk lagi lewat mysql.exe -u root -p, jalankan show databases; lalu use dbpustaka; supaya perubahan struktur dilakukan pada database yang benar."
+          }
+        ],
+        "id": "m406-s01"
+      },
+      {
+        "title": "Primary key dan kolom baru",
+        "type": "CONCEPT",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "alter table anggota drop primary key; menghapus primary key. alter table anggota add tgl_daftar date; menambahkan kolom baru bertipe date. alter table buku add status varchar(10); menambah kolom status. alter table pinjam add primary key (no_pinjam); memberikan primary key pada no_pinjam."
+          }
+        ],
+        "id": "m406-s02"
+      },
+      {
+        "title": "Mengganti nama dan mengubah kolom",
+        "type": "READING",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "rename table anggota to anggota_perpus; mengganti nama tabel, begitu juga rename table pinjam to transaksi;. alter table anggota_perpus add primary key (id_anggota); mengembalikan primary key di nama tabel yang baru. alter table transaksi change jumlah jml_buku integer; mengubah nama kolom jumlah menjadi jml_buku bertipe integer."
+          }
+        ],
+        "id": "m406-s03"
+      },
+      {
+        "title": "Menghapus kolom",
+        "type": "CONCEPT",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "alter table buku drop jenis_buku; menghapus kolom jenis_buku. Kolom yang tidak ada akan menimbulkan error, jadi nama kolom harus sama dengan yang tampil di desc. Contoh lain: alter table anggota_perpus drop tgl_daftar; dan alter table buku drop status; mengembalikan struktur seperti semula. Menghapus kolom ikut menghapus datanya."
+          }
+        ],
+        "id": "m406-s04"
+      },
+      {
+        "title": "Mengisi beberapa baris sekaligus",
+        "type": "READING",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "INSERT dapat memuat banyak baris dalam satu perintah, dipisahkan koma: insert into anggota_perpus (id_anggota, nama, alamat, semester, usia) values ('A01', 'ahmad', 'jl. serpong raya no 11', 3, 21), ('A02', 'suci', 'jl. cilenggang no 20', 3, 22), ... Urutan nilai harus sama dengan urutan kolom yang disebutkan: pada tabel buku kolomnya id_buku, judul, pengarang, tahun_terbit, penerbit, sehingga nilai kedua adalah judul, bukan pengarang."
+          }
+        ],
+        "id": "m406-s05"
+      },
+      {
+        "title": "Mengisi transaksi dan memeriksa hasil",
+        "type": "CONCEPT",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "insert into transaksi (no_pinjam, id_anggota, id_buku, jml_buku) values (1, 'A03', 'B04', 2), (2, 'A01', 'B02', 1), (3, 'A04', 'B05', 1); Setelah itu periksa dengan select * from anggota_perpus; select * from buku; dan select * from transaksi; untuk memastikan data masuk dan nama tabel baru dikenali."
+          },
+          {
+            "type": "callout",
+            "title": "Rumus",
+            "text": "ALTER TABLE t ADD kolom tipe | ALTER TABLE t DROP kolom | ALTER TABLE t CHANGE lama baru tipe | RENAME TABLE lama TO baru | ADD/DROP PRIMARY KEY"
+          }
+        ],
+        "id": "m406-s06"
+      },
+      {
+        "title": "Cek konsep",
+        "type": "CHECKPOINT",
+        "duration": "2 min",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut."
+          },
+          {
+            "type": "quiz",
+            "questions": [
+              {
+                "question": "Perintah mana yang mengganti nama kolom jumlah menjadi jml_buku pada tabel transaksi?",
+                "options": [
+                  "update transaksi set jumlah = jml_buku;",
+                  "rename table jumlah to jml_buku;",
+                  "alter table transaksi change jumlah jml_buku integer;",
+                  "alter table transaksi drop jumlah;"
+                ],
+                "answer": 2,
+                "explanation": "CHANGE memakai nama lama, nama baru, dan tipe data. RENAME TABLE hanya mengganti nama tabel."
+              },
+              {
+                "question": "Apa yang terjadi pada data di kolom ketika kolom itu di-drop dengan ALTER TABLE?",
+                "options": [
+                  "Data tetap ada tetapi tersembunyi",
+                  "Kolom diganti dengan NULL",
+                  "Data dipindah ke tabel lain",
+                  "Data di kolom itu ikut hilang"
+                ],
+                "answer": 3,
+                "explanation": "Menghapus kolom berarti menghapus seluruh nilai yang tersimpan di kolom itu."
+              },
+              {
+                "question": "Pada insert ke tabel buku dengan kolom (id_buku, judul, pengarang, tahun_terbit, penerbit), nilai kedua yang tepat adalah?",
+                "options": [
+                  "Tahun terbit",
+                  "Judul buku",
+                  "Nama penerbit",
+                  "Nama pengarang"
+                ],
+                "answer": 1,
+                "explanation": "Nilai pada values harus berurutan sesuai daftar kolom, sehingga nilai kedua adalah untuk kolom judul."
+              }
+            ]
+          }
+        ],
+        "id": "m406-s07"
+      }
+    ]
+  },
+  {
+    "id": 407,
+    "courseId": "PBD2",
+    "group": "Perancangan Basis Data 2",
+    "title": "Latihan CREATE, INSERT, UPDATE, dan ALTER TABLE: Database Kursus",
+    "description": "Menerapkan CREATE, ALTER, INSERT, SELECT, dan UPDATE secara mandiri pada database Kursus yang terdiri dari tabel peserta, instruktur, course, dan sesi.",
+    "steps": [
+      {
+        "title": "Soal: database dan empat tabel",
+        "type": "READING",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Buat database bernama Kursus, lalu empat tabel. Peserta: kode_pst char(10) primary key, nama_pst varchar(40), alamat varchar(40), email varchar(40). Instruktur: kode_inst char(10) primary key, nama_inst varchar(40), no_hp varchar(12). Course: kode_cs char(10), nama_cs varchar(40), harga integer, kode_inst char(10). Sesi: kode_pst char(10) primary key, kode_cs char(10), tgl_mulai date, tgl_daftar date, nilai integer."
+          }
+        ],
+        "id": "m407-s01"
+      },
+      {
+        "title": "Langkah 1: membuat struktur",
+        "type": "CONCEPT",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "create database Kursus; use Kursus; lalu create table untuk keempat tabel dengan tipe sesuai soal. Tabel course sengaja dibuat tanpa primary key, dan primary key pada sesi ada di kode_pst. Struktur yang sudah dibuat diperiksa dengan show tables; dan desc untuk tiap tabel."
+          }
+        ],
+        "id": "m407-s02"
+      },
+      {
+        "title": "Langkah 2: mengubah struktur dengan ALTER TABLE",
+        "type": "READING",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Tiga perubahan: tambahkan primary key di kode_cs pada tabel course (alter table course add primary key (kode_cs);), hapus primary key di kode_pst pada tabel sesi (alter table sesi drop primary key;), dan tambahkan kolom status varchar(30) pada tabel sesi (alter table sesi add status varchar(30);). Setelah drop primary key, kolom kode_pst tetap ada, hanya fungsi kuncinya yang hilang."
+          }
+        ],
+        "id": "m407-s03"
+      },
+      {
+        "title": "Langkah 3: mengisi data dan menampilkan",
+        "type": "CONCEPT",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Isikan 3 record ke setiap tabel dengan insert into. Isi tabel induk dulu (peserta, instruktur, course) agar kode yang dirujuk tabel lain sudah ada, lalu sesi. Karena primary key sesi sudah dihapus, kode_pst di sesi sekarang boleh muncul lebih dari sekali. Tampilkan seluruh data dengan select * from peserta; select * from course; select * from instruktur; dan select * from sesi;"
+          }
+        ],
+        "id": "m407-s04"
+      },
+      {
+        "title": "Langkah 4: UPDATE dan verifikasi",
+        "type": "READING",
+        "duration": "2 min read",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Ubah satu data pada tabel peserta dan satu data pada tabel sesi, misalnya update peserta set alamat = 'Serang' where kode_pst = 'P01'; dan update sesi set nilai = 85 where kode_pst = 'P01' and kode_cs = 'C01'; Selalu pakai where yang spesifik, lalu jalankan select lagi untuk membuktikan hanya baris yang dituju yang berubah."
+          },
+          {
+            "type": "callout",
+            "title": "Rumus",
+            "text": "Alur latihan: create database -> create table x4 -> alter (add/drop primary key, add kolom) -> insert 3 record per tabel -> select -> update + where -> select"
+          }
+        ],
+        "id": "m407-s05"
+      },
+      {
+        "title": "Cek konsep",
+        "type": "CHECKPOINT",
+        "duration": "2 min",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut."
+          },
+          {
+            "type": "quiz",
+            "questions": [
+              {
+                "question": "Perintah yang menambahkan primary key pada kolom kode_cs di tabel course adalah?",
+                "options": [
+                  "drop table course primary key;",
+                  "alter table course add primary key (kode_cs);",
+                  "create primary key kode_cs on course;",
+                  "update course set primary key = kode_cs;"
+                ],
+                "answer": 1,
+                "explanation": "Primary key pada tabel yang sudah ada ditambahkan dengan ALTER TABLE ... ADD PRIMARY KEY (kolom)."
+              },
+              {
+                "question": "Mengapa data tabel induk (peserta, instruktur, course) sebaiknya diisi sebelum tabel sesi?",
+                "options": [
+                  "Karena urutan insert menentukan tipe data",
+                  "Karena MariaDB menolak insert ke tabel pertama",
+                  "Karena tabel sesi tidak boleh berisi data",
+                  "Karena sesi merujuk kode peserta dan course sehingga kode itu perlu sudah ada"
+                ],
+                "answer": 3,
+                "explanation": "Sesi memuat kode_pst dan kode_cs yang berasal dari tabel lain, jadi tabel yang dirujuk diisi lebih dulu agar data konsisten."
+              },
+              {
+                "question": "Setelah primary key kode_pst pada tabel sesi dihapus, apa dampaknya?",
+                "options": [
+                  "Kolom tetap ada, tetapi tidak lagi dijamin unik",
+                  "Seluruh tabel sesi terhapus",
+                  "Tipe data berubah menjadi integer",
+                  "Kolom kode_pst ikut terhapus"
+                ],
+                "answer": 0,
+                "explanation": "drop primary key hanya melepas aturan kunci, bukan kolom atau datanya, sehingga nilai kode_pst boleh berulang."
+              }
+            ]
+          }
+        ],
+        "id": "m407-s06"
+      }
+    ]
+  },
+  {
     "id": 408,
     "courseId": "PBD2",
     "group": "Perancangan Basis Data 2",

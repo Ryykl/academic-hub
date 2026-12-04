@@ -1,0 +1,110 @@
+{
+ "courseId": "PBD2",
+ "meetingNo": 5,
+ "version": 1,
+ "title": "CREATE DATABASE: Studi Kasus Perpustakaan",
+ "provenance": "Rangkaian pembelajaran disusun dari modul dosen PPT PERTEMUAN 5 PBD 2 (7 slide, Merlin Diana) dan RPS Perancangan Basis Data 2 halaman PDF 3.",
+ "sourcePage": 3,
+ "objective": "Rancang dan buat database dbpustaka dengan tiga tabel (anggota, buku, pinjam), pilih tipe data dan primary key yang sesuai, dan periksa strukturnya.",
+ "sections": [
+  {
+   "title": "Membuat database dbpustaka",
+   "text": "Masuk ke direktori bin MySQL pada XAMPP lalu jalankan mysql -u root -p. Buat database dengan create database dbpustaka; lalu aktifkan dengan use dbpustaka; supaya semua tabel berikutnya dibuat di database ini."
+  },
+  {
+   "title": "Tabel anggota",
+   "text": "create table anggota (id_anggota char(10) not null, nama varchar(20), alamat varchar(30), semester integer, usia integer, primary key (id_anggota)); Kode anggota berupa char karena panjangnya tetap, nama dan alamat berupa varchar karena panjangnya bervariasi, dan semester serta usia berupa integer."
+  },
+  {
+   "title": "Tabel buku",
+   "text": "create table buku (id_buku char(10) not null, judul varchar(30), pengarang varchar(30), tahun_terbit year, penerbit varchar(30), jenis_buku varchar(20), primary key (id_buku)); Tipe year dipakai untuk tahun terbit, dan id_buku menjadi primary key."
+  },
+  {
+   "title": "Tabel pinjam",
+   "text": "create table pinjam (no_pinjam integer not null, id_anggota char(10), id_buku char(10), jumlah integer); Tabel ini mencatat transaksi dan memuat id_anggota serta id_buku yang merujuk ke tabel anggota dan buku. Pada tahap ini no_pinjam belum dijadikan primary key; kunci itu ditambahkan di pertemuan berikutnya dengan ALTER TABLE."
+  },
+  {
+   "title": "Memeriksa hasil",
+   "text": "show tables; menampilkan ketiga tabel. desc anggota; desc buku; dan desc pinjam; menampilkan struktur masing-masing, sehingga nama kolom, tipe data, dan kunci dapat dicocokkan dengan rancangan sebelum data diisi."
+  }
+ ],
+ "formula": "create database dbpustaka -> use dbpustaka -> create table anggota, buku, pinjam -> show tables -> desc nama_tabel",
+ "practice": {
+  "type": "quiz",
+  "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+  "questions": [
+   {
+    "id": "q1",
+    "prompt": "Mengapa id_anggota cocok memakai char(10), bukan varchar(255)?",
+    "choices": [
+     [
+      "a",
+      "Karena char tidak dapat berisi huruf"
+     ],
+     [
+      "b",
+      "Karena kode anggota berpanjang tetap dan kecil sehingga char(10) cukup dan efisien"
+     ],
+     [
+      "c",
+      "Karena varchar tidak boleh menjadi primary key"
+     ],
+     [
+      "d",
+      "Karena char otomatis unik"
+     ]
+    ],
+    "answer": "b",
+    "explanation": "Kode berpanjang tetap cocok dengan char(n). Varchar(255) tidak salah, tetapi berlebihan untuk kode pendek."
+   },
+   {
+    "id": "q2",
+    "prompt": "Tipe data apa yang dipakai pada tabel buku untuk kolom tahun_terbit?",
+    "choices": [
+     [
+      "a",
+      "date"
+     ],
+     [
+      "b",
+      "year"
+     ],
+     [
+      "c",
+      "time"
+     ],
+     [
+      "d",
+      "char(100)"
+     ]
+    ],
+    "answer": "b",
+    "explanation": "Tipe year khusus menyimpan tahun, sehingga lebih sesuai daripada date yang memuat bulan dan hari."
+   },
+   {
+    "id": "q3",
+    "prompt": "Apa fungsi desc pinjam; setelah membuat tabel?",
+    "choices": [
+     [
+      "a",
+      "Menghapus tabel pinjam"
+     ],
+     [
+      "b",
+      "Menambahkan baris ke tabel pinjam"
+     ],
+     [
+      "c",
+      "Menampilkan struktur kolom tabel pinjam"
+     ],
+     [
+      "d",
+      "Mengganti nama tabel pinjam"
+     ]
+    ],
+    "answer": "c",
+    "explanation": "desc menampilkan kolom, tipe data, dan kunci, sehingga rancangan dapat diverifikasi."
+   }
+  ]
+ }
+}

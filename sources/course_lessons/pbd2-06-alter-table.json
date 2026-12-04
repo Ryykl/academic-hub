@@ -1,0 +1,114 @@
+{
+ "courseId": "PBD2",
+ "meetingNo": 6,
+ "version": 1,
+ "title": "ALTER TABLE",
+ "provenance": "Rangkaian pembelajaran disusun dari modul dosen PPT PERTEMUAN 6 PBD 2 (10 slide, Merlin Diana) dan RPS Perancangan Basis Data 2 halaman PDF 4.",
+ "sourcePage": 4,
+ "objective": "Ubah struktur tabel dengan ALTER TABLE (tambah, ubah, hapus kolom dan primary key), ganti nama tabel dengan RENAME, lalu isi data dengan INSERT beberapa baris.",
+ "sections": [
+  {
+   "title": "Melanjutkan database dbpustaka",
+   "text": "Pertemuan ini memakai tabel dari pertemuan 5. Masuk lagi lewat mysql.exe -u root -p, jalankan show databases; lalu use dbpustaka; supaya perubahan struktur dilakukan pada database yang benar."
+  },
+  {
+   "title": "Primary key dan kolom baru",
+   "text": "alter table anggota drop primary key; menghapus primary key. alter table anggota add tgl_daftar date; menambahkan kolom baru bertipe date. alter table buku add status varchar(10); menambah kolom status. alter table pinjam add primary key (no_pinjam); memberikan primary key pada no_pinjam."
+  },
+  {
+   "title": "Mengganti nama dan mengubah kolom",
+   "text": "rename table anggota to anggota_perpus; mengganti nama tabel, begitu juga rename table pinjam to transaksi;. alter table anggota_perpus add primary key (id_anggota); mengembalikan primary key di nama tabel yang baru. alter table transaksi change jumlah jml_buku integer; mengubah nama kolom jumlah menjadi jml_buku bertipe integer."
+  },
+  {
+   "title": "Menghapus kolom",
+   "text": "alter table buku drop jenis_buku; menghapus kolom jenis_buku. Kolom yang tidak ada akan menimbulkan error, jadi nama kolom harus sama dengan yang tampil di desc. Contoh lain: alter table anggota_perpus drop tgl_daftar; dan alter table buku drop status; mengembalikan struktur seperti semula. Menghapus kolom ikut menghapus datanya."
+  },
+  {
+   "title": "Mengisi beberapa baris sekaligus",
+   "text": "INSERT dapat memuat banyak baris dalam satu perintah, dipisahkan koma: insert into anggota_perpus (id_anggota, nama, alamat, semester, usia) values ('A01', 'ahmad', 'jl. serpong raya no 11', 3, 21), ('A02', 'suci', 'jl. cilenggang no 20', 3, 22), ... Urutan nilai harus sama dengan urutan kolom yang disebutkan: pada tabel buku kolomnya id_buku, judul, pengarang, tahun_terbit, penerbit, sehingga nilai kedua adalah judul, bukan pengarang."
+  },
+  {
+   "title": "Mengisi transaksi dan memeriksa hasil",
+   "text": "insert into transaksi (no_pinjam, id_anggota, id_buku, jml_buku) values (1, 'A03', 'B04', 2), (2, 'A01', 'B02', 1), (3, 'A04', 'B05', 1); Setelah itu periksa dengan select * from anggota_perpus; select * from buku; dan select * from transaksi; untuk memastikan data masuk dan nama tabel baru dikenali."
+  }
+ ],
+ "formula": "ALTER TABLE t ADD kolom tipe | ALTER TABLE t DROP kolom | ALTER TABLE t CHANGE lama baru tipe | RENAME TABLE lama TO baru | ADD/DROP PRIMARY KEY",
+ "practice": {
+  "type": "quiz",
+  "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+  "questions": [
+   {
+    "id": "q1",
+    "prompt": "Perintah mana yang mengganti nama kolom jumlah menjadi jml_buku pada tabel transaksi?",
+    "choices": [
+     [
+      "a",
+      "rename table jumlah to jml_buku;"
+     ],
+     [
+      "b",
+      "alter table transaksi change jumlah jml_buku integer;"
+     ],
+     [
+      "c",
+      "alter table transaksi drop jumlah;"
+     ],
+     [
+      "d",
+      "update transaksi set jumlah = jml_buku;"
+     ]
+    ],
+    "answer": "b",
+    "explanation": "CHANGE memakai nama lama, nama baru, dan tipe data. RENAME TABLE hanya mengganti nama tabel."
+   },
+   {
+    "id": "q2",
+    "prompt": "Apa yang terjadi pada data di kolom ketika kolom itu di-drop dengan ALTER TABLE?",
+    "choices": [
+     [
+      "a",
+      "Data dipindah ke tabel lain"
+     ],
+     [
+      "b",
+      "Data di kolom itu ikut hilang"
+     ],
+     [
+      "c",
+      "Data tetap ada tetapi tersembunyi"
+     ],
+     [
+      "d",
+      "Kolom diganti dengan NULL"
+     ]
+    ],
+    "answer": "b",
+    "explanation": "Menghapus kolom berarti menghapus seluruh nilai yang tersimpan di kolom itu."
+   },
+   {
+    "id": "q3",
+    "prompt": "Pada insert ke tabel buku dengan kolom (id_buku, judul, pengarang, tahun_terbit, penerbit), nilai kedua yang tepat adalah?",
+    "choices": [
+     [
+      "a",
+      "Nama pengarang"
+     ],
+     [
+      "b",
+      "Tahun terbit"
+     ],
+     [
+      "c",
+      "Judul buku"
+     ],
+     [
+      "d",
+      "Nama penerbit"
+     ]
+    ],
+    "answer": "c",
+    "explanation": "Nilai pada values harus berurutan sesuai daftar kolom, sehingga nilai kedua adalah untuk kolom judul."
+   }
+  ]
+ }
+}

@@ -1,0 +1,122 @@
+{
+ "courseId": "PBD2",
+ "meetingNo": 3,
+ "version": 1,
+ "title": "DML (Data Manipulation Language)",
+ "provenance": "Rangkaian pembelajaran disusun dari modul dosen PPT PERTEMUAN 3 PBD 2 (39 slide, Merlin Diana) dan RPS Perancangan Basis Data 2 halaman PDF 3.",
+ "sourcePage": 3,
+ "objective": "Gunakan SELECT dengan kondisi, pengurutan, join, fungsi agregat, GROUP BY, dan subquery, serta tulis INSERT, UPDATE, dan DELETE pada tabel anggota, kredit, dan angsuran.",
+ "sections": [
+  {
+   "title": "Empat perintah DML dan data contoh",
+   "text": "DML terdiri dari SELECT (menampilkan sebagian atau seluruh isi tabel, atau kombinasi beberapa tabel), UPDATE (mengubah atribut), INSERT (menambah baris), dan DELETE (menghapus baris). Materi memakai tiga tabel: ANGGOTA (NOANG, NMANG, ALAMAT, TELEPON), BKREDIT (NOKREDIT, TGKREDIT, JMKREDIT, JKWAKTU, TDLUNAS, NOANG), dan ANGSURAN (NOANGS, TGANGS, JMANGS, ANGSKE, NOKREDIT). NOANG menghubungkan anggota dengan kredit, dan NOKREDIT menghubungkan kredit dengan angsuran."
+  },
+  {
+   "title": "SELECT dasar: DISTINCT, komputasi, kondisi, urutan",
+   "text": "Bentuk umum: select [distinct] field from tabel [where predikat] [group by field [having predikat]] [order by field]. select noang from bkredit dapat menghasilkan duplikat, maka dipakai select distinct noang from bkredit. select * from anggota menampilkan semua kolom. Komputasi sederhana boleh dilakukan di daftar kolom, misalnya jmkredit / 10000. Kondisi memakai where alamat = 'ciledug', dan pengurutan menurun memakai order by nmang desc (klausa order by ditulis setelah where, tanpa titik koma di antaranya). Pembanding dapat digabung dengan and, or, not, dan between mengambil rentang nilai, misalnya jmangs between 500000 and 1000000."
+  },
+  {
+   "title": "Join beberapa tabel",
+   "text": "Equijoin mencocokkan kolom kunci dua tabel di where: select anggota.*, bkredit.* from anggota, bkredit where anggota.noang = bkredit.noang. Kondisi majemuk ditambah dengan and, misalnya hanya kredit yang bkredit.tdlunas = 'Lunas'. Join tiga tabel memakai dua kondisi penghubung, contohnya mencari nama anggota dan nomor kredit untuk angsuran T05: c.noangs = 'T05' and c.nokredit = b.nokredit and b.noang = a.noang. Alias tabel (a, b, c) memperpendek penulisan. Pada materi, tiap tuple yang tidak cocok ditentukan oleh join type, dan kecocokan ditentukan oleh join condition."
+  },
+  {
+   "title": "Fungsi agregat, GROUP BY, dan HAVING",
+   "text": "Fungsi yang dibahas: COUNT (banyak nilai), SUM (jumlah), AVG (rata-rata), MAX (terbesar), dan MIN (terkecil). Contoh: select count(*) from anggota; select count(distinct noang) from bkredit; select sum(jmkredit) from bkredit where noang = 'A1'. Untuk hitungan per kelompok pakai group by, misalnya select nokredit, sum(jmangs) from angsuran group by nokredit. Aturannya, atribut di klausa select yang berada di luar fungsi agregat harus muncul di daftar group by. HAVING menyaring kelompok setelah group by terbentuk (misalnya avg(bkredit.jmkredit) > 1000000), sedangkan WHERE menyaring baris sebelum kelompok dibentuk."
+  },
+  {
+   "title": "LIKE dan NULL",
+   "text": "LIKE mencari pola teks: nmang like 'A%' untuk nama yang diawali huruf A, dan nmang like '%n%' untuk nama yang mengandung n. Nilai kosong diuji dengan is null atau is not null. Nilai NULL tidak boleh dicek dengan =, >, >=, <=, atau <>, sehingga where telepon = null tidak benar. Yang benar adalah where telepon is null."
+  },
+  {
+   "title": "Subquery: IN, NOT IN, EXISTS, SOME, ALL",
+   "text": "Subquery adalah query di dalam query. IN memeriksa keanggotaan: nama anggota yang punya kredit adalah select nmang from anggota where noang in (select noang from bkredit). Subquery dapat bertingkat, dan not in dipakai untuk kebalikannya, misalnya kredit yang belum pernah diangsur. EXISTS (ditulis exists) memeriksa apakah subquery menghasilkan baris, dan NOT EXISTS adalah kebalikannya. Operator pembanding bisa memakai some (cukup satu nilai terpenuhi) dan all (semua nilai terpenuhi), misalnya jmkredit > all (select jmkredit from bkredit where noang = 'A2')."
+  },
+  {
+   "title": "UPDATE dan DELETE",
+   "text": "UPDATE: update tabel set field = ekspresi [, field = ekspresi] [where predikat]. Contoh mengisi telepon anggota A6: update anggota set telepon = '021-1111111' where noang = 'A6'. Untuk memberi 'Lunas' pada kredit yang belum lunas: where tdlunas is null. UPDATE dapat memakai subquery di where. DELETE: delete from tabel [where predikat]; menghapus satu record (where noang = 'A5'), beberapa record (where alamat = 'Ciledug'), atau semua record bila where dihilangkan. Selalu cek where sebelum menjalankan UPDATE dan DELETE."
+  },
+  {
+   "title": "INSERT",
+   "text": "Bentuk umum: insert into tabel [(field, ...)] values (konstanta, ...). Dengan nama field disebut, urutan nilai mengikuti daftar itu: insert into anggota (noang, nmang, alamat) values ('A8', 'Budi', 'Jakarta Barat'). Tanpa daftar field, nilai harus lengkap dan berurutan sesuai kolom tabel. INSERT juga dapat mengambil data dari hasil select: insert into anggota select * from anggota1 where noang not in (select noang from anggota), yang berguna untuk menyalin hanya data yang belum ada."
+  }
+ ],
+ "formula": "select [distinct] ... from ... [where] [group by ... [having]] [order by] | NULL: is null / is not null | where menyaring baris, having menyaring kelompok",
+ "practice": {
+  "type": "quiz",
+  "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+  "questions": [
+   {
+    "id": "q1",
+    "prompt": "Bagaimana cara yang benar menampilkan anggota yang nomor teleponnya kosong?",
+    "choices": [
+     [
+      "a",
+      "select noang from anggota where telepon = null"
+     ],
+     [
+      "b",
+      "select noang from anggota where telepon is null"
+     ],
+     [
+      "c",
+      "select noang from anggota where telepon = 0"
+     ],
+     [
+      "d",
+      "select noang from anggota where telepon <> null"
+     ]
+    ],
+    "answer": "b",
+    "explanation": "NULL tidak dapat dibandingkan dengan =, <>, atau operator lain. Gunakan is null atau is not null."
+   },
+   {
+    "id": "q2",
+    "prompt": "Apa perbedaan WHERE dan HAVING?",
+    "choices": [
+     [
+      "a",
+      "WHERE menyaring baris sebelum pengelompokan, HAVING menyaring kelompok setelah group by"
+     ],
+     [
+      "b",
+      "HAVING menyaring baris sebelum pengelompokan, WHERE menyaring kelompok"
+     ],
+     [
+      "c",
+      "Keduanya identik dan dapat saling menggantikan"
+     ],
+     [
+      "d",
+      "WHERE hanya untuk angka, HAVING hanya untuk teks"
+     ]
+    ],
+    "answer": "a",
+    "explanation": "Predikat WHERE diterapkan sebelum group by terbentuk, sedangkan predikat HAVING diterapkan pada kelompok hasil group by, misalnya avg(...) > 1000000."
+   },
+   {
+    "id": "q3",
+    "prompt": "Query select nokredit, sum(jmangs) from angsuran group by nokredit menghasilkan?",
+    "choices": [
+     [
+      "a",
+      "Satu angka total seluruh angsuran"
+     ],
+     [
+      "b",
+      "Jumlah angsuran untuk setiap nomor kredit"
+     ],
+     [
+      "c",
+      "Semua baris angsuran tanpa penjumlahan"
+     ],
+     [
+      "d",
+      "Hanya angsuran yang pertama"
+     ]
+    ],
+    "answer": "b",
+    "explanation": "group by membentuk satu kelompok per nokredit, dan sum dihitung di tiap kelompok."
+   }
+  ]
+ }
+}
