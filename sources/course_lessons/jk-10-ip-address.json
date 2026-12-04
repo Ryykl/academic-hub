@@ -1,0 +1,114 @@
+{
+ "courseId": "JK",
+ "meetingNo": 10,
+ "version": 1,
+ "title": "IP Address",
+ "provenance": "Rangkaian pembelajaran disusun dari modul dosen PPT PERTEMUAN 10 - JARKOM (10 slide, Anjar Setiawan, S.Kom., M.Kom.) dan RPS Jaringan Komputer halaman PDF 8. Slide berupa gambar sehingga isinya dibaca dengan OCR dan perlu dicek ulang terhadap PPT asli.",
+ "sourcePage": 8,
+ "objective": "Jelaskan fungsi IP address, konversikan alamat desimal ke biner, tentukan kelas dan subnet mask default, dan kenali alamat privat serta loopback.",
+ "sections": [
+  {
+   "title": "Pengertian IP address",
+   "text": "IP address adalah identitas komputer berupa deretan angka biner (32 bit untuk IPv4 dan 128 bit untuk IPv6) yang dipakai untuk bertukar data di jaringan. IP berarti Internet Protocol, prosedur pertukaran data antarhost sehingga aliran data dapat dikenali pengirim dan penerimanya. Host dapat berupa komputer server maupun perangkat yang mengakses situs, misalnya ponsel."
+  },
+  {
+   "title": "Oktet dan biner",
+   "text": "Alamat IPv4 ditulis dalam empat oktet desimal dan setiap oktet terdiri dari 8 bit. Nilai tiap posisi bit dari kiri ke kanan adalah 128, 64, 32, 16, 8, 4, 2, 1. Contoh: 192.168.10.1 dalam biner adalah 11000000.10101000.00001010.00000001."
+  },
+  {
+   "title": "Kelas alamat IPv4",
+   "text": "Alamat IP terdiri dari network ID dan host ID. Kelas A memakai oktet pertama 1 sampai 126 (8 bit network, 24 bit host). Kelas B memakai 128 sampai 191 (16 bit network). Kelas C memakai 192 sampai 223 (24 bit network, 8 bit host). Kelas D 224 sampai 239 untuk multicast, dan kelas E 240 sampai 255 dicadangkan untuk eksperimen. Blok 127.x.x.x dicadangkan sebagai loopback."
+  },
+  {
+   "title": "Subnet mask default dan notasi prefix",
+   "text": "Kelas A memakai mask 255.0.0.0 (/8), kelas B 255.255.0.0 (/16), dan kelas C 255.255.255.0 (/24). Angka setelah garis miring menyatakan jumlah bit 1 pada mask. Misalnya /24 = 11111111.11111111.11111111.00000000 dan /26 = 11111111.11111111.11111111.11000000 yang berarti 255.255.255.192."
+  },
+  {
+   "title": "Alamat privat dan loopback",
+   "text": "Alamat privat tidak diroutekan di internet dan dipakai di jaringan internal: 10.0.0.0/8, 172.16.0.0/12, dan 192.168.0.0/16. Agar dapat mengakses internet, alamat ini perlu NAT. Alamat 127.0.0.1 adalah loopback untuk menguji tumpukan TCP/IP di komputer sendiri."
+  },
+  {
+   "title": "Latihan menentukan kelas",
+   "text": "Contoh: 192.168.30.213 berada di kelas C (oktet pertama 192) dan merupakan alamat privat. 192.144.35.103 juga kelas C tetapi alamat publik. 127.100.122.15 adalah alamat loopback (blok 127). 10.10.55.122 adalah kelas A dan alamat privat. Kunci jawabannya selalu: lihat oktet pertama, cocokkan dengan rentang kelas, lalu cek apakah masuk blok privat atau khusus."
+  }
+ ],
+ "formula": "A: 1-126 (/8) | B: 128-191 (/16) | C: 192-223 (/24) | D: 224-239 multicast | E: 240-255 cadangan | Bit: 128 64 32 16 8 4 2 1",
+ "practice": {
+  "type": "quiz",
+  "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+  "questions": [
+   {
+    "id": "q1",
+    "prompt": "Alamat 192.168.30.213 termasuk kelas apa dan jenis alamat apa?",
+    "choices": [
+     [
+      "a",
+      "Kelas B, publik"
+     ],
+     [
+      "b",
+      "Kelas C, privat"
+     ],
+     [
+      "c",
+      "Kelas A, privat"
+     ],
+     [
+      "d",
+      "Kelas D, multicast"
+     ]
+    ],
+    "answer": "b",
+    "explanation": "Oktet pertama 192 masuk rentang kelas C (192 sampai 223), dan blok 192.168.0.0/16 adalah ruang alamat privat."
+   },
+   {
+    "id": "q2",
+    "prompt": "Representasi biner oktet pertama dari 192.168.10.1 adalah?",
+    "choices": [
+     [
+      "a",
+      "10101000"
+     ],
+     [
+      "b",
+      "11000000"
+     ],
+     [
+      "c",
+      "00001010"
+     ],
+     [
+      "d",
+      "11111111"
+     ]
+    ],
+    "answer": "b",
+    "explanation": "192 = 128 + 64 sehingga bit pertama dan kedua bernilai 1: 11000000."
+   },
+   {
+    "id": "q3",
+    "prompt": "Alamat 127.100.122.15 berada pada blok yang dipakai untuk?",
+    "choices": [
+     [
+      "a",
+      "Multicast"
+     ],
+     [
+      "b",
+      "Alamat publik kelas A biasa"
+     ],
+     [
+      "c",
+      "Loopback"
+     ],
+     [
+      "d",
+      "Alamat broadcast jaringan"
+     ]
+    ],
+    "answer": "c",
+    "explanation": "Seluruh blok 127.0.0.0/8 dicadangkan sebagai loopback, bukan untuk host di jaringan."
+   }
+  ]
+ }
+}

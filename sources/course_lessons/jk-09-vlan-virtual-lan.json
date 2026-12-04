@@ -1,0 +1,118 @@
+{
+ "courseId": "JK",
+ "meetingNo": 9,
+ "version": 1,
+ "title": "VLAN (Virtual LAN)",
+ "provenance": "Rangkaian pembelajaran disusun dari modul dosen PPT PERTEMUAN 9 - JARKOM (20 slide, Anjar Setiawan, S.Kom., M.Kom.) dan RPS Jaringan Komputer halaman PDF 8. Slide berupa gambar sehingga isinya dibaca dengan OCR dan perlu dicek ulang terhadap PPT asli.",
+ "sourcePage": 8,
+ "objective": "Jelaskan konsep dan manfaat VLAN, konfigurasikan VLAN dan port akses pada switch, serta pahami trunking, VLAN tagging, dan inter-VLAN routing.",
+ "sections": [
+  {
+   "title": "Definisi dan tujuan VLAN",
+   "text": "VLAN adalah pemisahan jaringan secara logis yang dilakukan pada switch. Pada switch tradisional, satu switch berarti satu segmen LAN dengan satu broadcast domain. Dengan VLAN, satu switch dapat dibangun menjadi beberapa segmen jaringan dengan beberapa broadcast domain yang dibentuk lewat perangkat lunak di switch."
+  },
+  {
+   "title": "Manfaat VLAN dan kontrol broadcast",
+   "text": "Tanpa VLAN, membangun tiga jaringan terpisah membutuhkan tiga switch. Dengan VLAN, satu switch cukup. Tanpa VLAN pula, sebuah ARP request akan dilihat semua host sehingga menghabiskan bandwidth dan proses host. Dengan dua VLAN, broadcast dibatasi di VLAN masing-masing, dan tiap VLAN biasanya berpadanan dengan satu subnet. Anggota satu VLAN tetap dapat berhubungan walaupun terpisah secara fisik."
+  },
+  {
+   "title": "Membuat VLAN dan menetapkan port",
+   "text": "VLAN ditetapkan pada port switch, bukan pada host. Langkahnya: definisikan VLAN pada tiap switch, misalnya vlan 10 dengan nama faculty-staff dan vlan 20 dengan nama student, lalu tetapkan tiap interface ke VLAN tertentu dengan switchport mode access dan switchport access vlan 10. Beberapa port sekaligus dapat diatur memakai perintah interface range."
+  },
+  {
+   "title": "Verifikasi dan menghapus VLAN",
+   "text": "Gunakan perintah show vlan untuk memeriksa VLAN beserta port anggotanya. Untuk mengeluarkan port dari VLAN gunakan perintah no switchport access vlan pada interface. Pastikan nomor VLAN yang dipakai pada port benar-benar sudah didefinisikan di switch."
+  },
+  {
+   "title": "VLAN tagging dan trunk",
+   "text": "Agar beberapa VLAN dapat melintasi satu link antarswitch, frame diberi penanda VLAN (tagging). Metode yang dikenal adalah ISL (milik Cisco, membungkus frame dengan header tambahan) dan IEEE 802.1Q (standar terbuka yang menyisipkan VLAN ID pada frame). Link antarswitch diatur dengan switchport mode trunk, misalnya pada interface range fa0/1-5."
+  },
+  {
+   "title": "Inter-VLAN routing dan VTP",
+   "text": "Host pada VLAN berbeda hanya dapat berkomunikasi lewat perangkat layer 3. Pada konsep router on a stick, router memakai satu interface fisik yang dibagi menjadi sub-interface (misalnya fa0/0.10) dengan encapsulation dot1q nomor VLAN dan alamat IP sebagai default gateway tiap VLAN, sedangkan sisi switch diatur trunk. VTP (VLAN Trunking Protocol) menyebarkan definisi VLAN dari satu switch berperan server ke switch lain dalam satu domain VTP."
+  },
+  {
+   "title": "Perbedaan LAN dan VLAN",
+   "text": "LAN sangat bergantung pada letak fisik workstation dan pada perangkat seperti hub dan repeater yang punya banyak kelemahan. VLAN mengubah batas fisik tersebut: anggota satu VLAN tetap terhubung walaupun berada di tempat berbeda, sehingga pengelolaan dan pengelompokan pengguna (misalnya per departemen) menjadi lebih fleksibel."
+  }
+ ],
+ "formula": "Port akses: switchport mode access + switchport access vlan N | Antarswitch: switchport mode trunk | Router: interface fa0/0.N + encapsulation dot1q N",
+ "practice": {
+  "type": "quiz",
+  "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+  "questions": [
+   {
+    "id": "q1",
+    "prompt": "Apa dampak utama VLAN terhadap broadcast domain?",
+    "choices": [
+     [
+      "a",
+      "Seluruh switch menjadi satu broadcast domain"
+     ],
+     [
+      "b",
+      "Satu switch dapat dibagi menjadi beberapa broadcast domain terpisah"
+     ],
+     [
+      "c",
+      "Broadcast dihapus sepenuhnya dari jaringan"
+     ],
+     [
+      "d",
+      "Broadcast hanya berlaku pada port trunk"
+     ]
+    ],
+    "answer": "b",
+    "explanation": "VLAN memisahkan jaringan secara logis sehingga broadcast satu VLAN tidak sampai ke VLAN lain."
+   },
+   {
+    "id": "q2",
+    "prompt": "Perintah apa yang menetapkan sebuah port akses ke VLAN 10 pada switch Cisco?",
+    "choices": [
+     [
+      "a",
+      "switchport mode trunk"
+     ],
+     [
+      "b",
+      "switchport access vlan 10"
+     ],
+     [
+      "c",
+      "encapsulation dot1q 10"
+     ],
+     [
+      "d",
+      "vtp domain 10"
+     ]
+    ],
+    "answer": "b",
+    "explanation": "Setelah switchport mode access, perintah switchport access vlan 10 memasukkan port ke VLAN 10."
+   },
+   {
+    "id": "q3",
+    "prompt": "Agar host di VLAN 10 dapat berkomunikasi dengan host di VLAN 20, apa yang dibutuhkan?",
+    "choices": [
+     [
+      "a",
+      "Cukup menyambung kabel antar host"
+     ],
+     [
+      "b",
+      "Perangkat layer 3 seperti router (inter-VLAN routing)"
+     ],
+     [
+      "c",
+      "Mengganti kabel menjadi crossover"
+     ],
+     [
+      "d",
+      "Menghapus semua VLAN"
+     ]
+    ],
+    "answer": "b",
+    "explanation": "Setiap VLAN adalah subnet terpisah sehingga lalu lintas antar-VLAN harus dirutekan, misalnya dengan router yang memakai sub-interface dot1q."
+   }
+  ]
+ }
+}

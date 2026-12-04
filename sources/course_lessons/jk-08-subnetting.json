@@ -1,0 +1,118 @@
+{
+ "courseId": "JK",
+ "meetingNo": 8,
+ "version": 1,
+ "title": "Subnetting dan CIDR",
+ "provenance": "Rangkaian pembelajaran disusun dari modul dosen PPT PERTEMUAN 8 - JARKOM (40 slide, Anjar Setiawan, S.Kom., M.Kom.) dan RPS Jaringan Komputer halaman PDF 7.",
+ "sourcePage": 7,
+ "objective": "Hitung pembagian subnet dari satu blok alamat IP kelas C, tentukan netmask, network address, rentang host, dan broadcast address, serta jelaskan VLSM dan CIDR.",
+ "sections": [
+  {
+   "title": "Masalah dan ide dasar subnetting",
+   "text": "Sebuah organisasi sering memiliki beberapa jaringan yang dikelola terpisah. Memberi satu blok alamat kelas C untuk tiap jaringan sulit dikelola. Solusinya menambah satu tingkat hierarki pada alamat IP: bagian host dipecah menjadi subnet number dan host number yang lebih kecil, sehingga alamat menjadi tiga lapis (network, subnet, host). Struktur subnet tidak terlihat dari luar organisasi."
+  },
+  {
+   "title": "Subnet mask dan keuntungan subnetting",
+   "text": "Router dan host memakai subnet mask (extended network prefix) untuk mengetahui di mana host number dimulai. Keuntungannya efisiensi alamat IP karena tidak menghabiskan satu blok kelas B atau C untuk tiap jaringan fisik, serta router eksternal hanya mengetahui satu jaringan sehingga tabel routing lebih sederhana. Panjang subnet mask tidak harus sama pada tiap subjaringan."
+  },
+  {
+   "title": "Studi kasus kelas C: kebutuhan alamat",
+   "text": "Perusahaan memiliki blok 192.179.220.0 sampai 192.179.220.255. Divisi A butuh sekitar 40 host, divisi B sekitar 38 host, divisi C sekitar 5 host, ditambah satu mail server. Tiap LAN memakai router sehingga kebutuhan bertambah 2 per divisi: A = 42, B = 40, C = 7, mail server = 1, total sekitar 90 alamat dan masih muat dalam 256 alamat yang tersedia. Setiap LAN harus berada di subnet berbeda."
+  },
+  {
+   "title": "Menghitung bit host dan netmask baru",
+   "text": "Mulai dari subnet dengan kebutuhan terbesar. Cari n terkecil sehingga 2^n lebih besar atau sama dengan kebutuhan alamat: untuk 42 alamat n = 6 karena 2^6 = 64. Berarti 6 bit untuk host dan 2 bit dipinjam untuk subnet (8 - 6 = 2). Netmask lama 255.255.255.0 menjadi 255.255.255.192 atau /26, dan dihasilkan 2^2 = 4 subnet. Jumlah host valid per subnet = 2^6 - 2 = 62."
+  },
+  {
+   "title": "Network address, rentang host, dan broadcast",
+   "text": "Network address dibentuk dengan mengisi semua bit host dengan 0, broadcast address dengan mengisi semua bit host dengan 1. Hasilnya: subnet A 192.179.220.0 (host .1 sampai .62, broadcast .63), subnet B .64 (host .65 sampai .126, broadcast .127), subnet C .128 (host .129 sampai .190, broadcast .191), subnet D .192 (host .193 sampai .254, broadcast .255)."
+  },
+  {
+   "title": "VLSM dan routing dengan subnet mask",
+   "text": "Subnet C hanya butuh 7 alamat dan D hanya 1 sehingga puluhan alamat terbuang dan tidak bisa dipindah ke subnet A atau B. Solusinya variable subnetting (VLSM): pecah lagi subnet C dan D menjadi sub-subnet dengan netmask lebih panjang. Tabel routing dengan subnet mask berisi (subnet mask, network address, next hop); router meng-AND alamat tujuan dengan mask lalu membandingkannya dengan network address."
+  },
+  {
+   "title": "Supernetting dan CIDR",
+   "text": "Pembagian kelas tidak merata: kelas B kurang dari 17 ribu blok sedangkan kelas C lebih dari 2 juta, sehingga kelas B cepat habis. Sejak 1993 dipakai classless addressing (CIDR/supernetting) dengan notasi slash, misalnya 128.211.168.0/21 untuk 2048 alamat. Satu entry blok ditulis (network address, count), misalnya (192.5.48.0, 3) untuk tiga jaringan 192.5.48.0, 192.5.49.0, dan 192.5.50.0. Contoh: klien yang butuh 800 host cukup diberi blok /22 (1024 alamat), tidak perlu kelas B penuh."
+  }
+ ],
+ "formula": "Host valid per subnet = 2^n - 2 (n = bit host) | Jumlah subnet = 2^s (s = bit pinjaman) | Network: bit host semua 0 | Broadcast: bit host semua 1",
+ "practice": {
+  "type": "quiz",
+  "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+  "questions": [
+   {
+    "id": "q1",
+    "prompt": "Pada netmask /26 (255.255.255.192), berapa jumlah host valid per subnet?",
+    "choices": [
+     [
+      "a",
+      "64"
+     ],
+     [
+      "b",
+      "62"
+     ],
+     [
+      "c",
+      "30"
+     ],
+     [
+      "d",
+      "126"
+     ]
+    ],
+    "answer": "b",
+    "explanation": "Sisa 6 bit host sehingga 2^6 = 64 alamat. Dikurangi network address dan broadcast address, tersisa 62 host valid."
+   },
+   {
+    "id": "q2",
+    "prompt": "Berapa broadcast address untuk subnet 192.179.220.64/26?",
+    "choices": [
+     [
+      "a",
+      "192.179.220.63"
+     ],
+     [
+      "b",
+      "192.179.220.126"
+     ],
+     [
+      "c",
+      "192.179.220.127"
+     ],
+     [
+      "d",
+      "192.179.220.128"
+     ]
+    ],
+    "answer": "c",
+    "explanation": "Subnet ini mencakup .64 sampai .127. Alamat terakhir (semua bit host bernilai 1) adalah broadcast, yaitu .127, sedangkan .126 adalah host valid terakhir."
+   },
+   {
+    "id": "q3",
+    "prompt": "Berapa jumlah alamat dalam blok CIDR /22?",
+    "choices": [
+     [
+      "a",
+      "256"
+     ],
+     [
+      "b",
+      "512"
+     ],
+     [
+      "c",
+      "1024"
+     ],
+     [
+      "d",
+      "2048"
+     ]
+    ],
+    "answer": "c",
+    "explanation": "Sisa bit host = 32 - 22 = 10 sehingga 2^10 = 1024 alamat, setara empat blok kelas C."
+   }
+  ]
+ }
+}

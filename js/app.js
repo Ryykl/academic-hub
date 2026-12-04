@@ -186,6 +186,16 @@
   function percentage(done, total) { return total ? Math.round((done / total) * 100) : null; }
   function chapterById(id) { return chapters.find(item => item.id === Number(id)); }
   function chapterCourseId(id) { return chapterById(id)?.courseId || 'JWP'; }
+  // Nomor yang dilihat mahasiswa. ID bab bersifat internal: Statistik II = ID - 21 (22 -> 1), mata kuliah lain = dua digit terakhir (111 -> 11).
+  function chapterDisplayNumber(id) {
+    const courseId = chapterCourseId(id);
+    const n = Number(id);
+    if (courseId === 'JWP') return n;
+    return courseId === 'STAT2' ? n - 21 : n % 100;
+  }
+  function chapterDisplayLabel(id) {
+    return chapterCourseId(id) === 'JWP' ? `Modul ${chapterDisplayNumber(id)}` : `Pertemuan ${chapterDisplayNumber(id)}`;
+  }
   // Navigasi sebelumnya/berikutnya tidak berpindah ke mata kuliah lain.
   function sameCourseStep(candidate, chapterId) {
     return candidate && chapterCourseId(candidate.chapterId) === chapterCourseId(chapterId) ? candidate : null;
@@ -325,7 +335,7 @@
         const active = chapter.id === activeChapterId;
         const status = !available ? 'Kerangka' : allDone ? 'Selesai' : active ? 'Aktif' : 'Tersedia';
         html += `<button class="chapter-link ${active ? 'active' : ''} ${allDone ? 'done' : ''}" type="button" data-chapter="${safe(chapter.id)}" data-nav-tooltip="${safe(chapter.title)}" aria-label="${safe(chapter.title)}" aria-current="${active ? 'page' : 'false'}">
-          <span class="chapter-num">${allDone ? '✓' : String(chapter.id).padStart(2, '0')}</span>
+          <span class="chapter-num">${allDone ? '✓' : String(chapterDisplayNumber(chapter.id)).padStart(2, '0')}</span>
           <span class="chapter-copy"><b>${safe(chapter.title)}</b><small>${available ? `${completed}/${chapter.steps.length} langkah` : 'Outline materi'}</small></span>
           <span class="chapter-state">${status}</span>
         </button>`;
@@ -363,7 +373,7 @@
       const allDone = completed === chapter.steps.length && completed > 0;
       const active = button.classList.contains('active');
       button.classList.toggle('done', allDone);
-      button.querySelector('.chapter-num').textContent = allDone ? '✓' : String(chapter.id).padStart(2, '0');
+      button.querySelector('.chapter-num').textContent = allDone ? '✓' : String(chapterDisplayNumber(chapter.id)).padStart(2, '0');
       button.querySelector('.chapter-copy small').textContent = `${completed}/${chapter.steps.length} langkah`;
       button.querySelector('.chapter-state').textContent = allDone ? 'Selesai' : active ? 'Aktif' : 'Tersedia';
     });
@@ -894,7 +904,7 @@
     const completionEligible = completed || allQuestionsCheckedForStep(step, key);
     const blocks = renderRichBlocks(step.blocks || [], key);
     $('mainContent').innerHTML = `<article class="lesson-frame">
-      <div class="lesson-context"><span>Modul ${chapterId} · ${safe(chapter.title)}</span><span class="step-count">Langkah ${stepIndex + 1} dari ${totalInChapter}</span></div>
+      <div class="lesson-context"><span>${chapterDisplayLabel(chapterId)} · ${safe(chapter.title)}</span><span class="step-count">Langkah ${stepIndex + 1} dari ${totalInChapter}</span></div>
       <header class="lesson-heading">
         <h1 id="lessonTitle">${safe(step.title)}</h1>
         <p class="lesson-type">${type} · ${safe(step.duration || '5 menit')}</p>
@@ -1548,10 +1558,11 @@
   }
 
   function renderIndexList(selectedChapterId) {
-    const groups = [...new Set(chapters.map(chapter => chapter.group))];
+    const scoped = chapters.filter(chapter => chapterCourseId(chapter.id) === chapterCourseId(selectedChapterId));
+    const groups = [...new Set(scoped.map(chapter => chapter.group))];
     let html = '';
     for (const group of groups) {
-      const matches = chapters.filter(chapter => {
+      const matches = scoped.filter(chapter => {
         const searchText = `${chapter.id} ${chapter.title} ${chapter.summary || ''} ${(chapter.topics || []).join(' ')}`.toLowerCase();
         return chapter.group === group && (!indexSearch || searchText.includes(indexSearch));
       });
@@ -1559,7 +1570,7 @@
       html += `<section class="index-group"><h3 class="index-group-title">${safe(group)}</h3>`;
       for (const chapter of matches) {
         const status = Array.isArray(chapter.steps) ? 'Tersedia' : 'Kerangka';
-        html += `<button class="index-chapter" type="button" data-index-chapter="${safe(chapter.id)}" aria-current="${chapter.id === selectedChapterId}"><span>${String(chapter.id).padStart(2, '0')} &nbsp; ${safe(chapter.title)}</span><small>${status}</small></button>`;
+        html += `<button class="index-chapter" type="button" data-index-chapter="${safe(chapter.id)}" aria-current="${chapter.id === selectedChapterId}"><span>${String(chapterDisplayNumber(chapter.id)).padStart(2, '0')} &nbsp; ${safe(chapter.title)}</span><small>${status}</small></button>`;
       }
       html += '</section>';
     }
@@ -1581,13 +1592,16 @@
     } else {
       body += `<h3>Topik dalam chapter ini</h3><ul class="outline-topics">${(chapter.topics || []).map(topic => `<li>${safe(topic)}</li>`).join('')}</ul><div class="outline-note"><strong>Materi dalam tahap pengembangan.</strong> Chapter ini dapat dijelajahi sebagai outline, tetapi belum dihitung sebagai langkah pembelajaran dan tidak memiliki kontrol penyelesaian.</div>`;
     }
-    return `<div class="index-detail"><p class="step-kicker">Chapter ${String(chapter.id).padStart(2, '0')} / ${available ? 'Materi tersedia' : 'Kerangka'}</p><h2>${safe(chapter.title)}</h2><p id="indexChapterProgress">${safe(progress)}</p>${body}</div>`;
+    return `<div class="index-detail"><p class="step-kicker">${chapterCourseId(chapter.id) === 'JWP' ? 'Chapter' : 'Pertemuan'} ${String(chapterDisplayNumber(chapter.id)).padStart(2, '0')} / ${available ? 'Materi tersedia' : 'Kerangka'}</p><h2>${safe(chapter.title)}</h2><p id="indexChapterProgress">${safe(progress)}</p>${body}</div>`;
   }
 
   function renderIndex() {
     const selected = chapterById(route.selectedChapterId) || chapterById(selectedIndexChapter) || chapters[0];
-    const completed = totalCompleted();
-    const total = availableSteps.length;
+    const indexCourseId = chapterCourseId(selected.id);
+    const courseSteps = availableSteps.filter(item => chapterCourseId(item.chapterId) === indexCourseId);
+    const completed = courseSteps.filter(item => meta.completed.includes(activityKey(item.chapterId, item.stepIndex))).length;
+    const total = courseSteps.length;
+    const chapterTotal = chapters.filter(chapter => chapterCourseId(chapter.id) === indexCourseId).length;
     const last = meta.lastActive;
     const hasIncompleteStep = availableSteps.some(item => !meta.completed.includes(activityKey(item.chapterId, item.stepIndex)));
     const lastActivityText = hasUsableLastActive
@@ -1595,12 +1609,14 @@
       : hasIncompleteStep ? 'Belum ada aktivitas. Mulai dari langkah pertama yang belum selesai.' : 'Semua langkah tersedia sudah selesai';
     const allComplete = total > 0 && completed === total;
     $('mainContent').innerHTML = `<section class="index-view">
-      <header class="index-heading"><div><p class="step-kicker index-kicker">Peta kurikulum · ${chapters.length} chapter</p><h1 id="indexTitle">Indeks kurikulum</h1><p class="index-complete-message" id="indexAllComplete" ${allComplete ? '' : 'hidden'}>Semua langkah yang tersedia selesai.</p></div><div class="index-progress" id="indexProgress">${total ? `${completed}/${total} langkah tersedia selesai` : 'Belum ada langkah yang tersedia'}</div></header>
+      <header class="index-heading"><div><p class="step-kicker index-kicker">Peta kurikulum · ${chapterTotal} chapter</p><h1 id="indexTitle">Indeks kurikulum</h1><p class="index-complete-message" id="indexAllComplete" ${allComplete ? '' : 'hidden'}>Semua langkah yang tersedia selesai.</p></div><div class="index-progress" id="indexProgress">${total ? `${completed}/${total} langkah tersedia selesai` : 'Belum ada langkah yang tersedia'}</div></header>
       <div class="index-grid"><div class="index-list"><label class="live-region" for="indexSearch">Cari chapter</label><input class="index-search" id="indexSearch" type="search" placeholder="Cari chapter" value="${safe(indexSearch)}" autocomplete="off">${renderIndexList(selected.id)}</div>${renderIndexDetail(selected.id)}</div>
       <footer class="index-footer"><p class="last-activity"><span id="indexResumeLabel">${hasUsableLastActive ? 'Aktivitas terakhir' : 'Status pembelajaran'}</span> &nbsp;/&nbsp; <strong id="indexResumeStep">${lastActivityText}</strong></p><button class="primary-button" id="continueLearning" type="button" ${hasUsableLastActive || hasIncompleteStep ? '' : 'disabled'}>${hasUsableLastActive ? 'Lanjutkan belajar' : hasIncompleteStep ? 'Mulai belajar' : 'Semua materi selesai'}</button></footer>
     </section>`;
     bindIndexSearch();
     bindIndexList();
+    // Footer "aktivitas terakhir" bersifat global (Java Web); mata kuliah lain memakai tombol di halaman mata kuliah.
+    if (indexCourseId !== 'JWP') { const footer = $('mainContent').querySelector('.index-footer'); if (footer) footer.hidden = true; }
     $('continueLearning')?.addEventListener('click', continueLearning);
     $('mainContent').querySelectorAll('[data-open-step]').forEach(button => {
       button.addEventListener('click', () => {
@@ -1612,8 +1628,10 @@
 
   function refreshIndexProgress() {
     if (route.type !== 'index' || !$('indexProgress')) return;
-    const total = availableSteps.length;
-    const completed = totalCompleted();
+    const refreshCourseId = chapterCourseId(route.selectedChapterId);
+    const refreshSteps = availableSteps.filter(item => chapterCourseId(item.chapterId) === refreshCourseId);
+    const total = refreshSteps.length;
+    const completed = refreshSteps.filter(item => meta.completed.includes(activityKey(item.chapterId, item.stepIndex))).length;
     const allComplete = total > 0 && completed === total;
     const hasIncompleteStep = completed < total;
     const chapter = chapterById(route.selectedChapterId);
@@ -1690,6 +1708,7 @@
         navigateAcademic,
         continueLearning,
         showIndex: () => showIndex(meta.lastActive.chapterId, true),
+        openCourseModules: (courseId, mode) => window.JWL_APP_API.openCourseModules(courseId, mode),
         refresh: () => render()
       });
     } else if (route.type === 'index') {
@@ -1698,7 +1717,7 @@
     } else {
       renderLesson();
       const chapter = chapterById(route.chapterId);
-      $('mastheadContext').textContent = chapter ? `Chapter ${String(chapter.id).padStart(2, '0')}` : 'Ruang belajar';
+      $('mastheadContext').textContent = chapter ? `${chapterCourseId(chapter.id) === 'JWP' ? 'Chapter' : 'Pertemuan'} ${String(chapterDisplayNumber(chapter.id)).padStart(2, '0')}` : 'Ruang belajar';
     }
     $('backButton').disabled = routeTrail.length === 0;
     if (!isAcademic) {
@@ -2098,6 +2117,18 @@
       const completed = new Set(meta.completed.map(String));
       const done = keys.filter(key => completed.has(key)).length;
       return { chapters: list.length, done, total: keys.length, pct: keys.length ? Math.round(done / keys.length * 100) : 0 };
+    },
+    // Pintu masuk pembaca belajar per mata kuliah: 'continue' = langkah pertama yang belum selesai, 'index' = daftar bab.
+    openCourseModules: (courseId, mode) => {
+      const list = chapters.filter(chapter => (chapter.courseId || 'JWP') === courseId);
+      if (!list.length || !hasCourseAccess(courseId)) return false;
+      if (mode === 'index') { showIndex(list[0].id, true); return true; }
+      const steps = list.flatMap(chapter => (chapter.steps || []).map((step, stepIndex) => ({ chapterId: chapter.id, stepIndex })))
+        .filter(item => isAvailable(item.chapterId, item.stepIndex));
+      const next = steps.find(item => !meta.completed.includes(activityKey(item.chapterId, item.stepIndex))) || steps[0];
+      if (!next) return false;
+      setRoute({ type: 'lesson', chapterId: next.chapterId, stepIndex: next.stepIndex }, { push: true });
+      return true;
     },
     continueLearning,
     showIndex: () => showIndex(meta.lastActive.chapterId, true),

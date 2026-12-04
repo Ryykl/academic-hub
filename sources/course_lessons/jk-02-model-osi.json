@@ -1,0 +1,110 @@
+{
+ "courseId": "JK",
+ "meetingNo": 2,
+ "version": 1,
+ "title": "Model OSI (Open Systems Interconnection)",
+ "provenance": "Rangkaian pembelajaran disusun dari modul dosen PPT PERTEMUAN 2 - JARKOM (13 slide, Anjar Setiawan, S.Kom., M.Kom.) dan RPS Jaringan Komputer halaman PDF 2.",
+ "sourcePage": 2,
+ "objective": "Sebutkan tujuh lapisan model OSI beserta fungsinya dan jelaskan bagaimana data bergerak melalui lapisan-lapisan itu dalam komunikasi jaringan.",
+ "sections": [
+  {
+   "title": "Pengertian dan tujuan model OSI",
+   "text": "Model OSI adalah model konseptual yang menggambarkan standar komunikasi antarsistem komputer dalam jaringan. Dengan tujuh lapisan, proses transmisi data dipahami secara terstruktur dan modular: tiap lapisan punya tanggung jawab sendiri dan hanya berinteraksi dengan lapisan di atas dan di bawahnya."
+  },
+  {
+   "title": "Lapisan 1 sampai 4",
+   "text": "Physical Layer mengurus transmisi sinyal fisik melalui media seperti kabel, sinyal listrik, frekuensi, dan konektor. Data Link Layer mengatur transmisi antarnode, memakai alamat fisik (MAC address), serta mendeteksi dan memperbaiki kesalahan. Network Layer menangani pengalamatan logis (IP) dan routing dari sumber ke tujuan. Transport Layer menjamin pengiriman andal antarhost lewat segmentasi, kontrol kesalahan, dan pengiriman ulang."
+  },
+  {
+   "title": "Lapisan 5 sampai 7",
+   "text": "Session Layer membuka, mengelola, dan menutup sesi komunikasi antaraplikasi. Presentation Layer mengubah format data agar dapat dipahami lapisan aplikasi, termasuk enkripsi, dekripsi, dan kompresi. Application Layer berinteraksi langsung dengan perangkat lunak aplikasi untuk layanan seperti email, transfer file, dan web browsing."
+  },
+  {
+   "title": "Cara kerja OSI: dari pengirim ke penerima",
+   "text": "Data dibuat di Application Layer, diubah formatnya di Presentation Layer, lalu Session Layer membentuk sesi. Transport Layer memecah data menjadi bagian kecil, Network Layer menambahkan alamat tujuan, Data Link Layer membentuk frame, dan Physical Layer mengirimkannya sebagai sinyal. Di sisi penerima prosesnya dibalik dari lapisan 1 ke 7, dan bagian data dirakit kembali di Transport Layer."
+  },
+  {
+   "title": "Pentingnya model OSI",
+   "text": "Pertama, standarisasi: perangkat dan protokol dari vendor berbeda dapat saling bekerja (interoperabilitas). Kedua, pemecahan masalah: teknisi dapat menelusuri gangguan lapisan demi lapisan. Ketiga, modularitas: teknologi jaringan dapat dikembangkan secara fleksibel karena fungsi komunikasi dipisah menjadi lapisan independen."
+  }
+ ],
+ "formula": "7 Application | 6 Presentation | 5 Session | 4 Transport | 3 Network | 2 Data Link | 1 Physical",
+ "practice": {
+  "type": "quiz",
+  "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+  "questions": [
+   {
+    "id": "q1",
+    "prompt": "Pada lapisan OSI manakah MAC address dan deteksi kesalahan frame bekerja?",
+    "choices": [
+     [
+      "a",
+      "Network"
+     ],
+     [
+      "b",
+      "Data Link"
+     ],
+     [
+      "c",
+      "Transport"
+     ],
+     [
+      "d",
+      "Session"
+     ]
+    ],
+    "answer": "b",
+    "explanation": "Data Link Layer menyediakan alamat fisik (MAC) serta deteksi dan koreksi kesalahan antarnode. Alamat IP dan routing berada di Network Layer."
+   },
+   {
+    "id": "q2",
+    "prompt": "Lapisan mana yang bertugas mengubah format data, termasuk enkripsi dan kompresi?",
+    "choices": [
+     [
+      "a",
+      "Presentation"
+     ],
+     [
+      "b",
+      "Physical"
+     ],
+     [
+      "c",
+      "Application"
+     ],
+     [
+      "d",
+      "Network"
+     ]
+    ],
+    "answer": "a",
+    "explanation": "Presentation Layer menerjemahkan dan mengubah format data sehingga dapat dipahami lapisan aplikasi, termasuk enkripsi dan kompresi."
+   },
+   {
+    "id": "q3",
+    "prompt": "Apa keuntungan modularitas pada model OSI?",
+    "choices": [
+     [
+      "a",
+      "Semua fungsi digabung dalam satu lapisan agar cepat"
+     ],
+     [
+      "b",
+      "Fungsi komunikasi dipisah per lapisan sehingga teknologi dapat dikembangkan dan didiagnosis secara independen"
+     ],
+     [
+      "c",
+      "Model OSI menghilangkan kebutuhan protokol"
+     ],
+     [
+      "d",
+      "Hanya satu vendor yang boleh membuat perangkat"
+     ]
+    ],
+    "answer": "b",
+    "explanation": "Pemisahan tanggung jawab per lapisan memudahkan pengembangan, penggantian teknologi, dan penelusuran masalah tanpa mengubah seluruh sistem."
+   }
+  ]
+ }
+}

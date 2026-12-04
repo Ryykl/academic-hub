@@ -1,0 +1,110 @@
+{
+ "courseId": "JK",
+ "meetingNo": 1,
+ "version": 1,
+ "title": "Konsep Dasar Jaringan Komputer",
+ "provenance": "Rangkaian pembelajaran disusun dari modul dosen PPT PERTEMUAN 1 - JARKOM (6 slide, Anjar Setiawan, S.Kom., M.Kom.) dan RPS Jaringan Komputer halaman PDF 2.",
+ "sourcePage": 2,
+ "objective": "Jelaskan pengertian jaringan komputer, bedakan topologi dan jenis jaringan berdasarkan jangkauan, serta kenali protokol dan perangkat dasar jaringan.",
+ "sections": [
+  {
+   "title": "Pengertian jaringan komputer",
+   "text": "Jaringan komputer adalah sistem yang menghubungkan dua atau lebih perangkat komputer agar dapat berkomunikasi dan berbagi sumber daya seperti data, perangkat lunak, dan perangkat keras (misalnya printer dan scanner). Tujuan utamanya adalah pertukaran informasi yang cepat dan pemakaian sumber daya bersama yang lebih hemat."
+  },
+  {
+   "title": "Topologi jaringan",
+   "text": "Topologi adalah struktur atau cara perangkat dihubungkan dalam jaringan. Topologi bus menghubungkan semua komputer pada satu jalur komunikasi utama. Topologi star menghubungkan setiap perangkat ke hub atau switch pusat, sehingga gangguan satu perangkat tidak mematikan seluruh jaringan. Topologi ring menghubungkan setiap perangkat ke perangkat di sebelahnya sehingga membentuk lingkaran."
+  },
+  {
+   "title": "Jenis jaringan menurut jangkauan",
+   "text": "LAN (Local Area Network) mencakup area kecil seperti kantor atau kampus. MAN (Metropolitan Area Network) mencakup wilayah kota. WAN (Wide Area Network) mencakup area yang jauh lebih luas, misalnya antarkota atau antarnegara. Semakin luas jangkauan, semakin kompleks media dan biaya pembangunannya."
+  },
+  {
+   "title": "Protokol dan perangkat jaringan",
+   "text": "Protokol adalah aturan yang mengatur komunikasi antarperangkat. TCP/IP menjadi protokol dasar internet, HTTP/HTTPS dipakai untuk web, dan FTP untuk transfer file. Perangkat dasarnya adalah router yang menghubungkan jaringan berbeda, switch yang menghubungkan perangkat dalam LAN, dan modem yang mengubah sinyal digital menjadi analog dan sebaliknya untuk koneksi internet."
+  },
+  {
+   "title": "Model OSI dan keamanan jaringan",
+   "text": "Model OSI membagi komunikasi jaringan menjadi tujuh lapisan: Physical, Data Link, Network, Transport, Session, Presentation, dan Application. Keamanan jaringan melindungi jaringan dari serangan, penyusupan, dan kerusakan dengan firewall, enkripsi, dan sistem deteksi intrusi (IDS). Kedua topik ini dibahas lebih dalam pada pertemuan berikutnya."
+  }
+ ],
+ "formula": "Jangkauan: LAN < MAN < WAN | Topologi dasar: Bus, Star, Ring",
+ "practice": {
+  "type": "quiz",
+  "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+  "questions": [
+   {
+    "id": "q1",
+    "prompt": "Mengapa topologi star dianggap lebih andal daripada topologi bus?",
+    "choices": [
+     [
+      "a",
+      "Kegagalan satu perangkat tidak menghentikan seluruh jaringan karena tiap perangkat terhubung ke switch atau hub pusat"
+     ],
+     [
+      "b",
+      "Topologi star tidak memerlukan perangkat tambahan"
+     ],
+     [
+      "c",
+      "Topologi star memakai satu kabel utama untuk semua komputer"
+     ],
+     [
+      "d",
+      "Topologi star hanya dipakai pada jaringan WAN"
+     ]
+    ],
+    "answer": "a",
+    "explanation": "Pada topologi star tiap perangkat punya jalur sendiri ke titik pusat, sehingga satu kabel atau komputer yang bermasalah tidak memutus perangkat lain."
+   },
+   {
+    "id": "q2",
+    "prompt": "Jaringan yang menghubungkan beberapa kantor cabang antarnegara paling tepat disebut?",
+    "choices": [
+     [
+      "a",
+      "LAN"
+     ],
+     [
+      "b",
+      "MAN"
+     ],
+     [
+      "c",
+      "WAN"
+     ],
+     [
+      "d",
+      "Topologi bus"
+     ]
+    ],
+    "answer": "c",
+    "explanation": "WAN mencakup area yang sangat luas seperti antarkota atau antarnegara, berbeda dengan LAN yang terbatas pada satu gedung atau kampus."
+   },
+   {
+    "id": "q3",
+    "prompt": "Apa fungsi utama modem dalam jaringan?",
+    "choices": [
+     [
+      "a",
+      "Menghubungkan perangkat dalam satu LAN berdasarkan MAC address"
+     ],
+     [
+      "b",
+      "Mengubah sinyal digital menjadi sinyal analog dan sebaliknya agar perangkat dapat terhubung ke internet"
+     ],
+     [
+      "c",
+      "Memilih jalur terbaik antarjaringan"
+     ],
+     [
+      "d",
+      "Memblokir akses yang tidak sah"
+     ]
+    ],
+    "answer": "b",
+    "explanation": "Modem memodulasi dan mendemodulasi sinyal untuk transmisi lewat kabel atau gelombang radio. Penghubung LAN adalah tugas switch, dan pemilihan jalur adalah tugas router."
+   }
+  ]
+ }
+}

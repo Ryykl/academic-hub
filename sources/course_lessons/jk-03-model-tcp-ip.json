@@ -1,0 +1,110 @@
+{
+ "courseId": "JK",
+ "meetingNo": 3,
+ "version": 1,
+ "title": "Model TCP/IP",
+ "provenance": "Rangkaian pembelajaran disusun dari modul dosen PPT PERTEMUAN 3 - JARKOM (12 slide, Anjar Setiawan, S.Kom., M.Kom.) dan RPS Jaringan Komputer halaman PDF 3.",
+ "sourcePage": 3,
+ "objective": "Jelaskan empat lapisan model TCP/IP beserta protokol utamanya, serta bedakan model TCP/IP dengan model OSI.",
+ "sections": [
+  {
+   "title": "Pengertian TCP/IP",
+   "text": "TCP/IP (Transmission Control Protocol/Internet Protocol) adalah standar komunikasi untuk menghubungkan perangkat di jaringan, khususnya internet. Ia memfasilitasi pertukaran data yang andal dan efisien antarperangkat dari vendor dan sistem operasi yang berbeda."
+  },
+  {
+   "title": "Empat lapisan TCP/IP",
+   "text": "Network Interface (Link) Layer mengurus komunikasi data pada jaringan fisik seperti Ethernet atau Wi-Fi dan memakai MAC address. Internet Layer mengarahkan paket ke jaringan tujuan memakai alamat IP, dengan protokol IPv4, IPv6, dan ICMP. Transport Layer menyediakan komunikasi end-to-end lewat TCP atau UDP. Application Layer menjadi antarmuka layanan seperti HTTP, FTP, SMTP, dan DNS."
+  },
+  {
+   "title": "TCP dan UDP",
+   "text": "TCP menjamin pengiriman andal: ia mengurutkan paket, mengendalikan aliran data, dan mengirim ulang paket yang hilang, dengan konsekuensi tambahan waktu. UDP mengirim data cepat tanpa jaminan pengiriman ulang sehingga cocok untuk layanan yang mengutamakan kecepatan, seperti streaming atau panggilan suara."
+  },
+  {
+   "title": "Cara kerja pengiriman dan penerimaan",
+   "text": "Saat mengirim, Application Layer menyiapkan data lewat protokol seperti HTTP atau SMTP, Transport Layer membagi data menjadi segmen dan menambah informasi kontrol, Internet Layer menambah alamat IP, dan Network Interface Layer mengirim bit lewat media fisik. Saat menerima, urutannya dibalik dari Network Interface sampai Application sehingga aplikasi menerima data yang utuh."
+  },
+  {
+   "title": "Perbandingan dengan OSI, manfaat, dan tantangan",
+   "text": "Empat lapisan TCP/IP memadatkan tujuh lapisan OSI: Application, Presentation, dan Session OSI menjadi Application TCP/IP, Transport menjadi Transport, Network menjadi Internet, serta Data Link dan Physical menjadi Network Interface. Manfaatnya interoperabilitas global, skalabilitas, kemudahan implementasi, dan fleksibilitas protokol. Tantangannya keamanan yang awalnya bukan prioritas, keterbatasan ruang alamat IPv4 (diatasi IPv6), dan tambahan waktu akibat kontrol aliran TCP."
+  }
+ ],
+ "formula": "OSI 7 lapisan -> TCP/IP 4 lapisan: Application | Transport | Internet | Network Interface",
+ "practice": {
+  "type": "quiz",
+  "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+  "questions": [
+   {
+    "id": "q1",
+    "prompt": "Protokol Transport Layer mana yang mengirim data cepat tanpa jaminan pengiriman ulang?",
+    "choices": [
+     [
+      "a",
+      "TCP"
+     ],
+     [
+      "b",
+      "UDP"
+     ],
+     [
+      "c",
+      "ICMP"
+     ],
+     [
+      "d",
+      "SMTP"
+     ]
+    ],
+    "answer": "b",
+    "explanation": "UDP bersifat connectionless dan tidak mengirim ulang paket yang hilang, sehingga lebih cepat tetapi tanpa jaminan. TCP justru menjamin keandalan."
+   },
+   {
+    "id": "q2",
+    "prompt": "Lapisan TCP/IP yang menggunakan alamat IP untuk mengarahkan paket antarjaringan adalah?",
+    "choices": [
+     [
+      "a",
+      "Application"
+     ],
+     [
+      "b",
+      "Transport"
+     ],
+     [
+      "c",
+      "Internet"
+     ],
+     [
+      "d",
+      "Network Interface"
+     ]
+    ],
+    "answer": "c",
+    "explanation": "Internet Layer bertugas mengarahkan paket ke jaringan tujuan memakai alamat IP (IPv4, IPv6) dan ICMP."
+   },
+   {
+    "id": "q3",
+    "prompt": "Lapisan OSI Data Link dan Physical setara dengan lapisan TCP/IP yang mana?",
+    "choices": [
+     [
+      "a",
+      "Internet"
+     ],
+     [
+      "b",
+      "Transport"
+     ],
+     [
+      "c",
+      "Application"
+     ],
+     [
+      "d",
+      "Network Interface"
+     ]
+    ],
+    "answer": "d",
+    "explanation": "Network Interface (Link) Layer pada TCP/IP mencakup fungsi Data Link dan Physical pada model OSI."
+   }
+  ]
+ }
+}

@@ -1,0 +1,118 @@
+{
+ "courseId": "JK",
+ "meetingNo": 7,
+ "version": 1,
+ "title": "Prinsip Switching pada Jaringan Telekomunikasi",
+ "provenance": "Rangkaian pembelajaran disusun dari modul dosen PPT PERTEMUAN 7 - JARKOM (39 slide, Anjar Setiawan, S.Kom., M.Kom.) dan RPS Jaringan Komputer halaman PDF 6.",
+ "sourcePage": 6,
+ "objective": "Jelaskan prinsip switching, bedakan circuit switching dengan packet switching, dan bandingkan datagram dengan virtual circuit.",
+ "sections": [
+  {
+   "title": "Klasifikasi jaringan komunikasi dan node",
+   "text": "Jaringan komunikasi digambarkan sebagai node (terminal atau perangkat jaringan seperti router, switch, dan multiplexer) dan link (hubungan antarnode). Menurut cara node bertukar informasi, jaringan dibagi menjadi jaringan switched dan jaringan broadcast. Menurut jangkauan, jaringan berupa LAN (hingga sekitar 1 km), MAN (satu kota), atau WAN (antarnegara, memakai satelit atau kabel bawah laut)."
+  },
+  {
+   "title": "Apa itu switching dan mengapa diperlukan",
+   "text": "Switching berarti pensaklaran: pengalihan jalur secara elektronik. Tanpa switching, saluran akan terus terhubung walaupun tidak dipakai dan biaya komunikasi menjadi sangat mahal karena saluran dimonopoli. Dalam jaringan switching, data melewati beberapa node yang masing-masing memilih rute tanpa memperhatikan isi data. Ada dua teknik: circuit switching dan packet switching."
+  },
+  {
+   "title": "Circuit switching",
+   "text": "Circuit switching membangun jalur komunikasi dedicated antara dua node (connection oriented) lewat tiga tahap: circuit establishment, signal transfer, dan circuit disconnect. Kualitas layanan terjamin (bandwidth, latency, jitter) dan tidak ada data hilang selama sirkit tersambung. Contohnya jaringan telepon publik dan PBX. Multiplexing memakai TDM, yaitu waktu dibagi menjadi frame dan slot, dan slot yang diduduki tidak dapat dipakai pihak lain selama percakapan."
+  },
+  {
+   "title": "Kelebihan dan kelemahan circuit switching",
+   "text": "Kelebihannya jaringan terasa transparan seperti koneksi langsung, data rate tetap tanpa delay, dan sangat baik untuk komunikasi real time. Kelemahannya tidak efisien karena slot tetap diduduki saat tidak ada data (periode silence), dan ada delay sebelum hubungan terbentuk (call set up delay). Jika sirkit tidak tersedia, terjadi blocking berupa nada sibuk."
+  },
+  {
+   "title": "Packet switching",
+   "text": "Pada packet switching, data dipecah menjadi paket kecil (kurang dari sekitar 1500 byte). Tiap paket membawa data dan header berisi alamat sumber, alamat tujuan, ukuran paket, nomor urut, dan informasi pemeriksaan kesalahan. Paket dikirim independen (connectionless), dapat melewati rute berbeda, dan disusun ulang di penerima. Bandwidth dipakai bersama sehingga efisien, tetapi tidak ada jaminan kualitas layanan karena ada kemungkinan delay antrian, jitter, dan paket hilang."
+  },
+  {
+   "title": "Datagram dan virtual circuit",
+   "text": "Pada datagram (connectionless) tiap paket membawa alamat tujuan lengkap dan routing diputuskan per paket di tiap node, sehingga urutan kedatangan bisa berbeda tetapi adaptasi terhadap kemacetan dan node gagal cepat. Pada virtual circuit (connection oriented) rute dibangun dulu sekali lewat tiga fase (penetapan, transfer, pemutusan), semua paket lewat rute yang sama, urutan terjamin dan ada kontrol kesalahan, tetapi ada delay setup dan adaptasi terhadap node gagal kurang baik."
+  },
+  {
+   "title": "Perbandingan circuit switching dan packet switching",
+   "text": "Circuit switching memakai jalur dedicated, bandwidth tetap, tanpa overhead bit setelah setup, tetapi rawan blocking saat overload. Packet switching tidak memakai jalur dedicated, bandwidth dipakai dinamis, ada overhead header pada tiap paket, dan saat overload paket hanya tertunda lebih lama. Performa keduanya dibandingkan lewat propagation delay, transmission time, dan node delay."
+  }
+ ],
+ "formula": "Circuit: establishment -> transfer -> disconnect | Packet: datagram (connectionless) atau virtual circuit (connection oriented)",
+ "practice": {
+  "type": "quiz",
+  "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+  "questions": [
+   {
+    "id": "q1",
+    "prompt": "Apa kelemahan utama circuit switching?",
+    "choices": [
+     [
+      "a",
+      "Paket dapat tiba tidak berurutan"
+     ],
+     [
+      "b",
+      "Saluran tetap diduduki walaupun tidak ada data yang dikirim, dan ada delay pembentukan hubungan"
+     ],
+     [
+      "c",
+      "Tidak ada jaminan kualitas layanan sama sekali"
+     ],
+     [
+      "d",
+      "Setiap paket harus membawa alamat tujuan lengkap"
+     ]
+    ],
+    "answer": "b",
+    "explanation": "Sumber daya dialokasikan penuh selama hubungan berlangsung, termasuk saat silence, dan butuh waktu setup sebelum data dikirim."
+   },
+   {
+    "id": "q2",
+    "prompt": "Teknik packet switching mana yang mengirim tiap paket dengan alamat tujuan lengkap dan routing dipilih per paket?",
+    "choices": [
+     [
+      "a",
+      "Virtual circuit"
+     ],
+     [
+      "b",
+      "Circuit switching"
+     ],
+     [
+      "c",
+      "Datagram"
+     ],
+     [
+      "d",
+      "TDM"
+     ]
+    ],
+    "answer": "c",
+    "explanation": "Datagram bersifat connectionless: tiap paket diperlakukan independen sehingga bisa melewati rute berbeda."
+   },
+   {
+    "id": "q3",
+    "prompt": "Contoh nyata circuit switching adalah?",
+    "choices": [
+     [
+      "a",
+      "Jaringan telepon publik (PSTN) dan PBX"
+     ],
+     [
+      "b",
+      "Pengiriman email lewat internet"
+     ],
+     [
+      "c",
+      "Browsing web memakai HTTP"
+     ],
+     [
+      "d",
+      "Transfer file lewat FTP"
+     ]
+    ],
+    "answer": "a",
+    "explanation": "Jaringan telepon publik membangun sirkit dedicated selama percakapan. Layanan internet umumnya berbasis packet switching."
+   }
+  ]
+ }
+}

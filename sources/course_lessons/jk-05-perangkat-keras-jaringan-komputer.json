@@ -1,0 +1,110 @@
+{
+ "courseId": "JK",
+ "meetingNo": 5,
+ "version": 1,
+ "title": "Perangkat Keras Jaringan Komputer",
+ "provenance": "Rangkaian pembelajaran disusun dari modul dosen PPT PERTEMUAN 5 - JARKOM (10 slide, Anjar Setiawan, S.Kom., M.Kom.) dan RPS Jaringan Komputer halaman PDF 5.",
+ "sourcePage": 5,
+ "objective": "Identifikasi jenis dan fungsi perangkat keras jaringan seperti router, switch, modem, dan access point, serta perannya dalam membangun infrastruktur jaringan.",
+ "sections": [
+  {
+   "title": "Peran perangkat keras jaringan",
+   "text": "Perangkat keras jaringan adalah komponen fisik yang memungkinkan komunikasi antarperangkat. Fungsi utamanya menyediakan komunikasi antarperangkat, mengelola distribusi data, dan menjaga keamanan data yang melewati jaringan."
+  },
+  {
+   "title": "Router",
+   "text": "Router mengarahkan lalu lintas data antarjaringan yang berbeda dan menyediakan konektivitas antara jaringan lokal dengan internet. Router mengambil keputusan jalur berdasarkan alamat IP tujuan, sehingga bekerja pada Network Layer."
+  },
+  {
+   "title": "Switch",
+   "text": "Switch menghubungkan beberapa perangkat dalam satu jaringan lokal (LAN) dan meneruskan data hanya ke perangkat yang sesuai berdasarkan MAC address. Berbeda dengan hub yang menyiarkan data ke semua port, switch lebih efisien dan lebih aman."
+  },
+  {
+   "title": "Modem dan access point",
+   "text": "Modem mengonversi sinyal digital dari komputer menjadi sinyal analog untuk transmisi lewat kabel atau radio, dan sebaliknya. Access point memungkinkan perangkat nirkabel seperti laptop dan ponsel terhubung ke jaringan, misalnya di sekolah atau kampus. RPS juga menyebut NIC, hub, dan kabel sebagai perangkat pendukung."
+  },
+  {
+   "title": "Implementasi dan simulasi",
+   "text": "Di perusahaan, router menghubungkan jaringan lokal kantor cabang ke internet. Di kampus, access point menyebarkan akses internet ke seluruh area. Sebelum membangun jaringan nyata, desain dapat diuji di Cisco Packet Tracer dengan menambahkan perangkat dan menyambungkannya memakai berbagai jenis kabel."
+  }
+ ],
+ "formula": "Router: antarjaringan (IP) | Switch: dalam LAN (MAC) | Modem: digital <-> analog | Access point: akses nirkabel",
+ "practice": {
+  "type": "quiz",
+  "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+  "questions": [
+   {
+    "id": "q1",
+    "prompt": "Perangkat yang meneruskan data ke port tujuan berdasarkan MAC address dalam LAN adalah?",
+    "choices": [
+     [
+      "a",
+      "Router"
+     ],
+     [
+      "b",
+      "Modem"
+     ],
+     [
+      "c",
+      "Switch"
+     ],
+     [
+      "d",
+      "Antena"
+     ]
+    ],
+    "answer": "c",
+    "explanation": "Switch memakai tabel MAC address untuk meneruskan frame hanya ke port perangkat tujuan."
+   },
+   {
+    "id": "q2",
+    "prompt": "Router paling tepat dipakai untuk?",
+    "choices": [
+     [
+      "a",
+      "Menghubungkan jaringan lokal ke jaringan lain atau internet"
+     ],
+     [
+      "b",
+      "Mengubah ukuran kabel"
+     ],
+     [
+      "c",
+      "Menyimpan file pengguna"
+     ],
+     [
+      "d",
+      "Mengganti kata sandi pengguna"
+     ]
+    ],
+    "answer": "a",
+    "explanation": "Router mengarahkan lalu lintas antarjaringan, termasuk dari LAN ke internet."
+   },
+   {
+    "id": "q3",
+    "prompt": "Alat yang membuat laptop dan ponsel dapat terhubung ke jaringan kampus tanpa kabel adalah?",
+    "choices": [
+     [
+      "a",
+      "Switch layer 2"
+     ],
+     [
+      "b",
+      "Access point"
+     ],
+     [
+      "c",
+      "Modem dial-up"
+     ],
+     [
+      "d",
+      "Kabel crossover"
+     ]
+    ],
+    "answer": "b",
+    "explanation": "Access point menyediakan antarmuka nirkabel yang menghubungkan perangkat Wi-Fi ke jaringan kabel."
+   }
+  ]
+ }
+}

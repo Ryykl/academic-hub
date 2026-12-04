@@ -1,0 +1,118 @@
+{
+ "courseId": "JK",
+ "meetingNo": 21,
+ "version": 1,
+ "title": "Praktik Terbaik Keamanan Jaringan",
+ "provenance": "Rangkaian pembelajaran disusun dari modul dosen PPT PERTEMUAN 21 - JARKOM (21 slide, Anjar Setiawan, S.Kom., M.Kom.) dan RPS Jaringan Komputer halaman PDF 17.",
+ "sourcePage": 17,
+ "objective": "Terapkan praktik terbaik keamanan jaringan: pengendalian akses dan autentikasi, kebijakan dan konfigurasi aman, perlindungan dari malware, kriptografi, pemantauan, serta respon insiden.",
+ "sections": [
+  {
+   "title": "Mengelola akses dan autentikasi",
+   "text": "Mengelola akses dengan benar adalah kunci melindungi jaringan, dan penyalahgunaan akses dapat menyebabkan kerugian besar. Solusinya kontrol akses berbasis peran (RBAC) dan autentikasi kuat. Autentikasi mengonfirmasi identitas pengguna sebelum memberi akses, memakai password, token, biometrik, atau multi-factor authentication (MFA), sehingga risiko akses tidak sah dan pencurian data berkurang."
+  },
+  {
+   "title": "Manajemen hak akses dan kata sandi",
+   "text": "Hak akses menentukan aktivitas yang diizinkan bagi pengguna dan harus ditinjau berkala. Prinsip yang baik adalah memberi hak seminimal yang dibutuhkan. Untuk kata sandi, gunakan kombinasi huruf, angka, dan simbol, hindari kata sandi yang mudah ditebak, dan jangan memakai kata sandi yang sama untuk banyak akun."
+  },
+  {
+   "title": "Mengidentifikasi ancaman dan memantau jaringan",
+   "text": "Ancaman diidentifikasi lewat analisis perilaku jaringan (pola abnormal, misalnya banyak permintaan dari IP tak dikenal), audit keamanan, dan deteksi malware. Pemantauan aktivitas jaringan mencakup deteksi anomali, identifikasi aktivitas berbahaya, analisis lalu lintas, analisis log, pemantauan pengguna, dan deteksi intrusi dengan IDS secara real time."
+  },
+  {
+   "title": "Analisis kerentanan, kebijakan, dan konfigurasi aman",
+   "text": "Pemindai kerentanan menemukan kelemahan sistem, lalu perbaikannya lewat pembaruan sistem operasi dan perangkat lunak. Kebijakan keamanan adalah dokumen yang menjelaskan cara jaringan dilindungi (akses data, sistem, perangkat) dan harus ditinjau berkala. Konfigurasi aman berarti mengaktifkan firewall, membatasi akses, memakai autentikasi kuat, dan memperbarui firmware router, switch, serta firewall."
+  },
+  {
+   "title": "Perlindungan malware dan kriptografi",
+   "text": "Malware dapat merusak data, mencuri informasi, dan mengganggu layanan, sehingga perlu antivirus yang selalu diperbarui dan pembaruan sistem. Kriptografi mengubah data menjadi kode yang tidak terbaca tanpa kunci. Kriptografi simetris memakai kunci yang sama untuk enkripsi dan dekripsi, sedangkan kriptografi asimetris memakai kunci publik untuk enkripsi dan kunci privat untuk dekripsi."
+  },
+  {
+   "title": "Deteksi dan respon insiden, backup",
+   "text": "IDS/IPS memantau lalu lintas dan mengenali aktivitas mencurigakan. Siklus respon insiden: deteksi, analisis, respon (tindakan segera untuk mengurangi dampak), dan pemulihan. Backup melindungi data dari kehilangan: tentukan frekuensi, media, dan metode penyimpanan, serta uji pemulihan secara berkala agar benar-benar berfungsi."
+  },
+  {
+   "title": "Pelatihan, mitigasi, dan perbaikan berkelanjutan",
+   "text": "Pelatihan kesadaran keamanan membantu pengguna mengenali phishing dan rekayasa sosial. Mitigasi serangan mencakup deteksi dini, memblokir sumber serangan, memperbaiki kerentanan, dan memulihkan data. Karena ancaman terus berubah, tinjauan berkelanjutan dilakukan lewat analisis log, evaluasi kebijakan, pembaruan keamanan, dan pelatihan."
+  }
+ ],
+ "formula": "Autentikasi: password, token, biometrik, MFA | Simetris: satu kunci | Asimetris: kunci publik + privat | Insiden: Deteksi -> Analisis -> Respon -> Pemulihan",
+ "practice": {
+  "type": "quiz",
+  "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+  "questions": [
+   {
+    "id": "q1",
+    "prompt": "Apa keunggulan multi-factor authentication (MFA)?",
+    "choices": [
+     [
+      "a",
+      "Menghilangkan kebutuhan kata sandi sama sekali"
+     ],
+     [
+      "b",
+      "Menambah lapisan verifikasi sehingga akses tidak sah lebih sulit meskipun satu faktor bocor"
+     ],
+     [
+      "c",
+      "Mempercepat koneksi internet"
+     ],
+     [
+      "d",
+      "Mengganti fungsi firewall"
+     ]
+    ],
+    "answer": "b",
+    "explanation": "MFA menggabungkan beberapa faktor (misalnya password dan token), sehingga pencurian satu faktor saja tidak cukup untuk masuk."
+   },
+   {
+    "id": "q2",
+    "prompt": "Pada kriptografi asimetris, kunci mana yang dipakai untuk mengenkripsi dan mendekripsi?",
+    "choices": [
+     [
+      "a",
+      "Kunci yang sama untuk keduanya"
+     ],
+     [
+      "b",
+      "Kunci publik untuk enkripsi dan kunci privat untuk dekripsi"
+     ],
+     [
+      "c",
+      "Kunci privat untuk enkripsi dan kunci publik untuk dekripsi"
+     ],
+     [
+      "d",
+      "Tidak memakai kunci"
+     ]
+    ],
+    "answer": "b",
+    "explanation": "Menurut materi, kunci publik mengenkripsi dan kunci privat mendekripsi. Kriptografi simetris memakai satu kunci yang sama."
+   },
+   {
+    "id": "q3",
+    "prompt": "Urutan tahap respon insiden yang benar adalah?",
+    "choices": [
+     [
+      "a",
+      "Pemulihan, respon, analisis, deteksi"
+     ],
+     [
+      "b",
+      "Deteksi, analisis, respon, pemulihan"
+     ],
+     [
+      "c",
+      "Respon, deteksi, pemulihan, analisis"
+     ],
+     [
+      "d",
+      "Analisis, pemulihan, deteksi, respon"
+     ]
+    ],
+    "answer": "b",
+    "explanation": "Insiden dideteksi, dianalisis untuk menentukan ancaman, ditangani segera untuk mengurangi dampak, lalu sistem dipulihkan ke keadaan normal."
+   }
+  ]
+ }
+}

@@ -1,0 +1,114 @@
+{
+ "courseId": "JK",
+ "meetingNo": 12,
+ "version": 1,
+ "title": "DHCP Server",
+ "provenance": "Rangkaian pembelajaran disusun dari modul dosen PPT PERTEMUAN 12 - JARKOM (25 slide, Anjar Setiawan, S.Kom., M.Kom.) dan RPS Jaringan Komputer halaman PDF 10.",
+ "sourcePage": 10,
+ "objective": "Jelaskan fungsi DHCP, urutkan proses DISCOVER, OFFER, REQUEST, ACK, dan jelaskan lease serta peran DHCP relay agent.",
+ "sections": [
+  {
+   "title": "IP statis, IP dinamis, dan DHCP",
+   "text": "Alamat IP dapat diatur secara statis (manual pada tiap komputer) atau dinamis (diberikan server lewat jaringan). DHCP (Dynamic Host Configuration Protocol) adalah protokol untuk mengalokasikan alamat IP dalam satu jaringan. Dengan DHCP seluruh komputer mendapat alamat IP otomatis, bersama parameter lain seperti default gateway dan DNS server. Host statis dan dinamis dapat berdampingan."
+  },
+  {
+   "title": "Mengapa DHCP diperlukan dan sejarahnya",
+   "text": "Jaringan yang semakin besar tidak praktis dikonfigurasi satu per satu, apalagi bila ada 100 komputer atau lebih. DHCP memusatkan pengendalian parameter klien (IP, gateway, name server, dan lain-lain) tanpa konfigurasi manual di klien. Pendahulunya adalah RARP (sampai 1985) dan BOOTP (1985 sampai 1993). DHCP dikembangkan tahun 1993, distandarkan IETF dalam RFC 2131 dan RFC 2132, dan kini satu-satunya yang dipakai luas."
+  },
+  {
+   "title": "Proses DORA",
+   "text": "Klien yang baru bergabung menyiarkan (broadcast) pesan DHCPDISCOVER. Server DHCP menjawab dengan DHCPOFFER berisi tawaran parameter. Klien memilih satu tawaran dan mengirim DHCPREQUEST ke server terpilih, yang juga memberi tahu server lain bahwa tawarannya ditolak. Server menutup dengan DHCPACK berisi konfigurasi lengkap dan mencatatnya di database lease. Ringkasannya Discover, Offer, Request, Acknowledge."
+  },
+  {
+   "title": "Pesan DHCP lainnya",
+   "text": "DHCPNAK dikirim server bila klien meminta alamat yang salah atau kedaluwarsa. DHCPDECLINE dikirim klien bila alamat yang ditawarkan ternyata sudah dipakai di jaringan. DHCPRELEASE dikirim klien yang tidak lagi memerlukan alamatnya. DHCPINFORM dipakai klien yang sudah punya IP tetapi masih perlu informasi konfigurasi tambahan."
+  },
+  {
+   "title": "Lease dan timer",
+   "text": "Alamat IP dari DHCP disewa (lease) dalam waktu tertentu dan harus diperbarui sebelum habis. Ada dua timer: T1 (renewing) pada sekitar separuh masa sewa, saat klien meminta perpanjangan ke server yang sama, dan T2 (rebinding) pada sekitar 87,5 persen masa sewa, saat klien menyiarkan permintaan ke server mana pun. Jika sewa habis tanpa perpanjangan, klien harus berhenti memakai alamat itu."
+  },
+  {
+   "title": "DHCP relay agent",
+   "text": "Seluruh pesan DHCP awal memakai broadcast sehingga tidak melewati router ke jaringan lain. Agar satu server DHCP dapat melayani banyak jaringan, dipasang DHCP relay agent yang meneruskan pesan DHCP antarjaringan. Router Cisco maupun server Windows yang berfungsi sebagai router sudah menyediakan fitur relay."
+  }
+ ],
+ "formula": "DORA: Discover -> Offer -> Request -> Acknowledge | T1 = 50% masa sewa (renew), T2 = 87,5% masa sewa (rebind)",
+ "practice": {
+  "type": "quiz",
+  "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+  "questions": [
+   {
+    "id": "q1",
+    "prompt": "Pesan DHCP pertama yang dikirim klien untuk mencari server adalah?",
+    "choices": [
+     [
+      "a",
+      "DHCPOFFER"
+     ],
+     [
+      "b",
+      "DHCPDISCOVER"
+     ],
+     [
+      "c",
+      "DHCPACK"
+     ],
+     [
+      "d",
+      "DHCPRELEASE"
+     ]
+    ],
+    "answer": "b",
+    "explanation": "Klien menyiarkan DHCPDISCOVER untuk menemukan server DHCP lokal. Pesan OFFER adalah balasan server."
+   },
+   {
+    "id": "q2",
+    "prompt": "Mengapa DHCP relay agent diperlukan?",
+    "choices": [
+     [
+      "a",
+      "Karena pesan DHCP awal memakai broadcast yang tidak melewati router ke jaringan lain"
+     ],
+     [
+      "b",
+      "Karena DHCP tidak mendukung alamat IP"
+     ],
+     [
+      "c",
+      "Karena klien tidak boleh memakai lease"
+     ],
+     [
+      "d",
+      "Karena server DHCP harus berada di internet"
+     ]
+    ],
+    "answer": "a",
+    "explanation": "Broadcast dibatasi pada satu jaringan, sehingga relay agent meneruskan pesan DHCP antarjaringan ke server pusat."
+   },
+   {
+    "id": "q3",
+    "prompt": "Klien mengirim DHCPDECLINE ketika?",
+    "choices": [
+     [
+      "a",
+      "Lease baru saja diperpanjang"
+     ],
+     [
+      "b",
+      "Alamat yang ditawarkan ternyata sudah dipakai perangkat lain"
+     ],
+     [
+      "c",
+      "Klien ingin berpindah gateway"
+     ],
+     [
+      "d",
+      "Server mengirim DHCPACK pertama kali"
+     ]
+    ],
+    "answer": "b",
+    "explanation": "DHCPDECLINE memberi tahu server bahwa alamat yang diberikan konflik karena sudah dipakai di jaringan."
+   }
+  ]
+ }
+}

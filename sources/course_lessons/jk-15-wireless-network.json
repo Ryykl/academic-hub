@@ -1,0 +1,114 @@
+{
+ "courseId": "JK",
+ "meetingNo": 15,
+ "version": 1,
+ "title": "Wireless Network",
+ "provenance": "Rangkaian pembelajaran disusun dari modul dosen PPT PERTEMUAN 15 - JARKOM (41 slide, Anjar Setiawan, S.Kom., M.Kom.) dan RPS Jaringan Komputer halaman PDF 12.",
+ "sourcePage": 12,
+ "objective": "Jelaskan dasar jaringan nirkabel, standar IEEE 802.11, mode konfigurasi BSS, ESS, dan IBSS, serta jenis antena dan perangkat pendukung.",
+ "sections": [
+  {
+   "title": "Gambaran umum wireless",
+   "text": "Teknologi wireless berasal dari kalangan militer Amerika Serikat dan memakai teknologi spread spectrum. Harga perangkat terus turun dengan kualitas yang makin baik. Keuntungannya hemat waktu pemasangan dan fleksibel karena pengguna bebas berpindah tempat."
+  },
+  {
+   "title": "Organisasi dan standar",
+   "text": "FCC (Federal Communications Commission, berdiri 1934) adalah badan pemerintah Amerika Serikat yang mengatur spektrum dan daya frekuensi radio, termasuk pita ISM dan UNII. IEEE membuat standar teknologi informasi, termasuk Ethernet (802.3) dan wireless LAN (802.11), dengan batas aturan FCC."
+  },
+  {
+   "title": "Standar IEEE 802.11",
+   "text": "IEEE 802.11 awal berkecepatan 1 dan 2 Mbps pada 2,4 GHz. 802.11b berkecepatan sampai 11 Mbps pada 2,4 GHz. 802.11a berkecepatan sampai 54 Mbps pada 5 GHz. 802.11g berkecepatan sampai 54 Mbps pada 2,4 GHz. Standar yang lebih baru seperti 802.11n dan 802.11ac menambah kecepatan, tetapi materi pertemuan ini berfokus pada empat standar awal."
+  },
+  {
+   "title": "Aplikasi dan peralatan",
+   "text": "Aplikasi wireless LAN meliputi akses jaringan, perluasan jaringan, konektivitas antargedung, last mile data delivery, mobilitas, serta kantor kecil dan kantor bergerak. Peralatan utamanya wireless client device (misalnya kartu jaringan nirkabel), access point, dan antena."
+  },
+  {
+   "title": "Tiga mode konfigurasi",
+   "text": "Basic Service Set (BSS) adalah satu access point beserta kliennya. Extended Service Set (ESS) adalah beberapa BSS yang dihubungkan sehingga cakupan lebih luas dan klien dapat berpindah antar-AP. Independent Basic Service Set (IBSS) adalah mode ad hoc tanpa access point, yaitu klien langsung berhubungan satu sama lain."
+  },
+  {
+   "title": "Jenis antena dan aksesori",
+   "text": "Antena mengubah sinyal frekuensi tinggi menjadi gelombang di udara. Omni-directional (dipole) memancar ke segala arah dan paling banyak dipakai. Semi-directional (patch, panel, Yagi) memancar hemispherical dan umumnya dipasang di dinding. Highly-directional (parabolic dish, grid) memiliki beam tersempit dan gain tertinggi untuk jarak jauh, point-to-point bisa mencapai sekitar 42 km. Aksesorinya antara lain RF amplifier, attenuator, lightning arrestor, konektor, kabel, dan splitter."
+  }
+ ],
+ "formula": "802.11b: 11 Mbps, 2,4 GHz | 802.11a: 54 Mbps, 5 GHz | 802.11g: 54 Mbps, 2,4 GHz | Mode: BSS, ESS, IBSS",
+ "practice": {
+  "type": "quiz",
+  "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+  "questions": [
+   {
+    "id": "q1",
+    "prompt": "Standar IEEE 802.11 mana yang bekerja pada frekuensi 5 GHz dengan kecepatan sampai 54 Mbps?",
+    "choices": [
+     [
+      "a",
+      "802.11b"
+     ],
+     [
+      "b",
+      "802.11a"
+     ],
+     [
+      "c",
+      "802.11g"
+     ],
+     [
+      "d",
+      "802.11 awal"
+     ]
+    ],
+    "answer": "b",
+    "explanation": "802.11a memakai pita 5 GHz, sedangkan 802.11b dan 802.11g memakai 2,4 GHz."
+   },
+   {
+    "id": "q2",
+    "prompt": "Mode konfigurasi wireless tanpa access point, saat klien langsung berhubungan satu sama lain, disebut?",
+    "choices": [
+     [
+      "a",
+      "BSS"
+     ],
+     [
+      "b",
+      "ESS"
+     ],
+     [
+      "c",
+      "IBSS"
+     ],
+     [
+      "d",
+      "UNII"
+     ]
+    ],
+    "answer": "c",
+    "explanation": "IBSS (Independent Basic Service Set) adalah mode ad hoc tanpa access point."
+   },
+   {
+    "id": "q3",
+    "prompt": "Jenis antena yang paling cocok untuk koneksi point-to-point jarak jauh adalah?",
+    "choices": [
+     [
+      "a",
+      "Omni-directional"
+     ],
+     [
+      "b",
+      "Dipole"
+     ],
+     [
+      "c",
+      "Highly-directional seperti parabolic dish"
+     ],
+     [
+      "d",
+      "Antena internal laptop"
+     ]
+    ],
+    "answer": "c",
+    "explanation": "Antena highly-directional memiliki beam sempit dan gain tinggi sehingga ideal untuk jarak jauh."
+   }
+  ]
+ }
+}

@@ -1,0 +1,110 @@
+{
+ "courseId": "JK",
+ "meetingNo": 6,
+ "version": 1,
+ "title": "Routing dalam Jaringan Komputer",
+ "provenance": "Rangkaian pembelajaran disusun dari modul dosen PPT PERTEMUAN 6 - JARKOM (9 slide, Anjar Setiawan, S.Kom., M.Kom.) dan RPS Jaringan Komputer halaman PDF 5.",
+ "sourcePage": 5,
+ "objective": "Jelaskan konsep routing, bedakan routing statis dan dinamis, dan kenali protokol RIP, OSPF, serta BGP.",
+ "sections": [
+  {
+   "title": "Pengertian routing",
+   "text": "Routing adalah proses memilih jalur terbaik dalam jaringan untuk mengirim data dari satu perangkat ke perangkat lain. Router adalah perangkat yang menjalankannya, dengan tiga fungsi: menghubungkan berbagai jaringan, menentukan jalur terbaik, dan memastikan paket sampai ke alamat tujuan dengan benar."
+  },
+  {
+   "title": "Routing statis dan dinamis",
+   "text": "Routing statis ditetapkan manual oleh administrator, cocok untuk jaringan kecil dan stabil karena sederhana dan hemat sumber daya router. Routing dinamis disesuaikan otomatis oleh router memakai protokol routing, cocok untuk jaringan besar dengan topologi yang sering berubah. Kelemahan statis adalah harus diubah manual saat jalur gagal."
+  },
+  {
+   "title": "Protokol routing",
+   "text": "RIP (Routing Information Protocol) menentukan jalur terbaik berdasarkan hop count. OSPF (Open Shortest Path First) memakai algoritma Shortest Path First dengan metrik cost. BGP (Border Gateway Protocol) mempertukarkan informasi routing antar autonomous system (AS) dan menjadi protokol utama di internet."
+  },
+  {
+   "title": "Langkah-langkah routing",
+   "text": "Pertama, router mengumpulkan informasi jalur dari router tetangga lewat protokol routing. Kedua, router memilih jalur terbaik dengan kriteria seperti hop count, bandwidth, dan latensi. Ketiga, paket data diteruskan melalui jalur terpilih."
+  },
+  {
+   "title": "Tantangan routing",
+   "text": "Jalur yang dipilih harus andal agar paket sampai ke tujuan, aman dari serangan yang mencoba mengubah rute atau mencuri data, dan efisien untuk menghindari kemacetan serta keterlambatan data."
+  }
+ ],
+ "formula": "RIP: metrik hop count | OSPF: metrik cost, algoritma SPF | BGP: antar-AS",
+ "practice": {
+  "type": "quiz",
+  "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+  "questions": [
+   {
+    "id": "q1",
+    "prompt": "Jenis routing mana yang cocok untuk jaringan kecil dan stabil serta dikonfigurasi manual?",
+    "choices": [
+     [
+      "a",
+      "Routing dinamis"
+     ],
+     [
+      "b",
+      "Routing statis"
+     ],
+     [
+      "c",
+      "BGP"
+     ],
+     [
+      "d",
+      "OSPF"
+     ]
+    ],
+    "answer": "b",
+    "explanation": "Routing statis ditentukan manual oleh administrator dan sesuai untuk jaringan kecil yang jarang berubah."
+   },
+   {
+    "id": "q2",
+    "prompt": "Protokol routing yang menentukan jalur terbaik berdasarkan jumlah hop adalah?",
+    "choices": [
+     [
+      "a",
+      "RIP"
+     ],
+     [
+      "b",
+      "OSPF"
+     ],
+     [
+      "c",
+      "BGP"
+     ],
+     [
+      "d",
+      "DHCP"
+     ]
+    ],
+    "answer": "a",
+    "explanation": "RIP memakai hop count sebagai metrik, sedangkan OSPF memakai cost."
+   },
+   {
+    "id": "q3",
+    "prompt": "Protokol yang dipakai untuk pertukaran routing antar autonomous system di internet adalah?",
+    "choices": [
+     [
+      "a",
+      "RIP"
+     ],
+     [
+      "b",
+      "OSPF"
+     ],
+     [
+      "c",
+      "BGP"
+     ],
+     [
+      "d",
+      "ARP"
+     ]
+    ],
+    "answer": "c",
+    "explanation": "BGP (Border Gateway Protocol) menghubungkan autonomous system satu dengan lainnya di skala internet."
+   }
+  ]
+ }
+}

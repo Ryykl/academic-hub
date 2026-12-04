@@ -1,0 +1,118 @@
+{
+ "courseId": "JK",
+ "meetingNo": 18,
+ "version": 1,
+ "title": "Troubleshooting Jaringan Komputer",
+ "provenance": "Rangkaian pembelajaran disusun dari modul dosen PPT PERTEMUAN 18 - JARKOM (19 slide, Anjar Setiawan, S.Kom., M.Kom.) dan RPS Jaringan Komputer halaman PDF 14.",
+ "sourcePage": 14,
+ "objective": "Terapkan langkah sistematis troubleshooting jaringan, mulai dari identifikasi masalah, pemeriksaan fisik, uji konektivitas, sampai dokumentasi, serta bedakan kabel straight-through dan crossover.",
+ "sections": [
+  {
+   "title": "Dasar yang perlu dipahami dan langkah umum",
+   "text": "Memahami topologi (bus, star, ring, mesh) dan model OSI membantu menemukan sumber masalah, misalnya topologi star lebih andal karena kegagalan satu perangkat tidak memengaruhi seluruh jaringan. Langkah umum troubleshooting ada lima: identifikasi masalah, pemeriksaan fisik, uji konektivitas, tinjau konfigurasi perangkat, dan analisis log."
+  },
+  {
+   "title": "Identifikasi masalah",
+   "text": "Tentukan dulu apa yang tidak berfungsi: internet putus, koneksi ke server lambat, atau satu perangkat tidak bisa bergabung. Kumpulkan informasi seperti gejala, waktu kejadian, dan perubahan konfigurasi terbaru. Deskripsikan masalah dengan jelas (lokasi, perangkat terdampak, perilaku tidak normal) dan catat perangkat yang terlibat, seperti komputer, router, switch, atau kabel."
+  },
+  {
+   "title": "Pemeriksaan fisik dan jenis kabel",
+   "text": "Periksa kabel dari sobek, patah, atau terlipat, pastikan konektor terpasang kencang, dan pastikan router atau switch menyala. Kabel straight-through (urutan sama di kedua ujung, T568A-T568A atau T568B-T568B) dipakai untuk perangkat berbeda jenis, misalnya komputer ke switch atau router ke switch. Kabel crossover (satu ujung T568A, ujung lain T568B) dipakai untuk perangkat sejenis, misalnya komputer ke komputer atau switch ke switch."
+  },
+  {
+   "title": "Uji konektivitas dan konfigurasi",
+   "text": "Gunakan ping dan traceroute untuk menguji koneksi ke perangkat lain dan perhatikan latency serta packet loss. Verifikasi alamat IP, subnet mask, default gateway, dan DNS, serta pastikan alamat IP valid. Gunakan Wireshark untuk menganalisis lalu lintas dan iPerf untuk mengukur kecepatan transfer, latensi, dan throughput."
+  },
+  {
+   "title": "Masalah kecepatan dan keamanan",
+   "text": "Kecepatan lambat dapat disebabkan perangkat usang, koneksi internet lemah, atau lalu lintas tinggi. Tindakannya memastikan router dan switch berkapasitas cukup, mempertimbangkan peningkatan layanan atau provider, dan memeriksa apakah firewall atau antivirus memperlambat jaringan. Untuk keamanan, aktifkan firewall, pakai kata sandi kuat dan unik, pasang antivirus dan anti-malware, serta pantau aktivitas jaringan."
+  },
+  {
+   "title": "Optimalisasi, dokumentasi, dan pencegahan",
+   "text": "Optimalkan kinerja dengan analisis lalu lintas, pengaturan bandwidth yang memprioritaskan lalu lintas penting, konfigurasi router yang efisien, dan pembaruan perangkat lunak. Setelah perbaikan konfigurasi (identifikasi, ubah, uji, dokumentasikan), catat semua tindakan, konfigurasi yang diubah, dan hasilnya dalam laporan yang jelas. Pencegahan meliputi pemeliharaan rutin, cadangan data, pemantauan jaringan, dan pelatihan pengguna."
+  },
+  {
+   "title": "Studi kasus Citra Digital",
+   "text": "Perusahaan Citra Digital mengalami masalah konektivitas yang menurunkan produktivitas karyawan. Tim IT memeriksa koneksi fisik, memeriksa perangkat jaringan, dan menganalisis lalu lintas jaringan. Setelah penyebab ditemukan, masalah konektivitas teratasi dan kinerja jaringan meningkat. Pelajarannya: bekerja berurutan dari lapisan fisik ke atas lebih efektif daripada menebak."
+  }
+ ],
+ "formula": "Alur: Identifikasi -> Cek fisik -> Uji konektivitas -> Cek konfigurasi -> Analisis log | Straight-through: perangkat berbeda jenis | Crossover: perangkat sejenis",
+ "practice": {
+  "type": "quiz",
+  "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+  "questions": [
+   {
+    "id": "q1",
+    "prompt": "Langkah pertama troubleshooting jaringan yang tepat adalah?",
+    "choices": [
+     [
+      "a",
+      "Mengganti semua perangkat"
+     ],
+     [
+      "b",
+      "Mengidentifikasi dan mendeskripsikan masalah secara jelas"
+     ],
+     [
+      "c",
+      "Menginstal ulang sistem operasi"
+     ],
+     [
+      "d",
+      "Menaikkan bandwidth langganan"
+     ]
+    ],
+    "answer": "b",
+    "explanation": "Tanpa mengetahui gejala, lokasi, dan perangkat terdampak, perbaikan hanya berupa tebakan."
+   },
+   {
+    "id": "q2",
+    "prompt": "Menurut materi, kabel apa yang dipakai untuk menghubungkan dua switch (perangkat sejenis)?",
+    "choices": [
+     [
+      "a",
+      "Straight-through"
+     ],
+     [
+      "b",
+      "Crossover"
+     ],
+     [
+      "c",
+      "Kabel koaksial"
+     ],
+     [
+      "d",
+      "Kabel serial"
+     ]
+    ],
+    "answer": "b",
+    "explanation": "Perangkat sejenis memakai crossover (T568A di satu ujung, T568B di ujung lain). Perangkat modern sering mendeteksi otomatis (Auto-MDIX), tetapi aturan dasar ini tetap menjadi acuan."
+   },
+   {
+    "id": "q3",
+    "prompt": "Alat sederhana apa yang dipakai untuk menguji apakah perangkat lain dapat dijangkau dan mengukur latency serta packet loss?",
+    "choices": [
+     [
+      "a",
+      "Ping"
+     ],
+     [
+      "b",
+      "Crimping tool"
+     ],
+     [
+      "c",
+      "Lightning arrestor"
+     ],
+     [
+      "d",
+      "Parabolic dish"
+     ]
+    ],
+    "answer": "a",
+    "explanation": "Ping mengirim paket ICMP echo dan melaporkan waktu tempuh serta paket yang hilang. Traceroute melengkapinya dengan menunjukkan jalur."
+   }
+  ]
+ }
+}

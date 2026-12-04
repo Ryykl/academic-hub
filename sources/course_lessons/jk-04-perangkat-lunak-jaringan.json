@@ -1,0 +1,110 @@
+{
+ "courseId": "JK",
+ "meetingNo": 4,
+ "version": 1,
+ "title": "Perangkat Lunak Jaringan",
+ "provenance": "Rangkaian pembelajaran disusun dari modul dosen PPT PERTEMUAN 4 - JARKOM (10 slide, Anjar Setiawan, S.Kom., M.Kom.) dan RPS Jaringan Komputer halaman PDF 4.",
+ "sourcePage": 4,
+ "objective": "Jelaskan fungsi perangkat lunak jaringan dan kenali kegunaan Wireshark, Packet Tracer, dan Nagios dalam pengelolaan dan pemantauan jaringan.",
+ "sections": [
+  {
+   "title": "Apa itu perangkat lunak jaringan",
+   "text": "Perangkat lunak jaringan adalah perangkat lunak yang mengelola, memantau, dan memfasilitasi komunikasi antarperangkat dalam jaringan komputer. Tanpa perangkat lunak ini, perangkat keras jaringan hanya menjadi kumpulan alat yang sulit dikendalikan dan diawasi."
+  },
+  {
+   "title": "Fungsi utama",
+   "text": "Ada empat fungsi utama. Pengelolaan jaringan mengontrol lalu lintas data agar efisien. Keamanan mengelola firewall dan enkripsi. Pemantauan menyediakan alat untuk melihat performa jaringan. Troubleshooting membantu mengidentifikasi sumber masalah jaringan."
+  },
+  {
+   "title": "Wireshark",
+   "text": "Wireshark adalah perangkat lunak analisis jaringan yang merekam dan menganalisis lalu lintas jaringan secara real time. Hasil rekaman (packet capture) menunjukkan protokol, alamat sumber dan tujuan, serta isi paket, sehingga berguna untuk mencari penyebab koneksi lambat atau kegagalan komunikasi."
+  },
+  {
+   "title": "Packet Tracer dan Nagios",
+   "text": "Cisco Packet Tracer adalah simulator jaringan untuk pembelajaran, pelatihan, dan penelitian: pengguna menambahkan router, switch, dan komputer lalu menghubungkannya dengan berbagai kabel tanpa perangkat fisik. Nagios adalah sistem pemantauan open source untuk server, switch, aplikasi, dan layanan, lengkap dengan peringatan (alert) ketika ada masalah. RPS juga menyebut PRTG dan Network Monitor sebagai contoh alat pemantau lain."
+  },
+  {
+   "title": "Manfaat perangkat lunak jaringan",
+   "text": "Manfaatnya meningkatkan efisiensi operasional lewat otomatisasi pemantauan dan pemeliharaan, skalabilitas dari jaringan kecil sampai besar, dan keamanan yang lebih baik terhadap serangan dari luar maupun dalam."
+  }
+ ],
+ "formula": "Wireshark = analisis paket | Packet Tracer = simulasi | Nagios = pemantauan dan peringatan",
+ "practice": {
+  "type": "quiz",
+  "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+  "questions": [
+   {
+    "id": "q1",
+    "prompt": "Alat mana yang dipakai untuk merekam dan menganalisis lalu lintas jaringan secara real time?",
+    "choices": [
+     [
+      "a",
+      "Packet Tracer"
+     ],
+     [
+      "b",
+      "Wireshark"
+     ],
+     [
+      "c",
+      "Modem"
+     ],
+     [
+      "d",
+      "Hub"
+     ]
+    ],
+    "answer": "b",
+    "explanation": "Wireshark adalah packet analyzer yang menangkap paket dan menampilkannya untuk dianalisis."
+   },
+   {
+    "id": "q2",
+    "prompt": "Mahasiswa ingin berlatih membangun topologi router dan switch tanpa perangkat fisik. Alat yang paling sesuai adalah?",
+    "choices": [
+     [
+      "a",
+      "Nagios"
+     ],
+     [
+      "b",
+      "Wireshark"
+     ],
+     [
+      "c",
+      "Cisco Packet Tracer"
+     ],
+     [
+      "d",
+      "Firewall"
+     ]
+    ],
+    "answer": "c",
+    "explanation": "Packet Tracer adalah simulator jaringan Cisco untuk pembelajaran dan pelatihan."
+   },
+   {
+    "id": "q3",
+    "prompt": "Nagios paling tepat digambarkan sebagai?",
+    "choices": [
+     [
+      "a",
+      "Simulator jaringan untuk latihan"
+     ],
+     [
+      "b",
+      "Sistem pemantauan jaringan dan infrastruktur open source dengan layanan peringatan"
+     ],
+     [
+      "c",
+      "Protokol routing dinamis"
+     ],
+     [
+      "d",
+      "Kabel jaringan berkecepatan tinggi"
+     ]
+    ],
+    "answer": "b",
+    "explanation": "Nagios memantau server, switch, aplikasi, dan layanan serta mengirim peringatan ketika terjadi masalah."
+   }
+  ]
+ }
+}
