@@ -118,7 +118,7 @@
       if (act === 'stop') stop('Dihentikan.');
       if (act === 'reset') { stop(); prefs = { ...defaults }; save(); sync(); }
     });
-    document.addEventListener('keydown', event => { if (event.key === 'Escape' && !panel.hidden) { open(false); toggle.focus(); } });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && !panel.hidden) { open(false); (getComputedStyle(toggle).display === 'none' ? document.getElementById('ahFloatingTrigger') : toggle)?.focus(); } });
     window.addEventListener('hashchange', () => stop());
     window.addEventListener('pagehide', () => stop());
     sync();

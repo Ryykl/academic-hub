@@ -192,7 +192,7 @@
   toggle.addEventListener('click', () => open(panel.hidden));
   panel.addEventListener('click', async event => {
     const act = event.target.closest('button[data-mp]')?.dataset.mp;
-    if (act === 'close') { open(false); toggle.focus(); }
+    if (act === 'close') { open(false); (getComputedStyle(toggle).display === 'none' ? document.getElementById('ahFloatingTrigger') : toggle)?.focus(); }
     if (act === 'play') audio.paused ? play() : audio.pause();
     if (act === 'prev') audio.currentTime > 3 ? (audio.currentTime = 0) : step(-1);
     if (act === 'next') step(1);
@@ -233,7 +233,7 @@
   panel.addEventListener('dragleave', () => panel.classList.remove('is-drop'));
   panel.addEventListener('drop', event => { event.preventDefault(); panel.classList.remove('is-drop'); add(event.dataTransfer.files); });
   panel.addEventListener('keydown', event => {
-    if (event.key === 'Escape') { open(false); toggle.focus(); return; }
+    if (event.key === 'Escape') { open(false); (getComputedStyle(toggle).display === 'none' ? document.getElementById('ahFloatingTrigger') : toggle)?.focus(); return; }
     if (event.target.matches('input, select, button, summary')) return;
     if (event.key === ' ') { event.preventDefault(); audio.paused ? play() : audio.pause(); }
     if (event.key === 'ArrowRight') seekBy(5);

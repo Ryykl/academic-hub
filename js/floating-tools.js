@@ -9,6 +9,8 @@
       <div class="ah-floating-actions" id="ahFloatingActions" aria-label="Aksi cepat">
         <button class="ah-floating-action" id="ahOpenAssistant" type="button" aria-label="Buka AI Tutor"><span class="ah-action-icon" aria-hidden="true">✦</span><span>AI Tutor</span></button>
         <button class="ah-floating-action" id="ahOpenSettings" type="button" aria-label="Buka preferensi"><span class="ah-action-icon" aria-hidden="true">⚙</span><span>Preferensi</span></button>
+        <button class="ah-floating-action" id="ahOpenAccessibility" type="button" aria-label="Buka aksesibilitas"><span class="ah-action-icon" aria-hidden="true">Aa</span><span>Aksesibilitas</span></button>
+        <button class="ah-floating-action" id="ahOpenMusic" type="button" aria-label="Buka pemutar musik"><span class="ah-action-icon" aria-hidden="true">♪</span><span>Musik</span></button>
         <button class="ah-floating-action" id="ahScrollTop" type="button" aria-label="Kembali ke atas"><span class="ah-action-icon" aria-hidden="true">↑</span><span>Kembali ke atas</span></button>
       </div>
       <button class="ah-floating-trigger" id="ahFloatingTrigger" type="button" aria-label="Buka menu cepat" aria-controls="ahFloatingActions" aria-expanded="false">
@@ -83,6 +85,7 @@
     const opening = which === 'ai' ? aiPanel : settingsPanel;
     const wasOpen = !opening.hidden;
     closePanels(wasOpen);
+    document.querySelectorAll('.a11y-toggle[aria-expanded="true"], .mp-toggle[aria-expanded="true"]').forEach(button => button.click());
     if (!wasOpen) {
       opening.hidden = false;
       dock.classList.add('panel-open');
@@ -249,6 +252,22 @@
   });
   $('ahOpenAssistant').addEventListener('click', () => openPanel('ai'));
   $('ahOpenSettings').addEventListener('click', () => openPanel('settings'));
+  for (const type of ['mouseleave', 'focusin']) dock.addEventListener(type, () => dock.classList.remove('just-picked'));
+  trigger.addEventListener('click', () => dock.classList.remove('just-picked'));
+  // Panel aksesibilitas dan musik dimiliki skripnya sendiri; menu cepat hanya membukanya.
+  const external = { ahOpenAccessibility: '.a11y-toggle', ahOpenMusic: '.mp-toggle' };
+  for (const [id, selector] of Object.entries(external)) {
+    $(id).addEventListener('click', event => {
+      closePanels();
+      setMenuOpen(false);
+      event.currentTarget.blur();
+      dock.classList.add('just-picked');
+      for (const other of Object.values(external)) {
+        const button = document.querySelector(other);
+        if (button && (button.getAttribute('aria-expanded') === 'true') !== (other === selector)) button.click();
+      }
+    });
+  }
   $('ahScrollTop').addEventListener('click', () => { window.scrollTo({top:0,behavior:document.documentElement.dataset.motionEffective === 'off' ? 'auto' : 'smooth'}); setMenuOpen(false); });
   root.querySelectorAll('[data-ah-close]').forEach(button => button.addEventListener('click', () => closePanels(true)));
   sendButton.addEventListener('click', () => sendQuestion());

@@ -29,3 +29,11 @@
 .mp-status { margin: 8px 0 0; font-size: 11px; color: #c9ccd2; }
 @media (max-width: 640px) { .mp-panel { right: 12px; bottom: 12px; max-height: calc(100vh - 24px); } }
 @media print { .mp-toggle, .mp-panel { display: none !important; } }
+
+/* Setelah masuk, aksesibilitas dan musik dibuka lewat menu cepat. */
+body:has(#ahFloatingToolsRoot:not([hidden])) :is(.a11y-toggle, .mp-toggle) { display: none; }
+body:has(#ahFloatingToolsRoot:not([hidden])) .a11y-panel { right: 24px; bottom: 86px; max-height: calc(100vh - 106px); }
+body:has(#ahFloatingToolsRoot:not([hidden])) .mp-panel { right: 24px; bottom: 86px; max-height: calc(100vh - 106px); }
+@media (max-width: 640px) { body:has(#ahFloatingToolsRoot:not([hidden])) :is(.a11y-panel, .mp-panel) { right: 12px; bottom: 76px; max-height: calc(100vh - 96px); } }
+body:has(#ahFloatingToolsRoot:not([hidden])) :is(.a11y-panel, .mp-panel) { z-index: calc(var(--z-floating-tools) - 1); }
+.ah-floating-tools.just-picked .ah-floating-actions { opacity: 0; visibility: hidden; pointer-events: none; }
