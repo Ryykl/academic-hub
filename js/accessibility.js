@@ -72,7 +72,7 @@
     const toggle = document.createElement('button');
     toggle.type = 'button';
     toggle.className = 'a11y-toggle';
-    toggle.textContent = 'Aa';
+    toggle.innerHTML = window.AH_ICON ? window.AH_ICON.named('access') : 'Aa';
     toggle.setAttribute('aria-label', 'Pengaturan aksesibilitas');
     toggle.setAttribute('aria-expanded', 'false');
     toggle.setAttribute('aria-controls', 'a11yPanel');

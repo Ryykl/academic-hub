@@ -27,18 +27,20 @@
   }
 
   const make = (tag, props = {}) => Object.assign(document.createElement(tag), props);
-  const toggle = make('button', { type: 'button', className: 'mp-toggle', textContent: '♪' });
+  const ic = name => (window.AH_ICON ? window.AH_ICON.named(name) : '');
+  const toggle = make('button', { type: 'button', className: 'mp-toggle' });
+  toggle.innerHTML = ic('music');
   toggle.setAttribute('aria-label', 'Pemutar musik');
   toggle.setAttribute('aria-expanded', 'false');
   const panel = make('section', { className: 'mp-panel', hidden: true });
   panel.setAttribute('aria-label', 'Pemutar musik');
-  panel.innerHTML = `<div class="mp-head"><h2>Musik gue</h2><button type="button" data-mp="close" aria-label="Tutup pemutar">×</button></div>
+  panel.innerHTML = `<div class="mp-head"><h2>Pemutar musik</h2><button type="button" data-mp="close" aria-label="Tutup pemutar">${ic('close')}</button></div>
     <canvas width="600" height="92" aria-hidden="true"></canvas>
     <p class="mp-title">Belum ada lagu</p><p class="mp-artist">Tambahkan berkas atau seret ke sini.</p>
     <div class="mp-row"><span class="mp-time" data-mp="now">0:00</span><input type="range" data-mp="seek" min="0" max="1000" value="0" aria-label="Posisi lagu"><span class="mp-time" data-mp="total">0:00</span></div>
     <div class="mp-row mp-controls">
-      <button type="button" data-mp="shuffle">Acak</button><button type="button" data-mp="prev" aria-label="Lagu sebelumnya">⏮</button>
-      <button type="button" class="mp-play" data-mp="play">Putar</button><button type="button" data-mp="next" aria-label="Lagu berikutnya">⏭</button>
+      <button type="button" data-mp="shuffle">Acak</button><button type="button" data-mp="prev" aria-label="Lagu sebelumnya">${ic('prev')}</button>
+      <button type="button" class="mp-play" data-mp="play">${ic('play')}<span>Putar</span></button><button type="button" data-mp="next" aria-label="Lagu berikutnya">${ic('next')}</button>
       <button type="button" data-mp="repeat"></button></div>
     <div class="mp-row"><span>Volume</span><input type="range" data-mp="volume" min="0" max="1" step="0.01" aria-label="Volume"><button type="button" data-mp="mute">Bisu</button></div>
     <div class="mp-row"><span>Tempo</span><select data-mp="rate" aria-label="Kecepatan putar"><option value="0.75">0.75×</option><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select>
@@ -253,7 +255,7 @@
     if (audio.currentTime) prefs.time = audio.currentTime;
     if (Date.now() - lastSaved > 3000) { lastSaved = Date.now(); savePrefs(); }
   });
-  const playing = () => { $('play').textContent = audio.paused ? 'Putar' : 'Jeda'; toggle.classList.toggle('is-playing', !audio.paused); draw(); };
+  const playing = () => { $('play').innerHTML = ic(audio.paused ? 'play' : 'pause') + '<span>' + (audio.paused ? 'Putar' : 'Jeda') + '</span>'; toggle.classList.toggle('is-playing', !audio.paused); draw(); };
   audio.addEventListener('play', playing);
   audio.addEventListener('pause', playing);
   audio.addEventListener('ended', () => { prefs.time = 0; if (prefs.repeat === 'one') { audio.currentTime = 0; play(); } else step(1, true); });

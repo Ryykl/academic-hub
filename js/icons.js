@@ -24,6 +24,11 @@
     up: '<path d="M12 19.5v-14"/><path d="m6 11.5 6-6 6 6"/>',
     music: '<path d="M9 17.5V5.5l11-2v12"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="15.5" r="2.5"/>',
     access: '<circle cx="12" cy="12" r="8.8"/><path d="M7.8 10.2 12 11l4.2-.8M12 11v3.6M10.2 18.2 12 14.6l1.8 3.6"/>',
+    play: '<path d="M8 5.5v13l10.5-6.5z"/>',
+    pause: '<path d="M8.5 5.5v13M15.5 5.5v13"/>',
+    prev: '<path d="M6.5 5.5v13M18 6v12l-9-6z"/>',
+    next: '<path d="M17.5 5.5v13M6 6v12l9-6z"/>',
+    close: '<path d="M6 6l12 12M18 6 6 18"/>',
     dot: '<circle cx="12" cy="12" r="2"/>'
   };
   const G = {

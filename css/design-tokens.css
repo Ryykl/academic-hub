@@ -110,3 +110,90 @@ body[data-theme="ember"] :is(.academic-input, .academic-select, .academic-textar
 
 /* Subjudul merek tetap satu baris setelah ukuran teks naik ke 11px. */
 .editorial-brand-sub { letter-spacing: .06em; white-space: nowrap; }
+
+/* Tema Mint dan Forest: permukaan bertingkat dan teks setegas Ember.
+   Mint: kartu 1,24 / terangkat 1,59 terhadap latar; teks redup 7,0 di kartu terangkat.
+   Forest: kartu 1,25 / terangkat 1,61; teks redup 6,9 di kartu terangkat. */
+body[data-theme="mint"] {
+  --ed-bg: #0c1514; --ed-surface: #1a2a27; --ed-surface-2: #263d38;
+  --ed-ink: #f1f8f4; --ed-muted: #b9cdc3; --ed-line: #34504a;
+  --ed-accent: #8ae3c6; --ed-accent-2: #c2f5e4; --ed-accent-soft: #1f4a40; --ed-on-accent: #0c1514;
+  --ink: var(--ed-ink); --muted: var(--ed-muted); --canvas: var(--ed-bg); --line: var(--ed-line);
+  --line-strong: #5d8077; --action: var(--ed-accent); --code-bg: #14211f; --masthead: rgba(12, 21, 20, .86);
+  --ah-card-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 1px 2px rgba(0, 0, 0, .45), 0 14px 34px rgba(0, 0, 0, .3);
+  --ah-glass: rgba(26, 42, 39, .74);
+}
+body[data-theme="forest"] {
+  --ed-bg: #0d130f; --ed-surface: #1b2a20; --ed-surface-2: #293d2e;
+  --ed-ink: #f3f6ee; --ed-muted: #bfcbbc; --ed-line: #40563f;
+  --ed-accent: #cfe2aa; --ed-accent-2: #e8f2d2; --ed-accent-soft: #35492f; --ed-on-accent: #0d130f;
+  --ink: var(--ed-ink); --muted: var(--ed-muted); --canvas: var(--ed-bg); --line: var(--ed-line);
+  --line-strong: #6a8566; --action: var(--ed-accent); --code-bg: #152019; --masthead: rgba(13, 19, 15, .88);
+  --ah-card-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 1px 2px rgba(0, 0, 0, .45), 0 14px 34px rgba(0, 0, 0, .3);
+  --ah-glass: rgba(27, 42, 32, .74);
+}
+html[data-theme="mint"] { --ed-bg: #0c1514; }
+html[data-theme="forest"] { --ed-bg: #0d130f; }
+body:is([data-theme="mint"], [data-theme="forest"]) :is(.academic-panel, .rp-card, .rp-list-card, .lh-stat-card, .lh-course-card, .academic-course-card, .rp-login-card) {
+  border-radius: var(--ah-radius-lg); box-shadow: var(--ah-card-shadow);
+}
+body:is([data-theme="mint"], [data-theme="forest"]) :is(.academic-input, .academic-select, .academic-textarea, input[type="text"], input[type="search"], input[type="email"], input[type="password"], select, textarea) {
+  border-color: var(--line-strong); border-radius: var(--ah-radius-sm);
+}
+body:is([data-theme="mint"], [data-theme="forest"]) .ah-floating-action { border-color: color-mix(in srgb, var(--ed-ink) 12%, transparent); }
+
+/* Hero dasbor belajar: kartu lanjut belajar gelap dan tegas, bukan abu-abu keruh. */
+.study-dashboard .study-resume {
+  background: color-mix(in srgb, #000 42%, var(--workspace-banner));
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: var(--ah-radius-md);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 12px 30px rgba(0, 0, 0, .28);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.study-dashboard .study-resume p { color: rgba(255, 255, 255, .86); }
+.study-dashboard .study-resume progress { --study-progress-track: rgba(255, 255, 255, .18); --study-progress-fill: var(--ed-accent); }
+.study-dashboard .study-resume button {
+  background: var(--ed-accent); border-color: var(--ed-accent); color: var(--ed-on-accent);
+  border-radius: var(--ah-radius-sm); font-weight: 700;
+  transition: transform var(--ah-dur) var(--ah-ease), filter var(--ah-dur) var(--ah-ease);
+}
+.study-dashboard .study-resume button:hover { background: var(--ed-accent); border-color: var(--ed-accent); filter: brightness(1.08); transform: translateY(-1px); }
+.study-dashboard .study-header { border-radius: var(--ah-radius-lg); }
+
+/* Pemutar musik dan panel aksesibilitas: satu bahasa dengan menu cepat. */
+:is(.mp-panel, .a11y-panel) {
+  background: var(--ah-glass, var(--ed-surface, #16181c));
+  -webkit-backdrop-filter: blur(28px) saturate(1.4);
+  backdrop-filter: blur(28px) saturate(1.4);
+  color: var(--ed-ink, #f4f4f5);
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: var(--ah-radius-lg);
+  font-family: var(--font-body, Inter, Arial, sans-serif);
+  font-size: 14px; line-height: 1.5;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 24px 60px rgba(0, 0, 0, .45);
+}
+:is(.mp-panel, .a11y-panel) h2 { font-family: var(--font-display, inherit); font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
+:is(.mp-panel, .a11y-panel) :is(button, select, input[type="search"]) {
+  background: var(--ed-surface-2, #23262c); border: 1px solid var(--line-strong, #4b5058);
+  color: var(--ed-ink, #fff); border-radius: var(--ah-radius-sm); min-height: 38px;
+  transition: border-color var(--ah-dur) var(--ah-ease), background var(--ah-dur) var(--ah-ease);
+}
+:is(.mp-panel, .a11y-panel) button:hover { border-color: var(--ed-accent, #ff8a4c); }
+:is(.mp-panel, .a11y-panel) :is(button, select, input):focus-visible { outline: 2px solid var(--ed-accent, #ff8a4c); outline-offset: 2px; }
+.mp-panel button[aria-pressed="true"], .mp-list .is-current .mp-item { border-color: var(--ed-accent, #ff8a4c); color: var(--ed-accent, #ff8a4c); }
+.mp-panel .mp-play { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 88px; background: var(--ed-accent, #ff8a4c); border-color: var(--ed-accent, #ff8a4c); color: var(--ed-on-accent, #16181c); font-weight: 700; }
+.mp-panel .mp-controls button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.mp-panel .mp-controls [data-mp="prev"], .mp-panel .mp-controls [data-mp="next"], .mp-head [data-mp="close"] { width: 38px; padding: 0; }
+.mp-panel .ah-ic { width: 18px; height: 18px; }
+.mp-panel input[type="range"], .a11y-panel input[type="checkbox"] { accent-color: var(--ed-accent, #ff8a4c); }
+.mp-artist, .mp-time, .mp-row > span, .mp-panel summary, .mp-status, .a11y-status { color: var(--ed-muted, #c9ccd2); }
+.a11y-actions { border-top-color: var(--ed-line, #34383f); }
+.mp-toggle, .a11y-toggle { background: var(--ed-surface, #1c1f24); color: var(--ed-ink, #fff); border-color: rgba(255, 255, 255, .16); display: grid; place-items: center; }
+.mp-toggle .ah-ic, .a11y-toggle .ah-ic { width: 22px; height: 22px; }
+.mp-toggle.is-playing { border-color: var(--ed-accent, #ff8a4c); color: var(--ed-accent, #ff8a4c); }
+.mp-panel button.mp-play { background: var(--ed-accent, #ff8a4c); border-color: var(--ed-accent, #ff8a4c); color: var(--ed-on-accent, #16181c); }
+.mp-panel button.mp-play:hover { filter: brightness(1.08); }
+
+/* Subjudul merek di sidebar: huruf biasa agar muat satu baris pada 11px. */
+#appShell .brand-copy span { text-transform: none; letter-spacing: .01em; font-weight: 500; }
