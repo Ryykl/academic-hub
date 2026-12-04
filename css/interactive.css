@@ -1,0 +1,10 @@
+/* Umpan balik interaktif: sorot ikut penunjuk, angkat saat hover, riak saat klik. */
+@layer components {
+  main :is(.study-panel, .p1-activity-panel) { transition: translate .2s ease, box-shadow .2s ease, border-color .2s ease; }
+  main :is(.study-panel, .p1-activity-panel).ix-hot { translate: 0 -3px; box-shadow: 0 16px 36px rgba(0, 0, 0, .22); border-color: var(--ed-accent-ink, #ff8a4c); }
+  main button:not(:disabled) { transition: translate .15s ease, scale .1s ease, filter .15s ease; }
+  main button:not(:disabled):hover { translate: 0 -1px; filter: brightness(1.12); }
+  main button:not(:disabled):active { scale: .96; }
+}
+main .ix-hot:is(.study-panel, .p1-activity-panel) { background-image: radial-gradient(320px circle at var(--ix-x) var(--ix-y), rgba(255, 138, 76, .13), transparent 70%) !important; }
+.ix-ripple { position: fixed; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; border: 2px solid var(--ed-accent-ink, #ff8a4c); pointer-events: none; z-index: 2147483646; }
