@@ -1,0 +1,20 @@
+/* Tampilan fokus untuk AI Tutor: percakapan di tengah, pengaturan dilipat. */
+body.ai-focus .intelligence-hero, body.ai-focus .intelligence-footer { display: none; }
+body.ai-focus .intelligence-wrap { max-width: 780px; width: calc(100% - 32px); margin-inline: auto; padding-top: 96px; }
+body.ai-focus .tabs { flex-wrap: nowrap; overflow-x: auto; border: 0; justify-content: safe center; scrollbar-width: none; }
+body.ai-focus .tabs button { flex: 0 0 auto; }
+body.intelligence-page #assistant .chat-title { text-align: center; font-size: clamp(1.5rem, 4vw, 2.1rem); margin: 7vh 0 22px; }
+body.intelligence-page #assistant:has(.chat-msg) .chat-title { display: none; }
+#assistant .chat-log:empty { display: none; }
+#assistant .chat-log { max-height: none; overflow: visible; }
+#assistant #ai-answer { min-height: 1.4em; margin: 8px 4px; font-size: .8rem; color: var(--ed-muted); text-align: center; }
+#assistant .chat-composer { position: sticky; bottom: 14px; z-index: 5; padding: 10px; border: 1px solid var(--ed-line); border-radius: 24px; background: var(--ed-surface); box-shadow: 0 14px 40px rgba(0, 0, 0, .28); margin-bottom: 18px; }
+#assistant .chat-composer:focus-within { border-color: var(--ed-accent, #ff8a4c); }
+body.intelligence-page #assistant .chat-composer textarea { width: 100%; box-sizing: border-box; border: 0; background: transparent; color: inherit; resize: none; padding: 8px 10px; font: inherit; field-sizing: content; max-height: 40vh; }
+#assistant .chat-composer .tutor-chat-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; margin: 4px 0 0; }
+#assistant .chat-composer #ai-new-chat { margin-right: auto; }
+body.intelligence-page #assistant .chat-composer button { border-radius: 999px; }
+#assistant .chat-more { border-top: 1px solid var(--ed-line); }
+#assistant .chat-more summary { padding: 13px 4px; font-size: .85rem; color: var(--ed-muted); cursor: pointer; }
+#assistant .chat-more[open] { padding-bottom: 12px; }
+@media (max-width: 900px) { #assistant .chat-composer { margin-right: 60px; } body.ai-focus .tabs { justify-content: flex-start; } }

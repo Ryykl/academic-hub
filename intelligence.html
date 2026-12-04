@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="css/floating-tools.css?v=style-audit">
   <link rel="stylesheet" href="css/accessibility.css?v=1">
   <link rel="stylesheet" href="css/interactive.css?v=1">
+  <link rel="stylesheet" href="css/ai-focus.css?v=1">
 </head>
 <body class="intelligence-page" data-theme="ember">
   <div class="editorial-top-progress" aria-hidden="true"><span id="editorialScrollProgress"></span></div>
@@ -47,7 +48,27 @@
     <section id="lecturer" class="panel hidden"><h2>Lecturer Performance Analytics.</h2><p class="muted">Metrik aktivitas pengajaran dan penyelesaian penilaian; bukan evaluasi kualitas pedagogis.</p><div id="lecturer-data"></div></section>
     <section id="program" class="panel hidden"><h2>Analitik Program Studi.</h2><div id="program-data"></div></section>
     <section id="reports" class="panel hidden"><h2>Academic Reporting & Export.</h2><p>Ekspor ringkasan berbasis data yang tersedia dan dapat diakses oleh role saat ini.</p><button id="export-json">Download JSON report</button> <button id="export-csv">Download CSV course metrics</button><div id="report-note" class="muted"></div></section>
-    <section id="assistant" class="panel hidden"><h2>AI Tutor</h2>
+    <section id="assistant" class="panel hidden"><h2 class="chat-title">Mau belajar apa hari ini?</h2>
+      <div class="tutor-chat-card">
+        <div id="ai-chat-log" class="chat-log" aria-live="polite"></div>
+        <p id="ai-answer" role="status"></p>
+        <div class="chat-composer">
+          <textarea id="ai-question" rows="2" maxlength="2000" aria-label="Pertanyaan atau kata kunci" placeholder="Tanya apa saja soal materi kuliah…"></textarea>
+          <div class="tutor-chat-actions">
+            <button id="ai-new-chat" type="button">Percakapan baru</button><button id="ai-search" type="button" disabled>Cari sumber</button><button id="ask-ai" type="button" disabled>Kirim pertanyaan</button>
+          </div>
+        </div>
+      </div>
+      <details class="chat-more"><summary>Mata kuliah dan modul</summary>
+        <div class="tutor-context-fields">
+          <label>Mata kuliah<select id="ai-course" disabled><option value="">Memuat mata kuliah…</option></select></label>
+          <label>Modul Java Web<select id="ai-module" disabled><option value="">Semua modul Java Web</option></select></label>
+          <label id="ai-step-label" hidden>Langkah belajar<select id="ai-step" disabled></select></label>
+        </div>
+        <p id="ai-module-help">Pilih Java Web Programming untuk menggunakan fokus modul dan langkah.</p>
+      </details>
+      <details class="chat-more"><summary>Riwayat percakapan</summary><div id="ai-history" class="muted">Belum ada percakapan.</div></details>
+      <details class="chat-more"><summary>Status model dan sumber</summary>
       <div class="card tutor-status-card">
         <div class="row">
           <div><strong>Model lokal</strong><p id="ai-status" role="status">Memeriksa Ollama…</p><button id="ai-check-status" class="tutor-recheck" type="button">Periksa Ollama</button></div>
@@ -55,31 +76,18 @@
         </div>
         <p class="tutor-source-note">Buka rujukan untuk mencocokkan jawaban dengan RPS, slide, atau langkah belajar. Cocokkan hasil OCR dengan slide asli sebelum dikutip. Pemeriksaan sintaks kode hanya memakai parse, lint, atau kompilasi.</p>
       </div>
-      <div class="card tutor-chat-card">
-        <h3>Pertanyaan dan sumber</h3>
-        <div class="tutor-context-fields">
-          <label>Mata kuliah<select id="ai-course" disabled><option value="">Memuat mata kuliah…</option></select></label>
-          <label>Modul Java Web<select id="ai-module" disabled><option value="">Semua modul Java Web</option></select></label>
-          <label id="ai-step-label" hidden>Langkah belajar<select id="ai-step" disabled></select></label>
-        </div>
-        <p id="ai-module-help">Pilih Java Web Programming untuk menggunakan fokus modul dan langkah.</p>
-        <div id="ai-chat-log" class="chat-log" aria-live="polite"></div>
-        <label>Pertanyaan atau kata kunci<textarea id="ai-question" rows="3" maxlength="2000" placeholder="Contoh: Apa fungsi servlet?"></textarea></label>
-        <div class="tutor-chat-actions">
-          <button id="ask-ai" type="button" disabled>Kirim pertanyaan</button><button id="ai-search" type="button" disabled>Cari sumber</button><button id="ai-new-chat" type="button">Percakapan baru</button>
-        </div>
-        <p id="ai-answer" role="status"></p>
-      </div>
+      </details>
+      <details class="chat-more"><summary>Lab Functional Dependency</summary>
       <div class="card"><h3>Deterministic Reasoning Lab — Functional Dependency</h3><p class="muted">Perhitungan closure, candidate key, partial dependency, dan sintesis 2NF/3NF dilakukan oleh Python. Model AI tidak menentukan hasil matematis ini.</p>
         <p class="muted">Kolom dimulai kosong agar data contoh tidak dianggap sebagai data Anda. Gunakan tombol <strong>Muat contoh relasi</strong> jika ingin mencoba dataset latihan.</p>
         <label>Atribut relasi (pisahkan dengan koma)</label><textarea id="fd-attributes" rows="2" placeholder="Contoh: NIM, Nama_Mahasiswa, Kode_MK, Nama_MK, Kode_Dosen, Nama_Dosen, Nilai"></textarea>
         <label>Functional dependencies (satu per baris, gunakan -&gt;)</label><textarea id="fd-dependencies" rows="5" placeholder="NIM -&gt; Nama_Mahasiswa&#10;Kode_MK -&gt; Nama_MK, Kode_Dosen&#10;Kode_Dosen -&gt; Nama_Dosen&#10;NIM, Kode_MK -&gt; Nilai"></textarea>
         <div class="row"><button id="fd-load-example" type="button">Muat contoh relasi</button><button id="fd-clear" type="button">Kosongkan</button><button id="fd-run" type="button">Analisis secara deterministik</button></div><pre id="fd-result" class="card"></pre></div>
-      <div class="card"><h3>Riwayat percakapan</h3><div id="ai-history" class="muted">Belum ada percakapan.</div></div>
+      </details>
     </section>
     <footer class="intelligence-footer"><span>ACADEMIC HUB · ACADEMIC INTELLIGENCE</span><span>Data-aware · Evidence-led · Role-scoped</span><span>Local-first academic workspace</span></footer>
   </main>
   <div id="ahFloatingToolsRoot" hidden></div>
   <script src="js/backend-client.js?v=p0.1"></script>
-  <script src="js/course-data.js?v=0.9.15"></script><script src="js/tutor-view.js?v=p2.1"></script><script src="js/intelligence.js?v=p2.1"></script><script src="js/editorial-motion.js?v=ember-default"></script><script src="js/floating-tools.js?v=quick-actions-icon"></script>
+  <script src="js/course-data.js?v=0.9.15"></script><script src="js/tutor-view.js?v=p2.1"></script><script src="js/intelligence.js?v=ai-focus"></script><script src="js/editorial-motion.js?v=ember-default"></script><script src="js/floating-tools.js?v=quick-actions-icon"></script>
 </body></html>
