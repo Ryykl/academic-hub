@@ -1198,6 +1198,20 @@ def search(con,user,body,upload_dir=None):
     if module_id and cid!='JWP':
         raise ValueError('Pilih Java Web Programming sebelum memilih modul.')
     step=_step_context(cid,module_id,step_id)
+    import study_guidance
+    if study_guidance.is_smalltalk(question) and not module_id and not step:
+        return {'courseId':cid or None,'moduleId':None,'module':None,'stepId':None,'step':None,'sourceNotices':[],
+                'evidenceStatus':'none','questionType':'smalltalk','model':OLLAMA_MODEL,'provider':'Ollama local','cloudApi':False,
+                'sources':[],'mode':'smalltalk','modelAvailable':None,'grounded':False,'citationStatus':'not_applicable',
+                'codeValidation':None,'answer':study_guidance.SMALLTALK_REPLY}
+    if not module_id and not step and study_guidance.is_study_question(question):
+        availability=status()
+        return {'courseId':cid or None,'moduleId':None,'module':None,'stepId':None,'step':None,'sourceNotices':[],
+                'evidenceStatus':'retrieved','questionType':'study','model':OLLAMA_MODEL,'provider':'Ollama local','cloudApi':False,
+                'sources':study_guidance.as_sources(study_guidance.match(question,3)),'mode':'evidence',
+                'modelAvailable':availability['available'] and availability['modelInstalled'],
+                'grounded':False,'citationStatus':'not_applicable','codeValidation':None,
+                'answer':'Referensi umum tentang cara belajar (bukan materi dosen).'}
     inventory_module = _source_inventory_module(question, cid, module_id)
     module_id = inventory_module or module_id
     sources,question_type,gap=_retrieved_sources(con,accessible,question,cid,module_id,step,upload_dir,inventory=bool(inventory_module))
@@ -1250,6 +1264,44 @@ def _conversation_scope(row):
     return courses
 
 
+def _study_chat(con,user,cid,conv_id,question,smalltalk=False):
+    """Jalur pertanyaan cara belajar (lapis 2): referensi umum, tanpa data mahasiswa."""
+    import study_guidance
+    stamp=_now()
+    base={'courseId':cid or None,'moduleId':None,'module':None,'stepId':None,'step':None,'sourceNotices':[],
+          'model':OLLAMA_MODEL,'provider':'Ollama local','cloudApi':False}
+    if smalltalk:
+        answer=study_guidance.SMALLTALK_REPLY
+        _record_exchange(con,user,cid,conv_id,question,answer,[],stamp)
+        return {**base,'conversationId':conv_id,'answer':answer,'sources':[],'grounded':False,'evidenceStatus':'none',
+          'questionType':'smalltalk','mode':'smalltalk','modelAvailable':None,'citationStatus':'not_applicable',
+          'codeValidation':None,'usage':None,'note':'Sapaan singkat, tanpa sumber.'}
+    hits=study_guidance.match(question,3)
+    sources=study_guidance.as_sources(hits)
+    meta={**base,'conversationId':conv_id,'evidenceStatus':'retrieved','questionType':'study','codeValidation':None}
+    context='\n\n'.join(f"[S{i+1}] Jenis: {x['sourceType']} | {x['versionLabel']} | Sumber: {x['reference']}\n{x['source']}: {x['excerpt']}" for i,x in enumerate(sources))
+    user_prompt=f"REFERENSI CARA BELAJAR:\n{context}\n\nPERTANYAAN MAHASISWA:\n{question}\n\nJawab langsung, praktis, dan tandai klaim dengan [S#]."
+    history=con.execute('SELECT role,content,sources_json FROM ai_messages WHERE conversation_id=? ORDER BY rowid DESC LIMIT 2',(conv_id,)).fetchall()
+    messages=[{'role':'system','content':study_guidance.STUDY_SYSTEM}]
+    for r in reversed(history):
+        content,_=_historical_message(con,r)
+        messages.append({'role':r['role'],'content':content[:600]})
+    messages.append({'role':'user','content':user_prompt})
+    try:
+        answer,usage=_ollama_chat(messages)
+    except ModelUnavailable:
+        answer='Model tutor lokal belum tersedia. Ringkasan dari referensi cara belajar:\n\n'+'\n\n'.join(f"{x['source']}: {x['excerpt']}" for x in sources)
+        _record_exchange(con,user,cid,conv_id,question,answer,sources,stamp)
+        return {**meta,'answer':answer,'sources':sources,'grounded':False,'mode':'evidence','modelAvailable':False,
+          'fallbackReason':'model_unavailable','citationStatus':'not_applicable','usage':None,
+          'note':'Referensi umum tentang cara belajar, bukan materi dosen.'}
+    answer,citation_status=_validate_answer_citations(answer,sources)
+    _record_exchange(con,user,cid,conv_id,question,answer,sources,stamp)
+    return {**meta,'answer':answer,'sources':sources,'grounded':False,'mode':'answer','modelAvailable':True,
+      'citationStatus':citation_status,'generatedCodeValidation':None,'usage':usage,
+      'note':'Jawaban memakai referensi umum tentang cara belajar, bukan materi dosen dan bukan data belajarmu.'}
+
+
 def chat(con,user,b,upload_dir=None):
     question,cid,module_id,step_id,accessible=_question_context(con,user,b)
     conv_id=str(b.get('conversationId') or '').strip()
@@ -1279,6 +1331,11 @@ def chat(con,user,b,upload_dir=None):
         conv_id='conv-'+secrets.token_hex(10)
         con.execute('INSERT INTO ai_conversations(id,user_id,course_id,scope_json,module_id,step_id,title,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?)',
                     (conv_id,user['id'],cid or None,json.dumps(accessible),module_id,step['id'] if step else None,question[:90],_now(),_now()))
+    import study_guidance
+    if study_guidance.is_smalltalk(question) and not module_id and not step:
+        return _study_chat(con,user,cid,conv_id,question,smalltalk=True)
+    if not module_id and not step and study_guidance.is_study_question(question):
+        return _study_chat(con,user,cid,conv_id,question)
     inventory_module = _source_inventory_module(question, cid, module_id)
     module_id = inventory_module or module_id
     sources,question_type,gap=_retrieved_sources(con,accessible,question,cid,module_id,step,upload_dir,inventory=bool(inventory_module))

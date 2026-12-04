@@ -123,6 +123,9 @@
   }
 
   function resultStatus(result) {
+    // Sapaan tidak punya sumber; jawaban cara belajar memakai referensi umum, bukan materi dosen.
+    if (result.mode === 'smalltalk') return '';
+    if (result.questionType === 'study') return result.mode === 'evidence' ? 'Referensi umum cara belajar' : 'Referensi umum cara belajar · bukan materi dosen';
     const evidenceStatus = {
       strong:'Relevansi sumber tinggi', partial:'Sumber hanya mendukung sebagian', retrieved:'Sumber ditemukan',
       insufficient:'Bukti belum cukup', none:'Belum ada bukti yang cocok'
