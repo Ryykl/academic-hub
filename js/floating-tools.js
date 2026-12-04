@@ -4,14 +4,16 @@
   const root = document.getElementById('ahFloatingToolsRoot');
   if (!root) return;
 
+  const I = name => (window.AH_ICON ? window.AH_ICON.named(name) : '');
+
   root.innerHTML = `
     <div class="ah-floating-tools" id="ahFloatingTools">
       <div class="ah-floating-actions" id="ahFloatingActions" aria-label="Aksi cepat">
-        <button class="ah-floating-action" id="ahOpenAssistant" type="button" aria-label="Buka AI Tutor"><span class="ah-action-icon" aria-hidden="true">✦</span><span>AI Tutor</span></button>
-        <button class="ah-floating-action" id="ahOpenSettings" type="button" aria-label="Buka preferensi"><span class="ah-action-icon" aria-hidden="true">⚙</span><span>Preferensi</span></button>
-        <button class="ah-floating-action" id="ahOpenAccessibility" type="button" aria-label="Buka aksesibilitas"><span class="ah-action-icon" aria-hidden="true">Aa</span><span>Aksesibilitas</span></button>
-        <button class="ah-floating-action" id="ahOpenMusic" type="button" aria-label="Buka pemutar musik"><span class="ah-action-icon" aria-hidden="true">♪</span><span>Musik</span></button>
-        <button class="ah-floating-action" id="ahScrollTop" type="button" aria-label="Kembali ke atas"><span class="ah-action-icon" aria-hidden="true">↑</span><span>Kembali ke atas</span></button>
+        <button class="ah-floating-action" id="ahOpenAssistant" type="button" aria-label="Buka AI Tutor"><span class="ah-action-icon" aria-hidden="true">${I('sparkle')}</span><span>AI Tutor</span></button>
+        <button class="ah-floating-action" id="ahOpenSettings" type="button" aria-label="Buka preferensi"><span class="ah-action-icon" aria-hidden="true">${I('sliders')}</span><span>Preferensi</span></button>
+        <button class="ah-floating-action" id="ahOpenAccessibility" type="button" aria-label="Buka aksesibilitas"><span class="ah-action-icon" aria-hidden="true">${I('access')}</span><span>Aksesibilitas</span></button>
+        <button class="ah-floating-action" id="ahOpenMusic" type="button" aria-label="Buka pemutar musik"><span class="ah-action-icon" aria-hidden="true">${I('music')}</span><span>Musik</span></button>
+        <button class="ah-floating-action" id="ahScrollTop" type="button" aria-label="Kembali ke atas"><span class="ah-action-icon" aria-hidden="true">${I('up')}</span><span>Kembali ke atas</span></button>
       </div>
       <button class="ah-floating-trigger" id="ahFloatingTrigger" type="button" aria-label="Buka menu cepat" aria-controls="ahFloatingActions" aria-expanded="false">
         <span class="ah-trigger-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>

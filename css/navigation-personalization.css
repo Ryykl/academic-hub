@@ -179,7 +179,7 @@
 #appShell .nav-preferences-icon { color: var(--ed-accent); font-size: 14px; line-height: 1; }
 #appShell .nav-preferences[open] > summary { color: var(--ed-ink); }
 #appShell .nav-preferences-body { display: grid; gap: 8px; padding: 4px 9px 10px; }
-#appShell .nav-preferences-caption { color: var(--ed-muted); font-size: 8px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+#appShell .nav-preferences-caption { color: var(--ed-muted); font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
 #appShell .nav-mode-options { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 #appShell .nav-mode-options button, #appShell .nav-reset-button {
   min-height: 32px;
@@ -188,14 +188,14 @@
   border-radius: 8px;
   background: var(--ed-surface-2);
   color: var(--ed-muted);
-  font-size: 8px;
+  font-size: 11px;
   font-weight: 750;
   cursor: pointer;
 }
 #appShell .nav-mode-options button[aria-pressed="true"] { border-color: var(--ed-accent); background: var(--ed-accent-soft); color: var(--ed-accent); }
 #appShell .nav-reset-button { width: 100%; background: transparent; }
 #appShell .nav-reset-button:hover { border-color: #b66c60; color: #b66c60; }
-#appShell #navPreferencesStatus { min-height: 12px; color: var(--ed-muted); font-size: 8px; line-height: 1.4; }
+#appShell #navPreferencesStatus { min-height: 12px; color: var(--ed-muted); font-size: 11px; line-height: 1.4; }
 
 /* Java Web Lab workspace-only navigation. */
 #appShell.route-academic .course-summary,
@@ -214,26 +214,26 @@
 #appShell.route-jwl .chapter-nav { flex: 1 1 auto; min-height: 0; overflow: auto; }
 #appShell.route-jwl .sidebar-bottom { flex: 0 0 auto; }
 #appShell.route-jwl .nav-preferences { flex: 0 0 auto; margin-top: 8px; }
-#appShell.route-jwl .workspace-breadcrumb { display: inline-flex; align-items: center; gap: 8px; color: var(--ed-muted); font-size: 9px; white-space: nowrap; }
+#appShell.route-jwl .workspace-breadcrumb { display: inline-flex; align-items: center; gap: 8px; color: var(--ed-muted); font-size: 11px; white-space: nowrap; }
 #appShell.route-jwl .workspace-breadcrumb strong { color: var(--ed-ink); font-weight: 800; }
 #appShell .workspace-breadcrumb[hidden], #appShell .workspace-return-button[hidden] { display: none !important; }
-#appShell .workspace-return-button { display: inline-flex; align-items: center; min-height: 34px; padding: 0 11px; border: 1px solid var(--ed-line); border-radius: 999px; background: var(--ed-surface); color: var(--ed-ink); font-size: 8px; font-weight: 800; white-space: nowrap; }
+#appShell .workspace-return-button { display: inline-flex; align-items: center; min-height: 34px; padding: 0 11px; border: 1px solid var(--ed-line); border-radius: 999px; background: var(--ed-surface); color: var(--ed-ink); font-size: 11px; font-weight: 800; white-space: nowrap; }
 #appShell .workspace-return-button:hover { border-color: var(--ed-accent); color: var(--ed-accent); }
 #appShell.route-jwl .editorial-nav[hidden] { display: none !important; }
 #appShell.route-jwl .masthead-context { display: none !important; }
 #appShell.route-jwl .sidebar-bottom-note { margin-top: 10px; }
 #appShell .jwl-recently-opened { margin: 12px 0 9px; padding-top: 10px; border-top: 1px solid var(--ed-line); }
-#appShell .jwl-recent-heading { margin: 0 0 6px; color: var(--ed-muted); font-size: 8px; font-weight: 850; letter-spacing: .14em; }
-#appShell .jwl-recent-empty { margin: 0; color: var(--ed-muted); font-size: 8px; line-height: 1.5; }
+#appShell .jwl-recent-heading { margin: 0 0 6px; color: var(--ed-muted); font-size: 11px; font-weight: 850; letter-spacing: .14em; }
+#appShell .jwl-recent-empty { margin: 0; color: var(--ed-muted); font-size: 11px; line-height: 1.5; }
 #appShell .jwl-recent-list { display: grid; gap: 2px; }
 #appShell .jwl-recent-link { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 30px; padding: 5px 6px; border: 1px solid transparent; border-radius: 7px; background: transparent; color: var(--ed-muted); text-align: left; cursor: pointer; }
 #appShell .jwl-recent-link:hover { background: var(--ed-accent-soft); color: var(--ed-accent); }
 #appShell .jwl-recent-link span { color: var(--ed-accent); font: 9px 'DM Mono', monospace; }
-#appShell .jwl-recent-link strong { overflow: hidden; font-size: 8px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+#appShell .jwl-recent-link strong { overflow: hidden; font-size: 11px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
 #appShell .jwl-chapter-group { margin: 6px 0 10px; }
 #appShell .jwl-chapter-group > summary { display: flex; align-items: center; justify-content: space-between; padding: 6px 7px; border-radius: 7px; color: var(--ed-muted); cursor: pointer; list-style: none; }
 #appShell .jwl-chapter-group > summary::-webkit-details-marker { display: none; }
-#appShell .jwl-chapter-group > summary span { font-size: 8px; font-weight: 850; letter-spacing: .1em; }
+#appShell .jwl-chapter-group > summary span { font-size: 11px; font-weight: 850; letter-spacing: .1em; }
 #appShell .jwl-chapter-group > summary i { font-style: normal; font-size: 14px; }
 #appShell .jwl-chapter-group > summary:hover { background: var(--ed-surface-2); color: var(--ed-ink); }
 #appShell .jwl-chapter-group-items { display: grid; gap: 2px; }
@@ -260,7 +260,7 @@
   #appShell.nav-compact .academic-ai-entry { justify-content: center; padding-inline: 5px; }
   #appShell.nav-compact .academic-nav-group-toggle { justify-content: center; padding-inline: 3px; }
   #appShell.nav-compact .nav-group-label, #appShell.nav-compact .nav-section-title { font-size: 0; letter-spacing: 0; }
-  #appShell.nav-compact .nav-group-label::before, #appShell.nav-compact .nav-section-title::before { content: attr(data-short); font-size: 9px; letter-spacing: .08em; }
+  #appShell.nav-compact .nav-group-label::before, #appShell.nav-compact .nav-section-title::before { content: attr(data-short); font-size: 11px; letter-spacing: .08em; }
   #appShell.nav-compact .nav-group-chevron, #appShell.nav-compact .nav-section-heading small { display: none; }
   #appShell.nav-compact .academic-nav-link { justify-content: center; min-height: 37px; padding-inline: 0; }
   #appShell.nav-compact .academic-nav-link .nav-link-icon { flex-basis: 100%; width: 100%; }
@@ -280,7 +280,7 @@
   #appShell.nav-compact .nav-preferences[open] .nav-preferences-body { position: absolute; left: 76px; bottom: 0; display: grid !important; width: 220px; padding: 12px; border: 1px solid var(--ed-line); border-radius: 12px; background: var(--ed-surface); box-shadow: var(--ed-shadow); }
   #appShell.nav-compact .chapter-copy, #appShell.nav-compact .chapter-state { display: none; }
   #appShell.nav-compact .chapter-link { display: flex; justify-content: center; min-height: 38px; padding: 6px 0; }
-  #appShell.nav-compact .chapter-num { font-size: 10px; }
+  #appShell.nav-compact .chapter-num { font-size: 11px; }
   #appShell.nav-compact .jwl-recent-link { justify-content: center; }
   #appShell.nav-compact .jwl-recent-link strong { display: none; }
   #appShell.nav-compact .jwl-recent-heading,
@@ -296,7 +296,7 @@
   #appShell.nav-compact #sidebarReplayButton::before { content: '↻'; font-size: 15px; }
   #appShell.nav-compact .jwl-chapter-group > summary { justify-content: center; }
   #appShell.nav-compact .jwl-chapter-group > summary span { font-size: 0; }
-  #appShell.nav-compact .jwl-chapter-group > summary span::before { content: attr(data-short); font-size: 9px; }
+  #appShell.nav-compact .jwl-chapter-group > summary span::before { content: attr(data-short); font-size: 11px; }
   #appShell.nav-compact .jwl-chapter-group > summary i { display: none; }
 }
 @media (min-width: 781px) and (max-width: 1100px) {
@@ -313,7 +313,7 @@
   #appShell .workspace { margin-left: 0; }
   #appShell.nav-compact .sidebar { width: min(340px,90vw); }
   #appShell .workspace-breadcrumb { display: none !important; }
-  #appShell .workspace-return-button { min-height: 30px; padding-inline: 8px; font-size: 7px; }
+  #appShell .workspace-return-button { min-height: 30px; padding-inline: 8px; font-size: 11px; }
   #appShell .editorial-brand-sub { display: none; }
   #appShell .sidebar-mode-toggle { display: none !important; }
 }

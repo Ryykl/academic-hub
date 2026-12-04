@@ -1,0 +1,112 @@
+/*
+  Academic Hub — token desain dan lapisan finishing.
+  Dimuat paling akhir dan sengaja tanpa @layer, jadi menang atas stylesheet lain.
+  Prinsip: satu aksen, pemisahan lewat tingkat terang permukaan, teks tidak
+  kurang dari 11px, radius dan bayangan konsisten, satu kurva gerak.
+
+  Rasio kontras tema Ember (dihitung, WCAG 2.x):
+    ink #f6f5f2      di latar 17,5 / kartu 14,0 / kartu terangkat 11,6
+    muted #bcc3c7    di latar 10,7 / kartu 8,6  / kartu terangkat 7,1
+    aksen #ff9770    di latar 9,0  / kartu 7,2  / kartu terangkat 6,0
+    teks gelap #14100d di atas aksen 8,9
+    garis kontrol #5f6973 terhadap latar 3,4 (batas 3,0 untuk batas kontrol)
+*/
+
+:root {
+  --ah-radius-sm: 10px;
+  --ah-radius-md: 14px;
+  --ah-radius-lg: 20px;
+  --ah-radius-pill: 999px;
+  --ah-ease: cubic-bezier(.2, .8, .2, 1);
+  --ah-dur: .22s;
+  --ah-fs-caption: 12px;
+  --ah-fs-body: 15px;
+  --ah-fs-lead: 17px;
+}
+
+/* Tema Ember: permukaan bertingkat, garis dan teks lebih tegas. */
+body[data-theme="ember"] {
+  --ed-bg: #0e1013;
+  --ed-surface: #20262d;
+  --ed-surface-2: #2c343d;
+  --ed-ink: #f6f5f2;
+  --ed-muted: #bcc3c7;
+  --ed-line: #38404a;
+  --ed-accent: #ff9770;
+  --ed-accent-2: #ffc9b3;
+  --ed-accent-soft: #4a2e27;
+  --ed-on-accent: #14100d;
+  --ink: var(--ed-ink);
+  --ink-soft: #d3d8db;
+  --muted: var(--ed-muted);
+  --canvas: var(--ed-bg);
+  --line: var(--ed-line);
+  --line-strong: #5f6973;
+  --action: var(--ed-accent);
+  --action-dark: #ec7a52;
+  --code-bg: #171b20;
+  --masthead: rgba(14, 16, 19, .86);
+  --ah-card-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 1px 2px rgba(0, 0, 0, .45), 0 14px 34px rgba(0, 0, 0, .3);
+  --ah-glass: rgba(32, 38, 45, .72);
+}
+html[data-theme="ember"] { --ed-bg: #0e1013; }
+
+/* Kartu: sudut seragam dan kedalaman lewat bayangan, bukan garis tebal. */
+body[data-theme="ember"] :is(.academic-panel, .rp-card, .rp-list-card, .lh-stat-card, .lh-course-card, .academic-course-card, .rp-login-card) {
+  border-radius: var(--ah-radius-lg);
+  border-color: var(--ed-line);
+  box-shadow: var(--ah-card-shadow);
+}
+
+/* Kolom isian dan kontrol punya batas yang terlihat (>= 3:1). */
+body[data-theme="ember"] :is(.academic-input, .academic-select, .academic-textarea, input[type="text"], input[type="search"], input[type="email"], input[type="password"], select, textarea) {
+  border-color: var(--line-strong);
+  border-radius: var(--ah-radius-sm);
+}
+
+/* Ikon SVG sebaris. */
+.ah-ic { display: block; width: 1.25em; height: 1.25em; flex: none; }
+.nav-link-icon, .nav-group-icon, .compact-nav-flyout-icon { display: inline-grid; place-items: center; font-size: 18px; }
+
+/* Menu cepat: kaca buram, ikon satu keluarga, label terbaca. */
+.ah-floating-trigger {
+  width: 3.5rem; height: 3.5rem;
+  border-radius: 1.1rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 14px 32px rgba(0, 0, 0, .38);
+  transition: transform var(--ah-dur) var(--ah-ease), box-shadow var(--ah-dur) var(--ah-ease);
+}
+.ah-floating-action {
+  min-height: 46px; padding: 5px 16px 5px 5px; gap: 12px;
+  font-size: 13px; font-weight: 600; letter-spacing: 0;
+  background: var(--ah-glass, var(--ed-surface));
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  backdrop-filter: blur(22px) saturate(1.5);
+  border: 1px solid rgba(255, 255, 255, .1);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 10px 28px rgba(0, 0, 0, .32);
+  transition: transform var(--ah-dur) var(--ah-ease), border-color var(--ah-dur) var(--ah-ease), background var(--ah-dur) var(--ah-ease);
+}
+.ah-floating-action:hover { border-color: color-mix(in srgb, var(--ed-accent) 70%, transparent); }
+.ah-action-icon {
+  width: 36px; height: 36px; font-size: 20px;
+  background: var(--ed-surface-2); color: var(--ed-accent);
+}
+.ah-floating-panel {
+  border-radius: var(--ah-radius-lg);
+  background: var(--ah-glass, var(--ed-surface));
+  -webkit-backdrop-filter: blur(28px) saturate(1.4);
+  backdrop-filter: blur(28px) saturate(1.4);
+  border-color: rgba(255, 255, 255, .1);
+}
+
+/* Label kecil: naik ke 11px, bobot dan jarak huruf diredam. */
+.ah-panel-eyebrow, .ah-ai-message-label { font-weight: 700; letter-spacing: .1em; }
+
+@media (prefers-reduced-transparency: reduce) {
+  .ah-floating-action, .ah-floating-panel { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--ed-surface); }
+}
+@media (prefers-contrast: more) {
+  body[data-theme="ember"] { --ed-line: #5f6973; --ed-muted: #d3d8db; }
+}
+
+/* Subjudul merek tetap satu baris setelah ukuran teks naik ke 11px. */
+.editorial-brand-sub { letter-spacing: .06em; white-space: nowrap; }

@@ -57,7 +57,7 @@
   #appShell .editorial-header-actions .motion-button {
     height: 34px;
     padding-inline: 8px;
-    font-size: 7px;
+    font-size: 11px;
   }
   #appShell .rp-user-name,
   #appShell .rp-role-chip { display: none !important; }
@@ -80,7 +80,7 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  #appShell .editorial-header-actions .text-button { font-size: 8px; }
+  #appShell .editorial-header-actions .text-button { font-size: 11px; }
 }
 
 /* Keep the current page visible inside the independently scrolling sidebar. */

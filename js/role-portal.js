@@ -8,6 +8,7 @@
   const BASE = { render: HUB.render, bind: HUB.bind, contextLabel: HUB.contextLabel, isRouteValid: HUB.isRouteValid };
   const $ = (root, selector) => root.querySelector(selector);
   const safe = window.AH_ESCAPE_HTML;
+  const ico = glyph => (window.AH_ICON ? window.AH_ICON(glyph) : safe(glyph));
   const id = prefix => `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,7)}`;
   const clone = value => JSON.parse(JSON.stringify(value));
   const nowISO = () => new Date().toISOString();
@@ -309,7 +310,7 @@
     const groupConfig = (navGroups[user?.role] || []).find(item => item.id === groupId);
     const title = groupConfig?.label || trigger.getAttribute('aria-label') || 'Navigasi';
     const glyph = groupConfig?.icon || '•';
-    panel.querySelector('.compact-nav-flyout-icon').textContent = glyph;
+    panel.querySelector('.compact-nav-flyout-icon').innerHTML = ico(glyph);
     panel.querySelector('.compact-nav-flyout-title').textContent = title;
     panel.setAttribute('aria-label', `${title} — navigasi`);
     const sourceInner = sourceItems.querySelector('.academic-nav-group-inner');
@@ -376,7 +377,7 @@
     const label = safe(item.label);
     if (pinned) {
       return `<div class="nav-pinned-row" draggable="true" data-nav-pinned-row="${safe(item.page)}">
-        <button class="academic-nav-link nav-pinned-link${active?' active':''}" type="button" data-academic-page="${safe(item.page)}" data-nav-tooltip="${label}" aria-label="${label}" aria-current="${active?'page':'false'}"><span class="nav-link-icon" aria-hidden="true">${safe(item.icon)}</span><span class="nav-link-label">${label}</span></button>
+        <button class="academic-nav-link nav-pinned-link${active?' active':''}" type="button" data-academic-page="${safe(item.page)}" data-nav-tooltip="${label}" aria-label="${label}" aria-current="${active?'page':'false'}"><span class="nav-link-icon" aria-hidden="true">${ico(item.icon)}</span><span class="nav-link-label">${label}</span></button>
         <span class="nav-pinned-actions">
           <span class="nav-drag-handle" aria-hidden="true" data-nav-tooltip="Seret untuk mengurutkan">⠿</span>
           <button type="button" data-nav-move="up" data-nav-page="${safe(item.page)}" aria-label="Pindahkan ${label} ke atas" data-nav-tooltip="Pindahkan ke atas">↑</button>
@@ -386,7 +387,7 @@
       </div>`;
     }
     return `<div class="nav-item-row">
-      <button class="academic-nav-link${active?' active':''}" type="button" data-academic-page="${safe(item.page)}" data-nav-tooltip="${label}" aria-label="${label}" aria-current="${active?'page':'false'}"><span class="nav-link-icon" aria-hidden="true">${safe(item.icon)}</span><span class="nav-link-label">${label}</span></button>
+      <button class="academic-nav-link${active?' active':''}" type="button" data-academic-page="${safe(item.page)}" data-nav-tooltip="${label}" aria-label="${label}" aria-current="${active?'page':'false'}"><span class="nav-link-icon" aria-hidden="true">${ico(item.icon)}</span><span class="nav-link-label">${label}</span></button>
       <button class="nav-pin-toggle${item.pinned?' is-pinned':''}" type="button" data-nav-pin="${safe(item.page)}" aria-pressed="${item.pinned?'true':'false'}" aria-label="${item.pinned?'Lepas sematan':'Sematkan'} ${label}" data-nav-tooltip="${item.pinned?'Lepas sematan':'Sematkan'} ${label}">${item.pinned?'◆':'＋'}</button>
     </div>`;
   }
@@ -430,7 +431,7 @@
       const panelId = `academic-nav-group-items-${safe(group.id)}`;
       return `<section class="academic-nav-group${activeGroup?.id === group.id ? ' is-active-group' : ''}" data-nav-group="${safe(group.id)}">
         <button class="academic-nav-group-toggle" type="button" data-nav-toggle-group="${safe(group.id)}" aria-expanded="${expanded?'true':'false'}" aria-controls="${panelId}" data-nav-tooltip="${safe(group.label)}" aria-label="${safe(group.label)}">
-          <span class="nav-group-icon" aria-hidden="true">${safe(group.icon || '•')}</span>
+          <span class="nav-group-icon" aria-hidden="true">${ico(group.icon || '•')}</span>
           <span class="nav-group-label" data-short="${safe(group.short)}">${safe(group.label)}</span>
           <span class="nav-group-chevron" aria-hidden="true">⌄</span>
         </button>
@@ -1237,7 +1238,7 @@
     recentAnnouncements.forEach(item=>activity.push({kind:'Pengumuman',title:item.title,detail:item.message,courseId:item.courseId,at:item.createdAt,icon:'✳',page:'lecturer-announcements'}));
     publishedMaterials.forEach(item=>activity.push({kind:'Materi dipublikasikan',title:item.title,detail:'Materi tersedia untuk mahasiswa.',courseId:item.courseId,at:item.createdAt,icon:'▧',page:'lecturer-materials'}));
     activity.sort((a,b)=>dashboardTimestamp(b.at)-dashboardTimestamp(a.at));
-    const activityMarkup=activity.length?`<div class="lh-activity-list">${activity.slice(0,4).map((item,index)=>`<button type="button" class="lh-activity-item lh-reveal" style="--item-delay:${index*60}ms" data-rp-go="${safe(item.page)}"><span class="lh-activity-icon">${safe(item.icon)}</span><span class="lh-activity-copy"><small>${safe(item.kind)} · ${safe(item.courseId==='all'?'Semua mata kuliah':item.courseId?courseById(item.courseId).name:'Akademik')}</small><strong>${safe(item.title)}</strong><em>${safe(item.detail||'Buka untuk melihat detail.')}</em></span><span class="lh-activity-date">${safe(dashboardActivityTime(item.at))}</span><span class="lh-activity-arrow">↗</span></button>`).join('')}</div>`:`<div class="lh-empty-state"><span>✧</span><strong>Belum ada aktivitas terbaru.</strong><p>Pengumpulan tugas, materi, dan pengumuman akan muncul setelah ada aktivitas tercatat.</p></div>`;
+    const activityMarkup=activity.length?`<div class="lh-activity-list">${activity.slice(0,4).map((item,index)=>`<button type="button" class="lh-activity-item lh-reveal" style="--item-delay:${index*60}ms" data-rp-go="${safe(item.page)}"><span class="lh-activity-icon">${ico(item.icon)}</span><span class="lh-activity-copy"><small>${safe(item.kind)} · ${safe(item.courseId==='all'?'Semua mata kuliah':item.courseId?courseById(item.courseId).name:'Akademik')}</small><strong>${safe(item.title)}</strong><em>${safe(item.detail||'Buka untuk melihat detail.')}</em></span><span class="lh-activity-date">${safe(dashboardActivityTime(item.at))}</span><span class="lh-activity-arrow">↗</span></button>`).join('')}</div>`:`<div class="lh-empty-state"><span>✧</span><strong>Belum ada aktivitas terbaru.</strong><p>Pengumpulan tugas, materi, dan pengumuman akan muncul setelah ada aktivitas tercatat.</p></div>`;
     const now=Date.now();
     const upcoming=activityApi ? workflow.range(activityApi.dateKey(now),activityApi.dateKey(now+activityApi.dayLength*27)).slice(0,4) : [];
     const agendaMarkup=upcoming.length
