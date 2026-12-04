@@ -786,7 +786,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       transitionState.prepareFrame = requestAnimationFrame(() => {
         if (runId !== transitionState.runId) return;
         transitionState.prepareFrame = 0;
-        prepared = prepareParticleSequence();
+        prepared = null;
       });
 
       try {
@@ -995,8 +995,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         } else {
           // Commit the settled dark palette and begin the existing cloud dissolve
           // at the same 2.5-second boundary: no extra hold or blank frame.
+          // Layar sudah gelap penuh: serahkan ke portal, yang memudar masuk.
           commitDarkMode();
-          startParticleSequence(runId, prepared);
+          window.parent.postMessage({ type: "JWL_OPENING_COMPLETE" }, "*");
         }
       }
 

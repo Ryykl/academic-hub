@@ -2000,10 +2000,16 @@
     });
   }
 
+  function revealPortal() {
+    if (!motionEnabled() || document.documentElement.classList.contains('a11y-calm')) return;
+    $('appShell')?.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 1600, easing: 'ease-in-out' });
+  }
+
   function finishOpening() {
     if (!openingMode) return;
     const mode = openingMode;
     openingMode = null;
+    revealPortal();
     window.clearTimeout(motionFallbackTimer);
     motionFallbackTimer = 0;
     $('openingLayer').close();
