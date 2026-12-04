@@ -1,0 +1,151 @@
+{
+  "schemaVersion": "1.0",
+  "notice": "Diagnostic heuristics only. These are possible checks, not guaranteed root causes. Ask for exact error, code, runtime and version.",
+  "items": [
+    {
+      "id": "php-undefined-variable",
+      "title": "PHP: Undefined variable",
+      "signature": "Variable dipakai sebelum nilainya tersedia pada scope saat ini.",
+      "checks": "Periksa ejaan, urutan assignment, kondisi cabang, dan scope. Minta baris kode dan versi PHP.",
+      "moduleIds": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "status": "curated_diagnostic_heuristic"
+    },
+    {
+      "id": "php-parse-error",
+      "title": "PHP: Parse error",
+      "signature": "Parser PHP menemukan sintaks tidak valid.",
+      "checks": "Jalankan pemeriksaan sintaks; periksa baris yang dilaporkan dan pernyataan sebelumnya untuk delimiter, kutip, kurung, atau titik koma.",
+      "moduleIds": [
+        3,
+        4,
+        6,
+        7
+      ],
+      "status": "curated_diagnostic_heuristic"
+    },
+    {
+      "id": "js-reference-error",
+      "title": "JavaScript: ReferenceError",
+      "signature": "Identifier tidak tersedia pada scope saat dipanggil.",
+      "checks": "Periksa ejaan, deklarasi, scope, urutan load, dan apakah file eksternal berhasil dimuat.",
+      "moduleIds": [
+        8,
+        11,
+        12,
+        17,
+        18
+      ],
+      "status": "curated_diagnostic_heuristic"
+    },
+    {
+      "id": "js-type-error",
+      "title": "JavaScript: TypeError",
+      "signature": "Operasi dilakukan pada nilai yang tidak mendukung properti atau operasi tersebut.",
+      "checks": "Periksa nilai dan tipenya; cek null/undefined dan hasil pencarian elemen DOM.",
+      "moduleIds": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "status": "curated_diagnostic_heuristic"
+    },
+    {
+      "id": "html-script-path",
+      "title": "HTML: external script path",
+      "signature": "File JavaScript eksternal mungkin tidak ditemukan atau path tidak tepat.",
+      "checks": "Bandingkan src dengan struktur folder/nama file dan cek panel Network browser.",
+      "moduleIds": [
+        8,
+        11
+      ],
+      "status": "curated_diagnostic_heuristic"
+    },
+    {
+      "id": "servlet-package-mismatch",
+      "title": "Java Servlet: javax/jakarta mismatch",
+      "signature": "Compile error package not found dapat terjadi jika namespace Servlet tidak disediakan dependency/container yang digunakan.",
+      "checks": "Identifikasi versi Tomcat dan Servlet API. Tomcat 9 memakai javax.servlet; Tomcat 10+ beralih ke Jakarta namespace. Jangan mengganti import secara membabi buta.",
+      "moduleIds": [
+        20,
+        21
+      ],
+      "status": "curated_diagnostic_heuristic"
+    },
+    {
+      "id": "servlet-404-mapping",
+      "title": "Java Web: 404 servlet route",
+      "signature": "Path request mungkin tidak cocok dengan context path atau URL mapping servlet.",
+      "checks": "Periksa context path, annotation/web.xml mapping, status deployment, dan URL persis.",
+      "moduleIds": [
+        20,
+        21
+      ],
+      "status": "curated_diagnostic_heuristic"
+    },
+    {
+      "id": "servlet-405-method",
+      "title": "Java Web: 405 method not supported",
+      "signature": "Resource/servlet tidak menangani HTTP method yang digunakan request.",
+      "checks": "Bandingkan method form/request dengan handler doGet/doPost/doPut/doDelete.",
+      "moduleIds": [
+        5,
+        18,
+        21
+      ],
+      "status": "curated_diagnostic_heuristic"
+    },
+    {
+      "id": "java-cannot-find-symbol",
+      "title": "Java: cannot find symbol",
+      "signature": "Compiler tidak menemukan identifier atau type pada lokasi yang dilaporkan.",
+      "checks": "Periksa ejaan, deklarasi, scope, import, classpath, dan dependency API.",
+      "moduleIds": [
+        20,
+        21
+      ],
+      "status": "curated_diagnostic_heuristic"
+    },
+    {
+      "id": "java-null-pointer",
+      "title": "Java: NullPointerException",
+      "signature": "Kode menggunakan reference yang bernilai null.",
+      "checks": "Gunakan stack trace untuk mengidentifikasi baris; periksa inisialisasi dan hasil lookup.",
+      "moduleIds": [
+        20,
+        21
+      ],
+      "status": "curated_diagnostic_heuristic"
+    },
+    {
+      "id": "tomcat-deployment-failed",
+      "title": "Tomcat: deployment/startup failure",
+      "signature": "Aplikasi web atau server gagal dijalankan/deploy.",
+      "checks": "Periksa exception awal pada catalina log, kompatibilitas Java/Tomcat, struktur aplikasi, dependency, dan descriptor.",
+      "moduleIds": [
+        20,
+        21
+      ],
+      "status": "curated_diagnostic_heuristic"
+    },
+    {
+      "id": "form-post-get-confusion",
+      "title": "HTML/PHP: GET and POST confusion",
+      "signature": "Kesalahan konsep dapat muncul saat GET dan POST dianggap menampilkan data dengan cara yang sama pada URL.",
+      "checks": "Bedakan query URL dari request body; periksa method form dan koleksi server-side untuk membaca nilai.",
+      "moduleIds": [
+        5,
+        18
+      ],
+      "status": "curated_diagnostic_heuristic"
+    }
+  ]
+}

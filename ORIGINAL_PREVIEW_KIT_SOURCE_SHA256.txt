@@ -1,0 +1,8 @@
+# Original Stage 04 Preview Kit v0.3 hashes before Academic Hub integration
+# SHA-256 for preview application source files
+5f0953ab53a6d180c0293ef11c2616cd01c72c6de9aa6332cd51932c8925cd58  assets/opening-v21.html
+b81492a58ce2a975100d10338914a937541f7e2c59fd695d1056273a068c30f1  css/app.css
+e83c7adeea194aff7080dedbd734db314d59b99e0cc9be7addc7f3bd6ec3193b  css/visual-polish-01.css
+35dc7b40ad3dad3cb144973b3d6c8864d5236f773621abeb29fcbb6474eba514  index.html
+19cf69312c1d5b999faaf19266b08871a846a99a1a862a1e31569fdd4c8e1b44  js/app.js
+f885303ad2b138f1f2afd28b54472d69cd430d68002642588b79b32a93ad4a24  js/course-data.js

@@ -1,0 +1,547 @@
+{
+  "schemaVersion": "1.0",
+  "generatedOn": "2026-11-28",
+  "notice": "Concise authored summaries of official technical documentation. They are secondary references, not lecturer material. Always retain the original URL and version context; prefer course sources for what was taught and official documentation for current technical behavior.",
+  "items": [
+    {
+      "id": "mdn-html-forms",
+      "title": "HTML forms and buttons",
+      "organization": "MDN Web Docs",
+      "technology": "HTML",
+      "version": "Living documentation; checked 2026-11-28",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_forms",
+      "moduleIds": [
+        2,
+        5,
+        13,
+        14,
+        18
+      ],
+      "summary": "HTML forms and buttons provide controls for user interaction and data entry. The form element groups controls; attributes such as name and value identify submitted data; labels improve accessible association; client-side validation can help but does not replace server-side validation.",
+      "topics": [
+        "form",
+        "input",
+        "button",
+        "name",
+        "value",
+        "label",
+        "validation",
+        "submit"
+      ],
+      "sourceStatus": "official_documentation_summary"
+    },
+    {
+      "id": "mdn-web-forms",
+      "title": "Web forms overview",
+      "organization": "MDN Web Docs",
+      "technology": "HTML and web forms",
+      "version": "Living documentation; checked 2026-11-28",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms",
+      "moduleIds": [
+        5,
+        13,
+        14,
+        18
+      ],
+      "summary": "The web forms learning module covers HTML form structure, form controls, styling, validating user input, and submitting data to a server. It treats form work as a combination of HTML, CSS, and scripting skills.",
+      "topics": [
+        "form",
+        "input",
+        "validation",
+        "submit",
+        "server"
+      ],
+      "sourceStatus": "official_documentation_summary"
+    },
+    {
+      "id": "mdn-css-box-model",
+      "title": "Introduction to the CSS box model",
+      "organization": "MDN Web Docs",
+      "technology": "CSS",
+      "version": "Living documentation; checked 2026-11-28",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Introduction",
+      "moduleIds": [
+        9,
+        10
+      ],
+      "summary": "The CSS box model describes how an element occupies space through its content area, padding, border, and margin. The dimensions and box-sizing behavior affect the element's rendered size and spacing.",
+      "topics": [
+        "content",
+        "padding",
+        "border",
+        "margin",
+        "box-sizing",
+        "layout"
+      ],
+      "sourceStatus": "official_documentation_summary"
+    },
+    {
+      "id": "mdn-css-selectors",
+      "title": "CSS selectors",
+      "organization": "MDN Web Docs",
+      "technology": "CSS",
+      "version": "Living documentation; checked 2026-11-28",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Selectors",
+      "moduleIds": [
+        9,
+        10
+      ],
+      "summary": "CSS selectors identify which elements in a document a rule targets. Selector types include type, class, ID, attribute, pseudo-class, and combinator-based selectors; selector specificity affects which declarations win when rules conflict.",
+      "topics": [
+        "selector",
+        "specificity",
+        "class",
+        "id",
+        "attribute",
+        "pseudo-class"
+      ],
+      "sourceStatus": "official_documentation_summary"
+    },
+    {
+      "id": "mdn-responsive-design",
+      "title": "Responsive web design",
+      "organization": "MDN Web Docs",
+      "technology": "CSS and HTML",
+      "version": "Living documentation; checked 2026-11-28",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design",
+      "moduleIds": [
+        10
+      ],
+      "summary": "Responsive web design aims to make web layouts work across different viewport sizes and devices. Common techniques include flexible layouts, responsive images, and CSS media queries; the viewport configuration is also relevant for mobile rendering.",
+      "topics": [
+        "responsive",
+        "viewport",
+        "media query",
+        "flexible layout",
+        "breakpoint"
+      ],
+      "sourceStatus": "official_documentation_summary"
+    },
+    {
+      "id": "mdn-javascript-guide",
+      "title": "JavaScript Guide",
+      "organization": "MDN Web Docs",
+      "technology": "JavaScript",
+      "version": "Living documentation; checked 2026-11-28",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+      "moduleIds": [
+        8,
+        11,
+        12,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "summary": "The JavaScript Guide organizes language learning around grammar and types, control flow, loops, functions, expressions and operators, numbers and strings, dates, indexed collections, objects, and modules. It is a broad learning guide rather than a complete reference for every API.",
+      "topics": [
+        "variable",
+        "type",
+        "if",
+        "switch",
+        "loop",
+        "function",
+        "array",
+        "string",
+        "date",
+        "operator"
+      ],
+      "sourceStatus": "official_documentation_summary"
+    },
+    {
+      "id": "mdn-dom",
+      "title": "Document Object Model",
+      "organization": "MDN Web Docs",
+      "technology": "Browser Web API",
+      "version": "Living documentation; checked 2026-11-28",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model",
+      "moduleIds": [
+        13,
+        16,
+        17,
+        18
+      ],
+      "summary": "The DOM represents a document as a tree of nodes and objects. Scripts can use DOM interfaces to inspect and change document structure, content, and style, and to respond to events.",
+      "topics": [
+        "dom",
+        "document",
+        "node",
+        "element",
+        "tree",
+        "javascript"
+      ],
+      "sourceStatus": "official_documentation_summary"
+    },
+    {
+      "id": "mdn-event",
+      "title": "Event interface",
+      "organization": "MDN Web Docs",
+      "technology": "Browser Web API",
+      "version": "Living documentation; checked 2026-11-28",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Event",
+      "moduleIds": [
+        17,
+        18
+      ],
+      "summary": "The Event interface represents an event dispatched by a target. Event listeners can react to user or browser activity; event properties and propagation behavior help determine which handler receives the event.",
+      "topics": [
+        "event",
+        "listener",
+        "target",
+        "event handler",
+        "propagation",
+        "click",
+        "submit"
+      ],
+      "sourceStatus": "official_documentation_summary"
+    },
+    {
+      "id": "mdn-http-methods",
+      "title": "HTTP request methods",
+      "organization": "MDN Web Docs",
+      "technology": "HTTP",
+      "version": "Living documentation; checked 2026-11-28",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods",
+      "moduleIds": [
+        5,
+        18,
+        21
+      ],
+      "summary": "HTTP methods indicate the intended action for a request. GET requests a representation of a resource; POST submits a representation for processing by the target resource. Method semantics are not interchangeable with a simple rule about where data appears in a browser address bar.",
+      "topics": [
+        "http",
+        "get",
+        "post",
+        "request",
+        "method",
+        "safe",
+        "idempotent"
+      ],
+      "sourceStatus": "official_documentation_summary"
+    },
+    {
+      "id": "php-manual-overview",
+      "title": "PHP Manual",
+      "organization": "PHP Documentation Group",
+      "technology": "PHP",
+      "version": "Current online manual; checked 2026-11-28",
+      "url": "https://www.php.net/manual/en/",
+      "moduleIds": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "summary": "The PHP manual covers installation, language syntax, types, variables, constants, expressions, operators, control structures, functions, classes, errors, exceptions, and security. PHP is a general-purpose scripting language especially suited to web development and can be embedded in HTML.",
+      "topics": [
+        "php",
+        "syntax",
+        "types",
+        "variables",
+        "operators",
+        "control structures",
+        "web"
+      ],
+      "sourceStatus": "official_documentation_summary"
+    },
+    {
+      "id": "php-variables",
+      "title": "PHP variable basics",
+      "organization": "PHP Documentation Group",
+      "technology": "PHP",
+      "version": "Current online manual; checked 2026-11-28",
+      "url": "https://www.php.net/manual/en/language.variables.basics.php",
+      "moduleIds": [
+        3
+      ],
+      "summary": "PHP variable names begin with a dollar sign followed by the variable name. Variable names are case-sensitive and follow identifier naming rules. Assignment by value and assignment by reference have different effects when values are changed.",
+      "topics": [
+        "php",
+        "variable",
+        "dollar sign",
+        "case-sensitive",
+        "assignment",
+        "reference"
+      ],
+      "sourceStatus": "official_documentation_summary"
+    },
+    {
+      "id": "php-operators",
+      "title": "PHP operators",
+      "organization": "PHP Documentation Group",
+      "technology": "PHP",
+      "version": "Current online manual; checked 2026-11-28",
+      "url": "https://www.php.net/manual/en/language.operators.php",
+      "moduleIds": [
+        4
+      ],
+      "summary": "PHP operators are grouped by purpose, including arithmetic, assignment, comparison, logical, string, array, and other operator families. Precedence and associativity influence how expressions are evaluated, so parentheses can make intended grouping explicit.",
+      "topics": [
+        "operator",
+        "arithmetic",
+        "comparison",
+        "logical",
+        "assignment",
+        "precedence"
+      ],
+      "sourceStatus": "official_documentation_summary"
+    },
+    {
+      "id": "php-if",
+      "title": "PHP if control structure",
+      "organization": "PHP Documentation Group",
+      "technology": "PHP",
+      "version": "Current online manual; checked 2026-11-28",
+      "url": "https://www.php.net/manual/en/control-structures.if.php",
+      "moduleIds": [
+        6
+      ],
+      "summary": "The if construct executes a statement or block when its expression evaluates as true. Elseif and else branches allow alternative paths; the condition's truth evaluation matters when selecting a branch.",
+      "topics": [
+        "if",
+        "elseif",
+        "else",
+        "condition",
+        "control flow"
+      ],
+      "sourceStatus": "official_documentation_summary"
+    },
+    {
+      "id": "php-forms",
+      "title": "PHP tutorial: dealing with forms",
+      "organization": "PHP Documentation Group",
+      "technology": "PHP and HTML forms",
+      "version": "Current online manual; checked 2026-11-28",
+      "url": "https://www.php.net/manual/en/tutorial.forms.php",
+      "moduleIds": [
+        5,
+        18
+      ],
+      "summary": "The PHP forms tutorial explains how submitted form fields are made available to PHP and how a server-side script can read submitted values. The actual request method and form field names determine how the application should access the data.",
+      "topics": [
+        "php",
+        "form",
+        "get",
+        "post",
+        "request data"
+      ],
+      "sourceStatus": "official_documentation_summary"
+    },
+    {
+      "id": "tomcat9-docs",
+      "title": "Apache Tomcat 9 documentation index",
+      "organization": "Apache Software Foundation",
+      "technology": "Apache Tomcat 9",
+      "version": "Tomcat 9; Servlet 4.0; JSP 2.3",
+      "url": "https://tomcat.apache.org/tomcat-9.0-doc/",
+      "moduleIds": [
+        20,
+        21
+      ],
+      "summary": "Tomcat 9 is a Servlet/JSP container implementing Servlet 4.0 and JSP 2.3. Its documentation includes setup, first web application, deployment, application structure, WAR archives, WEB-INF/web.xml, JSP configuration, and reference APIs.",
+      "topics": [
+        "tomcat",
+        "servlet container",
+        "jsp",
+        "war",
+        "web.xml",
+        "deployment"
+      ],
+      "sourceStatus": "official_documentation_summary"
+    },
+    {
+      "id": "tomcat9-servlet-api",
+      "title": "Servlet 4.0 API on Tomcat 9",
+      "organization": "Apache Software Foundation",
+      "technology": "Java Servlet API",
+      "version": "Servlet 4.0 / javax.servlet",
+      "url": "https://tomcat.apache.org/tomcat-9.0-doc/servletapi/",
+      "moduleIds": [
+        20,
+        21
+      ],
+      "summary": "The Tomcat 9 Servlet 4.0 API documentation exposes javax.servlet and javax.servlet.http packages. This is a versioned API reference and should be matched to a Tomcat 9 runtime rather than assumed to describe all later Jakarta Servlet releases.",
+      "topics": [
+        "servlet",
+        "javax.servlet",
+        "HttpServletRequest",
+        "HttpServletResponse",
+        "Tomcat 9"
+      ],
+      "sourceStatus": "official_documentation_summary"
+    },
+    {
+      "id": "tomcat9-httpservlet",
+      "title": "HttpServlet API",
+      "organization": "Apache Software Foundation",
+      "technology": "Java Servlet API",
+      "version": "Servlet 4.0 / javax.servlet",
+      "url": "https://tomcat.apache.org/tomcat-9.0-doc/servletapi/javax/servlet/http/HttpServlet.html",
+      "moduleIds": [
+        21
+      ],
+      "summary": "HttpServlet is an abstract base class for HTTP servlets. Its service method dispatches HTTP requests to handlers such as doGet, doPost, doPut, and doDelete; developers usually override the handlers required by the application rather than service itself.",
+      "topics": [
+        "HttpServlet",
+        "service",
+        "doGet",
+        "doPost",
+        "doPut",
+        "doDelete"
+      ],
+      "sourceStatus": "official_documentation_summary"
+    },
+    {
+      "id": "tomcat-migration-10",
+      "title": "Tomcat 9 to Tomcat 10 migration guide",
+      "organization": "Apache Software Foundation",
+      "technology": "Apache Tomcat migration",
+      "version": "Tomcat 10.0 migration guidance",
+      "url": "https://tomcat.apache.org/migration-10.html",
+      "moduleIds": [
+        20,
+        21
+      ],
+      "summary": "Tomcat 10 introduced a breaking namespace change for the specification APIs: package names moved from javax.* to jakarta.*. Applications compiled against older Java EE APIs need compatible dependencies and recompilation or a migration process; changing import text alone is not a complete compatibility check.",
+      "topics": [
+        "javax",
+        "jakarta",
+        "Tomcat 9",
+        "Tomcat 10",
+        "migration",
+        "compatibility"
+      ],
+      "sourceStatus": "official_documentation_summary"
+    },
+    {
+      "id": "jakarta-servlet-61",
+      "title": "Jakarta Servlet 6.1 specification",
+      "organization": "Eclipse Foundation / Jakarta EE",
+      "technology": "Jakarta Servlet",
+      "version": "6.1 / Jakarta EE 11; Java SE 17 minimum",
+      "url": "https://jakarta.ee/specifications/servlet/6.1/jakarta-servlet-spec-6.1.html",
+      "moduleIds": [
+        20,
+        21
+      ],
+      "summary": "Jakarta Servlet defines a server-side API for HTTP request and response handling. A servlet container manages servlet lifecycle and routes requests; HttpServlet provides HTTP-specific handlers such as doGet and doPost. This current specification uses the jakarta.servlet namespace.",
+      "topics": [
+        "jakarta.servlet",
+        "servlet",
+        "container",
+        "lifecycle",
+        "request",
+        "response",
+        "doGet",
+        "doPost"
+      ],
+      "sourceStatus": "official_documentation_summary"
+    },
+    {
+      "id": "spring-webmvc",
+      "title": "Spring Web MVC reference",
+      "organization": "VMware / Spring",
+      "technology": "Spring Framework Web MVC",
+      "version": "Spring Framework 7.0.8 reference page",
+      "url": "https://docs.spring.io/spring/reference/web/webmvc.html",
+      "moduleIds": [
+        20
+      ],
+      "summary": "Spring Web MVC is Spring's original web framework built on the Servlet API. The reference covers DispatcherServlet, filters, HTTP message conversion, annotated controllers, data binding, view technologies, MVC configuration, and related web concerns.",
+      "topics": [
+        "spring mvc",
+        "servlet api",
+        "DispatcherServlet",
+        "controller",
+        "view",
+        "data binding"
+      ],
+      "sourceStatus": "official_documentation_summary"
+    },
+    {
+      "id": "mdn-marquee",
+      "title": "HTML marquee element",
+      "organization": "MDN Web Docs",
+      "technology": "HTML",
+      "version": "Deprecated/non-standard legacy element; checked 2026-11-28",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/marquee",
+      "moduleIds": [
+        19
+      ],
+      "summary": "The marquee element creates a scrolling area of text, but MDN marks it deprecated and strongly discourages new use. It should be taught as a legacy topic when it appears in course material; for modern motion effects, prefer CSS animations and respect reduced-motion preferences.",
+      "topics": [
+        "marquee",
+        "legacy html",
+        "deprecated",
+        "scrolling text",
+        "css animation",
+        "reduced motion"
+      ],
+      "sourceStatus": "official_documentation_summary"
+    },
+    {
+      "id": "mdn-frame",
+      "title": "HTML frame element",
+      "organization": "MDN Web Docs",
+      "technology": "HTML",
+      "version": "Deprecated legacy element; checked 2026-11-28",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/frame",
+      "moduleIds": [
+        19
+      ],
+      "summary": "The frame element defines an area displaying another HTML document inside a frameset. MDN marks it deprecated and discourages its use because of disadvantages including performance and accessibility; an iframe may be preferred when embedding a document in the body of a page.",
+      "topics": [
+        "frame",
+        "frameset",
+        "legacy html",
+        "deprecated",
+        "iframe"
+      ],
+      "sourceStatus": "official_documentation_summary"
+    },
+    {
+      "id": "mdn-iframe",
+      "title": "HTML inline frame element",
+      "organization": "MDN Web Docs",
+      "technology": "HTML",
+      "version": "Living documentation; checked 2026-11-28",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe",
+      "moduleIds": [
+        19
+      ],
+      "summary": "The iframe element represents a nested browsing context and embeds another HTML page in the current document. Each iframe has its own document context and resource cost; attributes such as title, loading, sandbox, and referrer policy affect accessibility, performance, and security.",
+      "topics": [
+        "iframe",
+        "inline frame",
+        "nested browsing context",
+        "embedded document",
+        "sandbox",
+        "lazy loading"
+      ],
+      "sourceStatus": "official_documentation_summary"
+    },
+    {
+      "id": "tomcat9-eos",
+      "title": "End of support for Apache Tomcat 9.0.x",
+      "organization": "Apache Software Foundation",
+      "technology": "Apache Tomcat lifecycle",
+      "version": "Announcement dated 2026-02-11; checked 2026-11-28",
+      "url": "https://tomcat.apache.org/tomcat-9.0.x-eos.html",
+      "moduleIds": [
+        20,
+        21
+      ],
+      "summary": "The Apache Tomcat project announced that support for the Tomcat 9.0.x branch is scheduled to end on 31 March 2027. This is lifecycle information, not a reason to rewrite course examples; it should be considered when choosing a runtime for a new or maintained deployment.",
+      "topics": [
+        "tomcat 9",
+        "end of support",
+        "lifecycle",
+        "runtime selection",
+        "maintenance"
+      ],
+      "sourceStatus": "official_documentation_summary"
+    }
+  ]
+}

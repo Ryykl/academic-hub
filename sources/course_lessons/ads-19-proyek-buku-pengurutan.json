@@ -1,0 +1,102 @@
+{
+  "courseId": "ADS",
+  "meetingNo": 19,
+  "version": 1,
+  "title": "Proyek Aplikasi Pengelolaan Buku: Fitur Pengurutan",
+  "provenance": "Latihan tambahan Academic Hub untuk persiapan UAS. Topik pertemuan merujuk pada RPS Algoritma dan Struktur Data, halaman PDF 10.",
+  "sourcePage": 10,
+  "objective": "Rancang fitur pengurutan daftar buku berdasarkan judul, penulis, atau tahun terbit dengan algoritma yang efisien dan komparator yang jelas.",
+  "sections": [
+    {
+      "title": "Menentukan kunci urut dan komparator",
+      "text": "Obyek buku memiliki banyak atribut seperti ISBN, judul, penulis, dan tahun terbit. Pisahkan logika perbandingan ke fungsi komparator agar satu algoritma urut dapat dipakai untuk mengurutkan berdasarkan judul maupun tahun."
+    },
+    {
+      "title": "Pemilihan algoritma dan kompleksitas",
+      "text": "Untuk koleksi ratusan hingga ribuan buku, gunakan algoritma O(n log n) seperti Merge Sort, Quick Sort, atau std::sort. Hindari Bubble Sort O(n^2) saat data berkembang karena waktu proses melonjak drastis."
+    },
+    {
+      "title": "Stabilitas urutan pada multi-kriteria",
+      "text": "Algoritma stabil (seperti Merge Sort atau std::stable_sort) mempertahankan urutan relatif buku yang punya tahun terbit sama. Ini berguna saat pengguna mengurutkan berdasarkan judul dulu lalu mengurutkan lagi berdasarkan tahun."
+    }
+  ],
+  "formula": "Komparator: cmp(a, b) -> a.tahun < b.tahun | Merge Sort O(n log n) stabil",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Mengapa fungsi komparator sebaiknya dipisahkan dari algoritma pengurutan pada aplikasi pengelolaan buku?",
+        "choices": [
+          [
+            "a",
+            "Agar satu algoritma bisa mengurutkan berdasarkan judul, penulis, atau tahun tanpa menulis ulang logika sort"
+          ],
+          [
+            "b",
+            "Agar kompleksitas waktu turun menjadi O(1)"
+          ],
+          [
+            "c",
+            "Karena array buku tidak bisa disimpan di memori"
+          ],
+          [
+            "d",
+            "Supaya buku tidak perlu memiliki atribut ISBN"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Komparator memisahkan kriteria perbandingan dari mekanisme pengurutan sehingga kode mudah digunakan ulang."
+      },
+      {
+        "id": "q2",
+        "prompt": "Apa keunggulan algoritma pengurutan yang bersifat stabil (stable sort)?",
+        "choices": [
+          [
+            "a",
+            "Tidak pernah memakai memori tambahan"
+          ],
+          [
+            "b",
+            "Mempertahankan urutan awal elemen yang memiliki nilai kunci urut sama"
+          ],
+          [
+            "c",
+            "Selalu lebih cepat daripada semua algoritma lain"
+          ],
+          [
+            "d",
+            "Hanya bekerja untuk angka bulat"
+          ]
+        ],
+        "answer": "b",
+        "explanation": "Stabilitas menjaga urutan relatif data yang bernilai kunci sama, penting pada pengurutan bertingkat."
+      },
+      {
+        "id": "q3",
+        "prompt": "Algoritma mana yang memiliki kompleksitas waktu terburuk O(n log n) untuk mengurutkan daftar buku?",
+        "choices": [
+          [
+            "a",
+            "Bubble Sort"
+          ],
+          [
+            "b",
+            "Insertion Sort"
+          ],
+          [
+            "c",
+            "Merge Sort"
+          ],
+          [
+            "d",
+            "Selection Sort"
+          ]
+        ],
+        "answer": "c",
+        "explanation": "Merge Sort membagi dan menggabungkan data secara rekursif dengan jaminan O(n log n) bahkan pada kasus terburuk."
+      }
+    ]
+  }
+}

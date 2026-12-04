@@ -1,0 +1,102 @@
+{
+  "courseId": "PBD2",
+  "meetingNo": 11,
+  "version": 1,
+  "title": "Kombinasi CREATE, INSERT, dan SELECT",
+  "provenance": "Latihan tambahan Academic Hub untuk persiapan UAS. Topik pertemuan merujuk pada RPS Perancangan Basis Data 2, halaman PDF 4.",
+  "sourcePage": 4,
+  "objective": "Gabungkan pembuatan tabel, penyalinan data dengan INSERT INTO ... SELECT, dan pemeriksaan integritas relasional.",
+  "sections": [
+    {
+      "title": "Menyalin data antartabel dengan INSERT ... SELECT",
+      "text": "SQL memungkinkan kita mengisi tabel baru atau tabel arsip langsung dari hasil kueri tabel lain menggunakan INSERT INTO tabel_tujuan (kolom...) SELECT ... FROM tabel_asal WHERE ...."
+    },
+    {
+      "title": "Kesesuaian tipe data dan urutan kolom",
+      "text": "Jumlah dan tipe data kolom pada daftar INSERT harus selaras dengan kolom yang dihasilkan SELECT. Menuliskan nama kolom secara eksplisit mencegah kesalahan pemetaan ketika struktur kedua tabel berbeda."
+    },
+    {
+      "title": "Menjaga batasan kunci saat mengisi data",
+      "text": "Saat mengisi tabel anak yang memiliki foreign key, pastikan nilai kunci induknya sudah ada di tabel induk. Jika melanggar integritas referensial atau unique constraint, seluruh pernyataan INSERT akan ditolak."
+    }
+  ],
+  "formula": "INSERT INTO arsip_nilai (nim, kode_mk, nilai) SELECT nim, kode_mk, nilai FROM nilai WHERE semester = '2025-2';",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Kapan pola INSERT INTO tabel_a (...) SELECT ... FROM tabel_b paling bermanfaat?",
+        "choices": [
+          [
+            "a",
+            "Saat memindahkan atau mengarsipkan banyak baris yang memenuhi syarat dari satu tabel ke tabel lain"
+          ],
+          [
+            "b",
+            "Saat ingin mengganti nama database"
+          ],
+          [
+            "c",
+            "Saat menghapus foreign key"
+          ],
+          [
+            "d",
+            "Saat membuat indeks baru"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "INSERT ... SELECT menyalin kumpulan baris dalam satu pernyataan SQL tanpa perlu memasukkan baris satu per satu."
+      },
+      {
+        "id": "q2",
+        "prompt": "Apa syarat utama agar perintah INSERT INTO ... SELECT berjalan tanpa galat pemetaan?",
+        "choices": [
+          [
+            "a",
+            "Nama kedua tabel harus sama"
+          ],
+          [
+            "b",
+            "Jumlah dan tipe data kolom tujuan cocok dengan kolom hasil SELECT"
+          ],
+          [
+            "c",
+            "Tabel tujuan tidak boleh memiliki primary key"
+          ],
+          [
+            "d",
+            "Tabel asal harus kosong"
+          ]
+        ],
+        "answer": "b",
+        "explanation": "DBMS mencocokkan posisi dan kompatibilitas tipe data antara daftar kolom tujuan dan keluaran SELECT."
+      },
+      {
+        "id": "q3",
+        "prompt": "Mengapa INSERT ke tabel anak bisa gagal karena foreign key constraint?",
+        "choices": [
+          [
+            "a",
+            "Nilai kunci rujukan yang dimasukkan belum terdaftar di tabel induk"
+          ],
+          [
+            "b",
+            "Tabel induk memiliki terlalu banyak baris"
+          ],
+          [
+            "c",
+            "Kolom tidak memakai huruf kapital"
+          ],
+          [
+            "d",
+            "Kueri tidak memakai ORDER BY"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Integritas referensial mewajibkan setiap nilai foreign key merujuk pada kunci yang sah di tabel induk."
+      }
+    ]
+  }
+}

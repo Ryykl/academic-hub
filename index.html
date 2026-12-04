@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="id" data-theme="ember">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#111316">
+  <meta name="description" content="Academic Hub adalah portal akademik untuk mengakses mata kuliah, memantau tugas dan jadwal, serta belajar melalui Java Web Lab.">
+  <title>Academic Hub | Portal Akademik dan Java Web Lab · v0.9.16</title>
+  <script src="js/motion-controller.js"></script>
+  <link rel="stylesheet" href="css/app.css?v=style-audit">
+  <link rel="stylesheet" href="css/multi-file-playground.css?v=style-audit">
+  <link rel="stylesheet" href="css/academic-hub.css?v=style-audit">
+  <link rel="stylesheet" href="css/role-portal.css?v=style-audit">
+  <link rel="stylesheet" href="css/living-dashboard.css?v=style-audit">
+  <link rel="stylesheet" href="css/academic-management.css?v=style-audit">
+  <link rel="stylesheet" href="css/lms.css?v=style-audit">
+  <link rel="stylesheet" href="css/editorial-motion.css?v=style-audit">
+  <link rel="stylesheet" href="css/motion-control.css">
+  <link rel="stylesheet" href="css/floating-tools.css?v=style-audit">
+  <link rel="stylesheet" href="css/learning-progress.css?v=style-audit">
+  <link rel="stylesheet" href="css/knowledge-check.css?v=style-audit">
+  <link rel="stylesheet" href="css/academic-activity.css?v=style-audit">
+  <link rel="stylesheet" href="css/course-lessons.css?v=style-audit">
+  <link rel="stylesheet" href="css/study-dashboard.css?v=style-audit">
+  <link rel="stylesheet" href="css/login-refinement.css?v=style-audit">
+  <link rel="stylesheet" href="css/workspace-ui.css?v=style-audit">
+  <link rel="stylesheet" href="css/http-simulation.css?v=style-audit">
+</head>
+<body data-theme="ember">
+  <a class="workspace-skip-link" href="#mainContent">Langsung ke konten utama</a>
+  <div class="app-shell" id="appShell" data-active-workspace="academic">
+    <aside class="sidebar" id="sidebar" aria-label="Indeks kurikulum" hidden style="display:none!important">
+      <div class="brand-lockup">
+        <div class="brand-symbol-wrap">
+          <div class="brand-symbol" aria-hidden="true">AH</div>
+          <button class="sidebar-mode-toggle" id="sidebarModeToggle" type="button" aria-label="Ciutkan sidebar" data-nav-tooltip="Ciutkan sidebar" aria-controls="sidebar" aria-pressed="false">
+            <span class="sidebar-mode-glyph" aria-hidden="true">‹</span>
+          </button>
+        </div>
+        <div class="brand-copy"><strong>Academic Hub</strong><span>Ruang akademik</span></div>
+        <button class="icon-button sidebar-close" id="closeIndex" type="button" aria-label="Tutup indeks">×</button>
+      </div>
+
+      <a class="academic-ai-entry" id="academicIntelligenceEntry" href="intelligence.html" hidden aria-label="Buka Academic Intelligence — AI Tutor dan Reasoning" data-nav-tooltip="Academic Intelligence — AI Tutor dan Reasoning">
+        <span class="academic-ai-entry-icon" aria-hidden="true">✧</span>
+        <span class="academic-ai-entry-copy"><strong>Academic Intelligence</strong><small>AI Tutor &amp; Reasoning</small></span>
+        <span class="academic-ai-entry-arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <nav class="academic-nav" aria-label="Navigasi akademik"></nav>
+
+      <div class="jwl-sidebar-scroll" id="jwlSidebarScroll" aria-label="Konten navigasi Java Web Lab">
+      <section class="course-summary" aria-labelledby="courseName">
+        <p class="eyebrow">KURIKULUM JAVA WEB</p>
+        <h2 id="courseName">Java Web Programming</h2>
+        <div class="summary-line"><span id="courseProgressText">0/227 langkah tersedia selesai</span><strong id="courseProgressPercent">0%</strong></div>
+        <div class="progress-track" role="progressbar" aria-label="Progres pembelajaran" aria-valuemin="0" aria-valuemax="227" aria-valuenow="0" id="courseProgressBar"><span id="courseProgressFill"></span></div>
+      </section>
+
+      <div class="sidebar-heading"><span>INDEKS BELAJAR</span><span id="chapterTotal">21 CHAPTER</span></div>
+      <label class="search-field" for="chapterSearch"><span aria-hidden="true">⌕</span><input id="chapterSearch" type="search" placeholder="Cari chapter..." autocomplete="off"><kbd>/</kbd></label>
+      <section class="jwl-recently-opened" id="jwlRecentlyOpened" aria-label="Chapter terakhir dibuka"></section>
+      <nav class="chapter-nav" id="chapterNav" aria-label="Daftar chapter"></nav>
+
+      </div>
+      <div class="sidebar-bottom">
+        <div class="sidebar-drawer-actions" role="group" aria-label="Aksi pembelajaran">
+          <button class="sidebar-drawer-action sidebar-drawer-action-primary" id="sidebarContinueLearning" type="button" data-nav-tooltip="Lanjutkan Java Web">Lanjutkan Java Web</button>
+          <button class="sidebar-drawer-action sidebar-drawer-action-secondary" id="sidebarReplayButton" type="button" data-nav-tooltip="Putar ulang pembuka">Putar ulang pembuka</button>
+        </div>
+      </div>
+      <details class="nav-preferences" id="navPreferences">
+        <summary data-nav-tooltip="Opsi navigasi lainnya"><span class="nav-preferences-icon" aria-hidden="true">⋯</span><span class="nav-preferences-label">Opsi navigasi lainnya</span></summary>
+        <div class="nav-preferences-body">
+          <span class="nav-preferences-caption">Navigasi pribadi</span>
+          <button class="nav-reset-button" type="button" data-nav-reset>Atur ulang preferensi navigasi</button>
+          <small id="navPreferencesStatus" role="status" aria-live="polite"></small>
+        </div>
+      </details>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop" hidden style="display:none!important"></div>
+
+    <div class="workspace">
+      <div class="editorial-top-progress" aria-hidden="true"><span id="editorialScrollProgress"></span></div>
+      <header class="masthead editorial-header">
+        <div class="editorial-header-inner">
+          <div class="masthead-left editorial-brand-cluster">
+            <button class="text-button editorial-back-button" id="backButton" type="button" aria-label="Kembali" disabled hidden><span class="editorial-back-arrow" aria-hidden="true">←</span><span class="editorial-back-label">Kembali</span></button>
+            <button class="sidebar-visibility-toggle" id="sidebarVisibilityToggle" type="button" aria-label="Sembunyikan sidebar" title="Sembunyikan sidebar" aria-controls="sidebar" aria-expanded="true">
+              <span class="sidebar-visibility-icon" aria-hidden="true"></span>
+            </button>
+            <span class="editorial-brand-mark" aria-hidden="true">AH</span>
+            <a class="masthead-brand" href="#top" id="brandHome" aria-label="Academic Hub home">Academic Hub</a>
+            <span class="editorial-brand-sub">PERSONAL LEARNING SPACE</span>
+            <button class="icon-button index-toggle" id="openIndex" type="button" aria-label="Buka navigasi akademik" aria-controls="sidebar" aria-expanded="false" hidden style="display:none!important">
+              <span class="index-toggle-icon" aria-hidden="true">☰</span><span class="index-toggle-label">Menu</span>
+            </button>
+            <span class="masthead-context" id="mastheadContext">Dashboard</span>
+            <span class="workspace-breadcrumb" id="workspaceBreadcrumb" hidden><span aria-hidden="true">›</span><strong>Java Web Lab</strong></span>
+          </div>
+
+          <nav class="editorial-nav" id="editorialNav" aria-label="Navigasi utama"></nav>
+
+          <div class="masthead-actions editorial-header-actions">
+            <button class="lesson-index-open" id="lessonIndexButton" type="button" aria-label="Indeks bab"><span class="lesson-index-label">Indeks bab</span><span class="lesson-index-short" aria-hidden="true">Indeks</span></button>
+            <button class="workspace-search-open" id="workspaceSearchOpen" type="button" aria-label="Cari halaman atau kelas" aria-haspopup="dialog" aria-controls="workspaceSearch" aria-keyshortcuts="Control+k Meta+k" hidden>
+              <span class="workspace-search-icon" aria-hidden="true"></span><span class="workspace-search-label">Cari</span><kbd id="workspaceSearchShortcut" aria-hidden="true"></kbd>
+            </button>
+            <span class="semester-pill" id="headerSemester" hidden>Semester III</span>
+            <button class="text-button workspace-return-button" id="workspaceBackButton" type="button" hidden>← Academic Hub</button>
+            <button class="text-button replay-button editorial-replay-button" id="replayButton" type="button" hidden>Putar ulang pembuka</button>
+          </div>
+        </div>
+      </header>
+
+      <section class="learning-sync" id="learningSync" aria-label="Penyimpanan progres Java Web" hidden>
+        <div class="learning-sync-summary">
+          <p id="learningSyncStatus" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p>
+          <button class="learning-sync-action" id="learningSyncRetry" type="button" hidden>Coba lagi</button>
+        </div>
+        <div id="learningSyncConflicts"></div>
+      </section>
+
+      <section class="rp-save-status" id="rpSaveStatus" aria-label="Status penyimpanan data" hidden>
+        <p id="rpSaveMessage" role="status" aria-live="polite" aria-atomic="true"></p>
+        <button class="p1-control" id="rpSaveRetry" type="button">Coba simpan lagi</button>
+      </section>
+
+      <main class="main-content" id="mainContent" tabindex="-1">
+        <div class="loading-fallback" role="status">Menyiapkan ruang belajar…</div>
+      </main>
+
+      <footer class="app-footer"><span>Academic Hub</span></footer>
+    </div>
+  </div>
+
+  <div class="live-region" id="liveStatus" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div class="learning-sync-toast" id="learningSyncToast" aria-hidden="true" hidden>Progres tersimpan.</div>
+  <div id="ahFloatingToolsRoot" hidden></div>
+
+  <dialog class="http-simulation-dialog" id="httpSimulationDialog" aria-labelledby="httpSimulationTitle">
+    <div class="http-simulation" id="httpSimulation"></div>
+  </dialog>
+
+  <dialog class="workspace-search" id="workspaceSearch" aria-labelledby="workspaceSearchTitle">
+    <div class="workspace-search-body">
+      <div class="workspace-search-header">
+        <h2 id="workspaceSearchTitle">Cari halaman atau kelas</h2>
+        <button class="workspace-search-close" type="button" aria-label="Tutup pencarian">×</button>
+      </div>
+      <label class="workspace-search-field" for="workspaceSearchInput">
+        <span class="workspace-search-icon" aria-hidden="true"></span>
+        <span class="live-region">Nama halaman atau mata kuliah</span>
+        <input id="workspaceSearchInput" type="search" placeholder="Misalnya kalender atau Java Web" autocomplete="off" autofocus>
+      </label>
+      <p class="workspace-search-status" id="workspaceSearchStatus" role="status"></p>
+      <ul class="workspace-search-results" id="workspaceSearchResults"></ul>
+    </div>
+  </dialog>
+
+  <dialog class="opening-layer" id="openingLayer" aria-label="Pembuka Java Web Lab">
+    <iframe class="opening-frame" id="openingFrame" title="Pembuka sinematik Java Web Lab" allow="autoplay"></iframe>
+    <button class="opening-exit" id="openingExit" type="button">Lewati pembuka</button>
+    <div class="motion-fallback" id="motionFallback" hidden>
+      <div class="motion-fallback-brand">JAVA WEB LAB</div>
+      <p class="motion-fallback-eyebrow">MEMBUKA RUANG BELAJAR</p>
+      <h1>Java Web Lab</h1>
+      <p id="motionFallbackDestination">Membuka langkah pertama</p>
+    </div>
+  </dialog>
+
+  <script src="js/backend-client.js?v=p0.1"></script>
+  <script src="js/html-escape.js?v=style-audit"></script>
+  <script src="js/learning-progress.js?v=reading-layout"></script>
+  <script src="js/course-data.js?v=example-participant"></script>
+  <script src="js/course-data-stat2.js?v=stat2-modules"></script>
+  <script src="js/academic-data.js?v=0.9.15"></script>
+  <script src="js/rps-agenda.js?v=0.9.15"></script>
+  <script src="js/navigation-preferences.js?v=sidebar-visibility"></script>
+  <script src="js/academic-hub.js?v=style-audit"></script>
+  <script src="js/unpam-calendar.js?v=2026-gasal"></script>
+  <script src="js/academic-activity.js?v=unpam-calendar"></script>
+  <script src="js/academic-calendar-view.js?v=style-audit"></script>
+  <script src="js/role-portal.js?v=style-audit"></script>
+  <script src="js/living-dashboard.js?v=motion-restored"></script>
+  <script src="js/academic-management.js?v=style-audit"></script>
+  <script src="js/lms.js?v=style-audit"></script>
+  <script src="js/course-lessons.js?v=p2.1"></script>
+  <script src="js/multi-file-playground.js?v=style-audit"></script>
+  <script src="js/http-simulation.js?v=reading-layout"></script>
+  <script src="js/app.js?v=style-audit"></script>
+  <script src="js/editorial-motion.js?v=ember-default"></script>
+  <script src="js/tutor-view.js?v=p2.1"></script>
+  <script src="js/floating-tools.js?v=quick-actions-icon"></script>
+  <script src="js/navigation-hover-tooltips.js?v=0.9.2"></script>
+  <script src="js/workspace-search.js?v=motion-restored"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+{
+  "courseId": "STAT2",
+  "meetingNo": 12,
+  "version": 1,
+  "title": "Uji Linieritas",
+  "provenance": "Rangkaian pembelajaran disusun dari modul dosen Statistik II_P12.pptx (10 slide) dan RPS Statistik II halaman PDF 6.",
+  "sourcePage": 6,
+  "pptFile": "stat2/Statistik II_P12.pptx",
+  "objective": "Evaluasi kelurusan hubungan antara variabel bebas dan terikat melalui uji grafik, regresi, dan analisis residual serta pahami pembacaan p-value secara tepat.",
+  "sections": [
+    {
+      "title": "Langkah 1: Pengertian dan tujuan uji linieritas",
+      "text": "Uji linieritas memeriksa apakah hubungan antara variabel bebas dan variabel terikat membentuk pola garis lurus. Tujuannya ada tiga: memvalidasi kelayakan model regresi, mendukung pengambilan keputusan berbasis model yang sah, dan menjaga keakuratan prediksi."
+    },
+    {
+      "title": "Langkah 2: Asumsi terkait uji linieritas",
+      "text": "Pengujian linieritas dalam konteks regresi linier berjalan berdampingan dengan tiga asumsi: pola hubungan dasar berbentuk linier, distribusi galat normal di sekitar garis regresi, dan varians error konstan di sepanjang nilai variabel (homoskedastisitas)."
+    },
+    {
+      "title": "Langkah 3: Tiga metode dan langkah pelaksanaan",
+      "text": "Tiga metode yang dibahas pada modul adalah Uji Grafik (scatter plot untuk melihat pola secara visual), Uji Regresi (mengukur kekuatan hubungan linier), dan Uji Residual (mendeteksi pola lengkungan non-linier yang tersisa). Urutannya: kumpulkan data relevan, buat grafik awal, lalu jalankan analisis regresi dan pemeriksaan residual."
+    },
+    {
+      "title": "Langkah 4: Interpretasi hasil (p-value, R-squared, pola residual)",
+      "text": "Evaluasi tiga indikator bersama: (1) p-value: bedakan baris Linearity (p < 0,05 berarti ada komponen linier signifikan) dan baris Deviation from Linearity (p > 0,05 berarti penyimpangan dari garis lurus tidak signifikan sehingga linieritas terpenuhi); (2) R-squared yang tinggi menandakan garis cocok dengan data; (3) plot residual yang tersebar acak tanpa pola lengkungan menandakan linieritas terjaga."
+    },
+    {
+      "title": "Langkah 5: Keunggulan dan keterbatasan",
+      "text": "Uji linieritas sederhana, efisien, dan memberi wawasan cepat tentang struktur data. Namun hasilnya tetap memiliki keterbatasan terkait ketergantungan asumsi, sensitivitas terhadap titik ekstrem, dan kehati-hatian dalam menafsirkan angka tanpa melihat grafik."
+    }
+  ],
+  "formula": "Cek 3 indikator: Sig. Deviation from Linearity > 0,05 (dan Linearity < 0,05) + R^2 memadai + Residual acak tanpa pola",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Pada output ANOVA uji linieritas di perangkat lunak statistik, kondisi mana yang menunjukkan hubungan tidak menyimpang secara signifikan dari garis lurus?",
+        "choices": [
+          [
+            "a",
+            "Sig. Deviation from Linearity > 0,05"
+          ],
+          [
+            "b",
+            "Sig. Deviation from Linearity < 0,001"
+          ],
+          [
+            "c",
+            "Plot residual membentuk huruf U yang tajam"
+          ],
+          [
+            "d",
+            "R-squared bernilai negatif"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Sig. Deviation from Linearity > 0,05 berarti penyimpangan dari bentuk linier tidak signifikan sehingga asumsi linieritas terpenuhi."
+      },
+      {
+        "id": "q2",
+        "prompt": "Apa tanda pada grafik residual (uji residual) yang menunjukkan bahwa asumsi linieritas terjaga dengan baik?",
+        "choices": [
+          [
+            "a",
+            "Titik residual tersebar acak di sekitar nol tanpa membentuk pola lengkungan tertentu"
+          ],
+          [
+            "b",
+            "Titik residual membentuk kurva parabola rapi"
+          ],
+          [
+            "c",
+            "Semua titik residual berada di atas angka 100"
+          ],
+          [
+            "d",
+            "Grafik hanya memiliki dua titik"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Tidak adanya pola sistematis pada residual menandakan model garis lurus sudah menangkap struktur hubungan data."
+      },
+      {
+        "id": "q3",
+        "prompt": "Mengapa uji grafik (scatter plot) dianjurkan dilakukan sebelum atau bersama analisis regresi?",
+        "choices": [
+          [
+            "a",
+            "Visualisasi awal langsung memperlihatkan pola lengkungan atau outlier yang bisa luput dari satu angka p-value"
+          ],
+          [
+            "b",
+            "Grafik menggantikan kebutuhan mengumpulkan data"
+          ],
+          [
+            "c",
+            "Regresi tidak bisa dihitung jika grafik belum dicetak"
+          ],
+          [
+            "d",
+            "Grafik otomatis memperbaiki data yang salah"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Scatter plot memberi verifikasi visual cepat apakah pola data benar-benar lurus atau melengkung."
+      }
+    ]
+  }
+}

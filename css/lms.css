@@ -1,0 +1,182 @@
+
+@layer components {
+/* Additive LMS workspace styles. Original Java Web Lab visual assets are not modified. */
+.lms-panel{margin:18px 0 24px}
+.lms-panel>h2{margin:0 0 14px;font-size:1.25rem}
+.lms-course-grid,.lms-content-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0 24px}
+.lms-course-card h2{font-size:1.22rem;line-height:1.35;margin:8px 0 16px}
+.lms-content-card{background:var(--ed-surface,#fff);color:var(--ed-ink,#141b1a);border:1px solid var(--line,#dfe5df);padding:20px 22px;margin:14px 0;min-width:0;overflow-wrap:anywhere}
+.lms-card-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.lms-card-heading h3{font-size:1.08rem;line-height:1.4;margin:4px 0 8px}
+.lms-card-heading .academic-kicker{margin:0}
+.lms-metric-row{display:flex;flex-wrap:wrap;gap:10px 18px;color:var(--muted,#64736d);font-size:.82rem;margin:12px 0}
+.lms-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.lms-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px 0;border-bottom:1px solid var(--line,#e3e8e3)}
+.lms-row:last-child{border-bottom:0}
+.lms-row b,.lms-submission b{display:block}
+.lms-row small,.lms-submission small{display:block;color:var(--muted,#64736d);margin-top:4px}
+.lms-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.lms-form>label{display:flex;flex-direction:column;gap:7px;font-size:.88rem;color:var(--ink,#17241f)}
+.lms-form .lms-span-2{grid-column:1/-1}
+.lms-file-input input{padding:10px}
+.lms-check{align-items:center;}
+.lms-file-link{color:var(--ed-ink,#141b1a);font-size:.88rem;text-decoration:underline;text-underline-offset:3px}
+.lms-submission{border-top:1px solid var(--line,#e3e8e3);padding:14px 0;margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.lms-inline-grade{display:grid;grid-template-columns:100px minmax(150px,1fr) auto;gap:8px;align-items:center}
+.lms-inline-reply{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:12px}
+.lms-muted{color:var(--muted,#65736d);font-size:.88rem}
+.lms-question-picker{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:260px;overflow:auto;border:1px solid var(--line,#e1e7e1);padding:12px}
+.lms-question-picker label{display:flex;gap:10px;padding:9px;border-bottom:1px solid var(--line,#e1e7e1);font-size:.85rem}
+.lms-question-picker small{display:block;color:var(--muted,#64736d);margin-top:4px}
+.lms-question{border:1px solid var(--line,#e1e7e1);padding:16px 18px;margin:14px 0}
+.lms-question legend{font-weight:650;padding:0 6px}
+.lms-question legend small{font-weight:400;color:var(--muted,#64736d)}
+.lms-option{display:flex;gap:10px;align-items:flex-start;padding:8px 0}
+.lms-post-list{border-top:1px solid var(--line,#e3e8e3);margin-top:16px}
+.lms-post{padding:12px 0;border-bottom:1px solid var(--line,#e3e8e3)}
+.lms-post p{margin:6px 0;white-space:pre-wrap}
+.lms-post small{color:var(--muted,#64736d)}
+.lms-notification{display:flex;justify-content:space-between;gap:18px;padding:18px 20px;border:1px solid var(--line,#e1e7e1);background:var(--ed-surface,#fff);color:var(--ed-ink,#141b1a);overflow-wrap:anywhere}
+.lms-notification h2{margin:4px 0;font-size:1rem}
+.lms-notification p{margin:5px 0}
+.lms-notification.is-unread{border-inline-start:3px solid var(--ed-accent,#2368e8)}
+.lms-review-list{display:grid;gap:10px;margin-top:12px}
+.lms-review-list form{grid-template-columns:minmax(0,1fr) 90px minmax(130px,1fr) auto}
+.lms-review-list form span{font-size:.86rem}
+.lms-review-list form small{display:block;color:var(--muted,#64736d);margin-top:4px}
+.lms-attempt-panel{max-width:900px;margin:20px auto}
+.lms-submission-state{background:var(--ed-surface-2,#f4f7f4);color:var(--ed-ink,#141b1a);padding:12px 14px;margin-top:12px}
+
+.lms-task-detail,
+.lms-notification-list {
+  max-width: 58rem;
+  overflow-wrap: anywhere;
+}
+
+.lms-notification-list {
+  display: grid;
+  gap: .75rem;
+}
+
+.lms-card-heading > div,
+.lms-form > label,
+.lms-row > div,
+.lms-notification > div {
+  min-width: 0;
+}
+
+.lms-form input,
+.lms-form select,
+.lms-form textarea {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.lms-user-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.lms-task-detail .rp-button,
+.lms-task-card .rp-button,
+.lms-notification .rp-button,
+.lms-disclosure summary {
+  min-height: 2.75rem;
+}
+
+.lms-task-detail .rp-pill,
+.lms-task-card .rp-pill,
+.lms-notification .rp-pill {
+  background: var(--ed-surface-2,#f4f7f4);
+  color: var(--ed-ink,#141b1a);
+  white-space: normal;
+}
+
+.lms-task-detail .lms-muted,
+.lms-task-card .lms-muted,
+.lms-notification .lms-muted,
+.lms-task-detail .lms-metric-row,
+.lms-task-card .lms-metric-row,
+.lms-task-detail .lms-row small {
+  color: var(--ink-soft,#45554e);
+}
+
+.lms-disclosure {
+  margin-top: .75rem;
+  border-top: 1px solid var(--line,#dfe5df);
+}
+
+.lms-disclosure summary {
+  box-sizing: border-box;
+  padding-block: .65rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.lms-disclosure summary:focus-visible,
+#lmsReviewCount:focus-visible {
+  outline: 2px solid var(--ed-ink,#141b1a);
+  outline-offset: 2px;
+}
+
+.lms-submission-history {
+  padding-inline-start: 1.5rem;
+}
+
+.lms-submission-history li + li {
+  padding-top: .75rem;
+}
+
+.lms-queue-filter {
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,13rem),1fr));
+  align-items: end;
+}
+
+.lms-queue-filter .lms-actions {
+  margin-top: 0;
+}
+
+.lms-form-message:empty,
+.lms-question-picker [hidden] {
+  display: none;
+}
+
+.lms-result-count,
+.lms-form-message {
+  margin: 0;
+}
+
+.lms-action-status {
+  max-width: 58rem;
+  padding: .75rem 1rem;
+  border: 1px solid var(--line,#e1e7e1);
+  background: var(--ed-surface-2,#f4f7f4);
+  color: var(--ed-ink,#141b1a);
+}
+
+.lms-error-text {
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.lms-quiz-questions {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-inline-size: 0;
+}
+
+.lms-quiz-questions legend {
+  margin-bottom: .375rem;
+}
+
+@media (max-width: 1120px) {.lms-course-grid,.lms-content-list{grid-template-columns:1fr}.lms-question-picker{grid-template-columns:1fr}}
+@media (max-width: 640px) {.lms-form{grid-template-columns:1fr}.lms-form .lms-span-2{grid-column:auto}.lms-card-heading,.lms-row,.lms-notification{flex-direction:column;align-items:flex-start}.lms-inline-grade,.lms-review-list form{grid-template-columns:1fr}.lms-actions{align-items:flex-start}}
+}
+
+@layer state {
+.lms-check {
+  display:flex;flex-direction:row;gap:9px
+}
+}

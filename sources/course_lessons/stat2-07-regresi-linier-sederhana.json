@@ -1,0 +1,111 @@
+{
+  "courseId": "STAT2",
+  "meetingNo": 7,
+  "version": 1,
+  "title": "Regresi Linier Sederhana",
+  "provenance": "Rangkaian pembelajaran disusun dari modul dosen Statistik II_P7.pptx (10 slide) dan RPS Statistik II halaman PDF 3.",
+  "sourcePage": 3,
+  "pptFile": "stat2/Statistik II_P7.pptx",
+  "objective": "Susun persamaan regresi linier sederhana Y = a + bX, tafsirkan intersep dan kemiringan, serta evaluasi signifikansi model (Uji F, Uji t) dan R^2.",
+  "sections": [
+    {
+      "title": "Langkah 1: Definisi dan tujuan model",
+      "text": "Regresi linier sederhana memodelkan hubungan garis lurus antara satu variabel independen (X) dan satu variabel dependen (Y). Tujuannya menemukan garis lurus terbaik untuk memprediksi nilai Y berdasarkan X, misalnya memprediksi harga rumah dari luas tanah, penjualan dari anggaran iklan, atau hasil panen dari curah hujan."
+    },
+    {
+      "title": "Langkah 2: Empat asumsi utama",
+      "text": "Sebelum menafsirkan model, periksa empat asumsi: hubungan antara X dan Y bersifat linier, residual saling independen, varians residual konstan di semua tingkat X (homoskedastisitas), dan residual berdistribusi normal."
+    },
+    {
+      "title": "Langkah 3: Menyusun persamaan dan menafsirkan koefisien",
+      "text": "Setelah data dikumpulkan, hitung kemiringan (b) dan intersep (a) lalu tulis persamaan Y = a + bX. Intersep (a) menyatakan nilai prediksi Y saat X = 0, sedangkan kemiringan (b) menyatakan rata-rata perubahan Y untuk setiap kenaikan satu unit X."
+    },
+    {
+      "title": "Langkah 4: Uji signifikansi model, koefisien, dan R^2",
+      "text": "Gunakan Uji F untuk menilai apakah model secara keseluruhan signifikan (tolak H0 jika p < 0,05) dan Uji t untuk menguji apakah koefisien kemiringan b berbeda signifikan dari nol (H0: b = 0). Koefisien determinasi (R^2) berada antara 0 dan 1 untuk mengukur proporsi varians Y yang dijelaskan oleh X (nilai 1 berarti 100% varians terjelaskan)."
+    },
+    {
+      "title": "Langkah 5: Keterbatasan dan perluasan",
+      "text": "Regresi linier sederhana terbatas pada satu variabel independen dan mengasumsikan hubungan lurus. Jika fenomena dipengaruhi lebih dari satu prediktor, perluas model ke Regresi Ganda."
+    }
+  ],
+  "formula": "Y = a + bX | H0 (Uji t): b = 0 | Tolak H0 jika p < 0,05 | 0 <= R^2 <= 1",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Pada persamaan regresi linier sederhana Y = 50 + 4X (X = anggaran iklan, Y = penjualan), apa makna angka 4 (kemiringan b)?",
+        "choices": [
+          [
+            "a",
+            "Setiap kenaikan 1 satuan anggaran iklan diperkirakan menaikkan rata-rata penjualan sebesar 4 satuan"
+          ],
+          [
+            "b",
+            "Penjualan selalu bernilai 4 saat anggaran iklan nol"
+          ],
+          [
+            "c",
+            "Model menjelaskan 4% varians penjualan"
+          ],
+          [
+            "d",
+            "Nilai p-value uji t adalah 0,04"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Kemiringan (b) menunjukkan perubahan rata-rata variabel dependen untuk setiap kenaikan satu unit variabel independen."
+      },
+      {
+        "id": "q2",
+        "prompt": "Apa arti nilai koefisien determinasi R^2 = 0,75 pada model regresi linier sederhana?",
+        "choices": [
+          [
+            "a",
+            "75% variasi pada variabel dependen dapat dijelaskan oleh variabel independen dalam model"
+          ],
+          [
+            "b",
+            "Kemiringan garis regresi bernilai 0,75"
+          ],
+          [
+            "c",
+            "75% data tidak berdistribusi normal"
+          ],
+          [
+            "d",
+            "Model tidak signifikan karena R^2 < 1"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "R^2 mengukur proporsi varians variabel dependen yang berhasil dijelaskan oleh variabel independen."
+      },
+      {
+        "id": "q3",
+        "prompt": "Kapan model perlu diperluas dari regresi linier sederhana menjadi regresi berganda?",
+        "choices": [
+          [
+            "a",
+            "Ketika variabel dependen dipengaruhi oleh dua atau lebih variabel independen"
+          ],
+          [
+            "b",
+            "Ketika variabel dependen tidak memiliki nilai"
+          ],
+          [
+            "c",
+            "Ketika sampel berjumlah kurang dari tiga"
+          ],
+          [
+            "d",
+            "Ketika semua nilai X identik"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Regresi linier sederhana hanya menampung satu prediktor; beberapa prediktor memerlukan regresi berganda."
+      }
+    ]
+  }
+}

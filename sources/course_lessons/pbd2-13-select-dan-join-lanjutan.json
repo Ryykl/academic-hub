@@ -1,0 +1,102 @@
+{
+  "courseId": "PBD2",
+  "meetingNo": 13,
+  "version": 1,
+  "title": "SELECT dan JOIN Beberapa Tabel Lanjutan",
+  "provenance": "Latihan tambahan Academic Hub untuk persiapan UAS. Topik pertemuan merujuk pada RPS Perancangan Basis Data 2, halaman PDF 6.",
+  "sourcePage": 6,
+  "objective": "Kombinasikan JOIN multi-tabel dengan agregasi GROUP BY, filter WHERE, dan pencarian baris tanpa pasangan.",
+  "sections": [
+    {
+      "title": "Menggabungkan JOIN dengan agregasi",
+      "text": "Untuk menghitung total SKS per mahasiswa atau jumlah peserta per mata kuliah, gabungkan tabel terkait lebih dulu dengan JOIN lalu kelompokkan hasilnya dengan GROUP BY. Perhatikan bahwa LEFT JOIN + COUNT(kolom_kanan) menghitung pasangan nyata, sedangkan COUNT(*) menghitung baris NULL juga."
+    },
+    {
+      "title": "Mencari data yang tidak berpasangan (anti-join)",
+      "text": "Pola LEFT JOIN diikuti WHERE tabel_kanan.id IS NULL berguna untuk menemukan entitas yang belum punya relasi, misalnya mata kuliah yang belum punya pendaftar atau mahasiswa yang belum mengumpulkan tugas."
+    },
+    {
+      "title": "Menghindari penggandaan angka agregasi",
+      "text": "Menggabungkan satu tabel induk ke dua tabel anak sekaligus dalam satu JOIN dapat menggandakan baris sehingga SUM menjadi berlipat. Lakukan agregasi di subquery atau CTE terpisah sebelum digabungkan."
+    }
+  ],
+  "formula": "SELECT mk.kode, COUNT(k.nim) AS peserta FROM matakuliah mk LEFT JOIN krs k ON k.kode_mk = mk.kode GROUP BY mk.kode;",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Pada kueri LEFT JOIN dari tabel matakuliah ke krs, mengapa COUNT(k.nim) lebih tepat daripada COUNT(*) untuk menghitung jumlah peserta?",
+        "choices": [
+          [
+            "a",
+            "COUNT(k.nim) mengabaikan NULL sehingga matkul tanpa peserta bernilai 0, bukan 1"
+          ],
+          [
+            "b",
+            "COUNT(*) tidak boleh dipakai bersama GROUP BY"
+          ],
+          [
+            "c",
+            "COUNT(k.nim) otomatis mengurutkan hasil"
+          ],
+          [
+            "d",
+            "COUNT(*) selalu menghasilkan galat sintaks"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Baris hasil LEFT JOIN yang tidak punya pasangan tetap memiliki 1 baris dengan k.nim bernilai NULL; COUNT(kolom) tidak menghitung NULL."
+      },
+      {
+        "id": "q2",
+        "prompt": "Pola kueri mana yang tepat untuk mencari mata kuliah yang belum diambil mahasiswa mana pun?",
+        "choices": [
+          [
+            "a",
+            "INNER JOIN lalu WHERE k.nim IS NOT NULL"
+          ],
+          [
+            "b",
+            "LEFT JOIN dari matakuliah ke krs lalu WHERE k.nim IS NULL"
+          ],
+          [
+            "c",
+            "CROSS JOIN lalu LIMIT 1"
+          ],
+          [
+            "d",
+            "SELECT DISTINCT kode_mk FROM krs"
+          ]
+        ],
+        "answer": "b",
+        "explanation": "LEFT JOIN diikuti pengecekan IS NULL pada kunci tabel kanan menyaring baris yang tidak memiliki pasangan."
+      },
+      {
+        "id": "q3",
+        "prompt": "Bagaimana cara mencegah nilai SUM berlipat ganda saat menggabungkan satu tabel induk ke dua tabel anak independen?",
+        "choices": [
+          [
+            "a",
+            "Hitung agregasi masing-masing tabel anak di subquery atau CTE sebelum digabungkan"
+          ],
+          [
+            "b",
+            "Ganti semua INNER JOIN menjadi CROSS JOIN"
+          ],
+          [
+            "c",
+            "Hapus klausa GROUP BY"
+          ],
+          [
+            "d",
+            "Tambahkan ORDER BY DESC"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Mengagregasi tiap tabel anak lebih dulu menjaga relasi menjadi satu-ke-satu saat digabung ke tabel induk."
+      }
+    ]
+  }
+}

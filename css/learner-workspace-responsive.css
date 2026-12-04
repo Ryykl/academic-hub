@@ -1,0 +1,87 @@
+/* Academic Hub v0.9.4 — responsive Learner Workspace header.
+   The expanded desktop sidebar reduces .workspace width, but viewport media queries
+   were still evaluating the full browser width. Container queries make the header
+   respond to the space it actually receives. */
+
+#appShell .workspace {
+  container-name: academic-workspace;
+  container-type: inline-size;
+}
+
+@container academic-workspace (max-width: 1280px) {
+  #appShell .editorial-header-inner {
+    width: calc(100% - 40px);
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+  }
+
+  #appShell .editorial-nav {
+    display: none !important;
+  }
+
+  #appShell .editorial-brand-sub,
+  #appShell .editorial-header .masthead-context {
+    display: none !important;
+  }
+
+  #appShell .editorial-header-actions {
+    min-width: 0;
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+
+  #appShell .rp-session-controls {
+    flex: 0 0 auto;
+    min-width: 0;
+    gap: 6px;
+    padding-left: 7px;
+  }
+
+  #appShell .rp-user-name {
+    max-width: 88px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+@container academic-workspace (max-width: 900px) {
+  #appShell .editorial-header-inner {
+    width: calc(100% - 28px);
+    min-height: 68px;
+    gap: 8px;
+  }
+
+  #appShell .editorial-header-actions { gap: 5px; }
+  #appShell .editorial-header-actions .semester-pill { display: none !important; }
+  #appShell .editorial-header-actions .motion-button {
+    height: 34px;
+    padding-inline: 8px;
+    font-size: 7px;
+  }
+  #appShell .rp-user-name,
+  #appShell .rp-role-chip { display: none !important; }
+  #appShell .rp-session-controls { padding-left: 5px; }
+}
+
+@container academic-workspace (max-width: 620px) {
+  #appShell .editorial-header-inner {
+    width: calc(100% - 20px);
+    gap: 6px;
+  }
+
+  #appShell .editorial-brand-cluster { gap: 7px; }
+  #appShell .editorial-brand-mark { width: 34px; height: 34px; }
+  #appShell .editorial-header .masthead-brand { font-size: 12px; }
+  #appShell .editorial-header-actions .motion-button { gap: 6px; padding-inline: 7px; }
+  #appShell #editorialMotionLabel {
+    max-width: 72px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  #appShell .editorial-header-actions .text-button { font-size: 8px; }
+}
+
+/* Keep the current page visible inside the independently scrolling sidebar. */
+#appShell .academic-nav-link.active { scroll-margin-block: 12px; }

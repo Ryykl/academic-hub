@@ -1,0 +1,111 @@
+{
+  "courseId": "STAT2",
+  "meetingNo": 5,
+  "version": 1,
+  "title": "Analisis Korelasi Point Serial",
+  "provenance": "Rangkaian pembelajaran disusun dari modul dosen Statistik II_P5.pptx (10 slide) dan RPS Statistik II halaman PDF 2.",
+  "sourcePage": 2,
+  "pptFile": "stat2/Statistik II_P5.pptx",
+  "objective": "Hitung dan tafsirkan koefisien korelasi antara dua variabel berurutan (X dan Y), periksa asumsinya, serta pahami konteks serial waktu maupun point-biserial.",
+  "sections": [
+    {
+      "title": "Langkah 1: Pengertian dan variabel yang terlibat",
+      "text": "Pada modul dosen Pertemuan 5, korelasi point serial dibahas sebagai teknik untuk mengukur hubungan antara dua variabel yang diukur pada titik waktu berurutan, misalnya nilai ujian semester sebelumnya (variabel X / prediktor) dengan nilai ujian semester sekarang (variabel Y / respon)."
+    },
+    {
+      "title": "Langkah 2: Asumsi analisis",
+      "text": "Sebelum menghitung dan menafsirkan koefisien, periksa tiga asumsi dasar pada modul: data berdistribusi normal, observasi pasangan memenuhi syarat analisis yang ditetapkan, dan hubungan antara variabel X dan Y bersifat linier."
+    },
+    {
+      "title": "Langkah 3: Rumus dan langkah perhitungan",
+      "text": "Langkah analisis terdiri dari empat tahap: kumpulkan data pasangan X dan Y, hitung mean dan standar deviasi untuk X dan Y, hitung koefisien korelasi dengan rumus rho = Cov(X, Y) / (SD(X) * SD(Y)), lalu interpretasikan hasilnya."
+    },
+    {
+      "title": "Langkah 4: Interpretasi nilai dan contoh penerapan",
+      "text": "Koefisien berkisar antara -1 sampai +1: nilai positif tinggi menunjukkan hubungan searah yang kuat, nilai negatif mendekati -1 menunjukkan hubungan berlawanan arah yang kuat, dan nilai mendekati 0 menunjukkan tidak ada hubungan linier. Contoh kasus pada modul menganalisis hubungan penjualan es krim dan suhu udara selama beberapa hari atau minggu."
+    },
+    {
+      "title": "Langkah 5: Kelebihan, keterbatasan, dan catatan istilah",
+      "text": "Metode ini mudah dihitung dan dipahami untuk melihat keterkaitan linier dua variabel berurutan, tetapi terbatas pada hubungan linier dan rentan salah tafsir bila asumsi dilanggar. Catatan tambahan untuk ujian: di literatur statistika lain, istilah 'point-biserial' juga merujuk khusus pada korelasi antara satu variabel biner (0/1) dan satu variabel kontinu, sedangkan korelasi antar titik waktu berurutan lazim disebut korelasi serial (autokorelasi)."
+    }
+  ],
+  "formula": "rho = Cov(X, Y) / (SD(X) * SD(Y)) | Rentang: -1 <= rho <= +1",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Dalam pembahasan modul Pertemuan 5, apa peran variabel X dan variabel Y pada analisis dua titik waktu berurutan?",
+        "choices": [
+          [
+            "a",
+            "X adalah variabel prediktor pada waktu sebelumnya, sedangkan Y adalah variabel respon pada waktu sekarang"
+          ],
+          [
+            "b",
+            "X dan Y keduanya adalah nilai konstan"
+          ],
+          [
+            "c",
+            "Y diukur lebih dulu daripada X"
+          ],
+          [
+            "d",
+            "X selalu berupa data kategorikal tanpa angka"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Modul mendefinisikan X sebagai variabel pada titik waktu sebelumnya (prediktor) dan Y pada titik waktu sekarang (respon)."
+      },
+      {
+        "id": "q2",
+        "prompt": "Rumus koefisien korelasi yang digunakan pada modul Pertemuan 5 adalah?",
+        "choices": [
+          [
+            "a",
+            "rho = Cov(X, Y) / (SD(X) * SD(Y))"
+          ],
+          [
+            "b",
+            "rho = Mean(X) + Mean(Y)"
+          ],
+          [
+            "c",
+            "rho = Varians(X) / Varians(Y)"
+          ],
+          [
+            "d",
+            "rho = Max(X) - Min(Y)"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Kovariansi antara X dan Y dibagi hasil kali standar deviasi X dan standar deviasi Y menghasilkan koefisien pada rentang -1 hingga +1."
+      },
+      {
+        "id": "q3",
+        "prompt": "Apa keterbatasan utama teknik korelasi ini yang dicatat pada modul?",
+        "choices": [
+          [
+            "a",
+            "Hanya mengukur hubungan linier dan rentan meleset bila asumsi data tidak terpenuhi"
+          ],
+          [
+            "b",
+            "Tidak dapat menghasilkan nilai negatif"
+          ],
+          [
+            "c",
+            "Hanya berlaku untuk tiga variabel sekaligus"
+          ],
+          [
+            "d",
+            "Tidak bisa dipakai pada data suhu dan penjualan"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Koefisien berbasis kovariansi hanya menangkap pola linier dan sensitif terhadap pelanggaran asumsi normalitas atau outlier."
+      }
+    ]
+  }
+}

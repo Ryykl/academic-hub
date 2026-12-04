@@ -1,0 +1,183 @@
+/* Academic Hub v0.9.1 — Java Web Lab workspace hotfixes.
+   Scope: header geometry, curriculum search, sidebar spacing, and lesson callout contrast.
+   This layer intentionally does not alter lesson content, progress storage, or routing logic. */
+
+/* JWL uses a two-part header: platform identity on the left, compact controls on the right. */
+#appShell.route-jwl .editorial-header-inner {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(12px, 1.8vw, 24px);
+}
+#appShell.route-jwl .masthead-left.editorial-brand-cluster {
+  min-width: 0;
+  gap: 10px;
+}
+#appShell.route-jwl .editorial-brand-sub {
+  display: inline-flex !important;
+  align-items: center;
+  min-width: 0;
+  color: var(--ed-muted);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .13em;
+  white-space: nowrap;
+}
+#appShell.route-jwl .workspace-breadcrumb,
+#appShell.route-jwl .workspace-return-button,
+#appShell.route-jwl .editorial-replay-button {
+  display: none !important;
+}
+#appShell.route-jwl .editorial-header-actions {
+  min-width: 0;
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+#appShell.route-jwl .rp-session-controls {
+  flex: 0 0 auto;
+  min-width: 0;
+  gap: 8px;
+}
+
+/* Keep the curriculum heading as a two-sided flex row, not a stacked block. */
+#appShell.route-jwl .sidebar-heading {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+#appShell.route-jwl .sidebar-heading span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#appShell.route-jwl .sidebar-heading span:last-child {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* The search wrapper owns the only border. The input itself stays visually transparent. */
+#appShell.route-jwl .search-field {
+  display: flex !important;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  margin: 0 0 4px;
+  padding: 0 10px;
+  border: 1px solid var(--ed-line);
+  border-radius: 10px;
+  background: var(--ed-surface-2);
+  color: var(--ed-muted);
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+#appShell.route-jwl .search-field:focus-within {
+  border-color: var(--ed-accent);
+  box-shadow: 0 0 0 3px var(--ed-accent-soft);
+}
+#appShell.route-jwl .search-field > span {
+  flex: 0 0 auto;
+  font-size: 16px;
+  line-height: 1;
+}
+#appShell.route-jwl .search-field input {
+  flex: 1 1 0;
+  width: 1%;
+  min-width: 0;
+  min-height: 0 !important;
+  height: 38px;
+  margin: 0;
+  padding: 0;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--ed-ink);
+  font: 10px var(--font-body);
+}
+#appShell.route-jwl .search-field input:focus,
+#appShell.route-jwl .search-field input:focus-visible {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+#appShell.route-jwl .search-field input::placeholder { color: var(--ed-muted); opacity: .9; }
+#appShell.route-jwl .search-field kbd {
+  flex: 0 0 auto;
+  padding: 2px 5px;
+  border: 1px solid var(--ed-line);
+  border-radius: 5px;
+  background: var(--ed-surface);
+  color: var(--ed-muted);
+  font: 8px 'DM Mono', monospace;
+}
+
+/* Separate the search control from Recently Opened and the chapter list. */
+#appShell.route-jwl .jwl-recently-opened {
+  flex: 0 0 auto;
+  min-width: 0;
+  margin: 5px 0 9px;
+  padding: 9px 0 0;
+  border-top: 1px solid var(--ed-line);
+}
+#appShell.route-jwl .jwl-recent-heading {
+  margin: 0 0 7px;
+  line-height: 1.35;
+}
+#appShell.route-jwl .jwl-recent-empty { line-height: 1.55; }
+#appShell.route-jwl .chapter-nav { min-width: 0; }
+#appShell.route-jwl .chapter-nav .empty-search {
+  display: grid;
+  justify-items: start;
+  gap: 5px;
+  padding: 12px 8px;
+  color: var(--ed-muted);
+  font-size: 10px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+#appShell.route-jwl .chapter-nav .empty-search .text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 4px 0;
+  color: var(--ed-accent);
+  font-size: 9px;
+}
+
+#appShell.route-jwl .lesson-body .callout {
+  color: var(--ink-soft);
+  background: var(--ed-surface-2);
+  border-left-color: var(--workspace-action);
+  overflow-wrap: anywhere;
+}
+#appShell.route-jwl .lesson-body .callout > strong {
+  color: var(--ed-ink);
+}
+
+@media (min-width: 781px) {
+  #appShell.route-jwl.nav-compact .search-field {
+    min-height: 34px;
+    height: 34px;
+    justify-content: center;
+    padding: 5px;
+  }
+}
+
+@media (max-width: 1100px) {
+  #appShell.route-jwl .editorial-brand-sub { font-size: 7px; letter-spacing: .1em; }
+  #appShell.route-jwl .rp-user-name,
+  #appShell.route-jwl .rp-role-chip { display: none !important; }
+  #appShell.route-jwl .editorial-header-actions { gap: 6px; }
+}
+@media (max-width: 780px) {
+  #appShell.route-jwl .editorial-header-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+  #appShell.route-jwl .editorial-brand-sub { display: none !important; }
+  #appShell.route-jwl .editorial-header-actions { gap: 5px; }
+}

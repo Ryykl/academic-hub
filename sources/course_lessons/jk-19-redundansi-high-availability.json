@@ -1,0 +1,102 @@
+{
+  "courseId": "JK",
+  "meetingNo": 19,
+  "version": 1,
+  "title": "Redundansi dan High Availability",
+  "provenance": "Latihan tambahan Academic Hub untuk persiapan UAS. Topik pertemuan merujuk pada RPS Jaringan Komputer, halaman PDF 15.",
+  "sourcePage": 15,
+  "objective": "Rancang topologi jaringan tanpa titik kegagalan tunggal memakai redundansi jalur, STP, dan FHRP (HSRP/VRRP).",
+  "sections": [
+    {
+      "title": "Menghilangkan Single Point of Failure (SPOF)",
+      "text": "High Availability (HA) menjaga layanan tetap berjalan meski satu perangkat atau tautan rusak. Caranya dengan menyediakan perangkat, jalur kabel, atau catu daya cadangan sehingga tidak ada satu komponen tunggal yang melumpuhkan seluruh jaringan."
+    },
+    {
+      "title": "Redundansi Layer 2 dan Layer 3",
+      "text": "Pada Layer 2 (switch), tautan ganda memerlukan Spanning Tree Protocol (STP/RSTP) untuk mencegah broadcast storm akibat loop, atau Link Aggregation (LACP) untuk menggabungkan beberapa tautan fisik. Pada Layer 3, protokol seperti HSRP atau VRRP menyediakan satu IP gateway virtual yang dibagi dua router."
+    },
+    {
+      "title": "Uji failover secara berkala",
+      "text": "Redundansi hanya efektif jika mekanisme perpindahan (failover) benar-benar diuji. Simulasikan pemutusan jalur utama untuk memastikan lalu lintas berpindah otomatis dalam batas waktu yang dapat diterima."
+    }
+  ],
+  "formula": "Availability = MTBF / (MTBF + MTTR) | Layer 2: RSTP/LACP | Layer 3: VRRP/HSRP",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Apa tujuan utama protokol FHRP seperti HSRP atau VRRP pada jaringan kantor?",
+        "choices": [
+          [
+            "a",
+            "Menyediakan alamat IP gateway default virtual yang tetap aktif bila router utama gagal"
+          ],
+          [
+            "b",
+            "Mengenkripsi seluruh lalu lintas LAN"
+          ],
+          [
+            "c",
+            "Menggantikan server DNS lokal"
+          ],
+          [
+            "d",
+            "Menghapus kebutuhan tabel routing"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "FHRP membuat router cadangan mengambil alih IP gateway virtual secara otomatis tanpa mengubah konfigurasi host."
+      },
+      {
+        "id": "q2",
+        "prompt": "Mengapa menambahkan kabel redundan antar switch tanpa STP atau Link Aggregation berbahaya?",
+        "choices": [
+          [
+            "a",
+            "Dapat memicu loop Layer 2 dan broadcast storm yang melumpuhkan jaringan"
+          ],
+          [
+            "b",
+            "Alamat IP semua komputer berubah otomatis"
+          ],
+          [
+            "c",
+            "Router tidak bisa terhubung ke internet"
+          ],
+          [
+            "d",
+            "Switch otomatis menghapus VLAN"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Frame broadcast pada loop Layer 2 tidak punya TTL sehingga terus berputar dan menghabiskan kapasitas switch."
+      },
+      {
+        "id": "q3",
+        "prompt": "Istilah untuk satu komponen jaringan yang jika rusak langsung menghentikan seluruh layanan disebut?",
+        "choices": [
+          [
+            "a",
+            "Single Point of Failure (SPOF)"
+          ],
+          [
+            "b",
+            "Load Balancer"
+          ],
+          [
+            "c",
+            "Default Gateway"
+          ],
+          [
+            "d",
+            "Access Control List"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "SPOF adalah komponen tanpa cadangan yang kegagalannya langsung memutus ketersediaan sistem."
+      }
+    ]
+  }
+}

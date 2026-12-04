@@ -1,0 +1,102 @@
+{
+  "courseId": "PBO2",
+  "meetingNo": 19,
+  "version": 1,
+  "title": "Instalasi dan Pengaturan iReport dan JasperReports",
+  "provenance": "Latihan tambahan Academic Hub untuk persiapan UAS. Topik pertemuan merujuk pada RPS Pemrograman Berorientasi Obyek 2, halaman PDF 11.",
+  "sourcePage": 11,
+  "objective": "Pasang pustaka JasperReports dan perancang template (.jrxml) serta selaraskan versi pustaka agar kompilasi laporan berjalan tanpa konflik.",
+  "sections": [
+    {
+      "title": "Peran file .jrxml dan .jasper",
+      "text": "File .jrxml adalah template laporan berbentuk XML yang dirancang secara visual (memuat header, kolom detail, dan ringkasan). File .jasper adalah hasil kompilasi dari .jrxml yang jauh lebih cepat dijalankan saat runtime aplikasi."
+    },
+    {
+      "title": "Keselarasan versi JDK dan pustaka",
+      "text": "Salah satu penyebab galat terbanyak saat memasang iReport/JasperReports adalah ketidakcocokan versi JDK dan konflik pustaka pendukung (seperti commons-logging, commons-digester, commons-collections, dan pustaka ekspor PDF iText/OpenPDF)."
+    },
+    {
+      "title": "Menguji koneksi datasource di perancang laporan",
+      "text": "Sebelum menyatukan laporan ke kode Java, buat koneksi JDBC datasource di perancang laporan dan jalankan pratinjau (preview) untuk memastikan kueri SQL serta nama field cocok dengan kolom tabel."
+    }
+  ],
+  "formula": "Alur: desain (.jrxml) -> kompilasi (.jasper) -> isi data (JasperFillManager) -> tampil/ekspor (JasperViewer/PDF)",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Apa perbedaan antara berkas .jrxml dan berkas .jasper pada JasperReports?",
+        "choices": [
+          [
+            "a",
+            ".jrxml adalah sumber template XML, sedangkan .jasper adalah hasil kompilasinya untuk runtime"
+          ],
+          [
+            "b",
+            ".jasper adalah file gambar latar belakang saja"
+          ],
+          [
+            "c",
+            ".jrxml hanya dipakai untuk database SQLite"
+          ],
+          [
+            "d",
+            "Keduanya identik dan tidak saling berhubungan"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Template .jrxml dikompilasi menjadi biner .jasper agar pengisian data di aplikasi lebih cepat."
+      },
+      {
+        "id": "q2",
+        "prompt": "Mengapa proyek Java sering gagal menjalankan JasperReports meski file jasperreports.jar sudah ditambahkan?",
+        "choices": [
+          [
+            "a",
+            "Pustaka dependensi pendukung seperti Apache Commons atau library PDF belum ikut ditambahkan atau versinya bentrok"
+          ],
+          [
+            "b",
+            "NetBeans tidak mendukung file XML"
+          ],
+          [
+            "c",
+            "Laporan hanya bisa dibuat dari browser"
+          ],
+          [
+            "d",
+            "MySQL melarang kueri SELECT untuk laporan"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "JasperReports bergantung pada beberapa JAR pendukung yang versinya harus selaras."
+      },
+      {
+        "id": "q3",
+        "prompt": "Apa keuntungan menguji pratinjau laporan langsung di desainer laporan sebelum memanggilnya dari kode Java?",
+        "choices": [
+          [
+            "a",
+            "Memastikan kueri SQL, pemetaan field, dan tata letak sudah benar sebelum integrasi kode"
+          ],
+          [
+            "b",
+            "Menghapus kebutuhan koneksi database saat aplikasi dijalankan"
+          ],
+          [
+            "c",
+            "Mengubah otomatis bahasa pemrograman menjadi Python"
+          ],
+          [
+            "d",
+            "Menyembunyikan seluruh kolom tabel"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Pratinjau memisahkan masalah desain template dari masalah integrasi kode Java."
+      }
+    ]
+  }
+}

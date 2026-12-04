@@ -1,0 +1,102 @@
+{
+  "courseId": "PBD2",
+  "meetingNo": 8,
+  "version": 1,
+  "title": "ALTER TABLE dan SELECT",
+  "provenance": "Latihan tambahan Academic Hub untuk persiapan UAS. Topik pertemuan merujuk pada RPS Perancangan Basis Data 2, halaman PDF 5.",
+  "sourcePage": 5,
+  "objective": "Ubah struktur tabel yang sudah ada dengan ALTER TABLE lalu verifikasi isi kolom hasilnya menggunakan kueri SELECT.",
+  "sections": [
+    {
+      "title": "Mengubah struktur tabel tanpa menghapus data",
+      "text": "Perintah ALTER TABLE dipakai untuk menambah kolom (ADD), mengubah tipe data atau batasan kolom (MODIFY/ALTER COLUMN), mengganti nama kolom, atau menghapus kolom (DROP COLUMN) pada tabel yang sudah terisi data."
+    },
+    {
+      "title": "Memeriksa hasil perubahan dengan SELECT",
+      "text": "Setelah struktur diubah, jalankan kueri SELECT dengan daftar kolom eksplisit dan LIMIT kecil untuk memeriksa apakah baris lama mendapat nilai default atau NULL sesuai rancangan."
+    },
+    {
+      "title": "Risiko perubahan skema pada data aktif",
+      "text": "Menambahkan batasan NOT NULL pada tabel yang sudah berisi baris memerlukan nilai DEFAULT agar perintah tidak gagal. Memperpendek panjang tipe VARCHAR juga berisiko memotong data lama."
+    }
+  ],
+  "formula": "ALTER TABLE mahasiswa ADD COLUMN status VARCHAR(20) NOT NULL DEFAULT 'aktif'; SELECT id, status FROM mahasiswa;",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Mengapa penambahan kolom NOT NULL pada tabel yang sudah memiliki baris sebaiknya disertai klausa DEFAULT?",
+        "choices": [
+          [
+            "a",
+            "Agar baris lama otomatis terisi nilai bawaan dan perintah ALTER tidak ditolak"
+          ],
+          [
+            "b",
+            "Agar tabel otomatis memiliki primary key baru"
+          ],
+          [
+            "c",
+            "Karena SELECT tidak bisa membaca nilai NULL"
+          ],
+          [
+            "d",
+            "Untuk menghapus indeks lama"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Tanpa nilai DEFAULT, DBMS tidak punya nilai sah untuk mengisi kolom NOT NULL pada baris yang sudah ada."
+      },
+      {
+        "id": "q2",
+        "prompt": "Klausa ALTER TABLE mana yang digunakan untuk menghapus sebuah kolom dari tabel?",
+        "choices": [
+          [
+            "a",
+            "DELETE COLUMN"
+          ],
+          [
+            "b",
+            "REMOVE FIELD"
+          ],
+          [
+            "c",
+            "DROP COLUMN"
+          ],
+          [
+            "d",
+            "TRUNCATE COLUMN"
+          ]
+        ],
+        "answer": "c",
+        "explanation": "DROP COLUMN adalah sintaks standar DDL untuk menghapus definisi kolom beserta nilainya."
+      },
+      {
+        "id": "q3",
+        "prompt": "Mengapa memilih nama kolom secara eksplisit pada SELECT lebih baik daripada memakai SELECT *?",
+        "choices": [
+          [
+            "a",
+            "Lebih jelas, hemat jaringan, dan tidak rusak saat urutan atau jumlah kolom tabel berubah"
+          ],
+          [
+            "b",
+            "SELECT * tidak bisa digabung dengan WHERE"
+          ],
+          [
+            "c",
+            "SELECT dengan nama kolom tidak pernah memakai indeks"
+          ],
+          [
+            "d",
+            "SELECT * selalu menghapus baris duplikat"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Menyebut kolom eksplisit menjaga kontrak data aplikasi tetap stabil meski struktur tabel berkembang."
+      }
+    ]
+  }
+}

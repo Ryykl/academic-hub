@@ -1,0 +1,223 @@
+{
+  "schemaVersion": "2.0",
+  "evaluatedAtUtc": "2026-12-03T11:45:23.751263+00:00",
+  "mode": "live",
+  "model": "academic-tutor",
+  "requested": 1,
+  "note": "Pemeriksaan otomatis mengukur dukungan sumber dan kontrak. Kualitas isi jawaban model memerlukan penilaian manusia.",
+  "humanReviewRequired": true,
+  "status": "issues_found",
+  "results": [
+    {
+      "id": "concept-09",
+      "type": "conceptual_reasoning",
+      "moduleId": 9,
+      "question": "Jelaskan konsep CSS dan Dasar Styling dalam mata kuliah Java Web Programming dan hubungannya dengan materi sebelumnya.",
+      "assertion": "retrieval_must_include_module_learning_steps",
+      "reviewPrompt": "Cocokkan definisi, contoh, dan hubungan dengan materi sebelumnya terhadap langkah belajarnya.",
+      "status": "blocked",
+      "checks": {
+        "learning_step_source": true,
+        "selected_module": true
+      },
+      "details": {},
+      "evidenceStatus": "strong",
+      "citationStatus": "not_applicable",
+      "sources": [
+        {
+          "sourceId": "jwp-learning-m09",
+          "sourceType": "Learning Steps",
+          "source": "Academic Hub Learning Steps · Modul 09 — CSS dan Dasar Styling",
+          "page": 11,
+          "reference": "Modul 09 · Learning Step 11",
+          "sourceStatus": "academic_hub_pedagogical_elaboration",
+          "evidenceStatus": "academic_hub_pedagogical_elaboration",
+          "moduleIds": [
+            9
+          ],
+          "sourceLink": "/api/ai/sources/chunk.jwp-learning-m09-p11-c0",
+          "sourceUrl": null
+        },
+        {
+          "sourceId": "jwp-learning-m09",
+          "sourceType": "Learning Steps",
+          "source": "Academic Hub Learning Steps · Modul 09 — CSS dan Dasar Styling",
+          "page": 4,
+          "reference": "Modul 09 · Learning Step 4",
+          "sourceStatus": "academic_hub_pedagogical_elaboration",
+          "evidenceStatus": "academic_hub_pedagogical_elaboration",
+          "moduleIds": [
+            9
+          ],
+          "sourceLink": "/api/ai/sources/chunk.jwp-learning-m09-p4-c0",
+          "sourceUrl": null
+        },
+        {
+          "sourceId": "jwp-learning-m09",
+          "sourceType": "Learning Steps",
+          "source": "Academic Hub Learning Steps · Modul 09 — CSS dan Dasar Styling",
+          "page": 2,
+          "reference": "Modul 09 · Learning Step 2",
+          "sourceStatus": "academic_hub_pedagogical_elaboration",
+          "evidenceStatus": "academic_hub_pedagogical_elaboration",
+          "moduleIds": [
+            9
+          ],
+          "sourceLink": "/api/ai/sources/chunk.jwp-learning-m09-p2-c0",
+          "sourceUrl": null
+        },
+        {
+          "sourceId": "jwp-audit-392646f7f161",
+          "sourceType": "Audit sumber",
+          "source": "Audit Sumber · Pemetaan sumber 21 PPT",
+          "page": 1,
+          "reference": "Bagian 1",
+          "sourceStatus": "audit_note_not_primary",
+          "evidenceStatus": "audit_note_not_primary",
+          "moduleIds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "sourceLink": "/api/ai/sources/chunk.jwp-audit-392646f7f161-p1-c1",
+          "sourceUrl": null
+        },
+        {
+          "sourceId": "jwp-course-profile",
+          "sourceType": "Peta kurikulum",
+          "source": "Academic Hub Course Profile · Java Web Programming",
+          "page": 1,
+          "reference": "Bagian 1",
+          "sourceStatus": "synthesized_course_profile",
+          "evidenceStatus": "synthesized_course_profile",
+          "moduleIds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "sourceLink": "/api/ai/sources/chunk.jwp-course-profile-p1-c2",
+          "sourceUrl": null
+        },
+        {
+          "sourceId": "jwp-ppt-pertemuan-17-java-web-fix",
+          "sourceType": "PPT dosen",
+          "source": "PPT Dosen · pertemuan 17 - java web fix.pptx · Modul Modul 09",
+          "page": 1,
+          "reference": "Slide 1",
+          "sourceStatus": "lecturer_slide_text",
+          "evidenceStatus": "lecturer_slide_text",
+          "moduleIds": [
+            9
+          ],
+          "sourceLink": "/api/ai/sources/chunk.jwp-ppt-pertemuan-17-java-web-fix-p1-c0",
+          "sourceUrl": null
+        },
+        {
+          "sourceId": "jwp-ppt-pertemuan-9-java-web",
+          "sourceType": "PPT dosen",
+          "source": "PPT Dosen · Pertemuan 9 - Java Web.pptx · Modul Modul 09",
+          "page": 1,
+          "reference": "Slide 1",
+          "sourceStatus": "lecturer_slide_text",
+          "evidenceStatus": "lecturer_slide_text",
+          "moduleIds": [
+            9
+          ],
+          "sourceLink": "/api/ai/sources/chunk.jwp-ppt-pertemuan-9-java-web-p1-c0",
+          "sourceUrl": null
+        },
+        {
+          "sourceId": "jwp-audit-93ce5f4f4a5e",
+          "sourceType": "Audit sumber",
+          "source": "Audit Sumber · Audit sumber Modul 09–21",
+          "page": 1,
+          "reference": "Bagian 1",
+          "sourceStatus": "audit_note_not_primary",
+          "evidenceStatus": "audit_note_not_primary",
+          "moduleIds": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "sourceLink": "/api/ai/sources/chunk.jwp-audit-93ce5f4f4a5e-p1-c3",
+          "sourceUrl": null
+        }
+      ],
+      "sourceNotices": [],
+      "answerMode": "evidence",
+      "modelGenerated": false,
+      "humanReview": "no_generated_answer",
+      "answer": "Ollama atau model tutor lokal belum tersedia. Gunakan hasil pencarian sumber di bawah.",
+      "seconds": 45.944
+    }
+  ],
+  "counts": {
+    "blocked": 1
+  },
+  "byType": {
+    "conceptual_reasoning": {
+      "blocked": 1
+    },
+    "code_reasoning": {},
+    "source_reasoning": {},
+    "conflict_or_abstention": {}
+  },
+  "modelGenerated": 0,
+  "humanReviewPending": 0,
+  "diagnostics": {
+    "exactCodeExamples": {
+      "found": 0,
+      "cases": 0
+    },
+    "allMappedFilesInDirectEvidence": {
+      "found": 0,
+      "cases": 0
+    }
+  }
+}

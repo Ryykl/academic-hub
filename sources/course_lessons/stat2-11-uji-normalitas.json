@@ -1,0 +1,111 @@
+{
+  "courseId": "STAT2",
+  "meetingNo": 11,
+  "version": 1,
+  "title": "Uji Normalitas",
+  "provenance": "Rangkaian pembelajaran disusun dari modul dosen Statistik II_P11.pptx (10 slide) dan RPS Statistik II halaman PDF 5.",
+  "sourcePage": 5,
+  "pptFile": "stat2/Statistik II_P11.pptx",
+  "objective": "Pilih dan tafsirkan uji normalitas Kolmogorov-Smirnov dan Shapiro-Wilk untuk menentukan kesiapan data bagi analisis parametrik atau perlunya transformasi.",
+  "sections": [
+    {
+      "title": "Langkah 1: Konsep dan tujuan uji normalitas",
+      "text": "Uji normalitas memeriksa apakah data mengikuti pola distribusi normal (kurva lonceng). Tujuannya ada tiga: memastikan syarat uji parametrik (seperti regresi dan ANOVA) terpenuhi, menentukan apakah perlu transformasi data, dan memilih uji statistik yang tepat."
+    },
+    {
+      "title": "Langkah 2: Asumsi sebelum menguji",
+      "text": "Data yang diuji harus berupa data kontinu (berkelanjutan), bukan data kategorikal murni. Ukuran sampel juga perlu cukup memadai agar hasil uji stabil dan akurat."
+    },
+    {
+      "title": "Langkah 3: Membandingkan Kolmogorov-Smirnov dan Shapiro-Wilk",
+      "text": "Uji Kolmogorov-Smirnov menghitung jarak maksimum (statistik D) antara distribusi kumulatif empiris sampel dengan distribusi normal teoritis. Uji Shapiro-Wilk mengukur kedekatan distribusi sampel dengan distribusi normal memakai statistik W (rentang 0 sampai 1, mendekati 1 berarti makin dekat ke normal sempurna) dan sangat kuat untuk sampel kecil hingga menengah."
+    },
+    {
+      "title": "Langkah 4: Aturan keputusan dan contoh penerapan",
+      "text": "Dengan taraf signifikansi umum alpha = 0,05: jika nilai p > 0,05, gagal tolak H0 sehingga data dianggap normal; jika nilai p < 0,05, tolak H0 sehingga data tidak normal. Contoh pada modul: menguji normalitas data tekanan darah pasien sebelum dan sesudah pengobatan obat baru."
+    },
+    {
+      "title": "Langkah 5: Tindak lanjut bila data tidak normal",
+      "text": "Jika p < 0,05, jangan langsung memaksakan uji parametrik. Periksa outlier, pertimbangkan transformasi data (misalnya transformasi logaritma seperti dicontohkan pada kasus tekanan darah), atau gunakan uji non-parametrik yang sesuai."
+    }
+  ],
+  "formula": "H0: Data berdistribusi normal | p > 0,05 -> gagal tolak H0 (normal) | p < 0,05 -> tolak H0 (tidak normal)",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Pada uji Shapiro-Wilk dengan alpha = 0,05 diperoleh W = 0,97 dan p = 0,31. Bagaimana keputusannya?",
+        "choices": [
+          [
+            "a",
+            "Gagal tolak H0; data memenuhi asumsi distribusi normal"
+          ],
+          [
+            "b",
+            "Tolak H0; data pasti tidak normal"
+          ],
+          [
+            "c",
+            "Data wajib diubah menjadi kategorikal"
+          ],
+          [
+            "d",
+            "Nilai W harus lebih besar dari 1 agar normal"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Karena p = 0,31 > 0,05, tidak ada cukup bukti menolak H0 sehingga data konsisten dengan distribusi normal."
+      },
+      {
+        "id": "q2",
+        "prompt": "Apa perbedaan cara kerja utama antara statistik D pada Kolmogorov-Smirnov dan statistik W pada Shapiro-Wilk?",
+        "choices": [
+          [
+            "a",
+            "Kolmogorov-Smirnov mengukur jarak maksimum antar distribusi kumulatif (D), sedangkan Shapiro-Wilk mengukur kedekatan distribusi sampel terhadap normal (W antara 0 dan 1)"
+          ],
+          [
+            "b",
+            "Shapiro-Wilk hanya untuk data nominal"
+          ],
+          [
+            "c",
+            "Kolmogorov-Smirnov tidak menghasilkan nilai p"
+          ],
+          [
+            "d",
+            "Keduanya menghitung rata-rata aritmetika saja"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "K-S berbasis jarak maksimum fungsi distribusi kumulatif (D), sedangkan Shapiro-Wilk berbasis statistik W (0 hingga 1)."
+      },
+      {
+        "id": "q3",
+        "prompt": "Sesuai contoh kasus tekanan darah pada modul, apa salah satu langkah yang dapat dilakukan jika data terbukti tidak normal?",
+        "choices": [
+          [
+            "a",
+            "Melakukan transformasi data (misalnya logaritma) atau beralih ke uji non-parametrik"
+          ],
+          [
+            "b",
+            "Menghapus separuh pasien secara acak"
+          ],
+          [
+            "c",
+            "Mengubah taraf signifikansi menjadi 0,90"
+          ],
+          [
+            "d",
+            "Tetap memaksakan hasil tanpa pengecekan ulang"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Transformasi logaritma dapat membantu menormalkan distribusi miring, atau peneliti dapat memakai metode non-parametrik."
+      }
+    ]
+  }
+}

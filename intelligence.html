@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="id" data-theme="ember">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#111316">
+  <meta name="description" content="Academic Intelligence — analytics, early warning, outcomes, deterministic reasoning, and local AI tutor.">
+  <title>Academic Intelligence — Academic Hub · v0.9.16</title>
+  <script src="js/motion-controller.js"></script>
+  <link rel="stylesheet" href="css/app.css?v=style-audit">
+  <link rel="stylesheet" href="css/editorial-motion.css?v=style-audit">
+  <link rel="stylesheet" href="css/intelligence-editorial.css?v=style-audit">
+  <link rel="stylesheet" href="css/motion-control.css">
+  <link rel="stylesheet" href="css/floating-tools.css?v=style-audit">
+</head>
+<body class="intelligence-page" data-theme="ember">
+  <div class="editorial-top-progress" aria-hidden="true"><span id="editorialScrollProgress"></span></div>
+  <header class="intelligence-header"><div class="intelligence-header-inner">
+    <a class="intelligence-brand" href="index.html" aria-label="Academic Hub home"><span class="intelligence-brand-mark">AH</span><span>Academic Hub<small>ACADEMIC INTELLIGENCE</small></span></a>
+    <div class="intelligence-actions"><span class="semester-pill">ACADEMIC INTELLIGENCE</span>
+      <a class="intelligence-back" href="index.html">← Back to portal</a>
+    </div>
+  </div></header>
+  <main class="intelligence-wrap">
+    <section class="intelligence-hero"><div><div class="ed-eyebrow"><span class="ed-eyebrow-line"></span> ACADEMIC HUB / INTELLIGENCE</div>
+      <h1>Academic<br><span>Intelligence.</span></h1>
+      <p>Analitik pembelajaran, early warning, outcome tracking, deterministic academic reasoning, dan AI Tutor lokal dalam satu ruang kerja akademik.</p>
+      <div id="who" class="muted">Memeriksa sesi…</div>
+    </div><aside class="intelligence-hero-side"><strong>Evidence-led academic insight</strong>Data mengikuti akses role dan catatan akademik yang tersedia. Sistem tidak mengarang CPL/CPMK atau mengubah indikator deskriptif menjadi keputusan otomatis.</aside></section>
+    <div class="tabs" role="tablist" aria-label="Academic Intelligence sections">
+      <button data-tab="overview" class="active">Overview</button><button data-tab="warning">Early Warning</button><button data-tab="outcomes">CPL / CPMK</button><button data-tab="lecturer">Lecturer Analytics</button><button data-tab="program">Program Analytics</button><button data-tab="reports">Reports</button><button data-tab="assistant">AI Tutor & Reasoning</button>
+    </div>
+    <section id="overview" class="panel"><h2>Performance overview.</h2><div id="metrics" class="grid"></div><div class="card"><h3>Course scope</h3><div id="courses"></div></div><div class="card"><h3>Outcome tracking</h3><div id="outcome-summary"></div></div></section>
+    <section id="warning" class="panel hidden"><h2>Early Warning System.</h2><p class="notice">Indikator deskriptif berbasis tugas melewati tenggat dan submission belum dinilai lebih dari 7 hari. Bukan prediksi kelulusan atau keputusan otomatis.</p><div id="warnings"></div></section>
+    <section id="outcomes" class="panel hidden"><h2>CPL & CPMK achievement tracking.</h2><p class="muted">Pemetaan harus dimasukkan berdasarkan RPS tervalidasi. Sistem tidak mengarang CPL/CPMK.</p>
+      <form id="outcome-form" class="card"><div class="row"><label>Course<select id="oc-course" required></select></label><label>Jenis<select id="oc-kind"><option>CPMK</option><option>SUB_CPMK</option><option>CPL</option></select></label><label>Kode<input id="oc-code" required placeholder="CPMK-01"></label><label>Parent code<input id="oc-parent" placeholder="CPL-01 / CPMK-01"></label></div>
+        <label>Judul<input id="oc-title" required></label><div class="row"><label>Target (%)<input id="oc-target" type="number" min="0" max="100" value="70"></label><label>Deskripsi<input id="oc-desc"></label></div><button>Simpan pemetaan</button><span id="oc-msg" class="muted"></span></form>
+      <div id="outcome-table"></div><form id="evidence-form" class="card"><h3>Record learning evidence</h3><p class="muted">Input evidence hanya untuk mahasiswa aktif pada course terkait.</p>
+        <label>Outcome mapping<select id="ev-mapping" required></select></label><label>Learner ID<input id="ev-learner" required placeholder="ID akun learner"></label>
+        <div class="row"><label>Source type<input id="ev-type" value="assessment"></label><label>Source ID<input id="ev-source" required></label><label>Score (0–100)<input id="ev-score" type="number" min="0" max="100" required></label></div><button>Record evidence</button><span id="ev-msg" class="muted"></span></form>
+    </section>
+    <section id="lecturer" class="panel hidden"><h2>Lecturer Performance Analytics.</h2><p class="muted">Metrik aktivitas pengajaran dan penyelesaian penilaian; bukan evaluasi kualitas pedagogis.</p><div id="lecturer-data"></div></section>
+    <section id="program" class="panel hidden"><h2>Analitik Program Studi.</h2><div id="program-data"></div></section>
+    <section id="reports" class="panel hidden"><h2>Academic Reporting & Export.</h2><p>Ekspor ringkasan berbasis data yang tersedia dan dapat diakses oleh role saat ini.</p><button id="export-json">Download JSON report</button> <button id="export-csv">Download CSV course metrics</button><div id="report-note" class="muted"></div></section>
+    <section id="assistant" class="panel hidden"><h2>AI Tutor</h2>
+      <div class="card tutor-status-card">
+        <div class="row">
+          <div><strong>Model lokal</strong><p id="ai-status" role="status">Memeriksa Ollama…</p><button id="ai-check-status" class="tutor-recheck" type="button">Periksa Ollama</button></div>
+          <div><strong>Indeks materi</strong><p id="kb-status">Memuat indeks sumber…</p></div>
+        </div>
+        <p class="tutor-source-note">Buka rujukan untuk mencocokkan jawaban dengan RPS, slide, atau langkah belajar. Cocokkan hasil OCR dengan slide asli sebelum dikutip. Pemeriksaan sintaks kode hanya memakai parse, lint, atau kompilasi.</p>
+      </div>
+      <div class="card tutor-chat-card">
+        <h3>Pertanyaan dan sumber</h3>
+        <div class="tutor-context-fields">
+          <label>Mata kuliah<select id="ai-course" disabled><option value="">Memuat mata kuliah…</option></select></label>
+          <label>Modul Java Web<select id="ai-module" disabled><option value="">Semua modul Java Web</option></select></label>
+          <label id="ai-step-label" hidden>Langkah belajar<select id="ai-step" disabled></select></label>
+        </div>
+        <p id="ai-module-help">Pilih Java Web Programming untuk menggunakan fokus modul dan langkah.</p>
+        <div id="ai-chat-log" class="chat-log" aria-live="polite"></div>
+        <label>Pertanyaan atau kata kunci<textarea id="ai-question" rows="3" maxlength="2000" placeholder="Contoh: Apa fungsi servlet?"></textarea></label>
+        <div class="tutor-chat-actions">
+          <button id="ask-ai" type="button" disabled>Kirim pertanyaan</button><button id="ai-search" type="button" disabled>Cari sumber</button><button id="ai-new-chat" type="button">Percakapan baru</button>
+        </div>
+        <p id="ai-answer" role="status"></p>
+      </div>
+      <div class="card"><h3>Deterministic Reasoning Lab — Functional Dependency</h3><p class="muted">Perhitungan closure, candidate key, partial dependency, dan sintesis 2NF/3NF dilakukan oleh Python. Model AI tidak menentukan hasil matematis ini.</p>
+        <p class="muted">Kolom dimulai kosong agar data contoh tidak dianggap sebagai data Anda. Gunakan tombol <strong>Muat contoh relasi</strong> jika ingin mencoba dataset latihan.</p>
+        <label>Atribut relasi (pisahkan dengan koma)</label><textarea id="fd-attributes" rows="2" placeholder="Contoh: NIM, Nama_Mahasiswa, Kode_MK, Nama_MK, Kode_Dosen, Nama_Dosen, Nilai"></textarea>
+        <label>Functional dependencies (satu per baris, gunakan -&gt;)</label><textarea id="fd-dependencies" rows="5" placeholder="NIM -&gt; Nama_Mahasiswa&#10;Kode_MK -&gt; Nama_MK, Kode_Dosen&#10;Kode_Dosen -&gt; Nama_Dosen&#10;NIM, Kode_MK -&gt; Nilai"></textarea>
+        <div class="row"><button id="fd-load-example" type="button">Muat contoh relasi</button><button id="fd-clear" type="button">Kosongkan</button><button id="fd-run" type="button">Analisis secara deterministik</button></div><pre id="fd-result" class="card"></pre></div>
+      <div class="card"><h3>Riwayat percakapan</h3><div id="ai-history" class="muted">Belum ada percakapan.</div></div>
+    </section>
+    <footer class="intelligence-footer"><span>ACADEMIC HUB · ACADEMIC INTELLIGENCE</span><span>Data-aware · Evidence-led · Role-scoped</span><span>Local-first academic workspace</span></footer>
+  </main>
+  <div id="ahFloatingToolsRoot" hidden></div>
+  <script src="js/backend-client.js?v=p0.1"></script>
+  <script src="js/course-data.js?v=0.9.15"></script><script src="js/tutor-view.js?v=p2.1"></script><script src="js/intelligence.js?v=p2.1"></script><script src="js/editorial-motion.js?v=ember-default"></script><script src="js/floating-tools.js?v=quick-actions-icon"></script>
+</body></html>

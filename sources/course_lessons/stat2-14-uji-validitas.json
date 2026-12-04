@@ -1,0 +1,111 @@
+{
+  "courseId": "STAT2",
+  "meetingNo": 14,
+  "version": 1,
+  "title": "Uji Validitas",
+  "provenance": "Rangkaian pembelajaran disusun dari modul dosen Statistik II_P14.pptx (10 slide) dan RPS Statistik II halaman PDF 6.",
+  "sourcePage": 6,
+  "pptFile": "stat2/Statistik II_P14.pptx",
+  "objective": "Bedakan validitas konten, kriteria, dan konstruk serta terapkan lima langkah pengujian validitas dan teknik analisis statistiknya.",
+  "sections": [
+    {
+      "title": "Langkah 1: Pengenalan dan tujuan uji validitas",
+      "text": "Validitas menunjukkan sejauh mana instrumen benar-benar mengukur konsep atau konstruk yang ingin diukur (misalnya tes IQ harus mengukur logika, bukan sekadar daya ingat). Tujuannya meminimalkan kesalahan interpretasi, meningkatkan kepercayaan dan kemampuan generalisasi hasil, serta memastikan instrumen selaras dengan tujuan penelitian. Catatan koreksi dari slide 2: validitas erat kaitannya dengan reliabilitas agar hasil penelitian akurat sekaligus konsisten."
+    },
+    {
+      "title": "Langkah 2: Tiga jenis utama uji validitas",
+      "text": "Modul membagi validitas menjadi tiga kelompok besar: (1) Validitas Konten, menilai keterwakilan butir terhadap domain konsep lewat penilaian skor panel ahli; (2) Validitas Kriteria, mengukur korelasi skor instrumen dengan kriteria eksternal, baik Validitas Prediktif (kinerja masa depan) maupun Validitas Konkuren (kriteria pada waktu bersamaan); (3) Validitas Konstruk, terdiri dari Validitas Konvergen (berkorelasi tinggi dengan instrumen konstruk sama) dan Validitas Diskriminan (tidak berkorelasi tinggi dengan konstruk berbeda)."
+    },
+    {
+      "title": "Langkah 3: Lima langkah pelaksanaan uji validitas",
+      "text": "Ikuti alur lima tahap: (1) definisikan konstruk atau variabel yang hendak diukur, (2) kembangkan instrumen yang relevan, (3) kumpulkan data dari sampel yang representatif, (4) analisis data dengan teknik statistik yang sesuai, dan (5) interpretasikan hasil untuk menetapkan status validitas instrumen."
+    },
+    {
+      "title": "Langkah 4: Teknik analisis dan interpretasi hasil",
+      "text": "Tiga pendekatan statistik utama yang dipakai adalah Analisis Korelasi (memeriksa hubungan skor instrumen atau butir dengan skor total/kriteria eksternal, misalnya r hitung > r tabel), Analisis Faktor (memeriksa struktur faktor dan muatan tiap item), dan Analisis Regresi (menguji kemampuan skor instrumen memprediksi skor kriteria)."
+    },
+    {
+      "title": "Langkah 5: Tindak lanjut keputusan",
+      "text": "Jika instrumen dan butirnya dinyatakan valid, instrumen siap dipakai pada pengumpulan data penelitian utama. Jika ada butir yang tidak valid, peneliti harus merevisi redaksi butir atau menggantinya lalu menguji ulang sebelum penelitian dijalankan."
+    }
+  ],
+  "formula": "3 Pilar Validitas: Konten (Panel Ahli) | Kriteria (Prediktif & Konkuren) | Konstruk (Konvergen & Diskriminan)",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Sebuah tes seleksi kerja diuji dengan melihat seberapa kuat skornya memprediksi performa kerja karyawan enam bulan kemudian. Jenis validitas apa yang sedang diuji?",
+        "choices": [
+          [
+            "a",
+            "Validitas Kriteria Prediktif"
+          ],
+          [
+            "b",
+            "Validitas Konten"
+          ],
+          [
+            "c",
+            "Validitas Diskriminan"
+          ],
+          [
+            "d",
+            "Uji Homogenitas Levene"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Validitas Prediktif (bagian dari Validitas Kriteria) menilai kemampuan skor instrumen memprediksi kinerja di masa depan."
+      },
+      {
+        "id": "q2",
+        "prompt": "Apa perbedaan antara Validitas Konvergen dan Validitas Diskriminan dalam Validitas Konstruk?",
+        "choices": [
+          [
+            "a",
+            "Konvergen menilai korelasi kuat dengan instrumen konstruk sama, sedangkan Diskriminan menilai tidak adanya korelasi tinggi dengan konstruk berbeda"
+          ],
+          [
+            "b",
+            "Konvergen hanya memakai panel ahli tanpa data empiris"
+          ],
+          [
+            "c",
+            "Diskriminan berarti semua butir kuesioner harus dibuang"
+          ],
+          [
+            "d",
+            "Keduanya hanya dipakai pada uji normalitas"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Validitas konstruk membutuhkan bukti bahwa instrumen menyatu dengan ukuran konstruk sejenis (konvergen) dan terpisah dari konstruk lain (diskriminan)."
+      },
+      {
+        "id": "q3",
+        "prompt": "Metode umum yang digunakan untuk mengevaluasi Validitas Konten pada tahap penyusunan instrumen adalah?",
+        "choices": [
+          [
+            "a",
+            "Penilaian relevansi dan keterwakilan tiap item oleh panel ahli di bidang terkait"
+          ],
+          [
+            "b",
+            "Mengubah semua jawaban responden menjadi peringkat acak"
+          ],
+          [
+            "c",
+            "Menghitung selisih absolut dari median kelompok"
+          ],
+          [
+            "d",
+            "Menjalankan uji Bartlett"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Validitas konten bertumpu pada evaluasi panel pakar untuk memastikan item mencakup domain konsep secara menyeluruh."
+      }
+    ]
+  }
+}

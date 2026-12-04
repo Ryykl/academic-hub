@@ -1,0 +1,470 @@
+{
+  "schemaVersion": "1.0",
+  "ocrEngine": "Tesseract 5",
+  "languages": "ind+eng",
+  "notice": "OCR is unverified transcription of text embedded in lecturer slide images. It is supporting evidence only; do not override editable slide text or RPS.",
+  "pptFiles": 21,
+  "imageObjects": 82,
+  "slidesWithUsableOcr": 29,
+  "items": [
+    {
+      "id": "ocr-955d4c760ab61fd9",
+      "courseId": "JWP",
+      "sourceFile": "Pert 15 - Java Web.pptx",
+      "slide": 2,
+      "moduleIds": [
+        13,
+        14,
+        17,
+        18
+      ],
+      "imageIndex": 1,
+      "shapeName": "object 4",
+      "text": "€1DAbahan ajar\\javaseript\\@eb80-ue html - Microsoft Internet Explorer Ele File Edit View Favorites Tools Help ae : : = Sy : >» & Back QO [x] Bi A po) Search 5) Favorites €4) gS HA | J Address | @) D:\\bahan ajar\\javascripth@cb80~ue.html Iv Eco Links “Gx . . Latihan Event OnClick Pilih warna favorit anda. si Done 2 My Computer #",
+      "confidence": 67.3,
+      "evidenceStatus": "ocr_unverified"
+    },
+    {
+      "id": "ocr-9a3c3475a9d3bc49",
+      "courseId": "JWP",
+      "sourceFile": "Pert 15 - Java Web.pptx",
+      "slide": 4,
+      "moduleIds": [
+        13,
+        14,
+        17,
+        18
+      ],
+      "imageIndex": 1,
+      "shapeName": "object 5",
+      "text": "€1D-bahan ajar\\javascript\\2b309--ue. html - Microsoft Internet Explorer Elele File Edit View Favorites Tools Help ae — — = = mM = = » @ Back ~ (—) |x] (2) D yo) Search YG Favorites \"3 (3- & 2 (J or a Address |@)) D:\\bahan ajar\\javascript\\2b309~ue. html |v Go Links > @y ~ Latihan Event OnFocus dan OnBlur a REGISTRASI NIM : | NAMA : | ALAMAT | | €| Silahkan Mengisi NIM Anda 23 My Computer :",
+      "confidence": 71.9,
+      "evidenceStatus": "ocr_unverified"
+    },
+    {
+      "id": "ocr-82a9212386f77cef",
+      "courseId": "JWP",
+      "sourceFile": "Pert 15 - Java Web.pptx",
+      "slide": 5,
+      "moduleIds": [
+        13,
+        14,
+        17,
+        18
+      ],
+      "imageIndex": 2,
+      "shapeName": "object 7",
+      "text": "€1D-bahan ajarijavascripti7b521-ue.html - Microsoft Internet Explorer “Gx File Edit View Favorites Tools Help ae Back D [x] [2] A £ Search se Favorites G2) B- & 5 LJ “~~ i Address €) D:\\bahan ajar\\javascript\\7521~ue. html |v. Ej co Links ? eS T . Latihan Event OnLoad dan OnUnLoad 1“ ' ' ' ' ' ,' ,', ,? , ? SELAMAT DATANG Sekarang Menunjukkan Jam 23:40:17 | &i Anda datang pada tanggal 29/5/2006 . 23 My Computer 5",
+      "confidence": 65.1,
+      "evidenceStatus": "ocr_unverified"
+    },
+    {
+      "id": "ocr-e75ee16bf2582442",
+      "courseId": "JWP",
+      "sourceFile": "Pertemuan 1 Java Web.pptx",
+      "slide": 8,
+      "moduleIds": [
+        1
+      ],
+      "imageIndex": 1,
+      "shapeName": "object 2",
+      "text": "Provinat Tamu —— Index Nama Member Acara asa, My Daftar Logout Profile Artikel Profil Update Delete Tambah Data",
+      "confidence": 77.9,
+      "evidenceStatus": "ocr_unverified"
+    },
+    {
+      "id": "ocr-89cda6589b940253",
+      "courseId": "JWP",
+      "sourceFile": "Pertemuan 12 - java web.pptx",
+      "slide": 3,
+      "moduleIds": [
+        15
+      ],
+      "imageIndex": 1,
+      "shapeName": "object 2",
+      "text": "€@)Latihan Objek Date - Microsoft Internet Explorer Ads Eile Edit View Favorites Tools Help a Dar CE - [x] [2] @ PO semen slo revortes € | (A- LS “LJ> B32 Address Aa D:\\bahan ajar\\javascript\\7aaf3~ue.html ly Sia links > ey ~ Latihan Objek Date/Tanggal Sekarang adalah hari :Selasa,tanggal : 9 Mei 2006 Jam sekarang - 8:40:12 € Done 24 My Computer",
+      "confidence": 67.6,
+      "evidenceStatus": "ocr_unverified"
+    },
+    {
+      "id": "ocr-2f9140a9d5ac3855",
+      "courseId": "JWP",
+      "sourceFile": "Pertemuan 12 - java web.pptx",
+      "slide": 5,
+      "moduleIds": [
+        15
+      ],
+      "imageIndex": 1,
+      "shapeName": "object 3",
+      "text": "@)LAtihan Objek Math» - Microsoft Internet Explorer AbXx File Edit View Favorites Tools Help ae @ Back + © [x] (2) Ay £ Search Sea Favorites G ai T in Address €) D:\\bahan ajar\\javascript|3a8b9~ue. html lv Go Links 2 3 T Latihan Dengan Objek Math antara 10 dan 5 lebih besar 10 5 pangkat 10 adalah 9765625 Anda adalah pengunjung yang ke 19724. Akar dari 19724 adalah 140.4421589124861 &i Done 8 My Computer a",
+      "confidence": 76.8,
+      "evidenceStatus": "ocr_unverified"
+    },
+    {
+      "id": "ocr-47dfc98e2b35b384",
+      "courseId": "JWP",
+      "sourceFile": "Pertemuan 13 - Java Web.pptx",
+      "slide": 2,
+      "moduleIds": [
+        13,
+        16
+      ],
+      "imageIndex": 1,
+      "shapeName": "object 2",
+      "text": "€)D:\\bahan ajar\\javascript\\/4f28~ ue. html - Microsoft Internet Explorer Elle File Edit View Favorites Tools Help ae sp) 5: >) [x] (2) 2 ya ) Search Sea Favorites & \" & Ie - ia Address €) D:\\bahan ajar\\javascript\\74f28~ue. html Is >} Go Links 2 Sd x Latihan Objek Siring Namaku adalah = Shafana Vevica Panjang namaku adalah 14 karakter method BIG = Shafana Vevica method SMALL = Shafana Vevica method SUB = Shafana Vevica method SUP = Shafana Vevica method BOLD = Shafana Vevica method ITALIC = Shajana Vevica method FONTCOLOR = Shafana Vewica method LOWERCASE = shafana vevica method UPPERCASE = SHAFANA VEVICA method SUBSTRING = haf method STRIKE = ShatanaVeriea method CharAT =f method Link = Shafana Vewca Index Huruf c = 12 Kata Yang Tersisa = Vewica &i Done 4 My Computer",
+      "confidence": 80.4,
+      "evidenceStatus": "ocr_unverified"
+    },
+    {
+      "id": "ocr-02f66bc08aea3786",
+      "courseId": "JWP",
+      "sourceFile": "Pertemuan 13 - Java Web.pptx",
+      "slide": 4,
+      "moduleIds": [
+        13,
+        16
+      ],
+      "imageIndex": 1,
+      "shapeName": "object 2",
+      "text": "€] Belajar objek Document - Microsoft Internet Explorer Elle File Edit View Favorites Tools Help ae * —~ A = » Address €) D:\\bahan ajarijavascriptif422F-ue, html Is >} Go Links 2 Sd Se Latihan Objek Document Dengan perintah ini maka teks dalam dokumen ini akan berwarna putih Warna Link — &i Done 4 My Computer",
+      "confidence": 79.2,
+      "evidenceStatus": "ocr_unverified"
+    },
+    {
+      "id": "ocr-c53e2d3c18fee431",
+      "courseId": "JWP",
+      "sourceFile": "Pertemuan 14 - Java Web Programming.pptx",
+      "slide": 2,
+      "moduleIds": [
+        20
+      ],
+      "imageIndex": 1,
+      "shapeName": "object 2",
+      "text": "3 Web Client server Mac OS — S om ‘ = asp ties — TS Datatose Tn stored here ! (Web server) Widows 98",
+      "confidence": 61.6,
+      "evidenceStatus": "ocr_unverified"
+    },
+    {
+      "id": "ocr-75752a8c2897d5aa",
+      "courseId": "JWP",
+      "sourceFile": "Pertemuan 14 - Java Web Programming.pptx",
+      "slide": 6,
+      "moduleIds": [
+        20
+      ],
+      "imageIndex": 1,
+      "shapeName": "object 5",
+      "text": "Hello Paul, Your reguest was received and forwarded at Mon Oct 07 13:53:21 EDT 2002 2 eee Ramee arses al =s",
+      "confidence": 76.5,
+      "evidenceStatus": "ocr_unverified"
+    },
+    {
+      "id": "ocr-a147860ad1ff3696",
+      "courseId": "JWP",
+      "sourceFile": "Pertemuan 18 Java Web.pptx",
+      "slide": 3,
+      "moduleIds": [
+        15
+      ],
+      "imageIndex": 1,
+      "shapeName": "object 4",
+      "text": "€@)Latihan Objek Date - Microsoft Internet Explorer Ads Eile Edit View Favorites Tools Help a Dar CE - [x] [2] @ PO semen slo revortes € | (A- LS “LJ> B32 Address Aa D:\\bahan ajar\\javascript\\7aaf3~ue.html ly Sia links > ey ~ Latihan Objek Date/Tanggal Sekarang adalah hari :Selasa,tanggal : 9 Mei 2006 Jam sekarang - 8:40:12 € Done 24 My Computer",
+      "confidence": 67.6,
+      "evidenceStatus": "ocr_unverified"
+    },
+    {
+      "id": "ocr-ab5c8483148d88d0",
+      "courseId": "JWP",
+      "sourceFile": "Pertemuan 18 Java Web.pptx",
+      "slide": 5,
+      "moduleIds": [
+        15
+      ],
+      "imageIndex": 1,
+      "shapeName": "object 3",
+      "text": "@)LAtihan Objek Math» - Microsoft Internet Explorer AbXx File Edit View Favorites Tools Help ae @ Back + © [x] (2) Ay £ Search Sea Favorites G ai T in Address €) D:\\bahan ajar\\javascript|3a8b9~ue. html lv Go Links 2 3 T Latihan Dengan Objek Math antara 10 dan 5 lebih besar 10 5 pangkat 10 adalah 9765625 Anda adalah pengunjung yang ke 19724. Akar dari 19724 adalah 140.4421589124861 &i Done 8 My Computer a",
+      "confidence": 76.8,
+      "evidenceStatus": "ocr_unverified"
+    },
+    {
+      "id": "ocr-03b6fdbb6d2595ff",
+      "courseId": "JWP",
+      "sourceFile": "Pertemuan 19 - Java Web.pptx",
+      "slide": 2,
+      "moduleIds": [
+        19
+      ],
+      "imageIndex": 1,
+      "shapeName": "object 7",
+      "text": "| 81 membuat Marquee Pada Status bar - Microsoft Internet Explorer Sra file Edt View Favorites Tools Help GG cS. & ae @ @ @ P semen She reverts el @- & SM Ades | Oibanan serevascrtestofue ml ___* | ss Jin 5 | Google-| | IG) Search = Be Bat noored SF check HK a Friend...Apa Khabar? H4. - To My website Welcome Tan 7 (MM My Computer A",
+      "confidence": 57.8,
+      "evidenceStatus": "ocr_unverified"
+    },
+    {
+      "id": "ocr-bf0601c8bca1000b",
+      "courseId": "JWP",
+      "sourceFile": "Pertemuan 19 - Java Web.pptx",
+      "slide": 3,
+      "moduleIds": [
+        19
+      ],
+      "imageIndex": 1,
+      "shapeName": "object 2",
+      "text": "(8 Latihan Frame - Microsoft Internet Explorer FP Eile Edit View Favorites Tools Help Address | (8) Dbahan ajarjavascripti8ffe8wue.html T| Dea Links , Gr Google - \"| IG) Search ~ By 9 Si hocked MF check + » Pilih latihan Dibawah Ini ... Halaman ini dengan © Matematik: EE menggunakan ~ Objek teks Frame Objek Select Objek Check Design By Irawan Afrianto perenne] Email :irawan@unikom.ac.id | tampilkan...| (| Done (MM My Computer",
+      "confidence": 72.1,
+      "evidenceStatus": "ocr_unverified"
+    },
+    {
+      "id": "ocr-f77362c659983c65",
+      "courseId": "JWP",
+      "sourceFile": "Pertemuan 19 - Java Web.pptx",
+      "slide": 4,
+      "moduleIds": [
+        19
+      ],
+      "imageIndex": 1,
+      "shapeName": "object 2",
+      "text": "as ai ia Ao sg Ae PN Latihan Frame - Microsoft Internet Explorer =n ea ie BS File Edit View Favorites _ Help G6 = 25 @ . @ @ @ psx he revere tel @- & s8 . »Iaommmsmiastottensim 1000 tp M Google || Gsan sa G Sitoooted MP check <Q Mt | Matematika (Objek teks . Masukan : (tampilkan. . | Output jurusan : = Done Ba My Computer TA",
+      "confidence": 47.6,
+      "evidenceStatus": "ocr_unverified"
+    },
+    {
+      "id": "ocr-8871aaaafc8125e6",
+      "courseId": "JWP",
+      "sourceFile": "Pertemuan 2 - Java Web.pptx",
+      "slide": 14,
+      "moduleIds": [
+        2
+      ],
+      "imageIndex": 1,
+      "shapeName": "object 2",
+      "text": "f Penggunaan atribut Cellpaddinc X € G @ localhost/modul_web1/tabelcell.html Belajar atribut cellpadding & cellspacing dalam Tabel Baris 1. Kolom 1|Baris 1. Kolom 2|Baris 1, Kolom 3 Baris 1. Kolom 1 || Baris 1. Kolom 2 || Baris 1. Kolom 3 Baris 2. Kolom 1 || Baris 2. Kolom 2 || Baris 2. Kolom 3",
+      "confidence": 89.3,
+      "evidenceStatus": "ocr_unverified"
+    },
+    {
+      "id": "ocr-fedffa959d54a79f",
+      "courseId": "JWP",
+      "sourceFile": "Pertemuan 20 - Java Web.pptx",
+      "slide": 1,
+      "moduleIds": [
+        20
+      ],
+      "imageIndex": 1,
+      "shapeName": "object 2",
+      "text": "Gambaran arsitektur Java o TM (2) Java Platform Desktop © An as bas consumer o 1 oman devices Low-end iBacneues. —— _| consumer - devices (5) 5 7 en Smart- Java Java 2 | Personal Profile ) Enterprise] | Standard ce (J2EE) (J2SE) om ad — ,S Java 2 Micro Edition (J2ME) JavaOne",
+      "confidence": 71.4,
+      "evidenceStatus": "ocr_unverified"
+    },
+    {
+      "id": "ocr-337e46775f777c5d",
+      "courseId": "JWP",
+      "sourceFile": "Pertemuan 20 - Java Web.pptx",
+      "slide": 2,
+      "moduleIds": [
+        20
+      ],
+      "imageIndex": 1,
+      "shapeName": "object 3",
+      "text": "a-@ E-lib Web Pages La META-INF | gf) Templates {)) WEB-INF | D5 images |. il) detilposting.jsp LB) Formlogin.jsp | BB) Formposting.jsp |B] formregister.isp |.) home.isp | BB) index.jsp @-IK Configuration Files | bee) MANIFEST.MF Lo 2) context.xml heft web.xml vol} Server Resources a (3 Source Packages |. a-fA controller ea) ActionServlet.java | blg) InisialisasiDB.java a PE dao i @ -) dao.mysal | &-f) model Ig) Author.java a Si Comment.java ta: ey Post.java [4 Test Packages a- Ig Libraries |. R- 3 MySQL JDBC Driver - mysql-connector- |B} ISTLL.1 -standard.jar",
+      "confidence": 55.2,
+      "evidenceStatus": "ocr_unverified"
+    },
+    {
+      "id": "ocr-15f72f243e9f08aa",
+      "courseId": "JWP",
+      "sourceFile": "Pertemuan 20 - Java Web.pptx",
+      "slide": 3,
+      "moduleIds": [
+        20
+      ],
+      "imageIndex": 1,
+      "shapeName": "object 2",
+      "text": "cae 20. (J Response} 4 Hae i Application Server Enterprise Servers!",
+      "confidence": 54.3,
+      "evidenceStatus": "ocr_unverified"
+    },
+    {
+      "id": "ocr-41c5cf352a7bc534",
+      "courseId": "JWP",
+      "sourceFile": "Pertemuan 21 - java Web.pptx",
+      "slide": 2,
+      "moduleIds": [
+        21
+      ],
+      "imageIndex": 1,
+      "shapeName": "object 4",
+      "text": "| PN Aa nana EN So —— a : ' i Re : : ! H wa 2 H AI » ' Application Server Enterprise Servers/ Data Sources ——--—-:",
+      "confidence": 56.8,
+      "evidenceStatus": "ocr_unverified"
+    },
+    {
+      "id": "ocr-e93651c4f5d25d6d",
+      "courseId": "JWP",
+      "sourceFile": "Pertemuan 21 - java Web.pptx",
+      "slide": 3,
+      "moduleIds": [
+        21
+      ],
+      "imageIndex": 1,
+      "shapeName": "object 2",
+      "text": "Li : : 22 (Model) | si IagBean t +> : Application Server Sa og reel |",
+      "confidence": 50.6,
+      "evidenceStatus": "ocr_unverified"
+    },
+    {
+      "id": "ocr-ec458755a24c1a89",
+      "courseId": "JWP",
+      "sourceFile": "Pertemuan 6 - Java Web.pptx",
+      "slide": 2,
+      "moduleIds": [
+        6
+      ],
+      "imageIndex": 1,
+      "shapeName": "object 4",
+      "text": "@] Percabangan IF-ELSE - Microsoft Internet Explorer (Jee File Edit View Favorites Tools Help An @ Back (3) [x] [2 @ JO search Sie Favorites @ @- & + lima hg Ka 33 Address (#3 D:lbahan ajarljavascriptbac3b~ue. html xl | tints 2 GH 7 dAP Oontions (IRI Sotwae ~[[ TPB fo files K2 ~ Be ~ BY BPoaPdrve ~ Bilangan Negatif, Nol, Atau Positif ??? Masukkan Bilangan | | | Done 19 My Computer",
+      "confidence": 60.0,
+      "evidenceStatus": "ocr_unverified"
+    },
+    {
+      "id": "ocr-970e82331aa29a54",
+      "courseId": "JWP",
+      "sourceFile": "Pertemuan 6 - Java Web.pptx",
+      "slide": 3,
+      "moduleIds": [
+        6
+      ],
+      "imageIndex": 1,
+      "shapeName": "object 9",
+      "text": "NN ui Ages Ole 01 DEG) Po Fera @) B-S fas > SB Raya (BY Oatatan swe ineancretibactmun tet On B0 en GP Goster asam, PT ER Nina | F-Body - Bilangan Negatif, Nol, Atau Positif ??? Murikkan Bisngan 143 Ke edad eacerer on aa recht pusaran nn | RI MORI SS Darren",
+      "confidence": 36.2,
+      "evidenceStatus": "ocr_unverified"
+    },
+    {
+      "id": "ocr-efa7f155453d1582",
+      "courseId": "JWP",
+      "sourceFile": "Pertemuan 6 - Java Web.pptx",
+      "slide": 3,
+      "moduleIds": [
+        6
+      ],
+      "imageIndex": 2,
+      "shapeName": "object 10",
+      "text": "SY RAN HTT SE ALAN RUIN NYATA Sx O=- © WEG) Pow Pete @ P3 Tas, OS Hors Blorpremamrennipcbemtid Se GOW Qovices iis wil JAI 3 DATO te «7 - - Bow dee - Bilangan Negatif, Nol, Atau Positif ??? Manukhas Pdangan 143 (aa) ss) 1 B) bore Marth 19, 500%",
+      "confidence": 44.3,
+      "evidenceStatus": "ocr_unverified"
+    },
+    {
+      "id": "ocr-320c6b1738a5711b",
+      "courseId": "JWP",
+      "sourceFile": "Pertemuan 6 - Java Web.pptx",
+      "slide": 7,
+      "moduleIds": [
+        6
+      ],
+      "imageIndex": 1,
+      "shapeName": "object 2",
+      "text": "€) Percabangan IF-ELSE 3 - Microsoft Internet Explorer 3 a & File Edit View Favorites Tools Help ae @ sack © [x] [2] @ DO search Se Favorites & @- SS 4 if Address €) D:\\bahan ajar\\javascript\\latif3. HTML Go Links 2 G7 DAP Woptons (IRI Sotwae ~|[ sd || OA! Oo files | 4 Menghitung Indeks Prestasi Quis Tugas UTS UAS ary! Jeon” Jeon” Ika! | Indeks Prestasi!” (Keterangan! |",
+      "confidence": 62.5,
+      "evidenceStatus": "ocr_unverified"
+    },
+    {
+      "id": "ocr-b04bb0e307a6495e",
+      "courseId": "JWP",
+      "sourceFile": "Pertemuan 6 - Java Web.pptx",
+      "slide": 8,
+      "moduleIds": [
+        6
+      ],
+      "imageIndex": 1,
+      "shapeName": "object 5",
+      "text": "€) Percabangan IF-ELSE 3 - Microsoft Internet Explorer 3 a x] File Edit View Favorites Tools Help ae © sack © [x] [2] @ DO search Se Favorites & @- SS 4 if Address €) D:\\bahan ajar\\javascript\\latif3. HTML Go Links 2 G7 DAP Woptons (IRI Sotwae ~|[ sd || BOA! Oo files Oe | 4 Menghitung Indeks Prestasi Quis Tugas UTS UAS (10%) {78 |keoveniso | omy | tary 0",
+      "confidence": 62.4,
+      "evidenceStatus": "ocr_unverified"
+    },
+    {
+      "id": "ocr-aafe37793ffa1439",
+      "courseId": "JWP",
+      "sourceFile": "Pertemuan 6 - Java Web.pptx",
+      "slide": 9,
+      "moduleIds": [
+        6
+      ],
+      "imageIndex": 1,
+      "shapeName": "object 2",
+      "text": "@ Percabangan Switch - Microsoft Internet Explorer Abxi File Edit View Favorites Tools Help ae =I - — — = - » (<) Back © [x] [2] A) PD search Se Favorites G @- SS 2 Address #1Dsbahan ajarfjavascriptilatswitch.HTML Go Links >” G7 DAP Woptons (IRI Sotwae ~|[ sd || BOA! Oo files Oe | 4 Penggunaan Percabangan Switch Masukkan Nomor Bulan [1-12] [1 |",
+      "confidence": 65.6,
+      "evidenceStatus": "ocr_unverified"
+    },
+    {
+      "id": "ocr-a6112a6777595f91",
+      "courseId": "JWP",
+      "sourceFile": "Pertemuan 6 - Java Web.pptx",
+      "slide": 9,
+      "moduleIds": [
+        6
+      ],
+      "imageIndex": 3,
+      "shapeName": "object 4",
+      "text": "@ Percabangan Switch - Microsoft Internet Explorer Abxi File Edit View Favorites Tools Help ae =I - — — = - » (<) Back © [x] [2] A) PD search Se Favorites G @- SS 2 Address #1Dsbahan ajarfjavascriptilatswitch.HTML Go Links >” G7 DAP Woptons (IRI Sotwae ~|[ sd || BOA! Oo files Oe | 4 Penggunaan Percabangan Switch Masukkan Nomor Bulan [1-12] jt |",
+      "confidence": 65.6,
+      "evidenceStatus": "ocr_unverified"
+    },
+    {
+      "id": "ocr-197e42d8bfd53d3a",
+      "courseId": "JWP",
+      "sourceFile": "Pertemuan 6 - Java Web.pptx",
+      "slide": 9,
+      "moduleIds": [
+        6
+      ],
+      "imageIndex": 5,
+      "shapeName": "object 6",
+      "text": "@ Percabangan Switch - Microsoft Internet Explorer Abxi File Edit View Favorites Tools Help ae =I - — — = - » (<) Back © [x] [2] A) PD search Se Favorites G @- SS 2 Address #1Dsbahan ajarfjavascriptilatswitch.HTML Go Links >” G7 DAP Woptons (IRI Sotwae ~|[ sd || BOA! Oo files Oe | 4 Penggunaan Percabangan Switch Masukkan Nomor Bulan [1-12] :|55 |",
+      "confidence": 66.0,
+      "evidenceStatus": "ocr_unverified"
+    },
+    {
+      "id": "ocr-227a352260bb618f",
+      "courseId": "JWP",
+      "sourceFile": "Pertemuan 6 - Java Web.pptx",
+      "slide": 10,
+      "moduleIds": [
+        6
+      ],
+      "imageIndex": 1,
+      "shapeName": "object 5",
+      "text": "€) Tugas Latihan If-Else - Microsoft Internet Explorer 3 a x] File Edit View Favorites Tools Help ae A — . — Ta » © pack © [x] [2] @ DO search Sie Favorites & @- i 2 Address #1Dsbahan ajar\\javascript\\S779c~ue. html [Favorites | IS ea Links >” G7 DAP Woptons (IRI Sotwae ~|[ sd || BOA! OO files «Oe | 4 Travel Bintang Abadi Nama { Harga Tree eee Diskon : Jumlah Tiket | | Total Bayar Lo) Member : Ora",
+      "confidence": 66.0,
+      "evidenceStatus": "ocr_unverified"
+    },
+    {
+      "id": "ocr-4ebe9ab722713910",
+      "courseId": "JWP",
+      "sourceFile": "Pertemuan 7 - Java Web.pptx",
+      "slide": 9,
+      "moduleIds": [
+        7
+      ],
+      "imageIndex": 1,
+      "shapeName": "object 5",
+      "text": "BI Latihan for es 4 <— Cc QD tocathest/mocdiul web Alunan Per phy Saya Sedang Belsiar Dasar Pemrograman Web Saya Sedang Belajar Dasar Pemrograman Web Saya Sedang Belajar Dasar Pemrograman Web Saya Sedang Belajar Dasar Pemrograman Web Saya Sedang Belajar Dasar Pernrograman Web Sava Sedang Belajar Dasar Pemrograman Web Saya Sedang Belajar Dasar Pemrosgraman Web Saya Sedang Belajar Dasar Pemrograman Web Saya Sedang Belajar Dasar Pemrograman Web Saya Sedang Belajar Dasar Pemrograman Web Saya Sedang Belajar Dasar Pemrograman Web Saya Sedang Belajar Dasar Permrograman Web Saya Sedang Belajar Dasar Pemrograman Web Saya Sedang Belainr Dasar Pemrograman Web Saya Sedang Belajar Dasar Pemrograman Web Sava Sedang Belajar Dasar Perarograman Web Saya Sedang Belajar Dasar Pemrograrian Web Sava Sedang Belajar Dasar Pemrograman Web Saya Sedang Belnjar Danar Pemrograman Web Saya Sedang Belajar Dasar Pemrograman Wet",
+      "confidence": 79.2,
+      "evidenceStatus": "ocr_unverified"
+    },
+    {
+      "id": "ocr-4804bbd59296cf52",
+      "courseId": "JWP",
+      "sourceFile": "Pertemuan 9 - Java Web.pptx",
+      "slide": 7,
+      "moduleIds": [
+        9
+      ],
+      "imageIndex": 1,
+      "shapeName": "object 2",
+      "text": "pe Margin 0. ‘ \" Content. 1",
+      "confidence": 62.4,
+      "evidenceStatus": "ocr_unverified"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "coding-portal": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Coding Portal",
+      "options": {
+        "baseURL": "https://coding-portal.premiumportal.id/api/v1"
+      },
+      "models": {
+        "deepseek-v4-pro": {
+          "name": "Deepseek V4 Pro (Latest)"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "courseId": "STAT2",
+  "meetingNo": 4,
+  "version": 1,
+  "title": "Analisis Korelasi Rank Spearman",
+  "provenance": "Rangkaian pembelajaran disusun dari modul dosen Statistik II_P4.pptx (10 slide) dan RPS Statistik II halaman PDF 2.",
+  "sourcePage": 2,
+  "pptFile": "stat2/Statistik II_P4.pptx",
+  "objective": "Hitung dan tafsirkan korelasi Rank Spearman (rho) untuk data ordinal atau data non-normal yang berhubungan secara monotonik.",
+  "sections": [
+    {
+      "title": "Langkah 1: Konsep inti dan kegunaan",
+      "text": "Korelasi Rank Spearman mengukur kekuatan dan arah hubungan monotonik antara dua variabel. Metode ini berguna ketika data berskala ordinal atau tidak memenuhi asumsi normalitas yang disyaratkan korelasi Pearson."
+    },
+    {
+      "title": "Langkah 2: Asumsi yang perlu diperiksa",
+      "text": "Pastikan tiga hal sebelum menghitung: variabel berskala ordinal atau dapat diubah menjadi peringkat (rank), hubungan antarvariabel bersifat monotonik (cenderung naik atau turun searah meski tidak harus garis lurus), dan tiap pasangan observasi saling independen."
+    },
+    {
+      "title": "Langkah 3: Prosedur perhitungan",
+      "text": "Urutkan dan beri peringkat pada masing-masing variabel, hitung selisih peringkat (d) untuk setiap pasangan data, kuadratkan tiap selisih (d^2), lalu hitung koefisien rho dengan rumus Spearman."
+    },
+    {
+      "title": "Langkah 4: Interpretasi, signifikansi, dan contoh penerapan",
+      "text": "Nilai rho berada di rentang -1 sampai +1: mendekati +1 berarti hubungan positif kuat, mendekati -1 berarti hubungan negatif kuat, dan mendekati 0 berarti lemah atau tidak ada korelasi. Uji signifikansi dilakukan dengan membandingkan nilai p terhadap alpha (misalnya 0,05). Contoh penerapannya meliputi hubungan peringkat kepuasan pelanggan dengan jumlah pembelian, serta peringkat kinerja karyawan dengan lama bekerja."
+    },
+    {
+      "title": "Langkah 5: Kelebihan dan keterbatasan",
+      "text": "Keunggulan Spearman adalah tidak memerlukan asumsi distribusi normal dan lebih tahan terhadap outlier. Keterbatasannya, daya uji Spearman lebih rendah dibanding Pearson jika data sebenarnya memenuhi syarat parametrik."
+    }
+  ],
+  "formula": "rho = 1 - (6 * sum(d^2)) / (n * (n^2 - 1)) | Rentang: -1 <= rho <= +1 | Signifikan jika p < alpha",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Kapan korelasi Rank Spearman lebih tepat dipilih dibanding korelasi Pearson?",
+        "choices": [
+          [
+            "a",
+            "Saat data berskala ordinal atau tidak memenuhi asumsi normalitas"
+          ],
+          [
+            "b",
+            "Saat variabel hanya berjumlah satu"
+          ],
+          [
+            "c",
+            "Saat ingin membandingkan rata-rata empat kelompok sekaligus"
+          ],
+          [
+            "d",
+            "Saat semua data bernilai konstan"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Spearman adalah metode non-parametrik berbasis peringkat untuk data ordinal atau data yang tidak berdistribusi normal."
+      },
+      {
+        "id": "q2",
+        "prompt": "Urutan prosedur perhitungan korelasi Rank Spearman yang benar adalah?",
+        "choices": [
+          [
+            "a",
+            "Beri peringkat tiap data -> hitung selisih rank (d) -> kuadratkan selisih (d^2) -> hitung koefisien"
+          ],
+          [
+            "b",
+            "Hitung varians -> bagi dengan mean -> tarik akar kuadrat"
+          ],
+          [
+            "c",
+            "Ubah data menjadi logaritma -> jalankan uji Levene -> hitung F"
+          ],
+          [
+            "d",
+            "Urutkan data -> hapus nilai terkecil dan terbesar -> hitung modus"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Prosedur Spearman bekerja pada peringkat data dan jumlah kuadrat selisih peringkat (sum d^2)."
+      },
+      {
+        "id": "q3",
+        "prompt": "Apa arti nilai koefisien Spearman mendekati -1 dengan p-value < 0,05?",
+        "choices": [
+          [
+            "a",
+            "Terdapat hubungan monotonik negatif yang kuat dan signifikan secara statistik"
+          ],
+          [
+            "b",
+            "Tidak ada hubungan antara kedua variabel"
+          ],
+          [
+            "c",
+            "Data pasti berdistribusi normal sempurna"
+          ],
+          [
+            "d",
+            "Hubungan bersifat positif kuat"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Nilai mendekati -1 menandakan hubungan negatif kuat dan p < 0,05 menunjukkan hubungan signifikan."
+      }
+    ]
+  }
+}

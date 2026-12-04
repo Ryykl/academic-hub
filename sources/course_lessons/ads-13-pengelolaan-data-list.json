@@ -1,0 +1,102 @@
+{
+  "courseId": "ADS",
+  "meetingNo": 13,
+  "version": 1,
+  "title": "Pengelolaan Data dalam List",
+  "provenance": "Latihan tambahan Academic Hub untuk persiapan UAS. Topik pertemuan merujuk pada RPS Algoritma dan Struktur Data, halaman PDF 7.",
+  "sourcePage": 7,
+  "objective": "Kelola penambahan, penghapusan, dan penelusuran data pada struktur List serta bandingkan Linked List dengan array dinamis.",
+  "sections": [
+    {
+      "title": "Perbedaan Array List dan Linked List",
+      "text": "Array dinamis menyimpan elemen berurutan di memori sehingga akses berdasarkan indeks berlangsung O(1). Linked List menyimpan node yang saling menunjuk lewat pointer sehingga penyisipan di awal berlangsung O(1) tanpa menggeser elemen lain."
+    },
+    {
+      "title": "Operasi dasar pada Linked List",
+      "text": "Penelusuran selalu dimulai dari pointer head hingga mencapai null. Saat menghapus node di tengah, sambungkan pointer next milik node sebelumnya ke node sesudahnya sebelum membebaskan memori node yang dihapus."
+    },
+    {
+      "title": "Pilih struktur sesuai pola akses",
+      "text": "Gunakan array dinamis ketika program sering membaca elemen lewat indeks. Gunakan Linked List ketika program sering menyisip atau menghapus elemen di bagian depan atau tengah melalui iterator."
+    }
+  ],
+  "formula": "Node: [data | next] -> sisip depan O(1), cari nilai O(n), akses indeks array O(1)",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Berapa kompleksitas waktu penyisipan elemen baru di posisi depan (head) pada Singly Linked List?",
+        "choices": [
+          [
+            "a",
+            "O(1)"
+          ],
+          [
+            "b",
+            "O(log n)"
+          ],
+          [
+            "c",
+            "O(n)"
+          ],
+          [
+            "d",
+            "O(n log n)"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Penyisipan di head hanya mengubah pointer next node baru dan memperbarui head tanpa menggeser elemen lain."
+      },
+      {
+        "id": "q2",
+        "prompt": "Apa yang terjadi jika pointer head langsung dipindah tanpa menyimpan referensi node lama saat menghapus node pertama?",
+        "choices": [
+          [
+            "a",
+            "Node lama otomatis pindah ke posisi tail"
+          ],
+          [
+            "b",
+            "Akses ke node lama hilang sehingga memicu kebocoran memori pada bahasa manual seperti C++"
+          ],
+          [
+            "c",
+            "Daftar berubah menjadi array statis"
+          ],
+          [
+            "d",
+            "Kompleksitas pencarian menjadi O(1)"
+          ]
+        ],
+        "answer": "b",
+        "explanation": "Referensi node lama perlu disimpan sementara agar memorinya bisa dibebaskan sebelum pointer dipindah."
+      },
+      {
+        "id": "q3",
+        "prompt": "Struktur mana yang lebih efisien jika aplikasi sangat sering mengakses elemen berdasarkan nomor indeks acak?",
+        "choices": [
+          [
+            "a",
+            "Singly Linked List"
+          ],
+          [
+            "b",
+            "Circular Linked List"
+          ],
+          [
+            "c",
+            "Array dinamis (Vector/ArrayList)"
+          ],
+          [
+            "d",
+            "Stack berbasis Linked List"
+          ]
+        ],
+        "answer": "c",
+        "explanation": "Array dinamis mendukung akses langsung ke indeks tertentu dalam waktu konstan O(1)."
+      }
+    ]
+  }
+}

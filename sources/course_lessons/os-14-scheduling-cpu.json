@@ -1,0 +1,102 @@
+{
+  "courseId": "OS",
+  "meetingNo": 14,
+  "version": 1,
+  "title": "Scheduling CPU",
+  "provenance": "Latihan tambahan Academic Hub untuk persiapan UAS. Topik pertemuan merujuk pada RPS Sistem Operasi, halaman PDF 4.",
+  "sourcePage": 4,
+  "objective": "Bandingkan algoritma penjadwalan CPU (FCFS, SJF, Priority, Round Robin) dan hitung metrik waiting time serta turnaround time.",
+  "sections": [
+    {
+      "title": "Metrik evaluasi penjadwalan CPU",
+      "text": "Kinerja penjadwal diukur dari CPU utilization, throughput, turnaround time (waktu selesai dikurangi waktu datang), waiting time (total waktu menunggu di antrean siap), dan response time (waktu hingga proses pertama kali mendapat CPU)."
+    },
+    {
+      "title": "Karakteristik algoritma utama",
+      "text": "FCFS (First-Come First-Served) sederhana tetapi rentan convoy effect bila proses panjang datang lebih dulu. SJF (Shortest Job First) meminimalkan rata-rata waiting time tetapi berisiko starvation bagi proses panjang. Round Robin memberi jatah waktu tetap (time quantum) sehingga adil dan responsif untuk sistem interaktif."
+    },
+    {
+      "title": "Memilih ukuran Time Quantum pada Round Robin",
+      "text": "Jika time quantum terlalu besar, Round Robin berperilaku seperti FCFS dan response time memburuk. Jika terlalu kecil, CPU habis untuk overhead context switching."
+    }
+  ],
+  "formula": "Turnaround Time = Completion - Arrival | Waiting Time = Turnaround - Burst Time",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Algoritma penjadwalan CPU mana yang secara teori menghasilkan rata-rata waiting time paling kecil bila burst time diketahui?",
+        "choices": [
+          [
+            "a",
+            "FCFS"
+          ],
+          [
+            "b",
+            "Shortest Job First (SJF)"
+          ],
+          [
+            "c",
+            "Round Robin dengan quantum besar"
+          ],
+          [
+            "d",
+            "Random Scheduling"
+          ]
+        ],
+        "answer": "b",
+        "explanation": "SJF mendahulukan proses dengan burst time terpendek sehingga akumulasi waktu tunggu proses lain paling rendah."
+      },
+      {
+        "id": "q2",
+        "prompt": "Apa dampak jika nilai time quantum pada Round Robin diatur terlalu kecil?",
+        "choices": [
+          [
+            "a",
+            "Overhead context switching meningkat tajam sehingga efisiensi CPU turun"
+          ],
+          [
+            "b",
+            "Round Robin berubah menjadi FCFS"
+          ],
+          [
+            "c",
+            "Proses panjang langsung selesai pertama"
+          ],
+          [
+            "d",
+            "Tidak pernah terjadi context switch"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Quantum terlalu kecil memaksa CPU terlalu sering menyimpan dan memuat konteks proses dibanding menjalankan instruksi berguna."
+      },
+      {
+        "id": "q3",
+        "prompt": "Bagaimana cara mengatasi masalah starvation pada Priority Scheduling?",
+        "choices": [
+          [
+            "a",
+            "Aging, yaitu menaikkan prioritas proses secara bertahap semakin lama ia menunggu"
+          ],
+          [
+            "b",
+            "Menghapus semua proses berprioritas rendah"
+          ],
+          [
+            "c",
+            "Menonaktifkan interrupt timer"
+          ],
+          [
+            "d",
+            "Mengurangi jumlah RAM"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Aging memastikan proses yang menunggu lama akhirnya mencapai prioritas cukup tinggi untuk dieksekusi."
+      }
+    ]
+  }
+}

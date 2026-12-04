@@ -1,0 +1,102 @@
+{
+  "courseId": "OS",
+  "meetingNo": 19,
+  "version": 1,
+  "title": "Penanganan Kesalahan (Error Handling)",
+  "provenance": "Latihan tambahan Academic Hub untuk persiapan UAS. Topik pertemuan merujuk pada RPS Sistem Operasi, halaman PDF 18.",
+  "sourcePage": 18,
+  "objective": "Bedakan jenis kesalahan di level sistem operasi (hardware trap, kernel panic, galat aplikasi) serta rancang mekanisme pemulihan dan pencatatan log.",
+  "sections": [
+    {
+      "title": "Isolasi galat antara user space dan kernel space",
+      "text": "Sistem operasi modern memisahkan mode pengguna (user mode) dan mode kernel. Jika aplikasi mengalami pelanggaran akses memori (segmentation fault), OS menghentikan proses tersebut saja tanpa menjatuhkan seluruh sistem. Galat fatal di kernel memicu kernel panic atau BSOD demi mencegah kerusakan data lebih jauh."
+    },
+    {
+      "title": "Kode kembali, sinyal, dan logging terstruktur",
+      "text": "System call mengembalikan kode galat terstandar (seperti errno di POSIX: ENOENT, EACCES, ENOMEM). Layanan sistem mencatat galat penting ke syslog/journald beserta stempel waktu, tingkat keparahan, dan konteks proses agar mudah ditelusuri."
+    },
+    {
+      "title": "Pemulihan otomatis dan batas percobaan ulang",
+      "text": "Manajer layanan (seperti systemd) dapat memulai ulang daemon yang crash secara otomatis. Namun restart tanpa batas saat konfigurasi rusak hanya membebani CPU; gunakan jeda backoff dan batas percobaan ulang."
+    }
+  ],
+  "formula": "Isolasi: User-space crash -> terminasi proses + log | Kernel fatal -> panic + crash dump",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Mengapa pelanggaran akses memori pada satu aplikasi pengguna biasanya tidak membuat seluruh sistem operasi ikut mati?",
+        "choices": [
+          [
+            "a",
+            "Proteksi memori dan pemisahan user mode dari kernel mode mengisolasi dampak ke proses tersebut saja"
+          ],
+          [
+            "b",
+            "Aplikasi pengguna tidak memakai RAM"
+          ],
+          [
+            "c",
+            "Sistem operasi mengabaikan semua kesalahan memori"
+          ],
+          [
+            "d",
+            "CPU otomatis memperbaiki bug kode sumber"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Isolasi ruang alamat virtual membuat proses yang salah dihentikan oleh OS tanpa merusak kernel atau proses lain."
+      },
+      {
+        "id": "q2",
+        "prompt": "Mengapa mekanisme auto-restart layanan yang crash sebaiknya memakai jeda (backoff) dan batas percobaan?",
+        "choices": [
+          [
+            "a",
+            "Mencegah crash loop terus-menerus yang menghabiskan CPU dan memenuhi log saat penyebabnya permanen"
+          ],
+          [
+            "b",
+            "Supaya layanan tidak pernah berjalan lagi setelah satu kali galat"
+          ],
+          [
+            "c",
+            "Agar file log tidak perlu ditulis"
+          ],
+          [
+            "d",
+            "Untuk menghapus konfigurasi layanan"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Backoff memberi ruang stabilitas dan mencegah siklus restart berulang tanpa henti."
+      },
+      {
+        "id": "q3",
+        "prompt": "Informasi minimal apa yang membuat catatan log kesalahan berguna untuk diagnosis?",
+        "choices": [
+          [
+            "a",
+            "Waktu kejadian, nama layanan/proses, tingkat keparahan, dan kode atau penyebab galat"
+          ],
+          [
+            "b",
+            "Hanya kata 'Error' tanpa rincian lain"
+          ],
+          [
+            "c",
+            "Daftar seluruh file di hard disk"
+          ],
+          [
+            "d",
+            "Sandi akun administrator dalam teks polos"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Konteks waktu, proses, dan penyebab memungkinkan admin merekonstruksi akar masalah dengan cepat."
+      }
+    ]
+  }
+}

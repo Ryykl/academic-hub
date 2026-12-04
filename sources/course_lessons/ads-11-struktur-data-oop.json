@@ -1,0 +1,102 @@
+{
+  "courseId": "ADS",
+  "meetingNo": 11,
+  "version": 1,
+  "title": "Perancangan Struktur Data Berorientasi Obyek",
+  "provenance": "Latihan tambahan Academic Hub untuk persiapan UAS. Topik pertemuan merujuk pada RPS Algoritma dan Struktur Data, halaman PDF 6.",
+  "sourcePage": 6,
+  "objective": "Rancang struktur data menggunakan kelas, enkapsulasi atribut, dan metode akses sehingga operasi data tetap konsisten.",
+  "sections": [
+    {
+      "title": "Pisahkan representasi data dari antarmuka",
+      "text": "Dalam pendekatan berorientasi obyek, kelas membungkus struktur penyimpanan internal (seperti array atau node) sebagai atribut privat. Kode pemanggil hanya berinteraksi lewat metode publik seperti tambah, hapus, dan cari."
+    },
+    {
+      "title": "Jaga invarian lewat konstruktor dan metode",
+      "text": "Setiap operasi mutasi harus mempertahankan kondisi sah struktur data, misalnya ukuran elemen tidak pernah negatif dan kapasitas tidak terlampaui. Validasi diletakkan di dalam metode agar tidak tersebar di banyak tempat."
+    },
+    {
+      "title": "Hindari kebocoran referensi internal",
+      "text": "Mengembalikan referensi langsung ke array internal membuat pemanggil bisa mengubah isi data tanpa melewati aturan kelas. Kembalikan salinan atau nilai baca-saja bila pemanggil hanya perlu membaca isi."
+    }
+  ],
+  "formula": "class KoleksiData { private: elemen[]; int ukuran; public: tambah(x); hapus(x); cari(x); }",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Apa manfaat utama menjadikan atribut penyimpanan internal bersifat private pada kelas struktur data?",
+        "choices": [
+          [
+            "a",
+            "Mencegah perubahan langsung yang merusak aturan internal struktur data"
+          ],
+          [
+            "b",
+            "Menghapus kebutuhan konstruktor pada kelas"
+          ],
+          [
+            "c",
+            "Membuat program selalu berjalan dalam waktu O(1)"
+          ],
+          [
+            "d",
+            "Mengurangi ukuran berkas kompilasi secara otomatis"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Enkapsulasi memaksa semua perubahan melewati metode publik yang menjaga konsistensi data."
+      },
+      {
+        "id": "q2",
+        "prompt": "Mengapa mengembalikan pointer atau referensi langsung ke array internal berisiko?",
+        "choices": [
+          [
+            "a",
+            "Kode pemanggil tidak bisa membaca panjang array"
+          ],
+          [
+            "b",
+            "Kode pemanggil dapat memodifikasi isi array tanpa memperbarui variabel ukuran"
+          ],
+          [
+            "c",
+            "Kompilator selalu menolak tipe kembalian pointer"
+          ],
+          [
+            "d",
+            "Array otomatis terhapus saat metode selesai"
+          ]
+        ],
+        "answer": "b",
+        "explanation": "Modifikasi langsung dari luar kelas dapat membuat variabel ukuran dan isi array tidak lagi sinkron."
+      },
+      {
+        "id": "q3",
+        "prompt": "Di mana validasi batas kapasitas paling tepat diletakkan pada struktur data berbasis kelas?",
+        "choices": [
+          [
+            "a",
+            "Di dalam metode tambah pada kelas struktur data"
+          ],
+          [
+            "b",
+            "Hanya di fungsi main sebelum memanggil kelas"
+          ],
+          [
+            "c",
+            "Di dalam komentar dokumentasi kelas"
+          ],
+          [
+            "d",
+            "Di file konfigurasi terpisah"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Meletakkan validasi di dalam metode kelas memastikan setiap pemanggil mendapat perlindungan yang sama."
+      }
+    ]
+  }
+}

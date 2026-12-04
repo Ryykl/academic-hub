@@ -1,0 +1,102 @@
+{
+  "courseId": "JK",
+  "meetingNo": 13,
+  "version": 1,
+  "title": "DNS (Domain Name System)",
+  "provenance": "Latihan tambahan Academic Hub untuk persiapan UAS. Topik pertemuan merujuk pada RPS Jaringan Komputer, halaman PDF 10.",
+  "sourcePage": 10,
+  "objective": "Jelaskan alur resolusi nama domain hierarkis, tipe record DNS utama, dan langkah verifikasi konfigurasi DNS.",
+  "sections": [
+    {
+      "title": "Hierarki resolusi nama domain",
+      "text": "DNS menerjemahkan nama domain yang mudah dibaca manusia menjadi alamat IP. Saat cache lokal kosong, resolver menanyakan secara bertahap dari Root Server, TLD Server (.id, .com), hingga Authoritative Name Server milik domain tujuan."
+    },
+    {
+      "title": "Tipe record DNS yang paling sering dipakai",
+      "text": "Record A memetakan nama domain ke alamat IPv4, AAAA ke IPv6, CNAME membuat alias ke nama domain lain, MX menentukan server surat elektronik, dan PTR memetakan balik alamat IP ke nama domain."
+    },
+    {
+      "title": "Cache, TTL, dan pemeriksaan gangguan",
+      "text": "Nilai TTL (Time To Live) menentukan berapa lama jawaban DNS disimpan di cache sebelum ditanyakan ulang. Untuk mendiagnosis gangguan, gunakan perintah nslookup atau dig untuk membedakan masalah resolusi DNS dari masalah konektivitas IP."
+    }
+  ],
+  "formula": "Record inti: A (IPv4), AAAA (IPv6), CNAME (alias), MX (mail), NS (nameserver) | Port 53 UDP/TCP",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Tipe record DNS mana yang memetakan nama domain langsung ke alamat IPv4?",
+        "choices": [
+          [
+            "a",
+            "MX"
+          ],
+          [
+            "b",
+            "A"
+          ],
+          [
+            "c",
+            "CNAME"
+          ],
+          [
+            "d",
+            "TXT"
+          ]
+        ],
+        "answer": "b",
+        "explanation": "Record A (Address) menyimpan pemetaan nama host ke alamat IPv4."
+      },
+      {
+        "id": "q2",
+        "prompt": "Apa fungsi nilai TTL (Time To Live) pada sebuah record DNS?",
+        "choices": [
+          [
+            "a",
+            "Menentukan jumlah hop maksimum router"
+          ],
+          [
+            "b",
+            "Menentukan durasi penyimpanan hasil resolusi DNS di cache sebelum diminta ulang"
+          ],
+          [
+            "c",
+            "Menentukan kecepatan transfer file HTTP"
+          ],
+          [
+            "d",
+            "Mengenkripsi permintaan DNS secara otomatis"
+          ]
+        ],
+        "answer": "b",
+        "explanation": "TTL memberi tahu resolver berapa detik jawaban DNS boleh disimpan dalam cache."
+      },
+      {
+        "id": "q3",
+        "prompt": "Jika ping ke alamat IP server berhasil tetapi membuka nama domainnya gagal, sumber masalah yang paling mungkin adalah?",
+        "choices": [
+          [
+            "a",
+            "Kabel jaringan putus"
+          ],
+          [
+            "b",
+            "Konfigurasi atau layanan DNS bermasalah"
+          ],
+          [
+            "c",
+            "Kartu jaringan (NIC) rusak"
+          ],
+          [
+            "d",
+            "Switch mengalami loop"
+          ]
+        ],
+        "answer": "b",
+        "explanation": "Konektivitas IP sudah berjalan; kegagalan hanya pada nama domain menandakan masalah resolusi DNS."
+      }
+    ]
+  }
+}

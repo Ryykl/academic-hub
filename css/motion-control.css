@@ -1,0 +1,16 @@
+/* Central motion policy. Only motion-controller.js may set data-motion-effective. */
+html[data-motion-effective="off"] *,
+html[data-motion-effective="off"] *::before,
+html[data-motion-effective="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+html[data-motion-effective="off"] .lh-motion-ready .lh-reveal,
+html[data-motion-effective="off"] #appShell .ed-editorial-dashboard .lh-reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  translate: 0 0 !important;
+  transition: none !important;
+}

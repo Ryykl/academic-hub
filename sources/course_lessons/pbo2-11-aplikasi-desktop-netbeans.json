@@ -1,0 +1,102 @@
+{
+  "courseId": "PBO2",
+  "meetingNo": 11,
+  "version": 1,
+  "title": "Pengembangan Aplikasi Desktop dengan Java NetBeans",
+  "provenance": "Latihan tambahan Academic Hub untuk persiapan UAS. Topik pertemuan merujuk pada RPS Pemrograman Berorientasi Obyek 2, halaman PDF 5.",
+  "sourcePage": 5,
+  "objective": "Rancang struktur proyek aplikasi desktop Java Swing di NetBeans dengan pemisahan paket tampilan, model, dan logika bisnis.",
+  "sections": [
+    {
+      "title": "Struktur proyek dan pemisahan tanggung jawab",
+      "text": "Pada NetBeans, hindari menaruh seluruh kode logika bisnis dan kueri basis data di dalam ActionListener tombol form JFrame. Pisahkan kelas ke paket seperti ui (form Swing), model (entitas data), dan service atau dao (akses data)."
+    },
+    {
+      "title": "Event Dispatch Thread (EDT)",
+      "text": "Semua pembaruan komponen Swing (seperti JTable dan JLabel) harus berjalan di Event Dispatch Thread. Operasi lambat seperti pembacaan basis data besar sebaiknya dipisah memakai SwingWorker agar jendela aplikasi tidak membeku."
+    },
+    {
+      "title": "Pengelolaan navigasi antar-form",
+      "text": "Gunakan JDialog modal untuk form input tambahan atau konfirmasi, dan dispose() pada jendela yang sudah tidak dipakai agar memori tidak menumpuk saat pengguna berpindah menu."
+    }
+  ],
+  "formula": "Paket rapi: com.app.ui (JFrame/JDialog) -> com.app.service -> com.app.dao -> com.app.model",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Mengapa logika bisnis dan kueri SQL sebaiknya dipisahkan dari kelas JFrame pada aplikasi NetBeans?",
+        "choices": [
+          [
+            "a",
+            "Agar kode mudah diuji, dirawat, dan digunakan ulang lintas form"
+          ],
+          [
+            "b",
+            "Karena JFrame tidak boleh memiliki metode"
+          ],
+          [
+            "c",
+            "Supaya Java tidak memerlukan JVM"
+          ],
+          [
+            "d",
+            "Agar komponen Swing berubah menjadi aplikasi web"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Pemisahan lapisan (UI, model, DAO) mencegah kode menumpuk di event handler dan memudahkan perbaikan bug."
+      },
+      {
+        "id": "q2",
+        "prompt": "Apa akibat menjalankan operasi jaringan atau kueri berat langsung di Event Dispatch Thread (EDT) Swing?",
+        "choices": [
+          [
+            "a",
+            "Antarmuka aplikasi membeku (tidak merespons klik) sampai operasi selesai"
+          ],
+          [
+            "b",
+            "Kueri otomatis berjalan dua kali lebih cepat"
+          ],
+          [
+            "c",
+            "JFrame langsung tersimpan ke database"
+          ],
+          [
+            "d",
+            "NetBeans menghapus file form secara otomatis"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "EDT bertugas menggambar ulang UI dan memproses input pengguna; tugas berat di thread ini membuat layar macet."
+      },
+      {
+        "id": "q3",
+        "prompt": "Metode apa yang dipanggil untuk menutup satu jendela Swing sekunder tanpa mematikan seluruh aplikasi?",
+        "choices": [
+          [
+            "a",
+            "System.exit(0)"
+          ],
+          [
+            "b",
+            "dispose()"
+          ],
+          [
+            "c",
+            "main(null)"
+          ],
+          [
+            "d",
+            "finalize()"
+          ]
+        ],
+        "answer": "b",
+        "explanation": "dispose() membebaskan sumber daya jendela tersebut saja, sedangkan System.exit(0) menghentikan seluruh JVM."
+      }
+    ]
+  }
+}

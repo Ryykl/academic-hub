@@ -1,0 +1,102 @@
+{
+  "courseId": "JK",
+  "meetingNo": 20,
+  "version": 1,
+  "title": "Virtualisasi Jaringan",
+  "provenance": "Latihan tambahan Academic Hub untuk persiapan UAS. Topik pertemuan merujuk pada RPS Jaringan Komputer, halaman PDF 16.",
+  "sourcePage": 16,
+  "objective": "Jelaskan konsep virtualisasi jaringan (VLAN, vSwitch, NFV, dan SDN) serta manfaatnya bagi fleksibilitas infrastruktur.",
+  "sections": [
+    {
+      "title": "Memisahkan jaringan logis dari perangkat fisik",
+      "text": "Virtualisasi jaringan memungkinkan beberapa jaringan logis yang terisolasi berjalan di atas satu infrastruktur fisik yang sama. Contoh paling dasar adalah VLAN di Layer 2 dan VRF di Layer 3, hingga virtual switch (vSwitch) di dalam hypervisor."
+    },
+    {
+      "title": "SDN dan NFV",
+      "text": "Software-Defined Networking (SDN) memisahkan control plane (pengambil keputusan rute) dari data plane (penerus paket) sehingga kebijakan jaringan dikelola terpusat lewat controller. Network Functions Virtualization (NFV) menjalankan fungsi seperti firewall, router, dan load balancer sebagai perangkat lunak di server standar."
+    },
+    {
+      "title": "Keuntungan operasional dan hal yang perlu dijaga",
+      "text": "Provisioning jaringan baru menjadi jauh lebih cepat tanpa menarik kabel fisik baru. Meski begitu, pengelola tetap wajib memantau kapasitas host fisik dan keamanan controller karena satu celah pada lapisan virtualisasi dapat berdampak ke banyak segmen sekaligus."
+    }
+  ],
+  "formula": "SDN: Control Plane (terpusat) dipisah dari Data Plane (perangkat) | NFV: fungsi jaringan berbasis perangkat lunak",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Apa gagasan utama di balik arsitektur Software-Defined Networking (SDN)?",
+        "choices": [
+          [
+            "a",
+            "Memisahkan control plane dari data plane agar pengelolaan jaringan terpusat dan dapat diprogram"
+          ],
+          [
+            "b",
+            "Menghapus seluruh switch fisik dari pusat data"
+          ],
+          [
+            "c",
+            "Mengganti kabel serat optik dengan Wi-Fi"
+          ],
+          [
+            "d",
+            "Menonaktifkan protokol IP pada server"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "SDN memusatkan logika kontrol di controller sementara perangkat jaringan fokus meneruskan paket."
+      },
+      {
+        "id": "q2",
+        "prompt": "Apa perbedaan utama antara NFV dan perangkat jaringan tradisional?",
+        "choices": [
+          [
+            "a",
+            "NFV menjalankan fungsi seperti firewall dan load balancer sebagai perangkat lunak virtual di server standar"
+          ],
+          [
+            "b",
+            "NFV hanya bekerja tanpa sistem operasi"
+          ],
+          [
+            "c",
+            "NFV melarang penggunaan VLAN"
+          ],
+          [
+            "d",
+            "NFV tidak memerlukan konfigurasi keamanan"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "NFV menggantikan appliance perangkat keras khusus dengan fungsi jaringan tervirtualisasi."
+      },
+      {
+        "id": "q3",
+        "prompt": "Komponen apa di dalam hypervisor yang menghubungkan lalu lintas antar mesin virtual (VM) pada satu server fisik?",
+        "choices": [
+          [
+            "a",
+            "Virtual Switch (vSwitch)"
+          ],
+          [
+            "b",
+            "DNS Resolver"
+          ],
+          [
+            "c",
+            "Modem DSL"
+          ],
+          [
+            "d",
+            "Repeater analog"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "vSwitch bekerja di dalam hypervisor untuk meneruskan frame antar VM maupun ke antarmuka fisik host."
+      }
+    ]
+  }
+}

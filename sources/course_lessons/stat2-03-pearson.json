@@ -1,0 +1,106 @@
+{
+  "courseId": "STAT2",
+  "meetingNo": 3,
+  "version": 1,
+  "title": "Korelasi Product Moment Pearson",
+  "provenance": "Latihan tambahan Academic Hub dengan data sintetis. Topik pertemuan merujuk pada RPS Statistik II, halaman PDF 2.",
+  "sourcePage": 2,
+  "objective": "Hitung koefisien Pearson dari pasangan data kuantitatif, lalu jelaskan arah hubungan linier dan batas kesimpulannya.",
+  "sections": [
+    {
+      "title": "Baca pola sebelum menghitung",
+      "text": "Setiap peserta menyumbang satu pasangan jam latihan dan skor kuis. Gambar diagram pencar dengan jam latihan di sumbu horizontal. Periksa apakah hubungan tampak linier dan apakah ada titik ekstrem yang dapat mengubah koefisien."
+    },
+    {
+      "title": "Hitung koefisien",
+      "text": "Kurangi masing-masing nilai X dan Y dengan rata-ratanya. Jumlahkan hasil kali kedua selisih untuk pembilang. Bagi dengan akar hasil kali jumlah kuadrat selisih X dan jumlah kuadrat selisih Y. Di spreadsheet, gunakan CORREL(B2:B9,C2:C9), atau pemisah argumen sesuai pengaturan lokal."
+    },
+    {
+      "title": "Tafsirkan hasil",
+      "text": "Nilai r berada antara −1 dan +1 bila kedua variabel memiliki variasi. Tanda r menunjukkan arah, sedangkan |r| menunjukkan kekuatan hubungan linier. Nilai mendekati nol berarti hubungan linier lemah dan masih dapat menyisakan pola nonlinier. Hubungan pada sampel latihan saja belum cukup untuk menyimpulkan sebab-akibat."
+    }
+  ],
+  "formula": "r = Σ[(x − x̄)(y − ȳ)] / √(Σ(x − x̄)² × Σ(y − ȳ)²)",
+  "dataset": {
+    "filename": "statistik-ii-pearson-sintetis.csv",
+    "columns": [
+      "peserta",
+      "jam_latihan",
+      "skor_kuis"
+    ],
+    "rows": [
+      [
+        "A",
+        1,
+        54
+      ],
+      [
+        "B",
+        2,
+        62
+      ],
+      [
+        "C",
+        3,
+        57
+      ],
+      [
+        "D",
+        4,
+        70
+      ],
+      [
+        "E",
+        5,
+        65
+      ],
+      [
+        "F",
+        6,
+        75
+      ],
+      [
+        "G",
+        7,
+        76
+      ],
+      [
+        "H",
+        8,
+        81
+      ]
+    ]
+  },
+  "practice": {
+    "question": "Hitung r dengan tiga angka desimal. Pilih interpretasi hubungan pada data ini dan kesimpulan yang didukung oleh latihan.",
+    "interpretations": [
+      [
+        "positive",
+        "Hubungan linier positif yang kuat pada data ini"
+      ],
+      [
+        "negative",
+        "Hubungan linier negatif yang kuat pada data ini"
+      ],
+      [
+        "none",
+        "Hubungan linier mendekati nol pada data ini"
+      ]
+    ],
+    "claims": [
+      [
+        "association",
+        "Data menunjukkan asosiasi pada sampel latihan"
+      ],
+      [
+        "causal",
+        "Jam latihan terbukti menyebabkan kenaikan skor"
+      ],
+      [
+        "universal",
+        "Pola berlaku pada setiap kelompok mahasiswa"
+      ]
+    ]
+  },
+  "pptFile": "stat2/Statistik II_P3.pptx"
+}

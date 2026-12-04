@@ -1,0 +1,102 @@
+{
+  "courseId": "PBO2",
+  "meetingNo": 20,
+  "version": 1,
+  "title": "Langkah-langkah Membuat Aplikasi Report",
+  "provenance": "Latihan tambahan Academic Hub untuk persiapan UAS. Topik pertemuan merujuk pada RPS Pemrograman Berorientasi Obyek 2, halaman PDF 10.",
+  "sourcePage": 10,
+  "objective": "Integrasikan pemanggilan laporan JasperReports dengan parameter filter dinamis, pratinjau JasperViewer, dan ekspor PDF dari aplikasi Java Swing.",
+  "sections": [
+    {
+      "title": "Mengirim parameter filter ke laporan",
+      "text": "Gunakan obyek HashMap<String, Object> untuk mengirim parameter seperti rentang tanggal atau kode kelas ke template laporan (misalnya $P{tglMulai}). Pastikan tipe data parameter di Java sama persis dengan deklarasi di template."
+    },
+    {
+      "title": "Menampilkan dan mengekspor laporan",
+      "text": "Panggil JasperFillManager.fillReport(...) dengan berkas .jasper, map parameter, dan koneksi JDBC aktif. Hasil obyek JasperPrint dapat ditampilkan lewat JasperViewer.viewReport(print, false) atau diekspor ke PDF via JasperExportManager.exportReportToPdfFile(...)."
+    },
+    {
+      "title": "Jangan mematikan aplikasi saat viewer ditutup",
+      "text": "Argumen kedua pada JasperViewer.viewReport(print, false) bernilai false (isExitOnClose = false). Jika dibiarkan true, menutup jendela pratinjau laporan akan ikut mematikan seluruh aplikasi desktop."
+    }
+  ],
+  "formula": "JasperPrint jp = JasperFillManager.fillReport(stream, params, con); JasperViewer.viewReport(jp, false);",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Mengapa parameter kedua pada JasperViewer.viewReport(jasperPrint, false) sebaiknya diisi false?",
+        "choices": [
+          [
+            "a",
+            "Agar menutup jendela pratinjau laporan tidak ikut menutup seluruh aplikasi utama"
+          ],
+          [
+            "b",
+            "Agar laporan tidak menampilkan data dari database"
+          ],
+          [
+            "c",
+            "Supaya laporan otomatis tercetak ke printer"
+          ],
+          [
+            "d",
+            "Agar warna laporan berubah menjadi hitam putih"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Parameter isExitOnClose = false mencegah jendela viewer memanggil System.exit() saat ditutup."
+      },
+      {
+        "id": "q2",
+        "prompt": "Struktur data Java apa yang dipakai untuk mengirim nilai filter (seperti tanggal awal dan akhir) ke JasperFillManager.fillReport?",
+        "choices": [
+          [
+            "a",
+            "Map<String, Object> (misalnya HashMap)"
+          ],
+          [
+            "b",
+            "Stack<Integer>"
+          ],
+          [
+            "c",
+            "Array dua dimensi char"
+          ],
+          [
+            "d",
+            "FileOutputStream"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "JasperReports membaca parameter laporan berdasarkan pasangan nama parameter dan nilainya dalam Map."
+      },
+      {
+        "id": "q3",
+        "prompt": "Kelas mana pada JasperReports yang digunakan untuk mengekspor hasil JasperPrint menjadi file PDF?",
+        "choices": [
+          [
+            "a",
+            "JasperExportManager"
+          ],
+          [
+            "b",
+            "DriverManager"
+          ],
+          [
+            "c",
+            "DefaultTableModel"
+          ],
+          [
+            "d",
+            "JOptionPane"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "JasperExportManager menyediakan metode exportReportToPdfFile untuk menyimpan laporan ke PDF."
+      }
+    ]
+  }
+}

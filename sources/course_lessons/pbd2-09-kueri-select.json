@@ -1,0 +1,102 @@
+{
+  "courseId": "PBD2",
+  "meetingNo": 9,
+  "version": 1,
+  "title": "SELECT",
+  "provenance": "Latihan tambahan Academic Hub untuk persiapan UAS. Topik pertemuan merujuk pada RPS Perancangan Basis Data 2, halaman PDF 5.",
+  "sourcePage": 5,
+  "objective": "Susun kueri SELECT menggunakan WHERE, ORDER BY, DISTINCT, GROUP BY, dan HAVING secara tepat.",
+  "sections": [
+    {
+      "title": "Urutan eksekusi logis kueri SELECT",
+      "text": "Meskipun kita menulis SELECT di baris pertama, DBMS memprosesnya dengan urutan logis: FROM, WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY, lalu LIMIT. Memahami urutan ini menjelaskan mengapa alias kolom di SELECT tidak bisa dipakai di WHERE."
+    },
+    {
+      "title": "Perbedaan WHERE dan HAVING",
+      "text": "WHERE menyaring baris mentah sebelum pengelompokan (GROUP BY). HAVING menyaring hasil kelompok setelah fungsi agregasi seperti COUNT, SUM, atau AVG dihitung."
+    },
+    {
+      "title": "Menghindari ambiguitas agregasi",
+      "text": "Saat memakai GROUP BY, setiap kolom non-agregat pada daftar SELECT harus tercantum dalam klausa GROUP BY agar hasil pengelompokan deterministik dan sah di mode SQL ketat."
+    }
+  ],
+  "formula": "SELECT prodi, COUNT(*) AS total FROM mahasiswa WHERE status='aktif' GROUP BY prodi HAVING COUNT(*) >= 10 ORDER BY total DESC;",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Klausa mana yang dipakai untuk menyaring hasil kelompok berdasarkan nilai fungsi agregasi seperti COUNT(*) > 5?",
+        "choices": [
+          [
+            "a",
+            "WHERE"
+          ],
+          [
+            "b",
+            "HAVING"
+          ],
+          [
+            "c",
+            "DISTINCT"
+          ],
+          [
+            "d",
+            "ORDER BY"
+          ]
+        ],
+        "answer": "b",
+        "explanation": "HAVING dievaluasi setelah GROUP BY sehingga dapat menyaring berdasarkan hasil fungsi agregasi."
+      },
+      {
+        "id": "q2",
+        "prompt": "Dalam urutan eksekusi logis SQL, klausa mana yang dijalankan lebih dulu antara WHERE dan GROUP BY?",
+        "choices": [
+          [
+            "a",
+            "WHERE lebih dulu daripada GROUP BY"
+          ],
+          [
+            "b",
+            "GROUP BY lebih dulu daripada WHERE"
+          ],
+          [
+            "c",
+            "ORDER BY lebih dulu daripada keduanya"
+          ],
+          [
+            "d",
+            "LIMIT lebih dulu daripada FROM"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "WHERE menyaring baris individu terlebih dahulu sebelum baris yang lolos dikelompokkan oleh GROUP BY."
+      },
+      {
+        "id": "q3",
+        "prompt": "Fungsi kata kunci DISTINCT pada SELECT adalah?",
+        "choices": [
+          [
+            "a",
+            "Mengurutkan baris dari terbesar ke terkecil"
+          ],
+          [
+            "b",
+            "Menghilangkan baris hasil yang duplikat"
+          ],
+          [
+            "c",
+            "Mengubah nilai NULL menjadi nol"
+          ],
+          [
+            "d",
+            "Menghitung rata-rata kolom"
+          ]
+        ],
+        "answer": "b",
+        "explanation": "DISTINCT menyaring keluaran kueri agar hanya menampilkan kombinasi nilai yang unik."
+      }
+    ]
+  }
+}

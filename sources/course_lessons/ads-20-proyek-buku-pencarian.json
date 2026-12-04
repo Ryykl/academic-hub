@@ -1,0 +1,102 @@
+{
+  "courseId": "ADS",
+  "meetingNo": 20,
+  "version": 1,
+  "title": "Proyek Aplikasi Pengelolaan Buku: Fitur Pencarian",
+  "provenance": "Latihan tambahan Academic Hub untuk persiapan UAS. Topik pertemuan merujuk pada RPS Algoritma dan Struktur Data, halaman PDF 9.",
+  "sourcePage": 9,
+  "objective": "Rancang fitur pencarian buku memakai Linear Search, Binary Search, atau indeks Map sesuai kebutuhan pencarian persis dan parsial.",
+  "sections": [
+    {
+      "title": "Syarat Binary Search",
+      "text": "Binary Search mempercepat pencarian dari O(n) menjadi O(log n) dengan membagi rentang pencarian menjadi dua di setiap langkah. Syarat mutlaknya: daftar buku harus sudah terurut berdasarkan kunci yang dicari."
+    },
+    {
+      "title": "Pencarian persis (ISBN) vs parsial (kata pada judul)",
+      "text": "Untuk pencarian persis berdasarkan ISBN, indeks Hash Map memberi akses rata-rata O(1). Untuk pencarian potongan kata pada judul (substring case-insensitive), program perlu memindai daftar judul atau memakai indeks kata."
+    },
+    {
+      "title": "Normalisasi input pencarian",
+      "text": "Ubah kata kunci dan teks target ke huruf kecil serta pangkas spasi berlebih di awal/akhir sebelum membandingkan. Tangani juga kasus data tidak ditemukan dengan pesan yang jelas agar aplikasi tidak berhenti tiba-tiba."
+    }
+  ],
+  "formula": "Linear Search O(n) | Binary Search O(log n, data terurut) | Hash Map lookup rata-rata O(1)",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Syarat wajib sebelum menjalankan Binary Search pada daftar buku adalah?",
+        "choices": [
+          [
+            "a",
+            "Jumlah buku harus bilangan genap"
+          ],
+          [
+            "b",
+            "Daftar buku sudah terurut berdasarkan atribut kunci pencarian"
+          ],
+          [
+            "c",
+            "Semua judul buku memiliki panjang karakter sama"
+          ],
+          [
+            "d",
+            "Data harus disimpan dalam Linked List"
+          ]
+        ],
+        "answer": "b",
+        "explanation": "Binary Search mengandalkan sifat urutan untuk membuang separuh ruang pencarian di setiap iterasi."
+      },
+      {
+        "id": "q2",
+        "prompt": "Struktur mana yang paling cepat untuk mencari buku berdasarkan kode ISBN persis?",
+        "choices": [
+          [
+            "a",
+            "Stack"
+          ],
+          [
+            "b",
+            "Queue"
+          ],
+          [
+            "c",
+            "Hash Map dengan ISBN sebagai key"
+          ],
+          [
+            "d",
+            "Linear Search pada Linked List"
+          ]
+        ],
+        "answer": "c",
+        "explanation": "Hash Map memetakan ISBN langsung ke entri buku dengan waktu pencarian rata-rata O(1)."
+      },
+      {
+        "id": "q3",
+        "prompt": "Mengapa pencarian judul sebaiknya melakukan normalisasi huruf besar-kecil (case folding)?",
+        "choices": [
+          [
+            "a",
+            "Agar pencarian 'algoritma' tetap cocok dengan judul 'Algoritma Dasar'"
+          ],
+          [
+            "b",
+            "Supaya ukuran file database berkurang separuh"
+          ],
+          [
+            "c",
+            "Karena C++ tidak bisa membandingkan huruf kapital"
+          ],
+          [
+            "d",
+            "Untuk mengubah kompleksitas menjadi O(1)"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Normalisasi huruf mencegah kegagalan kecocokan hanya karena perbedaan kapitalisasi ketikan pengguna."
+      }
+    ]
+  }
+}

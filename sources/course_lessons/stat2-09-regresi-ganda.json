@@ -1,0 +1,111 @@
+{
+  "courseId": "STAT2",
+  "meetingNo": 9,
+  "version": 1,
+  "title": "Regresi Ganda",
+  "provenance": "Rangkaian pembelajaran disusun dari modul dosen Statistik II_P9.pptx (10 slide) dan RPS Statistik II halaman PDF 4.",
+  "sourcePage": 4,
+  "pptFile": "stat2/Statistik II_P9.pptx",
+  "objective": "Susun model regresi berganda memakai OLS, uji signifikansi simultan (Uji F) dan parsial (Uji t), serta evaluasi asumsi dan keterbatasannya.",
+  "sections": [
+    {
+      "title": "Langkah 1: Konsep dasar regresi ganda",
+      "text": "Regresi ganda menganalisis hubungan antara satu variabel dependen (yang diprediksi) dengan dua atau lebih variabel independen (prediktor). Model ini dipakai untuk mencari persamaan linier terbaik, memprediksi nilai Y, dan mengukur pengaruh masing-masing variabel bebas."
+    },
+    {
+      "title": "Langkah 2: Empat asumsi klasik regresi ganda",
+      "text": "Model regresi ganda menuntut empat asumsi utama: linieritas hubungan antarvariabel, normalitas residual, homoskedastisitas (varians residual seragam di semua nilai prediktor), dan tidak adanya kolinearitas sempurna (multikolinearitas berat) antar prediktor."
+    },
+    {
+      "title": "Langkah 3: Estimasi koefisien (OLS) dan pengujian signifikansi",
+      "text": "Metode Kuadrat Terkecil (Ordinary Least Squares / OLS) mencari koefisien regresi yang meminimalkan jumlah kuadrat residual. Kelayakan model diperiksa lewat dua uji: Uji F untuk menguji signifikansi model secara keseluruhan (simultan), dan Uji t untuk menguji signifikansi koefisien masing-masing variabel independen secara parsial."
+    },
+    {
+      "title": "Langkah 4: Interpretasi hasil dan penerapan nyata",
+      "text": "Tiap koefisien b_i menyatakan perkiraan perubahan Y untuk kenaikan 1 satuan X_i dengan prediktor lain dianggap tetap. Penerapan nyatanya luas: bisnis (prediksi penjualan dan analisis pasar), ekonometri (pertumbuhan ekonomi dan inflasi), kedokteran (faktor risiko penyakit), dan psikologi (variabel psikis terhadap perilaku)."
+    },
+    {
+      "title": "Langkah 5: Kelebihan, keterbatasan, dan praktik perangkat lunak",
+      "text": "Regresi ganda unggul untuk memodelkan fenomena kompleks secara menyeluruh, tetapi sensitif terhadap pelanggaran asumsi, ukuran sampel yang terlalu kecil, dan masalah kolinearitas. Gunakan perangkat lunak statistik (seperti SPSS, R, atau Python) untuk menghitung estimasi dan pemeriksaan diagnostik secara akurat."
+    }
+  ],
+  "formula": "Y_hat = a + b1*X1 + b2*X2 + ... + bk*Xk | Estimasi: OLS | Uji simultan: F, Uji parsial: t",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Apa tujuan metode Kuadrat Terkecil (OLS) saat mengestimasi koefisien regresi ganda?",
+        "choices": [
+          [
+            "a",
+            "Mencari persamaan regresi yang meminimalkan jumlah kuadrat residual"
+          ],
+          [
+            "b",
+            "Menyamakan seluruh nilai variabel independen menjadi nol"
+          ],
+          [
+            "c",
+            "Menghapus semua data yang berada di atas rata-rata"
+          ],
+          [
+            "d",
+            "Mengubah model regresi menjadi uji validitas"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "OLS menentukan intersep dan koefisien kemiringan dengan meminimalkan total kuadrat selisih antara nilai aktual dan prediksi."
+      },
+      {
+        "id": "q2",
+        "prompt": "Apa perbedaan peran Uji F dan Uji t dalam pengujian signifikansi model regresi ganda?",
+        "choices": [
+          [
+            "a",
+            "Uji F menilai signifikansi model secara keseluruhan, sedangkan Uji t menilai signifikansi tiap koefisien variabel independen secara parsial"
+          ],
+          [
+            "b",
+            "Uji F hanya menguji konstanta a, sedangkan Uji t menguji jumlah sampel"
+          ],
+          [
+            "c",
+            "Uji t menggantikan pemeriksaan normalitas residual"
+          ],
+          [
+            "d",
+            "Keduanya menghasilkan keputusan yang selalu identik untuk semua variabel"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Uji F memeriksa kecocokan simultan seluruh prediktor; Uji t memeriksa kontribusi masing-masing prediktor."
+      },
+      {
+        "id": "q3",
+        "prompt": "Pada model Y = 10 + 3,2X1 - 0,8X2, bagaimana menafsirkan koefisien b1 = 3,2?",
+        "choices": [
+          [
+            "a",
+            "Setiap kenaikan 1 satuan X1 diperkirakan menaikkan Y sebesar 3,2 satuan dengan X2 dianggap tetap"
+          ],
+          [
+            "b",
+            "Nilai Y selalu 3,2 untuk semua observasi"
+          ],
+          [
+            "c",
+            "X1 dan X2 pasti berkorelasi sempurna"
+          ],
+          [
+            "d",
+            "Model pasti tidak memiliki residual"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Koefisien regresi parsial mengukur perubahan rata-rata Y per satu satuan X1 dengan menahan prediktor lain konstan."
+      }
+    ]
+  }
+}

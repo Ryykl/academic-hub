@@ -1,0 +1,102 @@
+{
+  "courseId": "OS",
+  "meetingNo": 16,
+  "version": 1,
+  "title": "Optimisasi Sistem Operasi",
+  "provenance": "Latihan tambahan Academic Hub untuk persiapan UAS. Topik pertemuan merujuk pada RPS Sistem Operasi, halaman PDF 16.",
+  "sourcePage": 16,
+  "objective": "Identifikasi bottleneck CPU, memori, dan I/O disk memakai alat pemantauan lalu terapkan langkah optimisasi yang terukur.",
+  "sections": [
+    {
+      "title": "Ukur sebelum mengoptimalkan",
+      "text": "Optimisasi tanpa pengukuran sering salah sasaran. Pantau empat sumber daya utama: penggunaan CPU dan load average, pemakaian RAM dan aktivitas swap, antrean I/O disk (iowait), serta throughput jaringan."
+    },
+    {
+      "title": "Mengenali thrashing pada memori",
+      "text": "Ketika RAM tidak cukup menampung working set proses aktif, sistem terus-menerus memindahkan halaman antara RAM dan disk (paging/swapping berat). Gejalanya adalah penggunaan disk tinggi sementara produktivitas CPU anjlok."
+    },
+    {
+      "title": "Tindakan optimisasi praktis",
+      "text": "Matikan layanan latar belakang (daemon) yang tidak terpakai, manfaatkan page cache dan buffer I/O dengan ukuran memori memadai, gunakan SSD untuk beban baca-tulis acak tinggi, serta setel batas sumber daya (cgroup/ulimit) agar satu proses tidak menghabiskan sistem."
+    }
+  ],
+  "formula": "Siklus tuning: Baseline -> Identifikasi Bottleneck (CPU/RAM/IO) -> Ubah Satu Parameter -> Ukur Ulang",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Kondisi ketika sistem operasi menghabiskan sebagian besar waktunya untuk swapping halaman memori ke disk daripada menjalankan proses disebut?",
+        "choices": [
+          [
+            "a",
+            "Thrashing"
+          ],
+          [
+            "b",
+            "Pipelining"
+          ],
+          [
+            "c",
+            "Multiplexing"
+          ],
+          [
+            "d",
+            "Caching"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Thrashing terjadi saat RAM kekurangan ruang untuk working set aktif sehingga page fault terjadi terus-menerus."
+      },
+      {
+        "id": "q2",
+        "prompt": "Mengapa optimisasi sistem operasi sebaiknya mengubah satu parameter per iterasi lalu mengukur ulang?",
+        "choices": [
+          [
+            "a",
+            "Agar dampak tiap perubahan terhadap metrik kinerja dapat diketahui dengan pasti"
+          ],
+          [
+            "b",
+            "Karena sistem operasi hanya mengizinkan satu pengaturan diubah per hari"
+          ],
+          [
+            "c",
+            "Supaya log sistem tidak tercatat"
+          ],
+          [
+            "d",
+            "Untuk menghapus semua file cache secara permanen"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Mengubah banyak hal sekaligus menyulitkan identifikasi pengaturan mana yang memperbaiki atau justru memperburuk kinerja."
+      },
+      {
+        "id": "q3",
+        "prompt": "Jika CPU idle rendah bukan karena komputasi melainkan nilai iowait sangat tinggi, bottleneck kemungkinan besar berada di mana?",
+        "choices": [
+          [
+            "a",
+            "Subsistem penyimpanan (disk I/O)"
+          ],
+          [
+            "b",
+            "Resolusi monitor"
+          ],
+          [
+            "c",
+            "Keyboard input"
+          ],
+          [
+            "d",
+            "Warna terminal"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Nilai iowait tinggi menandakan CPU sering menunggu operasi baca/tulis disk selesai."
+      }
+    ]
+  }
+}

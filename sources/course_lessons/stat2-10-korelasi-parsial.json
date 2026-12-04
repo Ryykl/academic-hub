@@ -1,0 +1,111 @@
+{
+  "courseId": "STAT2",
+  "meetingNo": 10,
+  "version": 1,
+  "title": "Korelasi Parsial",
+  "provenance": "Rangkaian pembelajaran disusun dari modul dosen Statistik II_P10.pptx (10 slide) dan RPS Statistik II halaman PDF 5.",
+  "sourcePage": 5,
+  "pptFile": "stat2/Statistik II_P10.pptx",
+  "objective": "Hitung dan tafsirkan korelasi parsial untuk melihat hubungan murni antara dua variabel setelah mengontrol variabel pengganggu.",
+  "sections": [
+    {
+      "title": "Langkah 1: Pengertian dan tujuan korelasi parsial",
+      "text": "Korelasi parsial mengukur hubungan antara dua variabel setelah mengontrol (menghilangkan) pengaruh variabel ketiga. Tujuannya menyingkirkan efek variabel pengganggu agar kita dapat mengidentifikasi, memvalidasi, dan menjelaskan hubungan sebenarnya secara lebih akurat."
+    },
+    {
+      "title": "Langkah 2: Asumsi korelasi parsial",
+      "text": "Korelasi parsial parametrik membutuhkan tiga asumsi dasar: hubungan antarvariabel bersifat linier, data berdistribusi normal, dan varians galat bersifat konstan (homoskedastisitas)."
+    },
+    {
+      "title": "Langkah 3: Alur langkah analisis",
+      "text": "Ikuti empat tahap berurutan: kumpulkan data lengkap untuk variabel utama dan variabel kontrol, hitung korelasi antar pasangan variabel, terapkan kontrol terhadap variabel ketiga memakai rumus korelasi parsial, lalu interpretasikan hasilnya."
+    },
+    {
+      "title": "Langkah 4: Interpretasi dan contoh kasus",
+      "text": "Periksa dua hal sekaligus: apakah hasilnya signifikan secara statistik (p < alpha) dan bagaimana arah hubungannya (positif atau negatif). Contoh pada modul: meneliti hubungan motivasi dan kinerja karyawan dengan mengontrol pengalaman kerja sehingga pengaruh motivasi terhadap kinerja tampak lebih jernih. Bidang penerapannya mencakup ekonomi, psikologi, dan sosiologi."
+    },
+    {
+      "title": "Langkah 5: Kelebihan dan kekurangan",
+      "text": "Korelasi parsial mengurangi bias dari variabel ketiga dan memberi gambaran hubungan yang lebih tajam daripada korelasi sederhana. Kekurangannya, metode ini bergantung pada asumsi yang cukup ketat dan interpretasinya makin kompleks ketika jumlah variabel kontrol bertambah."
+    }
+  ],
+  "formula": "r_y1.2 = (r_y1 - r_y2 * r_12) / sqrt((1 - r_y2^2) * (1 - r_12^2)) | Rentang: -1 <= r_y1.2 <= +1",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Dalam contoh kasus penelitian hubungan motivasi dan kinerja karyawan, apa peran variabel pengalaman kerja pada korelasi parsial?",
+        "choices": [
+          [
+            "a",
+            "Sebagai variabel kontrol yang pengaruhnya dikendalikan agar hubungan murni motivasi dan kinerja terlihat jelas"
+          ],
+          [
+            "b",
+            "Sebagai variabel yang dihapus datanya sebelum survei"
+          ],
+          [
+            "c",
+            "Sebagai nilai p-value uji hipotesis"
+          ],
+          [
+            "d",
+            "Sebagai konstanta intersep regresi"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Pengalaman kerja dikendalikan agar tidak mencampuri penilaian hubungan antara motivasi dan kinerja."
+      },
+      {
+        "id": "q2",
+        "prompt": "Jika korelasi awal r_y1 = 0,72 tetapi setelah mengontrol X2 nilai r_y1.2 turun menjadi 0,06 (tidak signifikan), apa indikasinya?",
+        "choices": [
+          [
+            "a",
+            "Hubungan awal antara X1 dan Y sebagian besar dipengaruhi atau dijelaskan oleh variabel kontrol X2"
+          ],
+          [
+            "b",
+            "X1 pasti menjadi penyebab tunggal Y"
+          ],
+          [
+            "c",
+            "Perhitungan korelasi parsial tidak boleh kurang dari 0,5"
+          ],
+          [
+            "d",
+            "Variabel kontrol X2 tidak berhubungan dengan variabel lain"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Penurunan tajam saat X2 dikendalikan menunjukkan korelasi awal banyak dipicu oleh keberadaan X2."
+      },
+      {
+        "id": "q3",
+        "prompt": "Tiga asumsi utama yang mendasari korelasi parsial parametrik adalah?",
+        "choices": [
+          [
+            "a",
+            "Linearitas, normalitas data, dan homoskedastisitas"
+          ],
+          [
+            "b",
+            "Data nominal, sampel di bawah lima, dan tanpa variabel kontrol"
+          ],
+          [
+            "c",
+            "Varians heterogen dan distribusi acak"
+          ],
+          [
+            "d",
+            "Hanya memerlukan skala kategori"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Korelasi parsial parametrik mengasumsikan hubungan linier, distribusi normal, dan varians error konstan."
+      }
+    ]
+  }
+}

@@ -1,0 +1,3542 @@
+{
+  "schemaVersion": "1.0",
+  "notice": "Concepts are synthesized study notes, not verbatim lecturer text. official_summary entries are paraphrases of official technical documentation and remain secondary to course sources.",
+  "concepts": [
+    {
+      "id": "website",
+      "label": "Website",
+      "definition": "Kumpulan halaman atau sumber daya web yang diakses melalui browser; permintaan klien diproses oleh server sesuai jenis aplikasinya.",
+      "aliases": [
+        "situs web",
+        "web site"
+      ],
+      "moduleIds": [
+        1
+      ],
+      "relatedConcepts": [
+        "browser",
+        "web-server",
+        "http-request",
+        "html"
+      ],
+      "definitionStatus": "course_synthesis",
+      "sourceRefs": [
+        "Learning Steps Modul 01"
+      ]
+    },
+    {
+      "id": "static-web",
+      "label": "Website statis",
+      "definition": "Website yang menyajikan konten relatif tetap dan tidak dibentuk ulang dari data pengguna pada setiap permintaan.",
+      "aliases": [
+        "web statis"
+      ],
+      "moduleIds": [
+        1
+      ],
+      "relatedConcepts": [
+        "website",
+        "html"
+      ],
+      "definitionStatus": "course_synthesis",
+      "sourceRefs": [
+        "Learning Steps Modul 01"
+      ]
+    },
+    {
+      "id": "dynamic-web",
+      "label": "Website dinamis",
+      "definition": "Website yang kontennya dapat dihasilkan atau diperbarui melalui pemrosesan, data, atau interaksi pengguna.",
+      "aliases": [
+        "web dinamis"
+      ],
+      "moduleIds": [
+        1,
+        3,
+        5,
+        20,
+        21
+      ],
+      "relatedConcepts": [
+        "website",
+        "php",
+        "servlet"
+      ],
+      "definitionStatus": "course_synthesis",
+      "sourceRefs": [
+        "Learning Steps Modul 01",
+        "Learning Steps Modul 03",
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "id": "browser",
+      "label": "Browser",
+      "definition": "Aplikasi sisi pengguna yang meminta sumber daya web, memproses HTML/CSS, dan menjalankan JavaScript.",
+      "aliases": [
+        "peramban",
+        "navigator"
+      ],
+      "moduleIds": [
+        1,
+        8,
+        11,
+        16
+      ],
+      "relatedConcepts": [
+        "website",
+        "html",
+        "javascript"
+      ],
+      "definitionStatus": "course_synthesis",
+      "sourceRefs": [
+        "Learning Steps Modul 01",
+        "Learning Steps Modul 08",
+        "Learning Steps Modul 11",
+        "Learning Steps Modul 16"
+      ]
+    },
+    {
+      "id": "web-server",
+      "label": "Web server",
+      "definition": "Perangkat lunak atau layanan yang menerima permintaan klien dan mengirimkan respons; pemrosesan dinamis dapat melibatkan runtime sisi server.",
+      "aliases": [
+        "server web",
+        "webserver"
+      ],
+      "moduleIds": [
+        1,
+        3,
+        5,
+        20
+      ],
+      "relatedConcepts": [
+        "http-request",
+        "http-response",
+        "dynamic-web"
+      ],
+      "definitionStatus": "course_synthesis",
+      "sourceRefs": [
+        "Learning Steps Modul 01",
+        "Learning Steps Modul 03",
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 20"
+      ]
+    },
+    {
+      "id": "http-request",
+      "label": "HTTP request",
+      "definition": "Pesan permintaan dari klien yang memuat metode, target, header, dan bila relevan isi pesan.",
+      "aliases": [
+        "request",
+        "permintaan http"
+      ],
+      "moduleIds": [
+        5,
+        18,
+        21
+      ],
+      "relatedConcepts": [
+        "http-response",
+        "get",
+        "post",
+        "servlet"
+      ],
+      "definitionStatus": "official_summary",
+      "sourceRefs": [
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 18",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "id": "http-response",
+      "label": "HTTP response",
+      "definition": "Pesan balasan server kepada klien yang memuat status, header, dan bila ada isi respons.",
+      "aliases": [
+        "response",
+        "respons http"
+      ],
+      "moduleIds": [
+        5,
+        18,
+        21
+      ],
+      "relatedConcepts": [
+        "http-request",
+        "servlet"
+      ],
+      "definitionStatus": "official_summary",
+      "sourceRefs": [
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 18",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "id": "html",
+      "label": "HTML",
+      "definition": "Bahasa markup untuk menyusun struktur dan konten dokumen web menggunakan elemen, tag, dan atribut.",
+      "aliases": [
+        "hypertext markup language"
+      ],
+      "moduleIds": [
+        2,
+        5,
+        9,
+        10,
+        13,
+        18,
+        19
+      ],
+      "relatedConcepts": [
+        "css",
+        "dom",
+        "html-element"
+      ],
+      "definitionStatus": "official_summary",
+      "sourceRefs": [
+        "Learning Steps Modul 02",
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 09",
+        "Learning Steps Modul 10",
+        "Learning Steps Modul 13",
+        "Learning Steps Modul 18",
+        "Learning Steps Modul 19"
+      ]
+    },
+    {
+      "id": "html-element",
+      "label": "Elemen HTML",
+      "definition": "Unit struktur dokumen HTML yang dibentuk oleh tag dan konten; beberapa elemen tidak memiliki tag penutup.",
+      "aliases": [
+        "element",
+        "tag html"
+      ],
+      "moduleIds": [
+        2,
+        5,
+        13
+      ],
+      "relatedConcepts": [
+        "html",
+        "html-attribute"
+      ],
+      "definitionStatus": "official_summary",
+      "sourceRefs": [
+        "Learning Steps Modul 02",
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 13"
+      ]
+    },
+    {
+      "id": "html-attribute",
+      "label": "Atribut HTML",
+      "definition": "Informasi tambahan pada tag pembuka untuk mengatur karakteristik atau perilaku elemen.",
+      "aliases": [
+        "attribute",
+        "atribut"
+      ],
+      "moduleIds": [
+        2,
+        5,
+        13
+      ],
+      "relatedConcepts": [
+        "html",
+        "html-element"
+      ],
+      "definitionStatus": "official_summary",
+      "sourceRefs": [
+        "Learning Steps Modul 02",
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 13"
+      ]
+    },
+    {
+      "id": "css",
+      "label": "CSS",
+      "definition": "Bahasa stylesheet yang mengatur tampilan elemen HTML, termasuk warna, tipografi, jarak, dan tata letak.",
+      "aliases": [
+        "cascading style sheets",
+        "stylesheet"
+      ],
+      "moduleIds": [
+        9,
+        10
+      ],
+      "relatedConcepts": [
+        "html",
+        "css-selector",
+        "css-box-model",
+        "responsive-design"
+      ],
+      "definitionStatus": "official_summary",
+      "sourceRefs": [
+        "Learning Steps Modul 09",
+        "Learning Steps Modul 10"
+      ]
+    },
+    {
+      "id": "css-selector",
+      "label": "CSS selector",
+      "definition": "Pola yang digunakan aturan CSS untuk memilih elemen HTML yang menerima deklarasi style.",
+      "aliases": [
+        "selector",
+        "selektor"
+      ],
+      "moduleIds": [
+        9
+      ],
+      "relatedConcepts": [
+        "css",
+        "html-element",
+        "css-declaration"
+      ],
+      "definitionStatus": "official_summary",
+      "sourceRefs": [
+        "Learning Steps Modul 09"
+      ]
+    },
+    {
+      "id": "css-declaration",
+      "label": "Deklarasi CSS",
+      "definition": "Pasangan properti dan nilai yang menentukan satu aspek tampilan dalam aturan CSS.",
+      "aliases": [
+        "declaration",
+        "properti dan nilai css"
+      ],
+      "moduleIds": [
+        9
+      ],
+      "relatedConcepts": [
+        "css",
+        "css-selector"
+      ],
+      "definitionStatus": "official_summary",
+      "sourceRefs": [
+        "Learning Steps Modul 09"
+      ]
+    },
+    {
+      "id": "css-box-model",
+      "label": "CSS box model",
+      "definition": "Model tata letak elemen melalui content, padding, border, dan margin.",
+      "aliases": [
+        "box model"
+      ],
+      "moduleIds": [
+        9
+      ],
+      "relatedConcepts": [
+        "css",
+        "css-declaration"
+      ],
+      "definitionStatus": "official_summary",
+      "sourceRefs": [
+        "Learning Steps Modul 09"
+      ]
+    },
+    {
+      "id": "responsive-design",
+      "label": "Responsive web design",
+      "definition": "Pendekatan agar tata letak dan konten menyesuaikan kondisi layar dan perangkat, misalnya melalui layout fleksibel dan media query.",
+      "aliases": [
+        "responsive",
+        "desain responsif",
+        "media query"
+      ],
+      "moduleIds": [
+        10
+      ],
+      "relatedConcepts": [
+        "css",
+        "html"
+      ],
+      "definitionStatus": "official_summary",
+      "sourceRefs": [
+        "Learning Steps Modul 10"
+      ]
+    },
+    {
+      "id": "php",
+      "label": "PHP",
+      "definition": "Bahasa skrip sisi server yang dapat disisipkan ke HTML dan digunakan untuk menghasilkan konten web dinamis.",
+      "aliases": [
+        "php script"
+      ],
+      "moduleIds": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "relatedConcepts": [
+        "variable",
+        "data-type",
+        "constant",
+        "operator",
+        "control-flow",
+        "loop"
+      ],
+      "definitionStatus": "official_summary",
+      "sourceRefs": [
+        "Learning Steps Modul 03",
+        "Learning Steps Modul 04",
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 06",
+        "Learning Steps Modul 07"
+      ]
+    },
+    {
+      "id": "variable",
+      "label": "Variabel",
+      "definition": "Nama yang merujuk pada tempat penyimpanan nilai yang dapat digunakan atau diubah selama program berjalan; aturan bergantung pada bahasa.",
+      "aliases": [
+        "variabel"
+      ],
+      "moduleIds": [
+        3,
+        12
+      ],
+      "relatedConcepts": [
+        "data-type",
+        "constant",
+        "operator"
+      ],
+      "definitionStatus": "official_summary",
+      "sourceRefs": [
+        "Learning Steps Modul 03",
+        "Learning Steps Modul 12"
+      ]
+    },
+    {
+      "id": "data-type",
+      "label": "Tipe data",
+      "definition": "Kategori nilai yang menentukan jenis data dan operasi yang sesuai, misalnya numerik, string, dan Boolean pada materi.",
+      "aliases": [
+        "type",
+        "tipe"
+      ],
+      "moduleIds": [
+        3,
+        12
+      ],
+      "relatedConcepts": [
+        "variable",
+        "operator"
+      ],
+      "definitionStatus": "official_summary",
+      "sourceRefs": [
+        "Learning Steps Modul 03",
+        "Learning Steps Modul 12"
+      ]
+    },
+    {
+      "id": "constant",
+      "label": "Konstanta",
+      "definition": "Nama untuk nilai yang didefinisikan sebagai nilai tetap dalam konteks bahasa yang digunakan.",
+      "aliases": [
+        "konstanta"
+      ],
+      "moduleIds": [
+        3
+      ],
+      "relatedConcepts": [
+        "variable",
+        "data-type"
+      ],
+      "definitionStatus": "course_synthesis",
+      "sourceRefs": [
+        "Learning Steps Modul 03"
+      ]
+    },
+    {
+      "id": "operator",
+      "label": "Operator",
+      "definition": "Simbol atau konstruksi bahasa yang melakukan operasi pada satu atau lebih operand, seperti aritmatika, perbandingan, logika, dan penugasan.",
+      "aliases": [
+        "operator aritmatika",
+        "operator logika"
+      ],
+      "moduleIds": [
+        4,
+        12
+      ],
+      "relatedConcepts": [
+        "variable",
+        "data-type",
+        "control-flow"
+      ],
+      "definitionStatus": "official_summary",
+      "sourceRefs": [
+        "Learning Steps Modul 04",
+        "Learning Steps Modul 12"
+      ]
+    },
+    {
+      "id": "control-flow",
+      "label": "Percabangan",
+      "definition": "Struktur kendali yang memilih instruksi berdasarkan evaluasi kondisi, misalnya if, if-else, elseif, atau switch.",
+      "aliases": [
+        "if",
+        "if else",
+        "elseif",
+        "switch",
+        "conditional"
+      ],
+      "moduleIds": [
+        6
+      ],
+      "relatedConcepts": [
+        "operator",
+        "loop"
+      ],
+      "definitionStatus": "official_summary",
+      "sourceRefs": [
+        "Learning Steps Modul 06"
+      ]
+    },
+    {
+      "id": "loop",
+      "label": "Perulangan",
+      "definition": "Struktur kendali yang menjalankan instruksi berulang berdasarkan aturan iterasi atau kondisi.",
+      "aliases": [
+        "looping",
+        "iteration",
+        "for",
+        "while",
+        "do while",
+        "foreach"
+      ],
+      "moduleIds": [
+        7
+      ],
+      "relatedConcepts": [
+        "array",
+        "control-flow"
+      ],
+      "definitionStatus": "official_summary",
+      "sourceRefs": [
+        "Learning Steps Modul 07"
+      ]
+    },
+    {
+      "id": "javascript",
+      "label": "JavaScript",
+      "definition": "Bahasa pemrograman yang digunakan browser untuk menambahkan perilaku dan interaksi pada dokumen web; dapat ditempatkan di HTML atau file terpisah.",
+      "aliases": [
+        "js"
+      ],
+      "moduleIds": [
+        8,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "relatedConcepts": [
+        "html",
+        "dom",
+        "event",
+        "variable",
+        "array"
+      ],
+      "definitionStatus": "official_summary",
+      "sourceRefs": [
+        "Learning Steps Modul 08",
+        "Learning Steps Modul 11",
+        "Learning Steps Modul 12",
+        "Learning Steps Modul 13",
+        "Learning Steps Modul 14",
+        "Learning Steps Modul 15",
+        "Learning Steps Modul 16",
+        "Learning Steps Modul 17",
+        "Learning Steps Modul 18"
+      ]
+    },
+    {
+      "id": "external-script",
+      "label": "File JavaScript eksternal",
+      "definition": "Berkas JavaScript terpisah yang dihubungkan ke dokumen HTML agar struktur dan kode dapat dipisahkan.",
+      "aliases": [
+        "external js",
+        "program.js",
+        "script src"
+      ],
+      "moduleIds": [
+        8,
+        11
+      ],
+      "relatedConcepts": [
+        "javascript",
+        "html"
+      ],
+      "definitionStatus": "course_synthesis",
+      "sourceRefs": [
+        "Learning Steps Modul 08",
+        "Learning Steps Modul 11"
+      ]
+    },
+    {
+      "id": "array",
+      "label": "Array",
+      "definition": "Struktur data yang menyimpan kumpulan nilai dan memungkinkan elemen diakses melalui indeks.",
+      "aliases": [
+        "larik",
+        "indeks array"
+      ],
+      "moduleIds": [
+        7,
+        15
+      ],
+      "relatedConcepts": [
+        "javascript",
+        "loop"
+      ],
+      "definitionStatus": "official_summary",
+      "sourceRefs": [
+        "Learning Steps Modul 07",
+        "Learning Steps Modul 15"
+      ]
+    },
+    {
+      "id": "date-object",
+      "label": "Objek Date",
+      "definition": "Objek JavaScript untuk merepresentasikan dan bekerja dengan tanggal serta waktu.",
+      "aliases": [
+        "date",
+        "tanggal",
+        "waktu"
+      ],
+      "moduleIds": [
+        8,
+        14,
+        15
+      ],
+      "relatedConcepts": [
+        "javascript",
+        "math-object"
+      ],
+      "definitionStatus": "official_summary",
+      "sourceRefs": [
+        "Learning Steps Modul 08",
+        "Learning Steps Modul 14",
+        "Learning Steps Modul 15"
+      ]
+    },
+    {
+      "id": "math-object",
+      "label": "Objek Math",
+      "definition": "Objek bawaan JavaScript yang menyediakan konstanta dan fungsi matematika.",
+      "aliases": [
+        "math"
+      ],
+      "moduleIds": [
+        15
+      ],
+      "relatedConcepts": [
+        "javascript",
+        "operator"
+      ],
+      "definitionStatus": "official_summary",
+      "sourceRefs": [
+        "Learning Steps Modul 15"
+      ]
+    },
+    {
+      "id": "string-object",
+      "label": "Objek String",
+      "definition": "Objek dan metode untuk mengolah nilai teks dalam JavaScript.",
+      "aliases": [
+        "string"
+      ],
+      "moduleIds": [
+        16
+      ],
+      "relatedConcepts": [
+        "javascript",
+        "dom"
+      ],
+      "definitionStatus": "official_summary",
+      "sourceRefs": [
+        "Learning Steps Modul 16"
+      ]
+    },
+    {
+      "id": "dom",
+      "label": "Document Object Model",
+      "definition": "Representasi terstruktur dari dokumen yang memungkinkan program mengakses dan memanipulasi elemen, atribut, serta konten.",
+      "aliases": [
+        "dom"
+      ],
+      "moduleIds": [
+        13,
+        16,
+        17,
+        18
+      ],
+      "relatedConcepts": [
+        "html",
+        "javascript",
+        "document-object",
+        "event"
+      ],
+      "definitionStatus": "official_summary",
+      "sourceRefs": [
+        "Learning Steps Modul 13",
+        "Learning Steps Modul 16",
+        "Learning Steps Modul 17",
+        "Learning Steps Modul 18"
+      ]
+    },
+    {
+      "id": "document-object",
+      "label": "Objek Document",
+      "definition": "Antarmuka dokumen pada browser yang menyediakan akses ke dokumen yang dimuat dan elemen-elemennya.",
+      "aliases": [
+        "document"
+      ],
+      "moduleIds": [
+        16,
+        17,
+        18
+      ],
+      "relatedConcepts": [
+        "dom",
+        "javascript"
+      ],
+      "definitionStatus": "official_summary",
+      "sourceRefs": [
+        "Learning Steps Modul 16",
+        "Learning Steps Modul 17",
+        "Learning Steps Modul 18"
+      ]
+    },
+    {
+      "id": "window-object",
+      "label": "Objek Window",
+      "definition": "Objek yang mewakili jendela atau konteks browsing dan menyediakan akses ke fitur browser tertentu.",
+      "aliases": [
+        "window"
+      ],
+      "moduleIds": [
+        16
+      ],
+      "relatedConcepts": [
+        "javascript",
+        "document-object"
+      ],
+      "definitionStatus": "official_summary",
+      "sourceRefs": [
+        "Learning Steps Modul 16"
+      ]
+    },
+    {
+      "id": "event",
+      "label": "Event",
+      "definition": "Kejadian yang dikenali browser atau elemen, seperti click, change, focus, blur, dan submit, yang dapat ditangani kode.",
+      "aliases": [
+        "kejadian",
+        "event handler",
+        "listener"
+      ],
+      "moduleIds": [
+        17,
+        18
+      ],
+      "relatedConcepts": [
+        "javascript",
+        "dom",
+        "html-form"
+      ],
+      "definitionStatus": "official_summary",
+      "sourceRefs": [
+        "Learning Steps Modul 17",
+        "Learning Steps Modul 18"
+      ]
+    },
+    {
+      "id": "html-form",
+      "label": "HTML form",
+      "definition": "Elemen HTML yang mengelompokkan kontrol input dan mengirim data pengguna ke tujuan pemrosesan.",
+      "aliases": [
+        "form",
+        "formulir"
+      ],
+      "moduleIds": [
+        5,
+        13,
+        14,
+        18
+      ],
+      "relatedConcepts": [
+        "html",
+        "http-request",
+        "get",
+        "post",
+        "event"
+      ],
+      "definitionStatus": "official_summary",
+      "sourceRefs": [
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 13",
+        "Learning Steps Modul 14",
+        "Learning Steps Modul 18"
+      ]
+    },
+    {
+      "id": "get",
+      "label": "HTTP GET",
+      "definition": "Metode HTTP untuk meminta representasi sumber daya; parameter query pada URL terlihat pada alamat permintaan.",
+      "aliases": [
+        "method get"
+      ],
+      "moduleIds": [
+        5,
+        18,
+        21
+      ],
+      "relatedConcepts": [
+        "http-request",
+        "html-form",
+        "post"
+      ],
+      "definitionStatus": "official_summary",
+      "sourceRefs": [
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 18",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "id": "post",
+      "label": "HTTP POST",
+      "definition": "Metode HTTP yang mengirim representasi data dalam isi request untuk diproses target resource.",
+      "aliases": [
+        "method post"
+      ],
+      "moduleIds": [
+        5,
+        18,
+        21
+      ],
+      "relatedConcepts": [
+        "http-request",
+        "html-form",
+        "get"
+      ],
+      "definitionStatus": "official_summary",
+      "sourceRefs": [
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 18",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "id": "servlet",
+      "label": "Servlet",
+      "definition": "Komponen Java yang berjalan di servlet container, menerima permintaan klien, dan menghasilkan atau meneruskan respons.",
+      "aliases": [
+        "java servlet"
+      ],
+      "moduleIds": [
+        20,
+        21
+      ],
+      "relatedConcepts": [
+        "servlet-container",
+        "httpservlet",
+        "http-request",
+        "http-response",
+        "mvc"
+      ],
+      "definitionStatus": "official_summary",
+      "sourceRefs": [
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "id": "servlet-lifecycle",
+      "label": "Servlet lifecycle",
+      "definition": "Urutan pengelolaan servlet oleh container yang mencakup inisialisasi, penanganan request, dan penghentian layanan.",
+      "aliases": [
+        "init service destroy",
+        "daur hidup servlet"
+      ],
+      "moduleIds": [
+        21
+      ],
+      "relatedConcepts": [
+        "servlet",
+        "servlet-container"
+      ],
+      "definitionStatus": "official_summary",
+      "sourceRefs": [
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "id": "servlet-container",
+      "label": "Servlet container",
+      "definition": "Lingkungan runtime yang mengelola lifecycle servlet dan menyediakan layanan pemrosesan request/response.",
+      "aliases": [
+        "web container",
+        "webcontainer"
+      ],
+      "moduleIds": [
+        20,
+        21
+      ],
+      "relatedConcepts": [
+        "servlet",
+        "tomcat"
+      ],
+      "definitionStatus": "official_summary",
+      "sourceRefs": [
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "id": "httpservlet",
+      "label": "HttpServlet",
+      "definition": "Kelas dasar abstrak untuk servlet berbasis HTTP; implementasi biasanya menangani metode melalui doGet, doPost, doPut, atau doDelete.",
+      "aliases": [
+        "javax.servlet.http.httpservlet",
+        "jakarta.servlet.http.httpservlet"
+      ],
+      "moduleIds": [
+        21
+      ],
+      "relatedConcepts": [
+        "servlet",
+        "http-request",
+        "get",
+        "post"
+      ],
+      "definitionStatus": "official_summary",
+      "sourceRefs": [
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "id": "httpservletrequest",
+      "label": "HttpServletRequest",
+      "definition": "Objek API Servlet yang menyediakan akses ke informasi permintaan HTTP dari klien, termasuk metode dan parameter.",
+      "aliases": [
+        "request object",
+        "getparameter",
+        "getmethod"
+      ],
+      "moduleIds": [
+        21
+      ],
+      "relatedConcepts": [
+        "servlet",
+        "http-request",
+        "httpservletresponse"
+      ],
+      "definitionStatus": "official_summary",
+      "sourceRefs": [
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "id": "httpservletresponse",
+      "label": "HttpServletResponse",
+      "definition": "Objek API Servlet yang digunakan servlet untuk membentuk dan mengirim respons HTTP kepada klien.",
+      "aliases": [
+        "response object"
+      ],
+      "moduleIds": [
+        21
+      ],
+      "relatedConcepts": [
+        "servlet",
+        "http-response",
+        "httpservletrequest"
+      ],
+      "definitionStatus": "official_summary",
+      "sourceRefs": [
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "id": "jsp",
+      "label": "JSP",
+      "definition": "Teknologi Java Server Pages untuk menyusun tampilan web dinamis dengan elemen JSP pada halaman berbasis HTML.",
+      "aliases": [
+        "java server pages"
+      ],
+      "moduleIds": [
+        20
+      ],
+      "relatedConcepts": [
+        "servlet",
+        "mvc",
+        "servlet-container"
+      ],
+      "definitionStatus": "official_summary",
+      "sourceRefs": [
+        "Learning Steps Modul 20"
+      ]
+    },
+    {
+      "id": "mvc",
+      "label": "MVC",
+      "definition": "Pola pemisahan tanggung jawab aplikasi menjadi Model, View, dan Controller agar data, tampilan, dan alur request tidak tercampur.",
+      "aliases": [
+        "model view controller"
+      ],
+      "moduleIds": [
+        20,
+        21
+      ],
+      "relatedConcepts": [
+        "model",
+        "view",
+        "controller",
+        "servlet",
+        "jsp"
+      ],
+      "definitionStatus": "course_synthesis",
+      "sourceRefs": [
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "id": "model",
+      "label": "Model",
+      "definition": "Bagian pola MVC yang mewakili data dan/atau aturan pemrosesan domain aplikasi.",
+      "aliases": [
+        "mvc model"
+      ],
+      "moduleIds": [
+        20,
+        21
+      ],
+      "relatedConcepts": [
+        "mvc",
+        "controller",
+        "view"
+      ],
+      "definitionStatus": "course_synthesis",
+      "sourceRefs": [
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "id": "view",
+      "label": "View",
+      "definition": "Bagian pola MVC yang bertanggung jawab menyajikan tampilan atau representasi informasi kepada pengguna.",
+      "aliases": [
+        "mvc view"
+      ],
+      "moduleIds": [
+        20,
+        21
+      ],
+      "relatedConcepts": [
+        "mvc",
+        "model",
+        "controller",
+        "jsp"
+      ],
+      "definitionStatus": "course_synthesis",
+      "sourceRefs": [
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "id": "controller",
+      "label": "Controller",
+      "definition": "Bagian pola MVC yang menerima atau mengoordinasikan input/request dan menentukan alur pemrosesan.",
+      "aliases": [
+        "mvc controller"
+      ],
+      "moduleIds": [
+        20,
+        21
+      ],
+      "relatedConcepts": [
+        "mvc",
+        "model",
+        "view",
+        "servlet"
+      ],
+      "definitionStatus": "course_synthesis",
+      "sourceRefs": [
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "id": "spring-mvc",
+      "label": "Spring Web MVC",
+      "definition": "Framework web pada Spring yang dibangun di atas Servlet API dan menyediakan pengelolaan request web seperti DispatcherServlet dan controller.",
+      "aliases": [
+        "spring mvc"
+      ],
+      "moduleIds": [
+        20
+      ],
+      "relatedConcepts": [
+        "spring",
+        "mvc",
+        "servlet",
+        "controller"
+      ],
+      "definitionStatus": "official_summary",
+      "sourceRefs": [
+        "Learning Steps Modul 20"
+      ]
+    },
+    {
+      "id": "tomcat",
+      "label": "Apache Tomcat",
+      "definition": "Servlet/JSP container yang mengimplementasikan spesifikasi Java web tertentu; versi Tomcat menentukan versi Servlet/JSP dan namespace API.",
+      "aliases": [
+        "apache tomcat"
+      ],
+      "moduleIds": [
+        20,
+        21
+      ],
+      "relatedConcepts": [
+        "servlet-container",
+        "servlet",
+        "jsp",
+        "war",
+        "web-xml"
+      ],
+      "definitionStatus": "official_summary",
+      "sourceRefs": [
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "id": "war",
+      "label": "WAR",
+      "definition": "Arsip aplikasi web Java yang digunakan untuk mengemas struktur aplikasi web untuk deployment pada servlet container.",
+      "aliases": [
+        "web application archive",
+        "war file"
+      ],
+      "moduleIds": [
+        20
+      ],
+      "relatedConcepts": [
+        "tomcat",
+        "servlet-container",
+        "web-xml"
+      ],
+      "definitionStatus": "official_summary",
+      "sourceRefs": [
+        "Learning Steps Modul 20"
+      ]
+    },
+    {
+      "id": "web-xml",
+      "label": "web.xml",
+      "definition": "Deployment descriptor aplikasi web di WEB-INF yang dapat mendeskripsikan konfigurasi aplikasi, termasuk pemetaan servlet pada pola deployment tertentu.",
+      "aliases": [
+        "deployment descriptor"
+      ],
+      "moduleIds": [
+        20,
+        21
+      ],
+      "relatedConcepts": [
+        "war",
+        "servlet",
+        "tomcat"
+      ],
+      "definitionStatus": "official_summary",
+      "sourceRefs": [
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "id": "crud",
+      "label": "CRUD",
+      "definition": "Empat operasi pengelolaan data: Create, Read, Update, dan Delete; implementasi web menghubungkan request, pemrosesan, dan penyimpanan data.",
+      "aliases": [
+        "create read update delete"
+      ],
+      "moduleIds": [
+        21
+      ],
+      "relatedConcepts": [
+        "servlet",
+        "httpservletrequest",
+        "httpservletresponse"
+      ],
+      "definitionStatus": "course_synthesis",
+      "sourceRefs": [
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "id": "marquee",
+      "label": "Elemen Marquee",
+      "definition": "Elemen HTML lama untuk menampilkan teks bergulir. Materi kuliah membahasnya sebagai topik historis; dokumentasi MDN menandainya deprecated dan tidak merekomendasikan penggunaan baru.",
+      "aliases": [
+        "marquee tag",
+        "teks berjalan"
+      ],
+      "moduleIds": [
+        19
+      ],
+      "relatedConcepts": [
+        "html",
+        "frame",
+        "iframe"
+      ],
+      "definitionStatus": "official_summary",
+      "sourceRefs": [
+        "Learning Steps Modul 19"
+      ]
+    },
+    {
+      "id": "html-frame",
+      "label": "Frame HTML",
+      "definition": "Elemen frame/frameset adalah teknologi HTML lama untuk menampilkan dokumen lain dalam area tersendiri. MDN menandainya deprecated; bedakan dari iframe yang masih menjadi elemen HTML untuk konteks browsing tertanam.",
+      "aliases": [
+        "frame",
+        "frameset",
+        "html frame"
+      ],
+      "moduleIds": [
+        19
+      ],
+      "relatedConcepts": [
+        "html",
+        "iframe"
+      ],
+      "definitionStatus": "official_summary",
+      "sourceRefs": [
+        "Learning Steps Modul 19"
+      ]
+    },
+    {
+      "id": "iframe",
+      "label": "Inline frame",
+      "definition": "Elemen HTML yang menyematkan konteks browsing lain di dalam halaman saat ini; setiap iframe memiliki dokumen/konteks sendiri dan perlu mempertimbangkan aksesibilitas, keamanan, serta biaya resource.",
+      "aliases": [
+        "inline frame",
+        "iframe"
+      ],
+      "moduleIds": [
+        19
+      ],
+      "relatedConcepts": [
+        "html",
+        "html-frame"
+      ],
+      "definitionStatus": "official_summary",
+      "sourceRefs": [
+        "Learning Steps Modul 19"
+      ]
+    },
+    {
+      "id": "web-component",
+      "label": "Java Web Component",
+      "definition": "Komponen Java yang berjalan dalam lingkungan aplikasi web, seperti Servlet dan JSP sebagaimana diperkenalkan pada PPT Java Web.",
+      "aliases": [
+        "web component",
+        "komponen web java"
+      ],
+      "moduleIds": [
+        20,
+        21
+      ],
+      "relatedConcepts": [
+        "servlet",
+        "jsp",
+        "servlet-container"
+      ],
+      "definitionStatus": "course_synthesis",
+      "sourceRefs": [
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "id": "jdbc",
+      "label": "JDBC",
+      "definition": "API Java untuk menghubungkan aplikasi Java dengan sumber data/database melalui driver dan operasi koneksi, statement, serta hasil query.",
+      "aliases": [
+        "java database connectivity"
+      ],
+      "moduleIds": [
+        20,
+        21
+      ],
+      "relatedConcepts": [
+        "servlet",
+        "crud"
+      ],
+      "definitionStatus": "course_synthesis",
+      "sourceRefs": [
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "id": "jms",
+      "label": "JMS",
+      "definition": "Java Message Service, API Java yang disebut dalam materi sebagai sarana komunikasi berbasis pesan antar-komponen/aplikasi.",
+      "aliases": [
+        "java message service"
+      ],
+      "moduleIds": [
+        20
+      ],
+      "relatedConcepts": [
+        "web-component"
+      ],
+      "definitionStatus": "course_synthesis",
+      "sourceRefs": [
+        "Learning Steps Modul 20"
+      ]
+    },
+    {
+      "id": "java-mail",
+      "label": "JavaMail",
+      "definition": "Teknologi/API pengiriman dan pengelolaan email yang disebut sebagai contoh komponen Java yang dapat dimanfaatkan aplikasi web.",
+      "aliases": [
+        "javamail",
+        "java mail",
+        "jakarta mail"
+      ],
+      "moduleIds": [
+        20
+      ],
+      "relatedConcepts": [
+        "web-component"
+      ],
+      "definitionStatus": "course_synthesis",
+      "sourceRefs": [
+        "Learning Steps Modul 20"
+      ]
+    },
+    {
+      "id": "servlet-context",
+      "label": "ServletContext",
+      "definition": "Objek konteks tingkat aplikasi web yang dibagikan oleh servlet dalam aplikasi yang sama, sebagaimana dijelaskan pada materi Servlet.",
+      "aliases": [
+        "servlet context"
+      ],
+      "moduleIds": [
+        21
+      ],
+      "relatedConcepts": [
+        "servlet",
+        "servlet-container",
+        "servlet-config"
+      ],
+      "definitionStatus": "course_synthesis",
+      "sourceRefs": [
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "id": "servlet-config",
+      "label": "ServletConfig",
+      "definition": "Objek konfigurasi yang terkait dengan servlet tertentu dan menyediakan parameter inisialisasi untuk servlet tersebut.",
+      "aliases": [
+        "servlet config"
+      ],
+      "moduleIds": [
+        21
+      ],
+      "relatedConcepts": [
+        "servlet",
+        "servlet-context"
+      ],
+      "definitionStatus": "course_synthesis",
+      "sourceRefs": [
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "id": "http-session",
+      "label": "HTTP session",
+      "definition": "Mekanisme sesi untuk mempertahankan konteks interaksi pengguna lintas beberapa request HTTP; penggunaan API dan konfigurasi bergantung pada container.",
+      "aliases": [
+        "httpsession",
+        "session"
+      ],
+      "moduleIds": [
+        21
+      ],
+      "relatedConcepts": [
+        "servlet",
+        "httpservletrequest"
+      ],
+      "definitionStatus": "course_synthesis",
+      "sourceRefs": [
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "id": "page-centric-architecture",
+      "label": "Page-centric architecture",
+      "definition": "Pola implementasi JSP/Servlet yang pada penjelasan PPT menempatkan peran tampilan dan pengendali pada halaman JSP yang sama.",
+      "aliases": [
+        "page centric",
+        "arsitektur page-centric"
+      ],
+      "moduleIds": [
+        21
+      ],
+      "relatedConcepts": [
+        "jsp",
+        "mvc",
+        "servlet-centric-architecture"
+      ],
+      "definitionStatus": "course_synthesis",
+      "sourceRefs": [
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "id": "servlet-centric-architecture",
+      "label": "Servlet-centric architecture",
+      "definition": "Pola implementasi JSP/Servlet yang menempatkan Servlet sebagai penerima request dan pengendali pemrosesan, sedangkan JSP menangani tampilan.",
+      "aliases": [
+        "servlet centric",
+        "arsitektur servlet-centric"
+      ],
+      "moduleIds": [
+        21
+      ],
+      "relatedConcepts": [
+        "servlet",
+        "jsp",
+        "mvc",
+        "page-centric-architecture"
+      ],
+      "definitionStatus": "course_synthesis",
+      "sourceRefs": [
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "id": "request-dispatching",
+      "label": "Request dispatching",
+      "definition": "Layanan Web Container untuk meneruskan atau mengarahkan request ke komponen/resource lain. PPT menyebut request dispatching sebagai layanan container, tetapi tidak menjelaskan API RequestDispatcher secara rinci.",
+      "aliases": [
+        "request dispatching",
+        "dispatching"
+      ],
+      "moduleIds": [
+        20
+      ],
+      "relatedConcepts": [
+        "servlet-container",
+        "servlet",
+        "jsp"
+      ],
+      "definitionStatus": "course_synthesis",
+      "sourceRefs": [
+        "Learning Steps Modul 20"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "website",
+      "to": "browser",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 01"
+      ]
+    },
+    {
+      "from": "website",
+      "to": "web-server",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 01"
+      ]
+    },
+    {
+      "from": "website",
+      "to": "http-request",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 01"
+      ]
+    },
+    {
+      "from": "website",
+      "to": "html",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 01"
+      ]
+    },
+    {
+      "from": "static-web",
+      "to": "website",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 01"
+      ]
+    },
+    {
+      "from": "static-web",
+      "to": "html",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 01"
+      ]
+    },
+    {
+      "from": "dynamic-web",
+      "to": "website",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 01",
+        "Learning Steps Modul 03",
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "dynamic-web",
+      "to": "php",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 01",
+        "Learning Steps Modul 03",
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "dynamic-web",
+      "to": "servlet",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 01",
+        "Learning Steps Modul 03",
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "browser",
+      "to": "website",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 01",
+        "Learning Steps Modul 08",
+        "Learning Steps Modul 11",
+        "Learning Steps Modul 16"
+      ]
+    },
+    {
+      "from": "browser",
+      "to": "html",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 01",
+        "Learning Steps Modul 08",
+        "Learning Steps Modul 11",
+        "Learning Steps Modul 16"
+      ]
+    },
+    {
+      "from": "browser",
+      "to": "javascript",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 01",
+        "Learning Steps Modul 08",
+        "Learning Steps Modul 11",
+        "Learning Steps Modul 16"
+      ]
+    },
+    {
+      "from": "web-server",
+      "to": "http-request",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 01",
+        "Learning Steps Modul 03",
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 20"
+      ]
+    },
+    {
+      "from": "web-server",
+      "to": "http-response",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 01",
+        "Learning Steps Modul 03",
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 20"
+      ]
+    },
+    {
+      "from": "web-server",
+      "to": "dynamic-web",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 01",
+        "Learning Steps Modul 03",
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 20"
+      ]
+    },
+    {
+      "from": "http-request",
+      "to": "http-response",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 18",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "http-request",
+      "to": "get",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 18",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "http-request",
+      "to": "post",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 18",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "http-request",
+      "to": "servlet",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 18",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "http-response",
+      "to": "http-request",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 18",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "http-response",
+      "to": "servlet",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 18",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "html",
+      "to": "css",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 02",
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 09",
+        "Learning Steps Modul 10",
+        "Learning Steps Modul 13",
+        "Learning Steps Modul 18",
+        "Learning Steps Modul 19"
+      ]
+    },
+    {
+      "from": "html",
+      "to": "dom",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 02",
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 09",
+        "Learning Steps Modul 10",
+        "Learning Steps Modul 13",
+        "Learning Steps Modul 18",
+        "Learning Steps Modul 19"
+      ]
+    },
+    {
+      "from": "html",
+      "to": "html-element",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 02",
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 09",
+        "Learning Steps Modul 10",
+        "Learning Steps Modul 13",
+        "Learning Steps Modul 18",
+        "Learning Steps Modul 19"
+      ]
+    },
+    {
+      "from": "html-element",
+      "to": "html",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 02",
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 13"
+      ]
+    },
+    {
+      "from": "html-element",
+      "to": "html-attribute",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 02",
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 13"
+      ]
+    },
+    {
+      "from": "html-attribute",
+      "to": "html",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 02",
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 13"
+      ]
+    },
+    {
+      "from": "html-attribute",
+      "to": "html-element",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 02",
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 13"
+      ]
+    },
+    {
+      "from": "css",
+      "to": "html",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 09",
+        "Learning Steps Modul 10"
+      ]
+    },
+    {
+      "from": "css",
+      "to": "css-selector",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 09",
+        "Learning Steps Modul 10"
+      ]
+    },
+    {
+      "from": "css",
+      "to": "css-box-model",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 09",
+        "Learning Steps Modul 10"
+      ]
+    },
+    {
+      "from": "css",
+      "to": "responsive-design",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 09",
+        "Learning Steps Modul 10"
+      ]
+    },
+    {
+      "from": "css-selector",
+      "to": "css",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 09"
+      ]
+    },
+    {
+      "from": "css-selector",
+      "to": "html-element",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 09"
+      ]
+    },
+    {
+      "from": "css-selector",
+      "to": "css-declaration",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 09"
+      ]
+    },
+    {
+      "from": "css-declaration",
+      "to": "css",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 09"
+      ]
+    },
+    {
+      "from": "css-declaration",
+      "to": "css-selector",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 09"
+      ]
+    },
+    {
+      "from": "css-box-model",
+      "to": "css",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 09"
+      ]
+    },
+    {
+      "from": "css-box-model",
+      "to": "css-declaration",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 09"
+      ]
+    },
+    {
+      "from": "responsive-design",
+      "to": "css",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 10"
+      ]
+    },
+    {
+      "from": "responsive-design",
+      "to": "html",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 10"
+      ]
+    },
+    {
+      "from": "php",
+      "to": "variable",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 03",
+        "Learning Steps Modul 04",
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 06",
+        "Learning Steps Modul 07"
+      ]
+    },
+    {
+      "from": "php",
+      "to": "data-type",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 03",
+        "Learning Steps Modul 04",
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 06",
+        "Learning Steps Modul 07"
+      ]
+    },
+    {
+      "from": "php",
+      "to": "constant",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 03",
+        "Learning Steps Modul 04",
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 06",
+        "Learning Steps Modul 07"
+      ]
+    },
+    {
+      "from": "php",
+      "to": "operator",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 03",
+        "Learning Steps Modul 04",
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 06",
+        "Learning Steps Modul 07"
+      ]
+    },
+    {
+      "from": "php",
+      "to": "control-flow",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 03",
+        "Learning Steps Modul 04",
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 06",
+        "Learning Steps Modul 07"
+      ]
+    },
+    {
+      "from": "php",
+      "to": "loop",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 03",
+        "Learning Steps Modul 04",
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 06",
+        "Learning Steps Modul 07"
+      ]
+    },
+    {
+      "from": "variable",
+      "to": "data-type",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 03",
+        "Learning Steps Modul 12"
+      ]
+    },
+    {
+      "from": "variable",
+      "to": "constant",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 03",
+        "Learning Steps Modul 12"
+      ]
+    },
+    {
+      "from": "variable",
+      "to": "operator",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 03",
+        "Learning Steps Modul 12"
+      ]
+    },
+    {
+      "from": "data-type",
+      "to": "variable",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 03",
+        "Learning Steps Modul 12"
+      ]
+    },
+    {
+      "from": "data-type",
+      "to": "operator",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 03",
+        "Learning Steps Modul 12"
+      ]
+    },
+    {
+      "from": "constant",
+      "to": "variable",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 03"
+      ]
+    },
+    {
+      "from": "constant",
+      "to": "data-type",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 03"
+      ]
+    },
+    {
+      "from": "operator",
+      "to": "variable",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 04",
+        "Learning Steps Modul 12"
+      ]
+    },
+    {
+      "from": "operator",
+      "to": "data-type",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 04",
+        "Learning Steps Modul 12"
+      ]
+    },
+    {
+      "from": "operator",
+      "to": "control-flow",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 04",
+        "Learning Steps Modul 12"
+      ]
+    },
+    {
+      "from": "control-flow",
+      "to": "operator",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 06"
+      ]
+    },
+    {
+      "from": "control-flow",
+      "to": "loop",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 06"
+      ]
+    },
+    {
+      "from": "loop",
+      "to": "array",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 07"
+      ]
+    },
+    {
+      "from": "loop",
+      "to": "control-flow",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 07"
+      ]
+    },
+    {
+      "from": "javascript",
+      "to": "html",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 08",
+        "Learning Steps Modul 11",
+        "Learning Steps Modul 12",
+        "Learning Steps Modul 13",
+        "Learning Steps Modul 14",
+        "Learning Steps Modul 15",
+        "Learning Steps Modul 16",
+        "Learning Steps Modul 17",
+        "Learning Steps Modul 18"
+      ]
+    },
+    {
+      "from": "javascript",
+      "to": "dom",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 08",
+        "Learning Steps Modul 11",
+        "Learning Steps Modul 12",
+        "Learning Steps Modul 13",
+        "Learning Steps Modul 14",
+        "Learning Steps Modul 15",
+        "Learning Steps Modul 16",
+        "Learning Steps Modul 17",
+        "Learning Steps Modul 18"
+      ]
+    },
+    {
+      "from": "javascript",
+      "to": "event",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 08",
+        "Learning Steps Modul 11",
+        "Learning Steps Modul 12",
+        "Learning Steps Modul 13",
+        "Learning Steps Modul 14",
+        "Learning Steps Modul 15",
+        "Learning Steps Modul 16",
+        "Learning Steps Modul 17",
+        "Learning Steps Modul 18"
+      ]
+    },
+    {
+      "from": "javascript",
+      "to": "variable",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 08",
+        "Learning Steps Modul 11",
+        "Learning Steps Modul 12",
+        "Learning Steps Modul 13",
+        "Learning Steps Modul 14",
+        "Learning Steps Modul 15",
+        "Learning Steps Modul 16",
+        "Learning Steps Modul 17",
+        "Learning Steps Modul 18"
+      ]
+    },
+    {
+      "from": "javascript",
+      "to": "array",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 08",
+        "Learning Steps Modul 11",
+        "Learning Steps Modul 12",
+        "Learning Steps Modul 13",
+        "Learning Steps Modul 14",
+        "Learning Steps Modul 15",
+        "Learning Steps Modul 16",
+        "Learning Steps Modul 17",
+        "Learning Steps Modul 18"
+      ]
+    },
+    {
+      "from": "external-script",
+      "to": "javascript",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 08",
+        "Learning Steps Modul 11"
+      ]
+    },
+    {
+      "from": "external-script",
+      "to": "html",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 08",
+        "Learning Steps Modul 11"
+      ]
+    },
+    {
+      "from": "array",
+      "to": "javascript",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 07",
+        "Learning Steps Modul 15"
+      ]
+    },
+    {
+      "from": "array",
+      "to": "loop",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 07",
+        "Learning Steps Modul 15"
+      ]
+    },
+    {
+      "from": "date-object",
+      "to": "javascript",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 08",
+        "Learning Steps Modul 14",
+        "Learning Steps Modul 15"
+      ]
+    },
+    {
+      "from": "date-object",
+      "to": "math-object",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 08",
+        "Learning Steps Modul 14",
+        "Learning Steps Modul 15"
+      ]
+    },
+    {
+      "from": "math-object",
+      "to": "javascript",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 15"
+      ]
+    },
+    {
+      "from": "math-object",
+      "to": "operator",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 15"
+      ]
+    },
+    {
+      "from": "string-object",
+      "to": "javascript",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 16"
+      ]
+    },
+    {
+      "from": "string-object",
+      "to": "dom",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 16"
+      ]
+    },
+    {
+      "from": "dom",
+      "to": "html",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 13",
+        "Learning Steps Modul 16",
+        "Learning Steps Modul 17",
+        "Learning Steps Modul 18"
+      ]
+    },
+    {
+      "from": "dom",
+      "to": "javascript",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 13",
+        "Learning Steps Modul 16",
+        "Learning Steps Modul 17",
+        "Learning Steps Modul 18"
+      ]
+    },
+    {
+      "from": "dom",
+      "to": "document-object",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 13",
+        "Learning Steps Modul 16",
+        "Learning Steps Modul 17",
+        "Learning Steps Modul 18"
+      ]
+    },
+    {
+      "from": "dom",
+      "to": "event",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 13",
+        "Learning Steps Modul 16",
+        "Learning Steps Modul 17",
+        "Learning Steps Modul 18"
+      ]
+    },
+    {
+      "from": "document-object",
+      "to": "dom",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 16",
+        "Learning Steps Modul 17",
+        "Learning Steps Modul 18"
+      ]
+    },
+    {
+      "from": "document-object",
+      "to": "javascript",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 16",
+        "Learning Steps Modul 17",
+        "Learning Steps Modul 18"
+      ]
+    },
+    {
+      "from": "window-object",
+      "to": "javascript",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 16"
+      ]
+    },
+    {
+      "from": "window-object",
+      "to": "document-object",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 16"
+      ]
+    },
+    {
+      "from": "event",
+      "to": "javascript",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 17",
+        "Learning Steps Modul 18"
+      ]
+    },
+    {
+      "from": "event",
+      "to": "dom",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 17",
+        "Learning Steps Modul 18"
+      ]
+    },
+    {
+      "from": "event",
+      "to": "html-form",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 17",
+        "Learning Steps Modul 18"
+      ]
+    },
+    {
+      "from": "html-form",
+      "to": "html",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 13",
+        "Learning Steps Modul 14",
+        "Learning Steps Modul 18"
+      ]
+    },
+    {
+      "from": "html-form",
+      "to": "http-request",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 13",
+        "Learning Steps Modul 14",
+        "Learning Steps Modul 18"
+      ]
+    },
+    {
+      "from": "html-form",
+      "to": "get",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 13",
+        "Learning Steps Modul 14",
+        "Learning Steps Modul 18"
+      ]
+    },
+    {
+      "from": "html-form",
+      "to": "post",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 13",
+        "Learning Steps Modul 14",
+        "Learning Steps Modul 18"
+      ]
+    },
+    {
+      "from": "html-form",
+      "to": "event",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 13",
+        "Learning Steps Modul 14",
+        "Learning Steps Modul 18"
+      ]
+    },
+    {
+      "from": "get",
+      "to": "http-request",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 18",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "get",
+      "to": "html-form",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 18",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "get",
+      "to": "post",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 18",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "post",
+      "to": "http-request",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 18",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "post",
+      "to": "html-form",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 18",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "post",
+      "to": "get",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 05",
+        "Learning Steps Modul 18",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "servlet",
+      "to": "servlet-container",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "servlet",
+      "to": "httpservlet",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "servlet",
+      "to": "http-request",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "servlet",
+      "to": "http-response",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "servlet",
+      "to": "mvc",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "servlet-lifecycle",
+      "to": "servlet",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "servlet-lifecycle",
+      "to": "servlet-container",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "servlet-container",
+      "to": "servlet",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "servlet-container",
+      "to": "tomcat",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "httpservlet",
+      "to": "servlet",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "httpservlet",
+      "to": "http-request",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "httpservlet",
+      "to": "get",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "httpservlet",
+      "to": "post",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "httpservletrequest",
+      "to": "servlet",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "httpservletrequest",
+      "to": "http-request",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "httpservletrequest",
+      "to": "httpservletresponse",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "httpservletresponse",
+      "to": "servlet",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "httpservletresponse",
+      "to": "http-response",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "httpservletresponse",
+      "to": "httpservletrequest",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "jsp",
+      "to": "servlet",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20"
+      ]
+    },
+    {
+      "from": "jsp",
+      "to": "mvc",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20"
+      ]
+    },
+    {
+      "from": "jsp",
+      "to": "servlet-container",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20"
+      ]
+    },
+    {
+      "from": "mvc",
+      "to": "model",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "mvc",
+      "to": "view",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "mvc",
+      "to": "controller",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "mvc",
+      "to": "servlet",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "mvc",
+      "to": "jsp",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "model",
+      "to": "mvc",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "model",
+      "to": "controller",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "model",
+      "to": "view",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "view",
+      "to": "mvc",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "view",
+      "to": "model",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "view",
+      "to": "controller",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "view",
+      "to": "jsp",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "controller",
+      "to": "mvc",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "controller",
+      "to": "model",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "controller",
+      "to": "view",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "controller",
+      "to": "servlet",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "spring-mvc",
+      "to": "mvc",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20"
+      ]
+    },
+    {
+      "from": "spring-mvc",
+      "to": "servlet",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20"
+      ]
+    },
+    {
+      "from": "spring-mvc",
+      "to": "controller",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20"
+      ]
+    },
+    {
+      "from": "tomcat",
+      "to": "servlet-container",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "tomcat",
+      "to": "servlet",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "tomcat",
+      "to": "jsp",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "tomcat",
+      "to": "war",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "tomcat",
+      "to": "web-xml",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "war",
+      "to": "tomcat",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20"
+      ]
+    },
+    {
+      "from": "war",
+      "to": "servlet-container",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20"
+      ]
+    },
+    {
+      "from": "war",
+      "to": "web-xml",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20"
+      ]
+    },
+    {
+      "from": "web-xml",
+      "to": "war",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "web-xml",
+      "to": "servlet",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "web-xml",
+      "to": "tomcat",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "crud",
+      "to": "servlet",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "crud",
+      "to": "httpservletrequest",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "crud",
+      "to": "httpservletresponse",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "marquee",
+      "to": "html",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 19"
+      ]
+    },
+    {
+      "from": "marquee",
+      "to": "iframe",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 19"
+      ]
+    },
+    {
+      "from": "html-frame",
+      "to": "html",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 19"
+      ]
+    },
+    {
+      "from": "html-frame",
+      "to": "iframe",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 19"
+      ]
+    },
+    {
+      "from": "iframe",
+      "to": "html",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 19"
+      ]
+    },
+    {
+      "from": "iframe",
+      "to": "html-frame",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 19"
+      ]
+    },
+    {
+      "from": "web-component",
+      "to": "servlet",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "web-component",
+      "to": "jsp",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "web-component",
+      "to": "servlet-container",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "jdbc",
+      "to": "servlet",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "jdbc",
+      "to": "crud",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20",
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "jms",
+      "to": "web-component",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20"
+      ]
+    },
+    {
+      "from": "java-mail",
+      "to": "web-component",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20"
+      ]
+    },
+    {
+      "from": "servlet-context",
+      "to": "servlet",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "servlet-context",
+      "to": "servlet-container",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "servlet-context",
+      "to": "servlet-config",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "servlet-config",
+      "to": "servlet",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "servlet-config",
+      "to": "servlet-context",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "http-session",
+      "to": "servlet",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "http-session",
+      "to": "httpservletrequest",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "page-centric-architecture",
+      "to": "jsp",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "page-centric-architecture",
+      "to": "mvc",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "page-centric-architecture",
+      "to": "servlet-centric-architecture",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "servlet-centric-architecture",
+      "to": "servlet",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "servlet-centric-architecture",
+      "to": "jsp",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "servlet-centric-architecture",
+      "to": "mvc",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "servlet-centric-architecture",
+      "to": "page-centric-architecture",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 21"
+      ]
+    },
+    {
+      "from": "request-dispatching",
+      "to": "servlet-container",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20"
+      ]
+    },
+    {
+      "from": "request-dispatching",
+      "to": "servlet",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20"
+      ]
+    },
+    {
+      "from": "request-dispatching",
+      "to": "jsp",
+      "relation": "related_concept",
+      "status": "curated_concept_link",
+      "sourceRefs": [
+        "Learning Steps Modul 20"
+      ]
+    },
+    {
+      "from": "website",
+      "to": "html",
+      "relation": "pedagogical_precedes",
+      "status": "Academic Hub learning sequence; not a strict technical dependency",
+      "sourceRefs": [
+        "Academic Hub JWP curriculum v0.5"
+      ]
+    },
+    {
+      "from": "html",
+      "to": "css",
+      "relation": "pedagogical_precedes",
+      "status": "Academic Hub learning sequence; not a strict technical dependency",
+      "sourceRefs": [
+        "Academic Hub JWP curriculum v0.5"
+      ]
+    },
+    {
+      "from": "css",
+      "to": "responsive-design",
+      "relation": "pedagogical_precedes",
+      "status": "Academic Hub learning sequence; not a strict technical dependency",
+      "sourceRefs": [
+        "Academic Hub JWP curriculum v0.5"
+      ]
+    },
+    {
+      "from": "responsive-design",
+      "to": "php",
+      "relation": "pedagogical_precedes",
+      "status": "Academic Hub learning sequence; not a strict technical dependency",
+      "sourceRefs": [
+        "Academic Hub JWP curriculum v0.5"
+      ]
+    },
+    {
+      "from": "php",
+      "to": "variable",
+      "relation": "pedagogical_precedes",
+      "status": "Academic Hub learning sequence; not a strict technical dependency",
+      "sourceRefs": [
+        "Academic Hub JWP curriculum v0.5"
+      ]
+    },
+    {
+      "from": "variable",
+      "to": "data-type",
+      "relation": "pedagogical_precedes",
+      "status": "Academic Hub learning sequence; not a strict technical dependency",
+      "sourceRefs": [
+        "Academic Hub JWP curriculum v0.5"
+      ]
+    },
+    {
+      "from": "data-type",
+      "to": "operator",
+      "relation": "pedagogical_precedes",
+      "status": "Academic Hub learning sequence; not a strict technical dependency",
+      "sourceRefs": [
+        "Academic Hub JWP curriculum v0.5"
+      ]
+    },
+    {
+      "from": "operator",
+      "to": "control-flow",
+      "relation": "pedagogical_precedes",
+      "status": "Academic Hub learning sequence; not a strict technical dependency",
+      "sourceRefs": [
+        "Academic Hub JWP curriculum v0.5"
+      ]
+    },
+    {
+      "from": "control-flow",
+      "to": "loop",
+      "relation": "pedagogical_precedes",
+      "status": "Academic Hub learning sequence; not a strict technical dependency",
+      "sourceRefs": [
+        "Academic Hub JWP curriculum v0.5"
+      ]
+    },
+    {
+      "from": "loop",
+      "to": "javascript",
+      "relation": "pedagogical_precedes",
+      "status": "Academic Hub learning sequence; not a strict technical dependency",
+      "sourceRefs": [
+        "Academic Hub JWP curriculum v0.5"
+      ]
+    },
+    {
+      "from": "javascript",
+      "to": "external-script",
+      "relation": "pedagogical_precedes",
+      "status": "Academic Hub learning sequence; not a strict technical dependency",
+      "sourceRefs": [
+        "Academic Hub JWP curriculum v0.5"
+      ]
+    },
+    {
+      "from": "external-script",
+      "to": "array",
+      "relation": "pedagogical_precedes",
+      "status": "Academic Hub learning sequence; not a strict technical dependency",
+      "sourceRefs": [
+        "Academic Hub JWP curriculum v0.5"
+      ]
+    },
+    {
+      "from": "array",
+      "to": "dom",
+      "relation": "pedagogical_precedes",
+      "status": "Academic Hub learning sequence; not a strict technical dependency",
+      "sourceRefs": [
+        "Academic Hub JWP curriculum v0.5"
+      ]
+    },
+    {
+      "from": "dom",
+      "to": "event",
+      "relation": "pedagogical_precedes",
+      "status": "Academic Hub learning sequence; not a strict technical dependency",
+      "sourceRefs": [
+        "Academic Hub JWP curriculum v0.5"
+      ]
+    },
+    {
+      "from": "event",
+      "to": "html-form",
+      "relation": "pedagogical_precedes",
+      "status": "Academic Hub learning sequence; not a strict technical dependency",
+      "sourceRefs": [
+        "Academic Hub JWP curriculum v0.5"
+      ]
+    },
+    {
+      "from": "html-form",
+      "to": "http-request",
+      "relation": "pedagogical_precedes",
+      "status": "Academic Hub learning sequence; not a strict technical dependency",
+      "sourceRefs": [
+        "Academic Hub JWP curriculum v0.5"
+      ]
+    },
+    {
+      "from": "http-request",
+      "to": "servlet",
+      "relation": "pedagogical_precedes",
+      "status": "Academic Hub learning sequence; not a strict technical dependency",
+      "sourceRefs": [
+        "Academic Hub JWP curriculum v0.5"
+      ]
+    },
+    {
+      "from": "servlet",
+      "to": "servlet-container",
+      "relation": "pedagogical_precedes",
+      "status": "Academic Hub learning sequence; not a strict technical dependency",
+      "sourceRefs": [
+        "Academic Hub JWP curriculum v0.5"
+      ]
+    },
+    {
+      "from": "servlet-container",
+      "to": "mvc",
+      "relation": "pedagogical_precedes",
+      "status": "Academic Hub learning sequence; not a strict technical dependency",
+      "sourceRefs": [
+        "Academic Hub JWP curriculum v0.5"
+      ]
+    },
+    {
+      "from": "mvc",
+      "to": "jsp",
+      "relation": "pedagogical_precedes",
+      "status": "Academic Hub learning sequence; not a strict technical dependency",
+      "sourceRefs": [
+        "Academic Hub JWP curriculum v0.5"
+      ]
+    },
+    {
+      "from": "jsp",
+      "to": "tomcat",
+      "relation": "pedagogical_precedes",
+      "status": "Academic Hub learning sequence; not a strict technical dependency",
+      "sourceRefs": [
+        "Academic Hub JWP curriculum v0.5"
+      ]
+    },
+    {
+      "from": "tomcat",
+      "to": "crud",
+      "relation": "pedagogical_precedes",
+      "status": "Academic Hub learning sequence; not a strict technical dependency",
+      "sourceRefs": [
+        "Academic Hub JWP curriculum v0.5"
+      ]
+    }
+  ]
+}

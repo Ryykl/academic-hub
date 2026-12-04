@@ -1,0 +1,111 @@
+{
+  "courseId": "STAT2",
+  "meetingNo": 2,
+  "version": 1,
+  "title": "Konsep Statistika Inferensi",
+  "provenance": "Rangkaian pembelajaran disusun dari modul dosen Statistik II_P2.pptx (10 slide) dan RPS Statistik II halaman PDF 2.",
+  "sourcePage": 2,
+  "pptFile": "stat2/Statistik II_P2.pptx",
+  "objective": "Terapkan konsep populasi, sampel representatif, distribusi sampling, estimasi parameter, interval kepercayaan, dan uji hipotesis (Galat Tipe I dan II).",
+  "sections": [
+    {
+      "title": "Langkah 1: Definisi, tujuan, populasi, dan sampel",
+      "text": "Statistika inferensi adalah metode untuk menarik kesimpulan dan menggeneralisasi temuan dari sampel ke populasi secara keseluruhan. Populasi adalah keseluruhan kelompok target penelitian, sedangkan sampel adalah sebagian kecil populasi yang wajib bersifat representatif agar hasil inferensi valid."
+    },
+    {
+      "title": "Langkah 2: Distribusi sampling, Teori Limit Pusat, dan Standar Error",
+      "text": "Distribusi sampling adalah sebaran statistik (seperti rata-rata) yang dihitung dari banyak pengambilan sampel. Teori Limit Pusat (Central Limit Theorem) menyatakan bahwa distribusi sampling rata-rata cenderung mendekati normal seiring ukuran sampel membesar, bahkan bila populasi awalnya tidak normal. Standar error mengukur variabilitas distribusi sampling tersebut."
+    },
+    {
+      "title": "Langkah 3: Estimasi parameter dan Interval Kepercayaan",
+      "text": "Estimasi titik memberi satu angka dugaan parameter populasi (misalnya rata-rata sampel), sedangkan estimasi interval memberi rentang nilai dengan tingkat kepercayaan tertentu (umumnya 95% atau 99%). Estimator yang baik bersifat tidak bias dan efisien. Lebar interval kepercayaan dipengaruhi ukuran sampel, variabilitas data, dan tingkat kepercayaan."
+    },
+    {
+      "title": "Langkah 4: Uji hipotesis, Kesalahan Tipe I, Tipe II, dan Kekuatan Uji",
+      "text": "Uji hipotesis membandingkan Hipotesis Nol (H0, biasanya menyatakan tidak ada efek atau perbedaan) dengan Hipotesis Alternatif (H1) pada taraf signifikansi alpha (umumnya 5%). Kesalahan Tipe I (alpha) terjadi saat menolak H0 yang sebenarnya benar (false positive). Kesalahan Tipe II (beta) terjadi saat gagal menolak H0 yang salah (false negative), sedangkan kekuatan uji (power = 1 - beta) adalah peluang mendeteksi efek yang benar-benar ada."
+    },
+    {
+      "title": "Langkah 5: Penerapan dalam penelitian",
+      "text": "Statistika inferensi menjadi fondasi berbagai bidang: medis (menguji efektivitas obat atau terapi baru), ekonomi (memprediksi pertumbuhan dan analisis pasar), serta survei (mengukur opini publik atau preferensi konsumen dari sampel). Selalu periksa asumsi dan keterbatasan sampel sebelum menggeneralisasi hasil."
+    }
+  ],
+  "formula": "Tipe I = tolak H0 benar (peluang alpha) | Tipe II = gagal tolak H0 salah (peluang beta) | Power = 1 - beta",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Kesalahan menolak Hipotesis Nol (H0) padahal H0 sebenarnya benar (false positive) disebut?",
+        "choices": [
+          [
+            "a",
+            "Kesalahan Tipe I dengan peluang alpha"
+          ],
+          [
+            "b",
+            "Kesalahan Tipe II dengan peluang beta"
+          ],
+          [
+            "c",
+            "Kekuatan uji (1 - beta)"
+          ],
+          [
+            "d",
+            "Estimasi titik tidak bias"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Kesalahan Tipe I (alpha) adalah false positive, yaitu menyimpulkan ada efek padahal H0 benar."
+      },
+      {
+        "id": "q2",
+        "prompt": "Apa pernyataan utama dari Teori Limit Pusat (Central Limit Theorem)?",
+        "choices": [
+          [
+            "a",
+            "Distribusi sampling rata-rata cenderung mendekati distribusi normal saat ukuran sampel cukup besar, meski populasi asal tidak normal"
+          ],
+          [
+            "b",
+            "Semua data mentah di dunia pasti berbentuk garis lurus"
+          ],
+          [
+            "c",
+            "Ukuran sampel kecil selalu menghasilkan interval kepercayaan paling sempit"
+          ],
+          [
+            "d",
+            "Standar error selalu bernilai nol"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Teori Limit Pusat menjelaskan mengapa banyak uji parametrik berbasis rata-rata tetap dapat bekerja baik pada sampel cukup besar."
+      },
+      {
+        "id": "q3",
+        "prompt": "Bagaimana perbandingan antara estimasi titik dan estimasi interval (interval kepercayaan)?",
+        "choices": [
+          [
+            "a",
+            "Estimasi titik memberi satu nilai dugaan tunggal, sedangkan estimasi interval memberi rentang nilai dengan tingkat kepercayaan tertentu"
+          ],
+          [
+            "b",
+            "Estimasi titik selalu lebih akurat tanpa galat"
+          ],
+          [
+            "c",
+            "Estimasi interval tidak dipengaruhi ukuran sampel"
+          ],
+          [
+            "d",
+            "Keduanya hanya dipakai untuk data kualitatif"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Interval kepercayaan menambahkan informasi ketidakpastian dugaan melalui rentang nilai (misalnya 95%)."
+      }
+    ]
+  }
+}

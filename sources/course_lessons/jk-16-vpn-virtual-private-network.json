@@ -1,0 +1,102 @@
+{
+  "courseId": "JK",
+  "meetingNo": 16,
+  "version": 1,
+  "title": "VPN (Virtual Private Network)",
+  "provenance": "Latihan tambahan Academic Hub untuk persiapan UAS. Topik pertemuan merujuk pada RPS Jaringan Komputer, halaman PDF 13.",
+  "sourcePage": 13,
+  "objective": "Jelaskan mekanisme tunneling dan enkripsi pada VPN serta bedakan Site-to-Site VPN dan Remote Access VPN.",
+  "sections": [
+    {
+      "title": "Tunneling dan enkripsi di jaringan publik",
+      "text": "VPN membangun jalur terenkripsi (tunnel) di atas jaringan publik seperti internet. Paket privat dibungkus (enkapsulasi) dan dienkripsi sehingga pihak di jalur publik tidak dapat membaca maupun mengubah isinya."
+    },
+    {
+      "title": "Site-to-Site vs Remote Access VPN",
+      "text": "Site-to-Site VPN menghubungkan dua jaringan kantor tetap melalui gateway/router (misalnya kantor pusat dan cabang). Remote Access VPN menghubungkan perangkat pengguna individu (laptop atau ponsel) ke jaringan internal organisasi dari lokasi mana saja."
+    },
+    {
+      "title": "Protokol VPN umum",
+      "text": "IPsec sering dipakai untuk Site-to-Site karena bekerja di lapisan jaringan (Layer 3). OpenVPN dan WireGuard banyak dipakai untuk Remote Access maupun antarsitus karena konfigurasi fleksibel, enkripsi kuat, dan kinerja efisien."
+    }
+  ],
+  "formula": "VPN = Enkapsulasi (Tunneling) + Enkripsi (Kerahasiaan) + Autentikasi + Integritas Paket",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Jenis VPN mana yang paling tepat untuk menghubungkan jaringan kantor pusat dan kantor cabang secara permanen lewat router?",
+        "choices": [
+          [
+            "a",
+            "Site-to-Site VPN"
+          ],
+          [
+            "b",
+            "Remote Access VPN berbasis browser"
+          ],
+          [
+            "c",
+            "Proxy HTTP tanpa enkripsi"
+          ],
+          [
+            "d",
+            "VLAN lokal tanpa routing"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Site-to-Site VPN menghubungkan dua gateway jaringan sehingga perangkat di kedua kantor bisa saling berkomunikasi transparan."
+      },
+      {
+        "id": "q2",
+        "prompt": "Apa peran enkapsulasi (tunneling) dalam cara kerja VPN?",
+        "choices": [
+          [
+            "a",
+            "Menghapus header IP tujuan"
+          ],
+          [
+            "b",
+            "Membungkus paket jaringan privat di dalam paket baru agar dapat melintasi jaringan publik"
+          ],
+          [
+            "c",
+            "Memperbesar ukuran MTU fisik kabel"
+          ],
+          [
+            "d",
+            "Mengubah alamat MAC pengirim menjadi alamat publik"
+          ]
+        ],
+        "answer": "b",
+        "explanation": "Tunneling membungkus paket internal (yang sudah dienkripsi) dalam header publik agar bisa dirutekan lewat internet."
+      },
+      {
+        "id": "q3",
+        "prompt": "Selain kerahasiaan data lewat enkripsi, jaminan keamanan apa lagi yang diberikan VPN modern seperti IPsec atau WireGuard?",
+        "choices": [
+          [
+            "a",
+            "Autentikasi pihak yang terhubung dan pemeriksaan integritas paket"
+          ],
+          [
+            "b",
+            "Penghapusan seluruh virus pada laptop pengguna"
+          ],
+          [
+            "c",
+            "Penambahan kapasitas bandwidth ISP"
+          ],
+          [
+            "d",
+            "Penggantian sistem operasi server"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "VPN memverifikasi identitas rekan koneksi dan memastikan paket tidak dimodifikasi selama transit."
+      }
+    ]
+  }
+}

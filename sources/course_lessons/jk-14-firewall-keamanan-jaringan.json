@@ -1,0 +1,102 @@
+{
+  "courseId": "JK",
+  "meetingNo": 14,
+  "version": 1,
+  "title": "Firewall dan Keamanan Jaringan",
+  "provenance": "Latihan tambahan Academic Hub untuk persiapan UAS. Topik pertemuan merujuk pada RPS Jaringan Komputer, halaman PDF 11.",
+  "sourcePage": 11,
+  "objective": "Rancang aturan penyaringan lalu lintas memakai firewall stateful dan prinsip least privilege untuk mengamankan jaringan.",
+  "sections": [
+    {
+      "title": "Packet filtering vs Stateful firewall",
+      "text": "Firewall packet filtering memeriksa tiap paket secara terpisah berdasarkan IP sumber/tujuan, protokol, dan port. Stateful firewall juga mencatat status koneksi aktif sehingga paket balasan dari sesi sah otomatis diizinkan tanpa membuka port lebar-lebar."
+    },
+    {
+      "title": "Urutan aturan dan prinsip default deny",
+      "text": "Firewall mengevaluasi aturan dari atas ke bawah dan berhenti pada aturan pertama yang cocok. Praktik aman memakai kebijakan default deny di baris terakhir, lalu hanya mengizinkan layanan yang benar-benar diperlukan di atasnya."
+    },
+    {
+      "title": "Segmentasi dengan DMZ",
+      "text": "Server yang diakses publik seperti web server sebaiknya ditempatkan di zona DMZ yang terpisah dari jaringan internal. Jika server publik diretas, penyerang tidak langsung mendapat akses bebas ke jaringan lokal."
+    }
+  ],
+  "formula": "Evaluasi aturan: Top-down first match -> Explicit Allow layanan perlu -> Implicit/Default Deny",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Mengapa urutan baris aturan (rule order) pada firewall sangat menentukan hasil penyaringan?",
+        "choices": [
+          [
+            "a",
+            "Firewall memproses aturan dari atas ke bawah dan menerapkan aturan pertama yang cocok"
+          ],
+          [
+            "b",
+            "Firewall selalu memilih aturan dengan nomor baris terbesar"
+          ],
+          [
+            "c",
+            "Firewall menggabungkan semua aturan menjadi satu"
+          ],
+          [
+            "d",
+            "Urutan hanya memengaruhi tampilan log"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Karena prinsip first match, aturan allow atau deny yang terlalu umum di baris atas akan menutupi aturan spesifik di bawahnya."
+      },
+      {
+        "id": "q2",
+        "prompt": "Apa kelebihan Stateful Firewall dibanding Stateless Packet Filtering biasa?",
+        "choices": [
+          [
+            "a",
+            "Tidak memerlukan alamat IP"
+          ],
+          [
+            "b",
+            "Melacak status sesi koneksi aktif sehingga dapat memvalidasi paket balasan secara kontekstual"
+          ],
+          [
+            "c",
+            "Menghapus kebutuhan enkripsi TLS"
+          ],
+          [
+            "d",
+            "Menggantikan fungsi router sepenuhnya"
+          ]
+        ],
+        "answer": "b",
+        "explanation": "Stateful inspection memeriksa tabel sesi untuk memastikan paket merupakan bagian dari koneksi yang sah."
+      },
+      {
+        "id": "q3",
+        "prompt": "Apa tujuan menempatkan server publik di dalam zona DMZ?",
+        "choices": [
+          [
+            "a",
+            "Mempercepat kecepatan Wi-Fi kantor"
+          ],
+          [
+            "b",
+            "Mengisolasi server yang terbuka ke internet agar tidak langsung terhubung ke jaringan internal"
+          ],
+          [
+            "c",
+            "Menghilangkan kebutuhan alamat IP publik"
+          ],
+          [
+            "d",
+            "Mengizinkan semua port masuk ke komputer karyawan"
+          ]
+        ],
+        "answer": "b",
+        "explanation": "DMZ membatasi dampak serangan jika server publik berhasil disusupi."
+      }
+    ]
+  }
+}

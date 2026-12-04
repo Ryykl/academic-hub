@@ -1,0 +1,48 @@
+/* v0.9.15 — independent, full-height Java Web Lab sidebar scroll region. */
+#appShell.route-jwl .sidebar {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+#appShell.route-jwl .jwl-sidebar-scroll {
+  display: flex !important;
+  flex: 1 1 0%;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #aab8b0 transparent;
+  padding: 0 4px 12px 0;
+  -webkit-overflow-scrolling: touch;
+}
+#appShell.route-jwl .jwl-sidebar-scroll > .course-summary,
+#appShell.route-jwl .jwl-sidebar-scroll > .sidebar-heading,
+#appShell.route-jwl .jwl-sidebar-scroll > .search-field,
+#appShell.route-jwl .jwl-sidebar-scroll > .jwl-recently-opened {
+  flex: 0 0 auto;
+}
+#appShell.route-jwl .jwl-sidebar-scroll > .chapter-nav {
+  display: block !important;
+  flex: 0 0 auto;
+  min-height: auto;
+  overflow: visible;
+  padding-bottom: 8px;
+}
+#appShell.route-jwl .jwl-sidebar-scroll::-webkit-scrollbar { width: 6px; }
+#appShell.route-jwl .jwl-sidebar-scroll::-webkit-scrollbar-track { background: transparent; }
+#appShell.route-jwl .jwl-sidebar-scroll::-webkit-scrollbar-thumb { background: #aab8b0; border-radius: 8px; }
+#appShell.route-jwl .sidebar-bottom,
+#appShell.route-jwl #navPreferences {
+  flex: 0 0 auto;
+}
+#appShell.route-academic .jwl-sidebar-scroll { display: none !important; }
+@media (max-height: 760px) and (min-width: 781px) {
+  #appShell.route-jwl .jwl-sidebar-scroll { padding-bottom: 8px; }
+  #appShell.route-jwl .course-summary { padding-top: 15px; padding-bottom: 13px; }
+  #appShell.route-jwl .sidebar-heading { margin-top: 12px; margin-bottom: 7px; }
+}

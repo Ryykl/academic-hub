@@ -1,0 +1,102 @@
+{
+  "courseId": "JK",
+  "meetingNo": 17,
+  "version": 1,
+  "title": "QoS (Quality of Service)",
+  "provenance": "Latihan tambahan Academic Hub untuk persiapan UAS. Topik pertemuan merujuk pada RPS Jaringan Komputer, halaman PDF 13.",
+  "sourcePage": 13,
+  "objective": "Terapkan klasifikasi, penandaan, dan penjadwalan antrean QoS untuk menjaga kinerja lalu lintas sensitif latensi.",
+  "sections": [
+    {
+      "title": "Parameter utama kualitas layanan",
+      "text": "QoS mengelola empat metrik utama: bandwidth (kapasitas), delay/latensi (waktu tempuh), jitter (variasi latensi antar paket), dan packet loss (persentase paket hilang). Layanan suara dan video real-time sangat sensitif terhadap delay dan jitter."
+    },
+    {
+      "title": "Tahapan kerja QoS",
+      "text": "Lalu lintas terlebih dulu diklasifikasikan berdasarkan aplikasi, port, atau subnet, lalu ditandai (misalnya nilai DSCP pada header IP). Router kemudian menerapkan antrean prioritas, traffic shaping (menahan ledakan paket), atau policing (membuang paket berlebih)."
+    },
+    {
+      "title": "Perbedaan Policing dan Shaping",
+      "text": "Traffic policing membuang atau menurunkan prioritas paket segera saat melampaui batas laju. Traffic shaping menampung paket berlebih di buffer sementara agar keluar dengan laju lebih rata, sehingga mengurangi packet loss tetapi sedikit menambah delay."
+    }
+  ],
+  "formula": "Alur QoS: Classification -> Marking (DSCP/CoS) -> Queuing / Shaping / Policing",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Metrik QoS mana yang menggambarkan variasi waktu kedatangan antar paket dan sangat mengganggu panggilan suara (VoIP)?",
+        "choices": [
+          [
+            "a",
+            "Jitter"
+          ],
+          [
+            "b",
+            "Subnet mask"
+          ],
+          [
+            "c",
+            "MTU"
+          ],
+          [
+            "d",
+            "MAC table"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Jitter yang tinggi membuat paket suara datang tidak beraturan sehingga audio terputus-putus."
+      },
+      {
+        "id": "q2",
+        "prompt": "Apa perbedaan utama antara Traffic Shaping dan Traffic Policing?",
+        "choices": [
+          [
+            "a",
+            "Shaping menahan paket berlebih di buffer agar keluar rata, sedangkan Policing langsung membuang atau menandai ulang paket berlebih"
+          ],
+          [
+            "b",
+            "Policing menambah bandwidth fisik kabel"
+          ],
+          [
+            "c",
+            "Shaping hanya bekerja pada jaringan tanpa IP"
+          ],
+          [
+            "d",
+            "Keduanya selalu membuang semua paket UDP"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Shaping meratakan laju dengan antrean buffer, sementara policing memotong langsung lalu lintas di atas ambang."
+      },
+      {
+        "id": "q3",
+        "prompt": "Mengapa lalu lintas konferensi video dan VoIP diberi prioritas antrean lebih tinggi daripada unduhan berkas besar?",
+        "choices": [
+          [
+            "a",
+            "Unduhan berkas memakai TCP yang toleran terhadap sedikit penundaan, sedangkan VoIP sensitif terhadap latensi real-time"
+          ],
+          [
+            "b",
+            "VoIP selalu membutuhkan bandwidth lebih besar dari semua layanan lain"
+          ],
+          [
+            "c",
+            "Unduhan berkas tidak bisa melewati router"
+          ],
+          [
+            "d",
+            "TCP tidak mendukung mekanisme QoS"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Layanan real-time rusak bila tertunda, sedangkan transfer berkas tetap tuntas dengan baik meski sedikit melambat."
+      }
+    ]
+  }
+}

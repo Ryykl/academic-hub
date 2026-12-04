@@ -1,0 +1,104 @@
+
+@layer components {
+.learning-sync {
+  box-sizing: border-box;
+  width: min(54rem, calc(100% - 2rem));
+  margin: .75rem auto 0;
+  padding: .625rem .875rem;
+  border: 1px solid var(--ed-line, #dfe5df);
+  border-radius: .375rem;
+  background: var(--ed-surface, #fff);
+  color: var(--ed-ink, #141b1a);
+  font: .875rem/1.5 var(--font-body, sans-serif);
+  overflow-wrap: anywhere;
+}
+
+.learning-sync[hidden],
+.learning-sync-toast[hidden],
+.learning-sync-action[hidden],
+#completionHint[hidden],
+#indexAllComplete[hidden] {
+  display: none;
+}
+
+.learning-sync-toast {
+  position: fixed;
+  z-index: var(--z-toast);
+  inset-inline-end: clamp(1rem, 3vw, 2rem);
+  inset-block-end: calc(5rem + env(safe-area-inset-bottom, 0px));
+  max-inline-size: calc(100% - 2rem);
+  padding: .65rem .9rem;
+  border: 1px solid var(--line-strong);
+  border-inline-start: 3px solid var(--workspace-action);
+  border-radius: .375rem;
+  background: var(--ed-surface-2);
+  color: var(--ed-ink);
+  font: 600 .875rem/1.45 var(--font-body, sans-serif);
+  box-shadow: 0 .35rem 1.25rem #0002;
+  pointer-events: none;
+}
+
+.learning-sync-summary,
+.learning-sync-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .375rem .75rem;
+}
+
+.learning-sync p {
+  min-width: 0;
+  margin: 0;
+}
+
+.learning-sync-summary p {
+  flex: 1 1 16rem;
+}
+
+.learning-sync-conflict {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  margin-top: .625rem;
+  padding-top: .625rem;
+  border-top: 1px solid var(--ed-line, #dfe5df);
+}
+
+.learning-sync-conflict p {
+  flex: 1 1 16rem;
+}
+
+.learning-sync-conflict span {
+  display: block;
+}
+
+.learning-sync-action {
+  min-height: 2.75rem;
+  max-width: 100%;
+  padding: .375rem .65rem;
+  border: 1px solid var(--ed-ink, #141b1a);
+  border-radius: .25rem;
+  background: var(--ed-surface, #fff);
+  color: var(--ed-ink, #141b1a);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.learning-sync-apply {
+  background: var(--ed-ink, #141b1a);
+  color: var(--ed-surface, #fff);
+}
+
+.learning-sync-action:hover {
+  text-decoration: underline;
+}
+
+.learning-sync-action:focus-visible,
+#learningSyncStatus:focus {
+  outline: 2px solid var(--ed-ink, #141b1a);
+  outline-offset: 3px;
+}
+}

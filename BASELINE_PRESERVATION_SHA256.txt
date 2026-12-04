@@ -1,0 +1,6 @@
+Original Preview Kit v0.3 preservation record
+
+5f0953ab53a6d180c0293ef11c2616cd01c72c6de9aa6332cd51932c8925cd58  assets/opening-v21.html  PASS — byte-identical to original Preview Kit v0.3 protected source.
+fe3ef01e83c5f82626b0ab819ae4c014347f17cc1cdbebf821a5019a50e7d04b  css/app.css  INTENTIONAL: only the legacy global reduced-motion override was removed and static fallback class names were renamed; all other base rules are preserved.
+e83c7adeea194aff7080dedbd734db314d59b99e0cc9be7addc7f3bd6ec3193b  css/visual-polish-01.css  PASS — byte-identical to original Preview Kit v0.3 protected source.
+f885303ad2b138f1f2afd28b54472d69cd430d68002642588b79b32a93ad4a24  js/course-data.js  PASS — byte-identical to original Preview Kit v0.3 protected source.

@@ -1,0 +1,102 @@
+{
+  "courseId": "OS",
+  "meetingNo": 20,
+  "version": 1,
+  "title": "Audit Sistem Operasi",
+  "provenance": "Latihan tambahan Academic Hub untuk persiapan UAS. Topik pertemuan merujuk pada RPS Sistem Operasi, halaman PDF 19.",
+  "sourcePage": 19,
+  "objective": "Susun prosedur audit sistem operasi mencakup hak akses pengguna, integritas berkas sistem, patch keamanan, dan jejak audit log.",
+  "sections": [
+    {
+      "title": "Cakupan utama audit sistem operasi",
+      "text": "Audit OS memeriksa apakah konfigurasi nyata sesuai kebijakan keamanan: daftar akun aktif dan hak sudo/admin, layanan port yang terbuka, status pembaruan keamanan (patch), serta izin baca-tulis berkas sensitif."
+    },
+    {
+      "title": "Jejak audit (Audit Trail) yang tidak mudah diubah",
+      "text": "Subsistem seperti auditd di Linux atau Event Viewer di Windows mencatat login, perubahan izin, dan eksekusi perintah istimewa. Log audit sebaiknya dikirim juga ke server log terpusat agar penyerang tidak bisa menghapus jejak di mesin lokal."
+    },
+    {
+      "title": "Tindak lanjut temuan audit",
+      "text": "Setiap temuan dikelompokkan berdasarkan tingkat risiko (kritis, tinggi, sedang, rendah), diberi penanggung jawab, dan diverifikasi ulang setelah perbaikan. Audit tanpa verifikasi ulang tidak menutup celah secara nyata."
+    }
+  ],
+  "formula": "Cek Audit OS: Akun & Hak Akses -> Port/Layanan -> Patch -> Integritas Berkas -> Audit Log Terpusat",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Mengapa log audit sistem operasi sebaiknya ikut dikirim ke server log terpusat yang terpisah?",
+        "choices": [
+          [
+            "a",
+            "Mencegah pihak yang menyusupi server lokal menghapus atau memalsukan jejak aktivitasnya"
+          ],
+          [
+            "b",
+            "Agar server lokal tidak perlu menyimpan sistem operasi"
+          ],
+          [
+            "c",
+            "Supaya semua pengguna biasa bisa mengedit log"
+          ],
+          [
+            "d",
+            "Untuk mempercepat waktu booting BIOS"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Pengiriman log ke server terpusat menjaga integritas bukti audit meskipun host lokal berhasil dikompromikan."
+      },
+      {
+        "id": "q2",
+        "prompt": "Manakah contoh temuan audit keamanan hak akses yang perlu segera ditindaklanjuti?",
+        "choices": [
+          [
+            "a",
+            "Akun mantan karyawan masih aktif dan memiliki hak akses administrator"
+          ],
+          [
+            "b",
+            "Sistem operasi memakai zona waktu WIB"
+          ],
+          [
+            "c",
+            "Layanan yang tidak dipakai sudah dinonaktifkan"
+          ],
+          [
+            "d",
+            "Patch keamanan terbaru sudah terpasang"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Akun tak terpakai dengan hak tinggi melanggar prinsip least privilege dan membuka risiko penyalahgunaan."
+      },
+      {
+        "id": "q3",
+        "prompt": "Langkah terakhir yang memastikan temuan audit benar-benar terselesaikan adalah?",
+        "choices": [
+          [
+            "a",
+            "Verifikasi ulang (re-audit) setelah perbaikan diterapkan"
+          ],
+          [
+            "b",
+            "Menghapus laporan audit lama"
+          ],
+          [
+            "c",
+            "Mematikan subsistem auditd"
+          ],
+          [
+            "d",
+            "Membagikan sandi root ke semua tim"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Verifikasi ulang membuktikan perbaikan sudah efektif dan tidak menimbulkan celah baru."
+      }
+    ]
+  }
+}

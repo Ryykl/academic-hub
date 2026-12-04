@@ -1,0 +1,126 @@
+
+@layer components {
+.course-lessons {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  color: var(--ed-ink, #141b1a);
+  overflow-wrap: anywhere;
+}
+
+.course-lesson-heading h1,
+.course-lesson-section h2 { margin: 0 0 .5rem; }
+.course-lesson-heading p,
+.course-lesson-section p { margin: .5rem 0; }
+.course-lesson-section h3 { margin: 1rem 0 .4rem; }
+.course-lesson-section ul { padding-inline-start: 1.25rem; }
+.course-lesson-meta { font-size: .9rem; }
+.course-lesson-section {
+  margin-block-start: 1rem;
+  padding: clamp(1rem,2vw,1.5rem);
+  border: 1px solid var(--ed-line,#dfe5df);
+  border-radius: .5rem;
+  background: var(--ed-surface,#fff);
+}
+.course-lessons a { color: currentColor; text-decoration: underline; text-underline-offset: .15em; }
+.course-lessons a:hover { text-decoration-thickness: .15em; }
+#course-lesson-status,
+.course-lesson-result { padding: .6rem .8rem; }
+#course-lesson-status:empty { padding: 0; margin: 0; }
+.course-lesson-result { margin-block-start: 1rem; border: 1px solid currentColor; }
+
+.course-lessons-selector,
+.course-lesson-actions,
+.course-lesson-practice,
+.course-lesson-review fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: .6rem .9rem;
+}
+.course-lessons-selector label,
+.course-lesson-practice label,
+.course-lesson-review label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  flex: 1 1 14rem;
+  align-content: end;
+  min-width: 0;
+  gap: .25rem;
+  font-weight: 650;
+}
+.course-lesson-practice label { flex-basis: 20rem; }
+.course-lesson-review fieldset { margin: .7rem 0; padding: .6rem; border: 1px solid var(--ed-line,#dfe5df); min-inline-size: 0; }
+.course-lesson-review textarea { resize: vertical; }
+.course-lessons label input,
+.course-lessons label select,
+.course-lessons label textarea,
+.course-lesson-action {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 2.75rem;
+  padding: .45rem .65rem;
+  border: 1px solid currentColor;
+  border-radius: .25rem;
+  background: var(--ed-surface,#fff);
+  color: var(--ed-ink,#141b1a);
+  font: inherit;
+}
+.course-lessons label input,
+.course-lessons label select,
+.course-lessons label textarea { width: 100%; min-width: 0; }
+.course-lessons :is(a,button,select,input,textarea,summary):focus-visible,
+.course-lesson-result h3:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.course-lesson-action { cursor: pointer; }
+.course-lesson-action:not(:disabled):hover { text-decoration: underline; }
+.course-lesson-action:disabled { opacity: .65; cursor: not-allowed; }
+.course-lesson-materials li { margin-block: .75rem; }
+.course-lesson-actions { align-items: center; }
+.course-lesson-formula { padding: .55rem .7rem; border-inline-start: 2px solid currentColor; }
+.course-lesson-table table { width: 100%; border-collapse: collapse; max-width: 34rem; text-align: left; }
+.course-lesson-table caption { text-align: left; padding: .5rem .3rem; }
+.course-lesson-table th,
+.course-lesson-table td { padding: .375rem .3rem; border-bottom: 1px solid var(--ed-line,#dfe5df); }
+#course-lesson-history details { border-top: 1px solid var(--ed-line,#dfe5df); padding: .4rem 0; }
+#course-lesson-history summary { cursor: pointer; padding: .65rem .25rem; }
+
+.course-lesson-quiz {
+  display: grid;
+  gap: .9rem;
+  margin-block-start: .75rem;
+}
+.course-lesson-question {
+  display: grid;
+  gap: .45rem;
+  margin: 0;
+  padding: .85rem 1rem;
+  border: 1px solid var(--ed-line, #dfe5df);
+  border-radius: .375rem;
+  min-inline-size: 0;
+}
+.course-lesson-question legend {
+  padding-inline: .25rem;
+  font-weight: 650;
+}
+.course-lesson-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: .55rem;
+  min-height: 2.25rem;
+  padding: .35rem .5rem;
+  border-radius: .25rem;
+  font-weight: 400;
+  cursor: pointer;
+}
+.course-lesson-choice input[type="radio"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  min-height: 1.1rem;
+  margin-block-start: .15rem;
+  flex: 0 0 auto;
+  padding: 0;
+}
+.course-lesson-quiz .course-lesson-action {
+  justify-self: start;
+}
+}

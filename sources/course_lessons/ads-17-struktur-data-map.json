@@ -1,0 +1,102 @@
+{
+  "courseId": "ADS",
+  "meetingNo": 17,
+  "version": 1,
+  "title": "Struktur Data Map",
+  "provenance": "Latihan tambahan Academic Hub untuk persiapan UAS. Topik pertemuan merujuk pada RPS Algoritma dan Struktur Data, halaman PDF 8.",
+  "sourcePage": 8,
+  "objective": "Analisis struktur pasangan kunci-nilai pada Map (Hash Map dan Tree Map) beserta penanganan tabrakan kunci.",
+  "sections": [
+    {
+      "title": "Pasangan kunci unik dan nilai",
+      "text": "Map memetakan setiap kunci unik (key) ke satu nilai (value), misalnya kode buku ke obyek buku. Memasukkan kunci yang sudah ada akan memperbarui nilainya tanpa menggandakan entri."
+    },
+    {
+      "title": "Perbedaan Hash Map dan Tree Map",
+      "text": "Hash Map memakai fungsi hash sehingga pencarian, penyisipan, dan penghapusan rata-rata berjalan O(1), tetapi urutan kuncinya tidak terurut. Tree Map (seperti std::map di C++ berbasis Red-Black Tree) menjaga kunci tetap terurut dengan waktu operasi O(log n)."
+    },
+    {
+      "title": "Penanganan collision pada Hash Map",
+      "text": "Dua kunci berbeda bisa menghasilkan indeks hash yang sama (collision). Dua teknik penanganannya adalah separate chaining (menyimpan daftar elemen di bucket yang sama) dan open addressing (mencari slot kosong berikutnya)."
+    }
+  ],
+  "formula": "Hash Map rata-rata O(1) | Tree Map (ordered) O(log n) | key unik -> value",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Apa yang terjadi jika kita memasukkan pasangan key-value dengan key yang sudah ada di dalam Map?",
+        "choices": [
+          [
+            "a",
+            "Map menyimpan dua entri dengan key yang sama"
+          ],
+          [
+            "b",
+            "Nilai lama untuk key tersebut diganti dengan nilai baru"
+          ],
+          [
+            "c",
+            "Seluruh isi Map otomatis terhapus"
+          ],
+          [
+            "d",
+            "Program selalu menghasilkan syntax error"
+          ]
+        ],
+        "answer": "b",
+        "explanation": "Kunci pada Map bersifat unik sehingga penyisipan kunci yang sama memperbarui nilainya."
+      },
+      {
+        "id": "q2",
+        "prompt": "Kapan Tree Map (ordered map) lebih dipilih dibanding Hash Map?",
+        "choices": [
+          [
+            "a",
+            "Saat butuh menampilkan seluruh kunci dalam urutan menaik atau mencari rentang kunci"
+          ],
+          [
+            "b",
+            "Saat kunci tidak bisa dibandingkan lebih besar atau lebih kecil"
+          ],
+          [
+            "c",
+            "Saat ingin selalu mendapat akses O(1) pada semua kasus"
+          ],
+          [
+            "d",
+            "Saat jumlah data selalu kurang dari dua elemen"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Tree Map menjaga kunci selalu terurut sehingga mendukung iterasi berurutan dan pencarian rentang."
+      },
+      {
+        "id": "q3",
+        "prompt": "Apa arti hash collision pada Hash Map?",
+        "choices": [
+          [
+            "a",
+            "Kunci bernilai null"
+          ],
+          [
+            "b",
+            "Dua kunci berbeda dipetakan ke indeks bucket yang sama oleh fungsi hash"
+          ],
+          [
+            "c",
+            "Ukuran memori RAM habis"
+          ],
+          [
+            "d",
+            "Nilai value sama untuk dua kunci berbeda"
+          ]
+        ],
+        "answer": "b",
+        "explanation": "Collision terjadi saat fungsi hash menghasilkan alamat bucket yang sama untuk dua kunci berbeda."
+      }
+    ]
+  }
+}

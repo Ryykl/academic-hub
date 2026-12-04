@@ -1,0 +1,102 @@
+{
+  "courseId": "ADS",
+  "meetingNo": 14,
+  "version": 1,
+  "title": "Struktur Data Stack",
+  "provenance": "Latihan tambahan Academic Hub untuk persiapan UAS. Topik pertemuan merujuk pada RPS Algoritma dan Struktur Data, halaman PDF 7.",
+  "sourcePage": 7,
+  "objective": "Analisis prinsip LIFO pada Stack, operasi push/pop/peek, serta kelebihan dan batas penggunaannya.",
+  "sections": [
+    {
+      "title": "Prinsip Last In First Out (LIFO)",
+      "text": "Stack hanya mengizinkan penambahan (push) dan pengambilan (pop) dari satu ujung yang disebut top. Elemen terakhir yang masuk selalu keluar pertama kali, mirip tumpukan piring."
+    },
+    {
+      "title": "Operasi inti dan kondisi batas",
+      "text": "Operasi push menambah elemen ke puncak, pop mengambil elemen puncak, dan peek melihat elemen puncak tanpa menghapusnya. Dua galat klasik yang wajib dicegah adalah stack overflow (push saat penuh pada array statis) dan stack underflow (pop saat kosong)."
+    },
+    {
+      "title": "Penerapan nyata dan keterbatasan",
+      "text": "Stack cocok untuk fitur undo/redo, pengecekan tanda kurung seimbang, evaluasi ekspresi postfix, dan call stack fungsi. Stack tidak cocok untuk pencarian elemen acak karena elemen di bawah hanya bisa diakses setelah membongkar elemen di atasnya."
+    }
+  ],
+  "formula": "LIFO: push(x) O(1), pop() O(1), peek() O(1), isEmpty() O(1)",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Jika urutan push ke Stack kosong adalah A, B, C, lalu dilakukan pop satu kali dan push D, elemen apa yang berada di puncak (top)?",
+        "choices": [
+          [
+            "a",
+            "A"
+          ],
+          [
+            "b",
+            "B"
+          ],
+          [
+            "c",
+            "C"
+          ],
+          [
+            "d",
+            "D"
+          ]
+        ],
+        "answer": "d",
+        "explanation": "Setelah push A, B, C, pop mengeluarkan C sehingga top adalah B; lalu push D menempatkan D di puncak."
+      },
+      {
+        "id": "q2",
+        "prompt": "Kondisi ketika program memanggil pop pada Stack yang kosong disebut apa?",
+        "choices": [
+          [
+            "a",
+            "Stack overflow"
+          ],
+          [
+            "b",
+            "Stack underflow"
+          ],
+          [
+            "c",
+            "Deadlock"
+          ],
+          [
+            "d",
+            "Hash collision"
+          ]
+        ],
+        "answer": "b",
+        "explanation": "Stack underflow terjadi saat operasi pengambilan dipanggil pada tumpukan yang tidak memiliki elemen."
+      },
+      {
+        "id": "q3",
+        "prompt": "Kasus mana yang paling tepat diselesaikan dengan Stack?",
+        "choices": [
+          [
+            "a",
+            "Antrean cetak dokumen berdasarkan urutan kedatangan"
+          ],
+          [
+            "b",
+            "Pencarian kata kunci pada kamus terurut"
+          ],
+          [
+            "c",
+            "Pemeriksaan pasangan tanda kurung buka dan tutup pada ekspresi"
+          ],
+          [
+            "d",
+            "Penjadwalan Round Robin pada CPU"
+          ]
+        ],
+        "answer": "c",
+        "explanation": "Tanda kurung buka terakhir harus ditutup lebih dulu, sesuai pola LIFO milik Stack."
+      }
+    ]
+  }
+}

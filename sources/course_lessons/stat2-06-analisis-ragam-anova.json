@@ -1,0 +1,111 @@
+{
+  "courseId": "STAT2",
+  "meetingNo": 6,
+  "version": 1,
+  "title": "Analisis Ragam (ANOVA)",
+  "provenance": "Rangkaian pembelajaran disusun dari modul dosen Statistik II_P6.pptx (10 slide) dan RPS Statistik II halaman PDF 3.",
+  "sourcePage": 3,
+  "pptFile": "stat2/Statistik II_P6.pptx",
+  "objective": "Terapkan ANOVA untuk membandingkan rata-rata lebih dari dua kelompok, bedakan ANOVA satu arah/dua arah/MANOVA, dan lakukan uji post-hoc.",
+  "sections": [
+    {
+      "title": "Langkah 1: Definisi dan tujuan ANOVA",
+      "text": "ANOVA (Analysis of Variance) membandingkan rata-rata dua kelompok atau lebih untuk melihat apakah ada perbedaan yang signifikan. ANOVA bekerja dengan memecah variasi total data menjadi variasi antar kelompok dan variasi dalam kelompok."
+    },
+    {
+      "title": "Langkah 2: Asumsi prasyarat ANOVA",
+      "text": "Tiga asumsi utama wajib diperiksa: data tiap kelompok berdistribusi normal, varians antar kelompok homogen, dan observasi saling independen. Pelanggaran asumsi dapat membuat hasil uji F tidak akurat."
+    },
+    {
+      "title": "Langkah 3: Jenis ANOVA dan langkah pengujian",
+      "text": "Pilih ANOVA Satu Arah (One-Way) untuk satu faktor independen (misalnya jenis pupuk terhadap hasil panen padi), ANOVA Dua Arah (Two-Way) untuk dua faktor independen beserta interaksinya (misalnya jenis pupuk dan dosis air), atau MANOVA bila ada beberapa variabel dependen. Alur ujinya: rumuskan H0 dan H1, hitung statistik F, tentukan nilai p dari distribusi F, lalu tolak H0 jika p < alpha."
+    },
+    {
+      "title": "Langkah 4: Interpretasi dan uji Post-Hoc",
+      "text": "Hasil ANOVA yang signifikan (p < alpha) hanya memberi tahu bahwa minimal ada satu pasangan kelompok yang rata-ratanya berbeda, bukan kelompok mana yang berbeda. Lanjutkan dengan uji post-hoc seperti Tukey, Bonferroni, atau Scheffe untuk menemukan pasangan kelompok yang berbeda signifikan."
+    },
+    {
+      "title": "Langkah 5: Kelebihan dan keterbatasan",
+      "text": "ANOVA menghemat pengujian dibanding banyak uji-t berulang karena dapat membandingkan lebih dari dua kelompok sekaligus. Keterbatasannya, ANOVA memiliki asumsi ketat, sensitif terhadap outlier, dan tidak langsung menunjukkan arah perbedaan tanpa uji lanjutan."
+    }
+  ],
+  "formula": "F = Varians Antar Kelompok (MSB) / Varians Dalam Kelompok (MSW) | Jika p < alpha -> lanjut uji Post-Hoc (Tukey/Bonferroni/Scheffe)",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Mengapa uji Post-Hoc (seperti Tukey atau Bonferroni) diperlukan setelah hasil ANOVA dinyatakan signifikan?",
+        "choices": [
+          [
+            "a",
+            "Untuk mengetahui pasangan kelompok mana yang rata-ratanya berbeda signifikan"
+          ],
+          [
+            "b",
+            "Untuk menguji normalitas data sebelum ANOVA"
+          ],
+          [
+            "c",
+            "Untuk menggabungkan semua kelompok menjadi satu"
+          ],
+          [
+            "d",
+            "Untuk menghitung koefisien korelasi Pearson"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "ANOVA hanya menguji apakah ada perbedaan secara keseluruhan; uji post-hoc mengidentifikasi pasangan kelompok spesifik yang berbeda."
+      },
+      {
+        "id": "q2",
+        "prompt": "Peneliti ingin menguji pengaruh jenis pupuk dan dosis air (beserta interaksinya) terhadap hasil panen padi. Jenis ANOVA mana yang paling tepat?",
+        "choices": [
+          [
+            "a",
+            "ANOVA Satu Arah (One-Way ANOVA)"
+          ],
+          [
+            "b",
+            "ANOVA Dua Arah (Two-Way ANOVA)"
+          ],
+          [
+            "c",
+            "Uji Korelasi Rank Spearman"
+          ],
+          [
+            "d",
+            "Regresi Linier Sederhana"
+          ]
+        ],
+        "answer": "b",
+        "explanation": "ANOVA Dua Arah digunakan ketika terdapat dua faktor independen dan kita ingin menganalisis efek utama maupun interaksinya."
+      },
+      {
+        "id": "q3",
+        "prompt": "Tiga asumsi utama yang harus dipenuhi sebelum menjalankan ANOVA klasik adalah?",
+        "choices": [
+          [
+            "a",
+            "Normalitas, homogenitas varians, dan independensi observasi"
+          ],
+          [
+            "b",
+            "Data harus berskala nominal saja"
+          ],
+          [
+            "c",
+            "Jumlah kelompok maksimal dua"
+          ],
+          [
+            "d",
+            "Semua kelompok harus memiliki rata-rata sama"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "ANOVA klasik mensyaratkan distribusi normal per kelompok, kesamaan varians (homogenitas), dan independensi data."
+      }
+    ]
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "courseId": "OS",
+  "meetingNo": 13,
+  "version": 1,
+  "title": "Concurrency dan Paralelisme",
+  "provenance": "Latihan tambahan Academic Hub untuk persiapan UAS. Topik pertemuan merujuk pada RPS Sistem Operasi, halaman PDF 13.",
+  "sourcePage": 13,
+  "objective": "Bedakan concurrency dan paralelisme, kenali race condition pada critical section, dan terapkan sinkronisasi dengan mutex atau semaphore.",
+  "sections": [
+    {
+      "title": "Perbedaan Concurrency dan Paralelisme",
+      "text": "Concurrency adalah kemampuan sistem mengelola beberapa tugas yang sedang berjalan dalam rentang waktu tumpang tindih (bisa terjadi bahkan di satu core CPU lewat pergantian konteks cepat). Paralelisme adalah eksekusi beberapa tugas benar-benar bersamaan di beberapa core CPU fisik."
+    },
+    {
+      "title": "Race condition dan Critical Section",
+      "text": "Ketika dua thread membaca dan mengubah variabel bersama tanpa koordinasi, hasil akhir bergantung pada urutan penjadwalan (race condition). Potongan kode yang mengakses data bersama disebut critical section dan harus dilindungi."
+    },
+    {
+      "title": "Alat sinkronisasi: Mutex dan Semaphore",
+      "text": "Mutex (mutual exclusion lock) memastikan hanya satu thread masuk critical section pada satu waktu dan hanya pemilik lock yang boleh membukanya. Semaphore memakai penghitung untuk membatasi jumlah thread yang mengakses sejumlah slot sumber daya."
+    }
+  ],
+  "formula": "Concurrency = struktur pengelolaan banyak tugas | Paralelisme = eksekusi fisik serentak multi-core",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Pernyataan mana yang paling tepat membedakan concurrency dan paralelisme?",
+        "choices": [
+          [
+            "a",
+            "Concurrency dapat berjalan pada satu core melalui interleaving, sedangkan paralelisme memerlukan lebih dari satu core untuk eksekusi serentak"
+          ],
+          [
+            "b",
+            "Paralelisme tidak membutuhkan sistem operasi"
+          ],
+          [
+            "c",
+            "Concurrency selalu lebih lambat daripada eksekusi tunggal"
+          ],
+          [
+            "d",
+            "Keduanya memiliki arti yang identik"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Concurrency menyangkut pengelolaan banyak tugas tumpang tindih; paralelisme menyangkut eksekusi fisik bersamaan."
+      },
+      {
+        "id": "q2",
+        "prompt": "Situasi ketika hasil operasi pada variabel bersama berubah-ubah tergantung urutan giliran thread disebut?",
+        "choices": [
+          [
+            "a",
+            "Race condition"
+          ],
+          [
+            "b",
+            "Cache hit"
+          ],
+          [
+            "c",
+            "Fragmentasi internal"
+          ],
+          [
+            "d",
+            "Spooling"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Race condition muncul saat akses baca-ubah-tulis pada data bersama tidak disinkronkan."
+      },
+      {
+        "id": "q3",
+        "prompt": "Mekanisme sinkronisasi apa yang memastikan hanya satu thread berada di dalam critical section pada saat bersamaan?",
+        "choices": [
+          [
+            "a",
+            "Mutex (Mutual Exclusion Lock)"
+          ],
+          [
+            "b",
+            "Page Table"
+          ],
+          [
+            "c",
+            "DMA Controller"
+          ],
+          [
+            "d",
+            "File Descriptor"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Mutex mengunci critical section agar thread lain menunggu sampai pemilik lock melepaskannya."
+      }
+    ]
+  }
+}

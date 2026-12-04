@@ -1,0 +1,5 @@
+sources/ppt/
+data/*.sqlite3
+data/uploads/
+__pycache__/
+*.pyc

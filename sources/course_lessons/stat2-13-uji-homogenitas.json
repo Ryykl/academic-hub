@@ -1,0 +1,111 @@
+{
+  "courseId": "STAT2",
+  "meetingNo": 13,
+  "version": 1,
+  "title": "Uji Homogenitas",
+  "provenance": "Rangkaian pembelajaran disusun dari modul dosen Statistik II_P13.pptx (10 slide) dan RPS Statistik II halaman PDF 6.",
+  "sourcePage": 6,
+  "pptFile": "stat2/Statistik II_P13.pptx",
+  "objective": "Pilih dan jalankan uji homogenitas varians (Levene, Bartlett, atau Fligner-Killeen) sesuai karakteristik data serta tafsirkan implikasinya bagi ANOVA.",
+  "sections": [
+    {
+      "title": "Langkah 1: Definisi dan tujuan uji homogenitas",
+      "text": "Uji homogenitas menilai apakah dua kelompok atau lebih memiliki varians yang sama. Tujuannya memastikan data memenuhi syarat analisis varians (ANOVA) dan mencegah kesimpulan yang menyesatkan akibat varians antarkelompok yang jauh berbeda."
+    },
+    {
+      "title": "Langkah 2: Asumsi uji homogenitas",
+      "text": "Perhatikan tiga syarat dasar: data tiap kelompok harus saling independen, variabel dependen diukur pada skala interval atau rasio, dan data dalam tiap kelompok idealnya berdistribusi normal (terutama krusial bila memakai uji Bartlett)."
+    },
+    {
+      "title": "Langkah 3: Memilih antara Levene, Bartlett, dan Fligner-Killeen",
+      "text": "Modul membahas tiga uji utama: (1) Uji Levene paling umum dipakai karena tidak terlalu sensitif terhadap normalitas; caranya hitung selisih absolut tiap data dari median kelompok lalu jalankan ANOVA pada nilai selisih itu. (2) Uji Bartlett sangat kuat jika data normal, tetapi sensitif terhadap pelanggaran normalitas; statistik ujinya dibandingkan dengan distribusi chi-kuadrat. (3) Uji Fligner-Killeen adalah alternatif non-parametrik berbasis ranking observasi dan distribusi chi-kuadrat yang tahan terhadap outlier."
+    },
+    {
+      "title": "Langkah 4: Interpretasi hasil dan aplikasi penelitian",
+      "text": "Jika p < 0,05, varians antarkelompok dinyatakan tidak homogen; jika p >= 0,05, varians dianggap homogen. Dalam penelitian, uji ini rutin dipakai pada eksperimen (validasi perbandingan kelompok perlakuan), survei (perbedaan antar kelompok demografis), dan pengujian obat (memastikan kelompok kontrol dan perlakuan setara)."
+    },
+    {
+      "title": "Langkah 5: Tindak lanjut saat varians tidak homogen",
+      "text": "Bila hasil uji menunjukkan p < 0,05 (heterogen), lakukan transformasi data atau gunakan uji yang tidak mengasumsikan kesamaan varians seperti Welch t-test, Welch ANOVA, atau uji non-parametrik."
+    }
+  ],
+  "formula": "H0: Varians semua kelompok sama | p < 0,05 -> tidak homogen | Pilih: Levene (umum), Bartlett (normal), Fligner-Killeen (outlier)",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Uji homogenitas mana yang merupakan pilihan non-parametrik dan paling tahan terhadap outlier?",
+        "choices": [
+          [
+            "a",
+            "Uji Fligner-Killeen"
+          ],
+          [
+            "b",
+            "Uji Bartlett"
+          ],
+          [
+            "c",
+            "Regresi Linier Sederhana"
+          ],
+          [
+            "d",
+            "Korelasi Pearson"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Fligner-Killeen berbasis ranking observasi dan distribusi chi-kuadrat sehingga lebih kebal terhadap outlier dan ketidaknormalan."
+      },
+      {
+        "id": "q2",
+        "prompt": "Mengapa Uji Bartlett sebaiknya tidak dipakai jika data jelas melanggar asumsi normalitas?",
+        "choices": [
+          [
+            "a",
+            "Uji Bartlett sangat sensitif terhadap ketidaknormalan sehingga bisa memberi hasil tidak homogen palsu"
+          ],
+          [
+            "b",
+            "Uji Bartlett hanya untuk dua pengamatan saja"
+          ],
+          [
+            "c",
+            "Uji Bartlett tidak memakai varians kelompok"
+          ],
+          [
+            "d",
+            "Uji Bartlett selalu menghasilkan p = 1"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Bartlett sangat kuat saat data normal, tetapi rentan menghasilkan simpulan keliru ketika distribusi menyimpang dari normal."
+      },
+      {
+        "id": "q3",
+        "prompt": "Jika hasil uji Levene menunjukkan p = 0,02 (alpha = 0,05), apa arti dan langkah lanjutannya?",
+        "choices": [
+          [
+            "a",
+            "Varians antarkelompok tidak homogen; pertimbangkan transformasi data, Welch ANOVA, atau uji non-parametrik"
+          ],
+          [
+            "b",
+            "Varians homogen sempurna sehingga semua rata-rata pasti sama"
+          ],
+          [
+            "c",
+            "Data pasti berskala nominal"
+          ],
+          [
+            "d",
+            "Pengujian langsung dihentikan tanpa alternatif"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Nilai p < 0,05 menandakan pelanggaran homogenitas sehingga perlu transformasi atau metode yang tahan heterogenitas."
+      }
+    ]
+  }
+}

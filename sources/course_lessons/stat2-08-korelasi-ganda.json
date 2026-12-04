@@ -1,0 +1,111 @@
+{
+  "courseId": "STAT2",
+  "meetingNo": 8,
+  "version": 1,
+  "title": "Korelasi Ganda",
+  "provenance": "Rangkaian pembelajaran disusun dari modul dosen Statistik II_P8.pptx (10 slide) dan RPS Statistik II halaman PDF 4.",
+  "sourcePage": 4,
+  "pptFile": "stat2/Statistik II_P8.pptx",
+  "objective": "Analisis kekuatan hubungan simultan antara satu variabel dependen dengan dua atau lebih variabel independen, periksa asumsi multikolinearitas, dan tafsirkan R serta R^2.",
+  "sections": [
+    {
+      "title": "Langkah 1: Pengertian dan tujuan korelasi ganda",
+      "text": "Korelasi ganda mengukur kekuatan hubungan simultan antara satu variabel dependen (Y) dengan dua atau lebih variabel independen (X1, X2, ...). Tujuannya menilai seberapa erat gabungan prediktor berhubungan dengan Y sebagai dasar prediksi dan pengambilan keputusan."
+    },
+    {
+      "title": "Langkah 2: Asumsi yang harus dipenuhi",
+      "text": "Periksa empat syarat utama: data mengikuti distribusi normal, tidak ada hubungan linier sempurna antar variabel independen, tidak ada multikolinearitas tinggi antar prediktor, dan data bebas dari outlier ekstrem yang menarik koefisien."
+    },
+    {
+      "title": "Langkah 3: Metode perhitungan dan hubungan dengan regresi",
+      "text": "Korelasi ganda dihitung memakai rumus korelasi ganda (R) yang berkaitan langsung dengan metode kuadrat terkecil (OLS) pada analisis regresi berganda. Kuadratnya (R^2) menunjukkan proporsi variasi Y yang dijelaskan bersama oleh seluruh prediktor."
+    },
+    {
+      "title": "Langkah 4: Membaca kekuatan hubungan dan contoh kasus",
+      "text": "Secara umum, nilai R mendekati 0 berarti hubungan lemah, sekitar 0,3 sampai 0,7 tergolong sedang, dan mendekati 1 tergolong kuat. Contoh kasus pada modul mencakup bisnis (penjualan terhadap biaya iklan dan kualitas produk), pendidikan (nilai ujian terhadap jam belajar dan motivasi), serta kesehatan (tekanan darah terhadap usia dan kolesterol)."
+    },
+    {
+      "title": "Langkah 5: Catatan kritis tentang rentang nilai R",
+      "text": "Meski slide pengantar mencantumkan ilustrasi -1 untuk arah negatif seperti pada korelasi sederhana, secara matematis koefisien korelasi ganda R selalu bernilai non-negatif antara 0 dan 1 (0 <= R <= 1). Arah pengaruh positif atau negatif dari masing-masing variabel bebas dilihat pada koefisien korelasi parsial atau koefisien regresi b1, b2."
+    }
+  ],
+  "formula": "R_y.12 = sqrt((r_y1^2 + r_y2^2 - 2 * r_y1 * r_y2 * r_12) / (1 - r_12^2)) | 0 <= R <= 1",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Jika korelasi ganda R antara (jam belajar, motivasi) dan nilai ujian adalah 0,70, berapa persen variasi nilai ujian yang dijelaskan bersama?",
+        "choices": [
+          [
+            "a",
+            "70%"
+          ],
+          [
+            "b",
+            "49%"
+          ],
+          [
+            "c",
+            "30%"
+          ],
+          [
+            "d",
+            "14%"
+          ]
+        ],
+        "answer": "b",
+        "explanation": "Koefisien determinasi R^2 = 0,70^2 = 0,49, berarti 49% variasi Y dijelaskan secara simultan oleh kedua prediktor."
+      },
+      {
+        "id": "q2",
+        "prompt": "Mengapa multikolinearitas tinggi antar variabel independen menjadi masalah dalam analisis korelasi dan regresi ganda?",
+        "choices": [
+          [
+            "a",
+            "Prediktor saling tumpang tindih kuat sehingga kontribusi masing-masing sulit dipisahkan secara stabil"
+          ],
+          [
+            "b",
+            "Variabel dependen otomatis menjadi bernilai negatif"
+          ],
+          [
+            "c",
+            "Ukuran sampel berubah menjadi nol"
+          ],
+          [
+            "d",
+            "Rumus rata-rata tidak dapat dihitung"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Multikolinearitas membuat estimasi pengaruh individu tiap variabel bebas menjadi tidak stabil."
+      },
+      {
+        "id": "q3",
+        "prompt": "Di mana kita melihat arah hubungan positif atau negatif masing-masing prediktor karena koefisien korelasi ganda R selalu berada di rentang 0 sampai 1?",
+        "choices": [
+          [
+            "a",
+            "Pada tanda koefisien korelasi parsial atau koefisien regresi (b1, b2) tiap prediktor"
+          ],
+          [
+            "b",
+            "Pada nilai derajat bebas sampel"
+          ],
+          [
+            "c",
+            "Pada jumlah baris tabel data"
+          ],
+          [
+            "d",
+            "Pada nomor halaman RPS"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "R hanya mengukur keeratan gabungan (0 sampai 1), sedangkan tanda +/- tiap prediktor terlihat pada koefisien parsial atau regresi."
+      }
+    ]
+  }
+}

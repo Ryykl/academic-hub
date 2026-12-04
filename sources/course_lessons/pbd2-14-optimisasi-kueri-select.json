@@ -1,0 +1,102 @@
+{
+  "courseId": "PBD2",
+  "meetingNo": 14,
+  "version": 1,
+  "title": "Optimisasi Kueri SELECT",
+  "provenance": "Latihan tambahan Academic Hub untuk persiapan UAS. Topik pertemuan merujuk pada RPS Perancangan Basis Data 2, halaman PDF 5.",
+  "sourcePage": 5,
+  "objective": "Analisis rencana eksekusi kueri (EXPLAIN) dan terapkan indeks serta penulisan predikat yang efisien.",
+  "sections": [
+    {
+      "title": "Membaca rencana eksekusi dengan EXPLAIN",
+      "text": "Sebelum mengoptimalkan kueri lambat, jalankan EXPLAIN (atau EXPLAIN QUERY PLAN di SQLite). Periksa apakah DBMS melakukan full table scan pada tabel besar atau sudah memanfaatkan indeks (index lookup/range scan)."
+    },
+    {
+      "title": "Indeks yang tepat dan predikat sargable",
+      "text": "Buat indeks pada kolom yang sering muncul di klausa WHERE, JOIN ON, dan ORDER BY. Hindari membungkus kolom terindeks di dalam fungsi seperti WHERE YEAR(tanggal) = 2026; gunakan rentang tanggal langsung agar indeks tetap terpakai."
+    },
+    {
+      "title": "Batasi data yang dibaca",
+      "text": "Ambil hanya kolom yang dibutuhkan, gunakan LIMIT untuk paginasi, dan hindari indeks berlebihan pada tabel yang sangat sering menerima INSERT/UPDATE karena setiap penulisan harus memperbarui semua indeks."
+    }
+  ],
+  "formula": "EXPLAIN SELECT id, nama FROM mahasiswa WHERE tanggal_daftar >= '2026-01-01' AND tanggal_daftar < '2027-01-01';",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Mengapa menulis WHERE YEAR(tanggal) = 2026 sering membuat indeks pada kolom tanggal tidak terpakai?",
+        "choices": [
+          [
+            "a",
+            "Membungkus kolom dengan fungsi memaksa DBMS menghitung fungsi untuk setiap baris (full scan)"
+          ],
+          [
+            "b",
+            "Indeks tidak mendukung tipe data tanggal"
+          ],
+          [
+            "c",
+            "SQL melarang angka 2026 di klausa WHERE"
+          ],
+          [
+            "d",
+            "Fungsi YEAR otomatis menghapus indeks"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Predikat rentang langsung (>= dan <) memungkinkan DBMS memakai B-Tree index tanpa mengevaluasi fungsi per baris."
+      },
+      {
+        "id": "q2",
+        "prompt": "Alat standar SQL untuk memeriksa apakah kueri memakai indeks atau melakukan full table scan adalah?",
+        "choices": [
+          [
+            "a",
+            "DESCRIBE TABLE"
+          ],
+          [
+            "b",
+            "EXPLAIN / EXPLAIN QUERY PLAN"
+          ],
+          [
+            "c",
+            "SHOW GRANTS"
+          ],
+          [
+            "d",
+            "ALTER INDEX"
+          ]
+        ],
+        "answer": "b",
+        "explanation": "EXPLAIN menampilkan rencana eksekusi yang dipilih optimizer DBMS."
+      },
+      {
+        "id": "q3",
+        "prompt": "Apa dampak negatif membuat indeks di hampir setiap kolom pada tabel transaksi yang padat penulisan?",
+        "choices": [
+          [
+            "a",
+            "Operasi INSERT, UPDATE, dan DELETE melambat serta pemakaian ruang disk meningkat"
+          ],
+          [
+            "b",
+            "Kueri SELECT tidak bisa dijalankan lagi"
+          ],
+          [
+            "c",
+            "Primary key otomatis berubah"
+          ],
+          [
+            "d",
+            "Transaksi tidak bisa di-rollback"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Setiap perubahan baris memaksa DBMS memperbarui seluruh struktur indeks terkait."
+      }
+    ]
+  }
+}

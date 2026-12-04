@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f6f3">
+<title>Academic Hub — Editorial Motion Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#f5f6f3;--surface:#fff;--surface-2:#edf0eb;--ink:#141b1a;--muted:#737e79;--line:#dfe5df;
+ --accent:#2368e8;--accent-2:#86aaff;--accent-soft:#e7efff;--green:#b8d8c8;--shadow:0 24px 70px rgba(21,35,30,.09);
+ --font-body:Inter,Arial,sans-serif;--font-display:Manrope,Inter,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:14px;line-height:1.55;overflow-x:hidden;transition:background .35s,color .35s}
+body[data-theme="ember"]{--bg:#111316;--surface:#1b1f24;--surface-2:#242a30;--ink:#f4f4f1;--muted:#a1a8ad;--line:#343a40;--accent:#ff865d;--accent-2:#ffc1a8;--accent-soft:#422a25;--green:#344a40;--shadow:0 24px 70px rgba(0,0,0,.28)}
+body[data-theme="mint"]{--bg:#101a19;--surface:#182522;--surface-2:#23332e;--ink:#eff7f2;--muted:#9fb4aa;--line:#34453e;--accent:#79d8ba;--accent-2:#b3f2dc;--accent-soft:#203c34;--green:#38584b;--shadow:0 24px 70px rgba(0,0,0,.28)}
+body[data-theme="forest"]{--bg:#101714;--surface:#1a241e;--surface-2:#26342b;--ink:#f1f4ed;--muted:#aab7aa;--line:#39483b;--accent:#c2d79c;--accent-2:#e4f0c8;--accent-soft:#303f2d;--green:#405a43;--shadow:0 24px 70px rgba(0,0,0,.3)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+svg{display:block}
+.wrap{width:min(1320px,calc(100% - 64px));margin:auto}
+.top-progress{position:fixed;z-index:1000;left:0;top:0;height:3px;width:100%;background:transparent}
+.top-progress span{display:block;height:100%;width:0;background:var(--accent);box-shadow:0 0 14px var(--accent);transform-origin:left}
+.site-header{position:sticky;z-index:100;top:0;border-bottom:1px solid color-mix(in srgb,var(--line) 80%,transparent);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.header-inner{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:11px;min-width:205px}
+.brand-mark{width:38px;height:38px;border-radius:12px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:13px;letter-spacing:-.07em}
+.brand-name{font-family:var(--font-display);font-weight:800;font-size:14px;letter-spacing:-.04em;line-height:1.1}
+.brand-sub{font-size:9px;color:var(--muted);letter-spacing:.13em;text-transform:uppercase;margin-top:4px}
+.main-nav{display:flex;align-items:center;gap:28px}
+.main-nav a{font-size:11px;font-weight:650;color:var(--muted);position:relative;padding:8px 0;transition:color .2s}
+.main-nav a:hover,.main-nav a.active{color:var(--ink)}
+.main-nav a.active:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);border-radius:2px}
+.header-actions{display:flex;align-items:center;gap:9px}
+.semester-pill,.motion-button,.theme-button{height:36px;border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:0 13px;font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;transition:transform .2s,border-color .2s,background .2s}
+.semester-pill{color:var(--muted)}
+.motion-button{display:flex;align-items:center;gap:8px;color:var(--ink);letter-spacing:.06em}
+.motion-led{width:7px;height:7px;border-radius:50%;background:#27b47e;box-shadow:0 0 0 4px color-mix(in srgb,#27b47e 15%,transparent)}
+.motion-button[data-mode="auto"] .motion-led{background:#e6a73b;box-shadow:0 0 0 4px color-mix(in srgb,#e6a73b 15%,transparent)}
+.motion-button[data-mode="reduced"] .motion-led{background:#929ba4;box-shadow:0 0 0 4px color-mix(in srgb,#929ba4 15%,transparent)}
+.theme-button{width:36px;padding:0;display:grid;place-items:center}
+.semester-pill:hover,.motion-button:hover,.theme-button:hover{transform:translateY(-2px);border-color:var(--accent)}
+.mobile-menu{display:none;width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:var(--surface)}
+.hero{padding:78px 0 52px;position:relative;isolation:isolate}
+.hero:before{content:"";position:absolute;z-index:-1;width:500px;height:500px;right:-150px;top:-80px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 12%,transparent),transparent 68%);filter:blur(20px);animation:ambient 12s ease-in-out infinite alternate}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:50px;min-height:410px}
+.eyebrow{font-size:9px;letter-spacing:.19em;text-transform:uppercase;color:var(--muted);font-weight:800;display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:"";width:24px;height:1px;background:var(--accent)}
+.hero h1{font-family:var(--font-display);font-size:clamp(54px,7.1vw,100px);line-height:.99;letter-spacing:-.085em;font-weight:800;margin:25px 0 22px;max-width:690px}
+.hero h1 .blue{color:var(--accent);display:inline-block;position:relative}
+.hero h1 .blue:after{content:"";position:absolute;left:3px;right:0;bottom:-7px;height:7px;border-radius:100%;background:var(--accent);opacity:.18;transform:scaleX(.92);transform-origin:left}
+.hero-copy{font-size:14px;line-height:1.8;color:var(--muted);max-width:480px;margin:0}
+.hero-actions{display:flex;align-items:center;gap:12px;margin-top:29px;flex-wrap:wrap}
+.btn-primary,.btn-secondary{height:46px;padding:0 20px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:12px;font-size:11px;font-weight:750;transition:transform .25s,box-shadow .25s,background .25s}
+.btn-primary{background:var(--ink);color:var(--bg);border:1px solid var(--ink)}
+.btn-secondary{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn-primary:hover,.btn-secondary:hover{transform:translateY(-3px)}
+.btn-primary:hover{box-shadow:0 12px 25px color-mix(in srgb,var(--ink) 20%,transparent)}
+.hero-foot{display:flex;gap:25px;margin-top:42px}
+.hero-foot-item{display:flex;align-items:center;gap:8px;font-size:9px;letter-spacing:.09em;color:var(--muted);font-weight:750;text-transform:uppercase}
+.hero-foot-item strong{font-size:13px;color:var(--ink);letter-spacing:-.03em}
+.hero-visual{height:440px;position:relative;perspective:1100px;isolation:isolate}
+.visual-glow{position:absolute;inset:12% 10%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 18%,transparent),transparent 67%);filter:blur(26px);animation:glowBreathe 5s ease-in-out infinite}
+.visual-backdrop{position:absolute;inset:10% 4% 7% 10%;border-radius:36px;background:linear-gradient(140deg,color-mix(in srgb,var(--surface) 75%,var(--accent-soft)),var(--surface-2));border:1px solid var(--line);transform:rotate(5deg);box-shadow:var(--shadow)}
+.visual-label{position:absolute;right:4%;top:5%;font-size:8px;font-weight:800;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+.float-card{position:absolute;border:1px solid color-mix(in srgb,var(--line) 80%,transparent);background:var(--surface);border-radius:22px;box-shadow:0 25px 65px rgba(13,28,24,.15);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.course-preview{width:70%;left:10%;top:15%;padding:21px 22px 19px;transform:rotate(-6deg) translateZ(20px);animation:floatMain 6s ease-in-out infinite}
+.course-preview:hover{transform:rotate(-2deg) translateY(-10px) scale(1.025);box-shadow:0 35px 80px rgba(13,28,24,.22)}
+.preview-top{display:flex;align-items:center;justify-content:space-between}
+.preview-tag{font-size:8px;font-weight:850;letter-spacing:.13em;color:var(--muted);text-transform:uppercase}
+.preview-dots{display:flex;gap:4px}
+.preview-dots i{width:5px;height:5px;border-radius:50%;background:var(--line)}
+.preview-dots i:first-child{background:var(--accent)}
+.preview-title{font-family:var(--font-display);font-size:23px;line-height:1.1;letter-spacing:-.06em;font-weight:800;margin:24px 0 6px}
+.preview-sub{font-size:9px;color:var(--muted)}
+.preview-divider{height:1px;background:var(--line);margin:19px 0}
+.preview-progress-row{display:flex;align-items:end;justify-content:space-between}
+.preview-progress-row span{font-size:8px;color:var(--muted);font-weight:700}
+.preview-progress-row strong{font-size:30px;letter-spacing:-.08em;font-weight:800;font-variant-numeric:tabular-nums}
+.preview-progress-row strong em{font-size:13px;font-style:normal;color:var(--accent)}
+.progress-track{height:6px;background:var(--surface-2);border-radius:20px;overflow:hidden;margin-top:11px}
+.progress-track span{display:block;width:78%;height:100%;border-radius:20px;background:var(--accent);transform-origin:left;animation:progressFill 1.8s cubic-bezier(.16,1,.3,1) .5s both;position:relative}
+.progress-track span:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#fff9,transparent);transform:translateX(-100%);animation:shimmer 2.8s ease-in-out infinite 2s}
+.preview-bottom{display:flex;justify-content:space-between;margin-top:17px;font-size:8px;color:var(--muted)}
+.preview-bottom b{color:var(--ink)}
+.mini-card{padding:14px 16px;border-radius:17px}
+.mini-card-a{width:39%;right:1%;top:18%;transform:rotate(8deg);animation:floatSmall 5s ease-in-out infinite 1s}
+.mini-card-b{width:45%;right:8%;bottom:8%;transform:rotate(-5deg);animation:floatSmall 6.4s ease-in-out infinite reverse}
+.mini-head{font-size:8px;font-weight:800;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+.mini-number{font-family:var(--font-display);font-size:31px;font-weight:800;letter-spacing:-.08em;margin-top:5px}
+.mini-number small{font-family:var(--font-body);font-size:10px;color:var(--muted);letter-spacing:0}
+.mini-bars{height:50px;display:flex;align-items:end;gap:5px;margin-top:9px}
+.mini-bars i{flex:1;border-radius:5px 5px 2px 2px;background:var(--accent-soft);height:var(--h);transform-origin:bottom;animation:barDance 2.7s ease-in-out infinite alternate;animation-delay:var(--d)}
+.mini-bars i:nth-child(2n){background:var(--accent)}
+.mini-check{display:flex;align-items:center;gap:9px;margin-top:12px}
+.mini-check-icon{width:24px;height:24px;border-radius:8px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+.mini-check span{font-size:8px;color:var(--muted)}
+.mini-check b{display:block;font-size:9px;color:var(--ink)}
+.orbit-ring{position:absolute;width:85px;height:85px;border:1px solid color-mix(in srgb,var(--accent) 38%,transparent);border-radius:50%;right:13%;bottom:27%;animation:spin 16s linear infinite}
+.orbit-ring:before{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--accent);top:4px;left:10px;box-shadow:0 0 0 7px color-mix(in srgb,var(--accent) 12%,transparent)}
+.visual-caption{position:absolute;left:4%;bottom:2%;font-size:8px;letter-spacing:.15em;color:var(--muted);font-weight:800;text-transform:uppercase}
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:14px 0;margin:18px 0 0}
+.ticker-track{display:flex;align-items:center;gap:36px;width:max-content;animation:tickerMove 28s linear infinite}
+.ticker span{font-size:9px;letter-spacing:.2em;font-weight:850;color:var(--muted);text-transform:uppercase;white-space:nowrap}
+.ticker b{color:var(--accent);font-size:13px}
+.section{padding:88px 0}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:29px}
+.section-kicker{font-size:9px;color:var(--accent);font-weight:850;letter-spacing:.18em;text-transform:uppercase}
+.section-head h2{font-family:var(--font-display);font-size:clamp(33px,4vw,53px);line-height:1.03;letter-spacing:-.075em;margin:10px 0 0;max-width:660px}
+.section-head p{font-size:11px;color:var(--muted);max-width:280px;margin:0 0 3px;line-height:1.7}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:25px 22px 25px 0;position:relative}
+.stat:not(:last-child){border-right:1px solid var(--line);margin-right:22px}
+.stat-label{font-size:8px;letter-spacing:.15em;color:var(--muted);font-weight:850;text-transform:uppercase}
+.stat-value{font-family:var(--font-display);font-size:clamp(36px,4.5vw,56px);font-weight:800;letter-spacing:-.085em;line-height:1.15;margin:9px 0 3px;font-variant-numeric:tabular-nums}
+.stat-value em{font-style:normal;font-size:20px;color:var(--accent);margin-left:2px}
+.stat-note{font-size:9px;color:var(--muted)}
+.stat-spark{position:absolute;right:22px;top:31px;width:45px;height:27px;opacity:.85}
+.stat-spark svg{width:100%;height:100%;overflow:visible}
+.stat-spark path{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:0}
+.courses-section{padding-top:95px}
+.course-layout{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.course-card{grid-column:span 4;min-height:260px;padding:22px 22px 19px;background:var(--surface);border:1px solid var(--line);border-radius:20px;position:relative;overflow:hidden;transform-style:preserve-3d;transition:transform .38s cubic-bezier(.2,.8,.2,1),box-shadow .38s,border-color .3s}
+.course-card:nth-child(1){grid-column:span 5;min-height:300px}
+.course-card:nth-child(2){grid-column:span 4;min-height:300px}
+.course-card:nth-child(3){grid-column:span 3;min-height:300px}
+.course-card:nth-child(n+4){grid-column:span 3}
+.course-card:hover{transform:translateY(-8px) rotateX(1deg);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.course-card:before{content:"";position:absolute;width:170px;height:170px;border-radius:50%;right:-70px;top:-90px;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 15%,transparent),transparent 70%);transition:transform .5s}
+.course-card:hover:before{transform:scale(1.6)}
+.course-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.course-code{font-size:8px;font-weight:850;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.course-index{font-family:var(--font-display);font-size:10px;color:var(--muted)}
+.course-visual{height:95px;margin:23px 0 18px;position:relative;border-radius:13px;overflow:hidden;background:var(--surface-2)}
+.course-card:nth-child(1) .course-visual{height:115px}
+.course-visual:before,.course-visual:after{content:"";position:absolute;border-radius:50%;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent)}
+.course-visual:before{width:125px;height:125px;left:20%;top:-42px;animation:spin 18s linear infinite}
+.course-visual:after{width:78px;height:78px;left:34%;top:-18px;border-style:dashed;animation:spin 14s linear infinite reverse}
+.course-visual .visual-core{position:absolute;width:35px;height:35px;border-radius:12px;left:calc(50% - 17px);top:calc(50% - 17px);background:var(--accent);box-shadow:0 9px 25px color-mix(in srgb,var(--accent) 35%,transparent);transform:rotate(18deg);animation:coreBob 3.4s ease-in-out infinite}
+.course-visual .visual-lines{position:absolute;right:14px;bottom:12px;display:flex;align-items:end;gap:4px;height:35px}
+.course-visual .visual-lines i{width:5px;border-radius:4px;background:var(--accent);height:var(--h);opacity:.8;animation:barDance 2.2s ease-in-out infinite alternate;animation-delay:var(--d)}
+.course-title{font-family:var(--font-display);font-size:22px;font-weight:800;line-height:1.1;letter-spacing:-.06em;margin:0;position:relative;z-index:1}
+.course-meta{font-size:9px;color:var(--muted);margin-top:7px}
+.course-foot{display:flex;justify-content:space-between;align-items:center;margin-top:19px;font-size:8px;color:var(--muted)}
+.course-foot strong{color:var(--ink);font-size:10px}
+.course-progress{height:4px;border-radius:8px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+.course-progress span{height:100%;display:block;width:var(--progress);background:var(--accent);border-radius:8px;transform:scaleX(0);transform-origin:left}
+.is-visible .course-progress span{animation:progressFill 1.2s cubic-bezier(.16,1,.3,1) .2s forwards}
+.feature-band{margin-top:20px;background:var(--ink);color:var(--bg);border-radius:26px;padding:34px 38px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+.feature-band:after{content:"";position:absolute;width:430px;height:430px;right:-90px;top:-220px;border:1px solid color-mix(in srgb,var(--accent) 50%,transparent);border-radius:50%;box-shadow:0 0 0 35px color-mix(in srgb,var(--accent) 8%,transparent),0 0 0 75px color-mix(in srgb,var(--accent) 5%,transparent);animation:spin 28s linear infinite}
+.feature-band h3{font-family:var(--font-display);font-size:clamp(30px,4vw,49px);letter-spacing:-.075em;line-height:1.04;margin:12px 0}
+.feature-band p{font-size:10px;color:color-mix(in srgb,var(--bg) 68%,transparent);max-width:420px;line-height:1.8}
+.feature-tag{font-size:8px;letter-spacing:.18em;font-weight:850;text-transform:uppercase;color:var(--accent-2)}
+.feature-action{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid color-mix(in srgb,var(--bg) 22%,transparent);padding:16px 0;font-size:11px}
+.feature-action strong{font-family:var(--font-display);font-size:15px}
+.feature-action span{color:color-mix(in srgb,var(--bg) 60%,transparent);font-size:9px}
+.planner-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:25px;position:relative;overflow:hidden}
+.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.panel-head small{font-size:8px;letter-spacing:.16em;font-weight:850;color:var(--muted);text-transform:uppercase}
+.panel-head b{font-family:var(--font-display);font-size:18px;letter-spacing:-.05em}
+.agenda-list{display:grid;gap:0}
+.agenda-item{display:grid;grid-template-columns:46px 1fr auto;align-items:center;gap:14px;padding:15px 0;border-top:1px solid var(--line)}
+.agenda-date{width:42px;height:42px;border-radius:13px;background:var(--surface-2);display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:15px;letter-spacing:-.06em}
+.agenda-date small{display:block;font-family:var(--font-body);font-size:7px;color:var(--muted);letter-spacing:.08em}
+.agenda-name{font-size:10px;font-weight:800}
+.agenda-sub{font-size:8px;color:var(--muted);margin-top:3px}
+.agenda-state{font-size:8px;color:var(--accent);font-weight:800;white-space:nowrap}
+.focus-visual{height:165px;background:var(--surface-2);border-radius:15px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;margin-bottom:17px}
+.focus-ring{width:118px;height:118px;border:8px solid color-mix(in srgb,var(--accent) 14%,var(--surface));border-top-color:var(--accent);border-right-color:var(--accent);border-radius:50%;transform:rotate(35deg);animation:spin 12s linear infinite}
+.focus-ring:after{content:"";position:absolute;inset:10px;border:1px dashed color-mix(in srgb,var(--accent) 50%,transparent);border-radius:50%}
+.focus-center{position:absolute;text-align:center}
+.focus-center strong{display:block;font-family:var(--font-display);font-size:26px;letter-spacing:-.08em}
+.focus-center small{font-size:7px;color:var(--muted);letter-spacing:.13em;text-transform:uppercase}
+.focus-info{display:flex;justify-content:space-between;align-items:center}
+.focus-info strong{font-family:var(--font-display);font-size:16px;letter-spacing:-.04em}
+.focus-info span{font-size:8px;color:var(--muted)}
+.gallery-section{overflow:hidden;padding-bottom:100px}
+.gallery-intro{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:30px}
+.gallery-intro h2{font-family:var(--font-display);font-size:clamp(34px,4.5vw,58px);line-height:1;letter-spacing:-.08em;margin:10px 0 0;max-width:550px}
+.gallery-intro p{font-size:10px;line-height:1.8;color:var(--muted);max-width:260px}
+.gallery-stage{height:370px;position:relative;perspective:1200px}
+.gallery-card{position:absolute;width:28%;height:285px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow);transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .5s}
+.gallery-card:nth-child(1){left:3%;top:32px;transform:rotateY(22deg) rotateZ(-7deg) translateZ(-50px)}
+.gallery-card:nth-child(2){left:25%;top:5px;transform:rotateY(13deg) rotateZ(-3deg) translateZ(10px)}
+.gallery-card:nth-child(3){left:48%;top:22px;transform:rotateY(-10deg) rotateZ(3deg) translateZ(30px)}
+.gallery-card:nth-child(4){left:70%;top:42px;transform:rotateY(-21deg) rotateZ(7deg) translateZ(-20px)}
+.gallery-stage:hover .gallery-card:nth-child(1){transform:rotateY(15deg) rotateZ(-4deg) translateY(-8px) translateZ(-20px)}
+.gallery-stage:hover .gallery-card:nth-child(2){transform:rotateY(8deg) rotateZ(-1deg) translateY(-15px) translateZ(35px)}
+.gallery-stage:hover .gallery-card:nth-child(3){transform:rotateY(-7deg) rotateZ(1deg) translateY(-11px) translateZ(45px)}
+.gallery-stage:hover .gallery-card:nth-child(4){transform:rotateY(-15deg) rotateZ(4deg) translateY(-6px) translateZ(-5px)}
+.gallery-art{height:72%;position:relative;overflow:hidden;background:var(--art-bg)}
+.gallery-art:before{content:"";position:absolute;width:190px;height:190px;border:1px solid var(--art-line);border-radius:50%;left:18%;top:12%;box-shadow:0 0 0 18px var(--art-glow),0 0 0 40px var(--art-glow);animation:spin 25s linear infinite}
+.gallery-art:after{content:"";position:absolute;width:75px;height:75px;left:calc(50% - 37px);top:calc(50% - 37px);background:var(--art-core);border-radius:22px;transform:rotate(24deg);box-shadow:0 20px 40px #0002;animation:coreBob 4s ease-in-out infinite}
+.gallery-card:nth-child(1) .gallery-art{--art-bg:#dbe7fb;--art-line:#527bb9;--art-glow:#b7cbed66;--art-core:#326bd1}
+.gallery-card:nth-child(2) .gallery-art{--art-bg:#d9e8df;--art-line:#618c73;--art-glow:#abcbb766;--art-core:#4e8666}
+.gallery-card:nth-child(3) .gallery-art{--art-bg:#f4dfd4;--art-line:#bc8269;--art-glow:#e9b7a566;--art-core:#df8060}
+.gallery-card:nth-child(4) .gallery-art{--art-bg:#e5e0f2;--art-line:#8976b6;--art-glow:#c9bce566;--art-core:#826bb8}
+.gallery-art-label{position:absolute;z-index:2;left:15px;top:14px;font-size:7px;letter-spacing:.16em;font-weight:900;color:#29333a}
+.gallery-card-caption{padding:13px 15px;display:flex;align-items:center;justify-content:space-between}
+.gallery-card-caption b{font-family:var(--font-display);font-size:12px;letter-spacing:-.04em}
+.gallery-card-caption span{font-size:8px;color:var(--muted)}
+.footer{border-top:1px solid var(--line);padding:26px 0 35px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:9px}
+.footer b{color:var(--ink);font-family:var(--font-display)}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .85s cubic-bezier(.2,.8,.2,1),transform .85s cubic-bezier(.2,.8,.2,1)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}.reveal-delay-2{transition-delay:.2s}.reveal-delay-3{transition-delay:.3s}
+.motion-settings{position:fixed;z-index:200;right:22px;bottom:20px;width:min(340px,calc(100vw - 28px));padding:17px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--shadow);opacity:0;transform:translateY(15px) scale(.97);pointer-events:none;transition:opacity .22s,transform .22s}
+.motion-settings.open{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+.motion-settings h3{font-family:var(--font-display);font-size:15px;letter-spacing:-.04em;margin:0 0 5px}
+.motion-settings p{font-size:9px;color:var(--muted);line-height:1.65;margin:0 0 13px}
+.motion-options{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.motion-options button{border:1px solid var(--line);border-radius:10px;background:var(--surface-2);padding:9px 5px;font-size:8px;font-weight:800}
+.motion-options button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.motion-footnote{font-size:8px;color:var(--muted);margin-top:12px;line-height:1.5}
+.toast{position:fixed;z-index:300;left:50%;bottom:25px;transform:translate(-50%,18px);padding:10px 15px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:9px;font-weight:750;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.motion-control{position:fixed;z-index:150;right:22px;bottom:20px;display:flex;align-items:center;gap:8px;height:42px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:var(--surface);box-shadow:0 10px 30px rgba(0,0,0,.1);font-size:9px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;transition:transform .2s}
+.motion-control:hover{transform:translateY(-3px)}
+.motion-control .led{width:7px;height:7px;border-radius:50%;background:#22b77e;box-shadow:0 0 0 4px #22b77e22}
+body.motion-auto .motion-control .led{background:#d9a13d;box-shadow:0 0 0 4px #d9a13d22}
+body.motion-reduced .motion-control .led{background:#929ba4;box-shadow:0 0 0 4px #929ba422}
+@keyframes ambient{from{transform:translate(0,0) scale(.9)}to{transform:translate(-60px,40px) scale(1.12)}}
+@keyframes glowBreathe{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes floatMain{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -13px;rotate:-1deg}}
+@keyframes floatSmall{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes progressFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes shimmer{0%,20%{transform:translateX(-110%)}70%,100%{transform:translateX(250%)}}
+@keyframes barDance{from{transform:scaleY(.65);opacity:.6}to{transform:scaleY(1);opacity:1}}
+@keyframes coreBob{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -9px;rotate:12deg}}
+@keyframes tickerMove{to{transform:translateX(-50%)}}
+@media(max-width:1000px){
+ .wrap{width:min(100% - 42px,850px)}
+ .hero-grid{gap:20px;grid-template-columns:1fr 1fr}
+ .hero-visual{height:380px}
+ .course-card:nth-child(n){grid-column:span 6;min-height:270px}
+ .course-card:nth-child(1){grid-column:span 6}
+ .course-card:nth-child(2){grid-column:span 6}
+ .gallery-card{width:34%}.gallery-card:nth-child(1){left:-2%}.gallery-card:nth-child(2){left:22%}.gallery-card:nth-child(3){left:46%}.gallery-card:nth-child(4){left:70%}
+}
+@media(max-width:720px){
+ .wrap{width:calc(100% - 34px)}
+ .header-inner{height:65px;gap:10px}
+ .brand{min-width:0}.brand-sub{display:none}
+ .main-nav{display:none}
+ .semester-pill{display:none}
+ .mobile-menu{display:grid;place-items:center}
+ .header-actions{gap:6px}
+ .motion-button{height:34px;padding:0 10px;font-size:8px}
+ .theme-button{height:34px;width:34px}
+ .hero{padding:49px 0 32px}
+ .hero-grid{grid-template-columns:1fr;gap:5px}
+ .hero h1{font-size:clamp(54px,14vw,84px);margin:19px 0 18px}
+ .hero-copy{font-size:12px;max-width:430px}
+ .hero-actions{margin-top:22px}
+ .hero-foot{margin-top:26px}
+ .hero-visual{height:340px;margin:5px -3px 0}
+ .course-preview{width:69%;left:8%;top:12%}
+ .mini-card-a{right:0;top:17%}.mini-card-b{right:4%;bottom:5%}
+ .section{padding:62px 0}
+ .section-head{display:block;margin-bottom:23px}
+ .section-head p{margin-top:13px}
+ .stats-grid{grid-template-columns:1fr 1fr}
+ .stat{padding:18px 8px 18px 0}
+ .stat:nth-child(2){border-right:0;margin-right:0}
+ .stat:nth-child(3){border-top:1px solid var(--line)}
+ .stat:nth-child(4){border-top:1px solid var(--line);border-right:0;margin-right:0}
+ .stat-value{font-size:43px}
+ .courses-section{padding-top:62px}
+ .course-layout{gap:10px}
+ .course-card:nth-child(n){grid-column:span 6;min-height:245px;padding:16px}
+ .course-card:nth-child(1),.course-card:nth-child(2){min-height:265px}
+ .course-visual{height:76px;margin:17px 0 14px}
+ .course-card:nth-child(1) .course-visual{height:85px}
+ .course-title{font-size:18px}
+ .feature-band{grid-template-columns:1fr;padding:25px 23px;gap:18px}
+ .feature-band:after{right:-250px}
+ .planner-grid{grid-template-columns:1fr}
+ .panel{padding:19px}
+ .gallery-intro{display:block}
+ .gallery-intro p{margin-top:13px}
+ .gallery-stage{height:300px;width:calc(100% + 20px);margin-left:-10px;transform:scale(.92);transform-origin:top center}
+ .gallery-card{width:42%;height:235px}
+ .gallery-card:nth-child(1){left:-3%;top:38px}
+ .gallery-card:nth-child(2){left:19%;top:5px}
+ .gallery-card:nth-child(3){left:42%;top:20px}
+ .gallery-card:nth-child(4){left:65%;top:43px}
+ .footer{gap:10px;flex-wrap:wrap}
+ .motion-control{right:12px;bottom:12px;height:38px}
+ .motion-settings{right:12px;bottom:60px}
+}
+@media(max-width:420px){
+ .hero-visual{height:300px}
+ .course-preview{padding:16px}
+ .preview-title{font-size:19px;margin-top:17px}
+ .mini-card{padding:11px}
+ .mini-number{font-size:26px}
+ .course-card:nth-child(n){grid-column:span 12;min-height:230px}
+ .course-card:nth-child(1),.course-card:nth-child(2){min-height:240px}
+ .course-visual{height:85px}
+ .gallery-stage{transform:scale(.78);transform-origin:top left;width:128%;height:245px}
+ .hero-foot{gap:14px}
+ .hero-foot-item{font-size:7px}
+}
+body.motion-reduced *,body.motion-reduced *:before,body.motion-reduced *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+body.motion-reduced .reveal{opacity:1!important;transform:none!important}
+body.motion-reduced .course-progress span{transform:scaleX(1)}
+body.motion-auto *{scroll-behavior:auto}
+@media(prefers-reduced-motion:reduce){
+ body.motion-auto *,body.motion-auto *:before,body.motion-auto *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ body.motion-auto .reveal{opacity:1!important;transform:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body:not(.motion-full) .reveal{opacity:1;transform:none}
+}
+
+.demo-chip{display:inline-flex;align-items:center;margin-left:5px;padding:4px 7px;border:1px solid var(--line);border-radius:999px;font-size:7px;letter-spacing:.1em;color:var(--accent);background:var(--surface)}
+
+</style>
+</head>
+<body class="motion-full" data-theme="light">
+<div class="top-progress"><span id="scroll-progress"></span></div>
+<header class="site-header">
+ <div class="wrap header-inner">
+  <a class="brand" href="#top" aria-label="Academic Hub home">
+   <span class="brand-mark">AH</span><span><span class="brand-name">Academic Hub</span><span class="brand-sub">Personal learning space</span></span>
+  </a>
+  <nav class="main-nav" aria-label="Main navigation">
+   <a href="#overview" class="active">Overview</a><a href="#courses">My courses</a><a href="#planner">Planner</a><a href="#progress">Progress</a>
+  </nav>
+  <div class="header-actions">
+   <span class="semester-pill">Semester III</span>
+   <button class="motion-button" id="motion-open" data-mode="full" aria-haspopup="dialog" aria-expanded="false"><i class="motion-led"></i><span id="motion-label">Motion · Full</span></button>
+   <button class="theme-button" id="theme-cycle" aria-label="Change theme" title="Change theme">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 13A8.5 8.5 0 0 1 11 3.2 8.5 8.5 0 1 0 20.8 13Z"/></svg>
+   </button>
+   <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero" id="overview">
+ <div class="wrap hero-grid">
+  <div class="hero-copy-block">
+   <div class="eyebrow reveal">Academic Hub / Semester III <span class="demo-chip">VISUAL PROTOTYPE</span></div>
+   <h1 class="reveal reveal-delay-1">Make room<br>for what's <span class="blue">next.</span></h1>
+   <p class="hero-copy reveal reveal-delay-2">A clearer view of your courses, learning rhythm, and academic progress. Everything you need for this semester, moving together in one place.</p>
+   <div class="hero-actions reveal reveal-delay-3">
+    <a class="btn-primary" href="#courses">Explore my courses <span>↗</span></a>
+    <a class="btn-secondary" href="#planner">Open planner <span>→</span></a>
+   </div>
+   <div class="hero-foot reveal reveal-delay-3">
+    <div class="hero-foot-item"><strong>07</strong> Active courses</div>
+    <div class="hero-foot-item"><strong>19</strong> Total SKS</div>
+    <div class="hero-foot-item"><strong>99</strong> RPS agenda</div>
+   </div>
+  </div>
+  <div class="hero-visual reveal reveal-delay-2" id="hero-visual" aria-label="Animated academic progress preview">
+   <div class="visual-glow"></div><div class="visual-backdrop"></div><div class="visual-label">Your semester / 2026</div>
+   <article class="float-card course-preview tilt-card">
+    <div class="preview-top"><span class="preview-tag">Continue learning · 01</span><span class="preview-dots"><i></i><i></i><i></i></span></div>
+    <h2 class="preview-title">Java Web<br>Programming.</h2>
+    <div class="preview-sub">Your next step is already waiting.</div>
+    <div class="preview-divider"></div>
+    <div class="preview-progress-row"><span>LEARNING PROGRESS</span><strong class="counter" data-value="78" data-suffix="%">0%</strong></div>
+    <div class="progress-track"><span></span></div>
+    <div class="preview-bottom"><span>12 learning steps</span><b>Keep going ↗</b></div>
+   </article>
+   <article class="float-card mini-card mini-card-a tilt-card">
+    <div class="mini-head">Semester progress</div><div class="mini-number counter" data-value="19" data-suffix=" SKS">0 SKS</div>
+    <div class="mini-bars"><i style="--h:32%;--d:0s"></i><i style="--h:58%;--d:.2s"></i><i style="--h:43%;--d:.4s"></i><i style="--h:83%;--d:.6s"></i><i style="--h:66%;--d:.8s"></i><i style="--h:100%;--d:1s"></i><i style="--h:74%;--d:1.2s"></i></div>
+   </article>
+   <article class="float-card mini-card mini-card-b tilt-card">
+    <div class="mini-head">Up next</div><div class="mini-check"><span class="mini-check-icon">↗</span><span><b>Java Web Lab</b>12 learning steps</span></div>
+    <div class="mini-check"><span class="mini-check-icon">◎</span><span><b>RPS checkpoint</b>Week 08</span></div>
+   </article>
+   <div class="orbit-ring"></div><div class="visual-caption">Plan / Learn / Progress</div>
+  </div>
+ </div>
+</section>
+
+<div class="ticker" aria-label="Learning rhythm">
+ <div class="ticker-track">
+  <span>Learn with intention</span><b>✳</b><span>Build your rhythm</span><b>✳</b><span>Make progress visible</span><b>✳</b><span>Stay curious</span><b>✳</b><span>Learn with intention</span><b>✳</b><span>Build your rhythm</span><b>✳</b><span>Make progress visible</span><b>✳</b><span>Stay curious</span><b>✳</b>
+ </div>
+</div>
+
+<section class="section" id="progress">
+ <div class="wrap">
+  <div class="section-head reveal">
+   <div><div class="section-kicker">At a glance / 01</div><h2>Your semester,<br>in perspective.</h2></div>
+   <p>A simple overview of the things that matter. Less noise, more clarity on what comes next.</p>
+  </div>
+  <div class="stats-grid">
+   <div class="stat reveal"><div class="stat-label">Active courses</div><div class="stat-value"><span class="counter" data-value="7">0</span></div><div class="stat-note">Across your semester</div><div class="stat-spark"><svg viewBox="0 0 100 50"><path d="M2 38 C20 34 20 13 37 24 S58 36 70 17 S88 17 98 5"/></svg></div></div>
+   <div class="stat reveal reveal-delay-1"><div class="stat-label">Study load</div><div class="stat-value"><span class="counter" data-value="19">0</span><em>SKS</em></div><div class="stat-note">Total semester credits</div><div class="stat-spark"><svg viewBox="0 0 100 50"><path d="M2 42 L20 30 L37 35 L53 15 L70 23 L98 5"/></svg></div></div>
+   <div class="stat reveal reveal-delay-2"><div class="stat-label">RPS agenda</div><div class="stat-value"><span class="counter" data-value="99">0</span></div><div class="stat-note">Mapped learning sessions</div><div class="stat-spark"><svg viewBox="0 0 100 50"><path d="M2 40 Q25 40 30 25 T55 27 T78 8 L98 14"/></svg></div></div>
+   <div class="stat reveal reveal-delay-3"><div class="stat-label">Learning progress</div><div class="stat-value"><span class="counter" data-value="78" data-suffix="%">0%</span></div><div class="stat-note">Illustrative preview metric</div><div class="stat-spark"><svg viewBox="0 0 100 50"><path d="M2 45 L20 38 L39 31 L58 30 L77 13 L98 4"/></svg></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="section courses-section" id="courses">
+ <div class="wrap">
+  <div class="section-head reveal">
+   <div><div class="section-kicker">Your learning space / 02</div><h2>One semester.<br>Many ways forward.</h2></div>
+   <p>Pick up where you left off, explore a subject, or make a little progress today.</p>
+  </div>
+  <div class="course-layout">
+   <article class="course-card reveal tilt-card">
+    <div class="course-top"><span class="course-code">Java Web Programming</span><span class="course-index">01 / 07</span></div>
+    <div class="course-visual"><div class="visual-core"></div><div class="visual-lines"><i style="--h:28%;--d:0s"></i><i style="--h:55%;--d:.2s"></i><i style="--h:75%;--d:.4s"></i><i style="--h:45%;--d:.6s"></i><i style="--h:95%;--d:.8s"></i></div></div>
+    <h3 class="course-title">Java Web<br>Programming.</h3><div class="course-meta">Angga Pramadya · 3 SKS</div>
+    <div class="course-foot"><span>Learning progress</span><strong>78%</strong></div><div class="course-progress"><span style="--progress:78%"></span></div>
+   </article>
+   <article class="course-card reveal reveal-delay-1 tilt-card">
+    <div class="course-top"><span class="course-code">Algorithm & Data</span><span class="course-index">02 / 07</span></div>
+    <div class="course-visual"><div class="visual-core"></div><div class="visual-lines"><i style="--h:45%;--d:0s"></i><i style="--h:78%;--d:.2s"></i><i style="--h:35%;--d:.4s"></i><i style="--h:92%;--d:.6s"></i><i style="--h:65%;--d:.8s"></i></div></div>
+    <h3 class="course-title">Algoritma dan<br>Struktur Data.</h3><div class="course-meta">Leo Sandi · 3 SKS</div>
+    <div class="course-foot"><span>Learning progress</span><strong>64%</strong></div><div class="course-progress"><span style="--progress:64%"></span></div>
+   </article>
+   <article class="course-card reveal reveal-delay-2 tilt-card">
+    <div class="course-top"><span class="course-code">Network systems</span><span class="course-index">03 / 07</span></div>
+    <div class="course-visual"><div class="visual-core"></div><div class="visual-lines"><i style="--h:40%;--d:0s"></i><i style="--h:62%;--d:.2s"></i><i style="--h:83%;--d:.4s"></i><i style="--h:51%;--d:.6s"></i><i style="--h:72%;--d:.8s"></i></div></div>
+    <h3 class="course-title">Jaringan<br>Komputer.</h3><div class="course-meta">Anjar Setiawan · 3 SKS</div>
+    <div class="course-foot"><span>Learning progress</span><strong>42%</strong></div><div class="course-progress"><span style="--progress:42%"></span></div>
+   </article>
+   <article class="course-card reveal tilt-card">
+    <div class="course-top"><span class="course-code">Database systems</span><span class="course-index">04 / 07</span></div>
+    <div class="course-visual"><div class="visual-core"></div><div class="visual-lines"><i style="--h:35%;--d:0s"></i><i style="--h:80%;--d:.2s"></i><i style="--h:55%;--d:.4s"></i><i style="--h:92%;--d:.6s"></i><i style="--h:64%;--d:.8s"></i></div></div>
+    <h3 class="course-title">Perancangan Basis<br>Data 2.</h3><div class="course-meta">Hafizhah Mardivta · 2 SKS</div>
+    <div class="course-foot"><span>Learning progress</span><strong>32%</strong></div><div class="course-progress"><span style="--progress:32%"></span></div>
+   </article>
+   <article class="course-card reveal reveal-delay-1 tilt-card">
+    <div class="course-top"><span class="course-code">Information systems</span><span class="course-index">05 / 07</span></div>
+    <div class="course-visual"><div class="visual-core"></div><div class="visual-lines"><i style="--h:55%;--d:0s"></i><i style="--h:34%;--d:.2s"></i><i style="--h:78%;--d:.4s"></i><i style="--h:60%;--d:.6s"></i><i style="--h:90%;--d:.8s"></i></div></div>
+    <h3 class="course-title">Mata Kuliah<br>05.</h3><div class="course-meta">Placeholder · Awaiting course data</div>
+    <div class="course-foot"><span>Learning progress</span><strong>55%</strong></div><div class="course-progress"><span style="--progress:55%"></span></div>
+   </article>
+   <article class="course-card reveal reveal-delay-2 tilt-card">
+    <div class="course-top"><span class="course-code">Academic practice</span><span class="course-index">06 / 07</span></div>
+    <div class="course-visual"><div class="visual-core"></div><div class="visual-lines"><i style="--h:40%;--d:0s"></i><i style="--h:52%;--d:.2s"></i><i style="--h:70%;--d:.4s"></i><i style="--h:92%;--d:.6s"></i><i style="--h:61%;--d:.8s"></i></div></div>
+    <h3 class="course-title">Pemrograman<br>Berorientasi Obyek 2.</h3><div class="course-meta">Course details · Preview content</div>
+    <div class="course-foot"><span>Learning progress</span><strong>47%</strong></div><div class="course-progress"><span style="--progress:47%"></span></div>
+   </article>
+  </div>
+  <div class="feature-band reveal">
+   <div><div class="feature-tag">Keep your momentum / 03</div><h3>Progress isn't a race.<br>It's a rhythm.</h3><p>Break your semester into small, manageable steps. A little consistency can make the big picture feel lighter.</p></div>
+   <div>
+    <div class="feature-action"><div><strong>Learning materials</strong><br><span>Pick up a topic and explore.</span></div><b>↗</b></div>
+    <div class="feature-action"><div><strong>Assignments & projects</strong><br><span>Know what needs your attention.</span></div><b>↗</b></div>
+    <div class="feature-action"><div><strong>Assessment center</strong><br><span>See how your work is coming along.</span></div><b>↗</b></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="planner">
+ <div class="wrap">
+  <div class="section-head reveal">
+   <div><div class="section-kicker">Plan what matters / 04</div><h2>A little structure.<br>A lot more clarity.</h2></div>
+   <p>Keep important checkpoints visible and give your next learning session a place to start.</p>
+  </div>
+  <div class="planner-grid">
+   <div class="panel reveal">
+    <div class="panel-head"><div><small>Academic checkpoints</small><br><b>Coming up this semester</b></div><span>↗</span></div>
+    <div class="agenda-list">
+     <div class="agenda-item"><div class="agenda-date">08<small>WEEK</small></div><div><div class="agenda-name">Ujian Tengah Semester</div><div class="agenda-sub">Week 08 · Date to be confirmed</div></div><span class="agenda-state">Upcoming</span></div>
+     <div class="agenda-item"><div class="agenda-date">12<small>STEP</small></div><div><div class="agenda-name">Java Web Lab</div><div class="agenda-sub">12 learning steps · 0 completed</div></div><span class="agenda-state">In progress</span></div>
+     <div class="agenda-item"><div class="agenda-date">16<small>WEEK</small></div><div><div class="agenda-name">Ujian Akhir Semester</div><div class="agenda-sub">Week 16 · Date to be confirmed</div></div><span class="agenda-state">Planned</span></div>
+    </div>
+   </div>
+   <div class="panel reveal reveal-delay-1">
+    <div class="panel-head"><div><small>Focus for today</small><br><b>Make one thing move.</b></div><span>✳</span></div>
+    <div class="focus-visual"><div class="focus-ring"></div><div class="focus-center"><strong>01</strong><small>Next small step</small></div></div>
+    <div class="focus-info"><strong>Continue Java Web Lab</strong><span>12 steps total</span></div>
+    <div class="course-progress" style="margin-top:13px"><span style="--progress:8%"></span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section gallery-section" id="showcase">
+ <div class="wrap">
+  <div class="gallery-intro reveal">
+   <div><div class="section-kicker">Explore your space / 05</div><h2>Learning has<br>many dimensions.</h2></div>
+   <p>Move through your academic world. Discover the details, connect the dots, and find your next direction.</p>
+  </div>
+ </div>
+ <div class="wrap">
+  <div class="gallery-stage reveal" id="gallery-stage">
+   <article class="gallery-card"><div class="gallery-art"><span class="gallery-art-label">01 / STRUCTURE</span></div><div class="gallery-card-caption"><b>Course map</b><span>Explore ↗</span></div></article>
+   <article class="gallery-card"><div class="gallery-art"><span class="gallery-art-label">02 / MATERIALS</span></div><div class="gallery-card-caption"><b>Learning library</b><span>Discover ↗</span></div></article>
+   <article class="gallery-card"><div class="gallery-art"><span class="gallery-art-label">03 / PROGRESS</span></div><div class="gallery-card-caption"><b>Academic growth</b><span>Review ↗</span></div></article>
+   <article class="gallery-card"><div class="gallery-art"><span class="gallery-art-label">04 / ACHIEVEMENT</span></div><div class="gallery-card-caption"><b>Your milestones</b><span>View ↗</span></div></article>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="footer wrap"><span><b>Academic Hub</b> · Personal learning space</span><span>Visual prototype · Metrics and progress values are illustrative.</span><span>Semester III · 2026</span></footer>
+
+<button class="motion-control" id="motion-control" aria-haspopup="dialog" aria-expanded="false"><i class="led"></i><span id="motion-control-label">Full motion on</span></button>
+<div class="motion-settings" id="motion-settings" role="dialog" aria-modal="false" aria-labelledby="motion-title">
+ <h3 id="motion-title">Motion preferences</h3>
+ <p>Choose how much movement Academic Hub uses. Full Motion enables the page's own transitions, scroll reveals, hover depth, counters, and animated details.</p>
+ <div class="motion-options">
+  <button data-mode-choice="full" class="active">Full motion</button>
+  <button data-mode-choice="auto">Follow device</button>
+  <button data-mode-choice="reduced">Reduced</button>
+ </div>
+ <div class="motion-footnote">Full Motion is an in-page preference. It cannot bypass browser autoplay rules, operating-system restrictions, battery saver, or hardware/GPU limits. This prototype uses CSS and JavaScript motion rather than autoplay video.</div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite">Full Motion enabled</div>
+
+<script>
+(() => {
+ const body=document.body;
+ const motionButton=document.getElementById('motion-open');
+ const motionControl=document.getElementById('motion-control');
+ const settings=document.getElementById('motion-settings');
+ const toast=document.getElementById('toast');
+ const reducedQuery=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+ let motionMode='full';
+ let toastTimer;
+ const announce=(message)=>{
+  toast.textContent=message;toast.classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2300);
+ };
+ const setMotion=(mode,save=true)=>{
+  motionMode=mode;
+  body.classList.remove('motion-full','motion-auto','motion-reduced');
+  body.classList.add('motion-'+mode);
+  const activeFull=mode==='full';
+  const label=mode==='full'?'Full':'Auto';
+  motionButton.dataset.mode=mode;
+  document.getElementById('motion-label').textContent='Motion · '+(mode==='full'?'Full':mode==='auto'?'Auto':'Reduced');
+  document.getElementById('motion-control-label').textContent=mode==='full'?'Full motion on':mode==='auto'?'Motion · Auto':'Reduced motion';
+  document.querySelectorAll('[data-mode-choice]').forEach(b=>b.classList.toggle('active',b.dataset.modeChoice===mode));
+  if(save){try{localStorage.setItem('academicHubMotion',mode)}catch(e){}}
+  if(mode==='full'){document.documentElement.style.scrollBehavior='smooth';replayMotion();announce('Full Motion enabled — page animations are active.')}
+  else if(mode==='auto'){
+   const prefers=!!(reducedQuery&&reducedQuery.matches);
+   announce(prefers?'Following device setting — reduced motion.':'Following device setting — motion enabled.');
+   if(!prefers) replayMotion();
+  }else announce('Reduced Motion enabled.');
+ };
+ const replayMotion=()=>{
+  if(body.classList.contains('motion-reduced'))return;
+  if(body.classList.contains('motion-auto')&&reducedQuery&&reducedQuery.matches)return;
+  document.querySelectorAll('.reveal').forEach(el=>el.classList.remove('is-visible'));
+  document.querySelectorAll('.course-progress span').forEach(el=>{el.style.animation='none';void el.offsetWidth;el.style.animation='';});
+  if(observer) observer.disconnect();
+  observeReveals();
+  animateCounters();
+  document.querySelectorAll('.gallery-card').forEach((el,i)=>{el.animate([{filter:'blur(5px)',opacity:.3,translate:'0 22px'},{filter:'blur(0)',opacity:1,translate:'0 0'}],{duration:850,delay:i*110,easing:'cubic-bezier(.2,.8,.2,1)',fill:'both'});});
+ };
+ let observer;
+ const observeReveals=()=>{
+  const motionAllowed=!body.classList.contains('motion-reduced')&&!(body.classList.contains('motion-auto')&&reducedQuery&&reducedQuery.matches);
+  if(!motionAllowed){document.querySelectorAll('.reveal').forEach(el=>el.classList.add('is-visible'));return;}
+  observer=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{
+    if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}
+   });
+  },{threshold:.13,rootMargin:'0px 0px -45px 0px'});
+  document.querySelectorAll('.reveal:not(.is-visible)').forEach(el=>observer.observe(el));
+ };
+ let countersPlayed=false;
+ const animateCounters=()=>{
+  if(body.classList.contains('motion-reduced')||(body.classList.contains('motion-auto')&&reducedQuery&&reducedQuery.matches))return;
+  document.querySelectorAll('.counter').forEach((el,index)=>{
+   const target=Number(el.dataset.value||0),suffix=el.dataset.suffix||'';
+   const start=performance.now()+index*90,duration=1200;
+   const step=(now)=>{
+    const t=Math.min(1,Math.max(0,(now-start)/duration));
+    const eased=1-Math.pow(1-t,4);
+    el.textContent=Math.round(target*eased)+suffix;
+    if(t<1)requestAnimationFrame(step);
+   };
+   el.textContent='0'+suffix;requestAnimationFrame(step);
+  });
+  countersPlayed=true;
+ };
+ const toggleSettings=()=>{
+  const open=!settings.classList.contains('open');
+  settings.classList.toggle('open',open);
+  motionButton.setAttribute('aria-expanded',String(open));
+  motionControl.setAttribute('aria-expanded',String(open));
+ };
+ motionButton.addEventListener('click',toggleSettings);
+ motionControl.addEventListener('click',toggleSettings);
+ document.querySelectorAll('[data-mode-choice]').forEach(b=>b.addEventListener('click',()=>{setMotion(b.dataset.modeChoice);settings.classList.remove('open');motionButton.setAttribute('aria-expanded','false');motionControl.setAttribute('aria-expanded','false');}));
+ document.addEventListener('click',e=>{if(!settings.contains(e.target)&&!motionButton.contains(e.target)&&!motionControl.contains(e.target)){settings.classList.remove('open');motionButton.setAttribute('aria-expanded','false');motionControl.setAttribute('aria-expanded','false');}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){settings.classList.remove('open');motionButton.setAttribute('aria-expanded','false');motionControl.setAttribute('aria-expanded','false');}});
+ // Theme cycling: light -> Ember Night -> Midnight Mint -> Deep Forest.
+ const themes=['light','ember','mint','forest'];let themeIndex=0;
+ document.getElementById('theme-cycle').addEventListener('click',()=>{
+  themeIndex=(themeIndex+1)%themes.length;body.dataset.theme=themes[themeIndex];
+  announce(themes[themeIndex]==='light'?'Light theme':themes[themeIndex]==='ember'?'Ember Night':themes[themeIndex]==='mint'?'Midnight Mint':'Deep Forest');
+ });
+ // Scroll progress and active navigation.
+ const progress=document.getElementById('scroll-progress');
+ const updateScroll=()=>{
+  const max=document.documentElement.scrollHeight-window.innerHeight;
+  progress.style.width=(max>0?(window.scrollY/max)*100:0)+'%';
+ };
+ window.addEventListener('scroll',updateScroll,{passive:true});updateScroll();
+ const navLinks=[...document.querySelectorAll('.main-nav a')];
+ const sections=navLinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+ const navObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{if(entry.isIntersecting){navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id));}});
+ },{rootMargin:'-35% 0px -55% 0px'});
+ sections.forEach(s=>navObserver.observe(s));
+ // Pointer tilt on cards. Transform-only updates keep layout stable.
+ const canHover=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+ if(canHover){
+  document.querySelectorAll('.tilt-card').forEach(card=>{
+   card.addEventListener('pointermove',e=>{
+    if(body.classList.contains('motion-reduced'))return;
+    const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    card.style.transform=`perspective(900px) rotateX(${(-y*5).toFixed(2)}deg) rotateY(${(x*6).toFixed(2)}deg) translateY(-5px)`;
+   });
+   card.addEventListener('pointerleave',()=>{card.style.transform='';});
+  });
+ }
+ // Mobile menu expands navigation inline.
+ const mobileMenu=document.getElementById('mobile-menu');
+ mobileMenu.addEventListener('click',()=>{
+  const nav=document.querySelector('.main-nav');
+  const visible=nav.style.display==='flex';
+  nav.style.display=visible?'none':'flex';
+  if(!visible){nav.style.position='absolute';nav.style.top='65px';nav.style.left='0';nav.style.right='0';nav.style.padding='16px 24px';nav.style.background='var(--surface)';nav.style.borderBottom='1px solid var(--line)';nav.style.flexDirection='column';nav.style.alignItems='flex-start';nav.style.gap='12px';}
+ });
+ // Respect reduced motion in Auto mode, but explicit Full Motion is a user opt-in.
+ if(reducedQuery) reducedQuery.addEventListener?.('change',()=>{
+  if(motionMode==='auto'){setMotion('auto',false);}
+ });
+ let saved='full';try{saved=localStorage.getItem('academicHubMotion')||'full'}catch(e){}
+ setMotion(saved,false);
+ // Make all content visible immediately if the browser has no IntersectionObserver.
+ if(!('IntersectionObserver' in window)){document.querySelectorAll('.reveal').forEach(el=>el.classList.add('is-visible'));}
+})();
+</script>
+</body>
+</html>

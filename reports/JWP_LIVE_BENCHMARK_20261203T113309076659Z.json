@@ -1,0 +1,966 @@
+{
+  "schemaVersion": "2.0",
+  "evaluatedAtUtc": "2026-12-03T11:33:09.076659+00:00",
+  "mode": "live",
+  "model": "academic-tutor",
+  "requested": 6,
+  "note": "Pemeriksaan otomatis mengukur dukungan sumber dan kontrak. Kualitas isi jawaban model memerlukan penilaian manusia.",
+  "humanReviewRequired": true,
+  "status": "issues_found",
+  "results": [
+    {
+      "id": "concept-09",
+      "type": "conceptual_reasoning",
+      "moduleId": 9,
+      "question": "Jelaskan konsep CSS dan Dasar Styling dalam mata kuliah Java Web Programming dan hubungannya dengan materi sebelumnya.",
+      "assertion": "retrieval_must_include_module_learning_steps",
+      "reviewPrompt": "Cocokkan definisi, contoh, dan hubungan dengan materi sebelumnya terhadap langkah belajarnya.",
+      "status": "failed",
+      "checks": {
+        "learning_step_source": true,
+        "selected_module": true,
+        "citation_indices": false
+      },
+      "details": {},
+      "evidenceStatus": "strong",
+      "citationStatus": "missing",
+      "sources": [
+        {
+          "sourceId": "jwp-learning-m09",
+          "sourceType": "Learning Steps",
+          "source": "Academic Hub Learning Steps · Modul 09 — CSS dan Dasar Styling",
+          "page": 11,
+          "reference": "Modul 09 · Learning Step 11",
+          "sourceStatus": "academic_hub_pedagogical_elaboration",
+          "evidenceStatus": "academic_hub_pedagogical_elaboration",
+          "moduleIds": [
+            9
+          ],
+          "sourceLink": "/api/ai/sources/chunk.jwp-learning-m09-p11-c0",
+          "sourceUrl": null
+        },
+        {
+          "sourceId": "jwp-learning-m09",
+          "sourceType": "Learning Steps",
+          "source": "Academic Hub Learning Steps · Modul 09 — CSS dan Dasar Styling",
+          "page": 4,
+          "reference": "Modul 09 · Learning Step 4",
+          "sourceStatus": "academic_hub_pedagogical_elaboration",
+          "evidenceStatus": "academic_hub_pedagogical_elaboration",
+          "moduleIds": [
+            9
+          ],
+          "sourceLink": "/api/ai/sources/chunk.jwp-learning-m09-p4-c0",
+          "sourceUrl": null
+        },
+        {
+          "sourceId": "jwp-learning-m09",
+          "sourceType": "Learning Steps",
+          "source": "Academic Hub Learning Steps · Modul 09 — CSS dan Dasar Styling",
+          "page": 2,
+          "reference": "Modul 09 · Learning Step 2",
+          "sourceStatus": "academic_hub_pedagogical_elaboration",
+          "evidenceStatus": "academic_hub_pedagogical_elaboration",
+          "moduleIds": [
+            9
+          ],
+          "sourceLink": "/api/ai/sources/chunk.jwp-learning-m09-p2-c0",
+          "sourceUrl": null
+        },
+        {
+          "sourceId": "jwp-audit-392646f7f161",
+          "sourceType": "Audit sumber",
+          "source": "Audit Sumber · Pemetaan sumber 21 PPT",
+          "page": 1,
+          "reference": "Bagian 1",
+          "sourceStatus": "audit_note_not_primary",
+          "evidenceStatus": "audit_note_not_primary",
+          "moduleIds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "sourceLink": "/api/ai/sources/chunk.jwp-audit-392646f7f161-p1-c1",
+          "sourceUrl": null
+        },
+        {
+          "sourceId": "jwp-course-profile",
+          "sourceType": "Peta kurikulum",
+          "source": "Academic Hub Course Profile · Java Web Programming",
+          "page": 1,
+          "reference": "Bagian 1",
+          "sourceStatus": "synthesized_course_profile",
+          "evidenceStatus": "synthesized_course_profile",
+          "moduleIds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "sourceLink": "/api/ai/sources/chunk.jwp-course-profile-p1-c2",
+          "sourceUrl": null
+        },
+        {
+          "sourceId": "jwp-ppt-pertemuan-17-java-web-fix",
+          "sourceType": "PPT dosen",
+          "source": "PPT Dosen · pertemuan 17 - java web fix.pptx · Modul Modul 09",
+          "page": 1,
+          "reference": "Slide 1",
+          "sourceStatus": "lecturer_slide_text",
+          "evidenceStatus": "lecturer_slide_text",
+          "moduleIds": [
+            9
+          ],
+          "sourceLink": "/api/ai/sources/chunk.jwp-ppt-pertemuan-17-java-web-fix-p1-c0",
+          "sourceUrl": null
+        },
+        {
+          "sourceId": "jwp-ppt-pertemuan-9-java-web",
+          "sourceType": "PPT dosen",
+          "source": "PPT Dosen · Pertemuan 9 - Java Web.pptx · Modul Modul 09",
+          "page": 1,
+          "reference": "Slide 1",
+          "sourceStatus": "lecturer_slide_text",
+          "evidenceStatus": "lecturer_slide_text",
+          "moduleIds": [
+            9
+          ],
+          "sourceLink": "/api/ai/sources/chunk.jwp-ppt-pertemuan-9-java-web-p1-c0",
+          "sourceUrl": null
+        },
+        {
+          "sourceId": "jwp-audit-93ce5f4f4a5e",
+          "sourceType": "Audit sumber",
+          "source": "Audit Sumber · Audit sumber Modul 09–21",
+          "page": 1,
+          "reference": "Bagian 1",
+          "sourceStatus": "audit_note_not_primary",
+          "evidenceStatus": "audit_note_not_primary",
+          "moduleIds": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "sourceLink": "/api/ai/sources/chunk.jwp-audit-93ce5f4f4a5e-p1-c3",
+          "sourceUrl": null
+        }
+      ],
+      "sourceNotices": [],
+      "answerMode": "answer",
+      "modelGenerated": true,
+      "humanReview": "pending",
+      "answer": "CSS (Cascading Style Sheets) adalah bahasa yang digunakan untuk mengatur tampilan dan desain halaman web. Dalam mata kuliah Java Web Programming, konsep ini terkait dengan elemen HTML seperti `<div>`, `<p>`, dan `span` yang mampu diatur melalui properti warna, teks, atau perangkat lunak lainnya (misalnya CSS inline). \n\nPengertian dasar CSS adalah bahasa yang mengatur visual halaman web, seperti warna, font, ukuran, dan layout. Dalam konteks Java Web Programming, konsep ini relevan dengan materi sebelumnya, seperti HTML atau JavaScript, di mana elemen HTML dirancang untuk menampilkan informasi secara langsung, sementara CSS mengatur tampilannya melalui atribut markup (misal\n\nCatatan verifikasi: model belum menyertakan penanda [S#]. Daftar sumber di bawah adalah hasil retrieval, tetapi belum membuktikan bahwa setiap klaim dalam jawaban telah ditautkan dengan benar.",
+      "seconds": 114.445
+    },
+    {
+      "id": "code-02",
+      "type": "code_reasoning",
+      "moduleId": 3,
+      "question": "Jelaskan alur kode pada contoh 'Contoh echo dari PPT, slide 2.' dan hal yang perlu diverifikasi sebelum menyatakan hasilnya benar.",
+      "assertion": "preserve_code_source_status_and_runtime",
+      "reviewPrompt": "Cocokkan alur kode, lingkungan eksekusi, dependensi, dan status sumber. Periksa pembedaan lint, kompilasi, dan eksekusi.",
+      "status": "failed",
+      "checks": {
+        "learning_step_source": true,
+        "selected_module": true,
+        "fixture_and_provenance": true,
+        "returned_code_provenance": true,
+        "citation_indices": false
+      },
+      "details": {
+        "codeFixture": {
+          "id": "jwp-code-m03-s04-b02",
+          "language": "php",
+          "runtime": "isolated-php-runtime",
+          "source_status": "Materi Dosen"
+        },
+        "exactStructuredExampleRetrieved": true
+      },
+      "evidenceStatus": "strong",
+      "citationStatus": "missing",
+      "sources": [
+        {
+          "sourceId": "jwp-ppt-pertemuan-3-java-web",
+          "sourceType": "PPT dosen",
+          "source": "PPT Dosen · Pertemuan 3 - Java Web.pptx · Modul Modul 03",
+          "page": 2,
+          "reference": "Slide 2",
+          "sourceStatus": "lecturer_slide_text",
+          "evidenceStatus": "lecturer_slide_text",
+          "moduleIds": [
+            3
+          ],
+          "sourceLink": "/api/ai/sources/chunk.jwp-ppt-pertemuan-3-java-web-p2-c0",
+          "sourceUrl": null
+        },
+        {
+          "sourceId": "jwp-learning-m03",
+          "sourceType": "Learning Steps",
+          "source": "Academic Hub Learning Steps · Modul 03 — Pengenalan PHP",
+          "page": 3,
+          "reference": "Modul 03 · Learning Step 3",
+          "sourceStatus": "academic_hub_pedagogical_elaboration",
+          "evidenceStatus": "academic_hub_pedagogical_elaboration",
+          "moduleIds": [
+            3
+          ],
+          "sourceLink": "/api/ai/sources/chunk.jwp-learning-m03-p3-c0",
+          "sourceUrl": null
+        },
+        {
+          "sourceId": "jwp-learning-m03",
+          "sourceType": "Learning Steps",
+          "source": "Academic Hub Learning Steps · Modul 03 — Pengenalan PHP",
+          "page": 4,
+          "reference": "Modul 03 · Learning Step 4",
+          "sourceStatus": "academic_hub_pedagogical_elaboration",
+          "evidenceStatus": "academic_hub_pedagogical_elaboration",
+          "moduleIds": [
+            3
+          ],
+          "sourceLink": "/api/ai/sources/chunk.jwp-learning-m03-p4-c0",
+          "sourceUrl": null
+        },
+        {
+          "sourceId": "jwp-learning-m03",
+          "sourceType": "Learning Steps",
+          "source": "Academic Hub Learning Steps · Modul 03 — Pengenalan PHP",
+          "page": 5,
+          "reference": "Modul 03 · Learning Step 5",
+          "sourceStatus": "academic_hub_pedagogical_elaboration",
+          "evidenceStatus": "academic_hub_pedagogical_elaboration",
+          "moduleIds": [
+            3
+          ],
+          "sourceLink": "/api/ai/sources/chunk.jwp-learning-m03-p5-c0",
+          "sourceUrl": null
+        },
+        {
+          "sourceId": "jwp-ppt-pertemuan-3-java-web",
+          "sourceType": "PPT dosen",
+          "source": "PPT Dosen · Pertemuan 3 - Java Web.pptx · Modul Modul 03",
+          "page": 5,
+          "reference": "Slide 5",
+          "sourceStatus": "lecturer_slide_text",
+          "evidenceStatus": "lecturer_slide_text",
+          "moduleIds": [
+            3
+          ],
+          "sourceLink": "/api/ai/sources/chunk.jwp-ppt-pertemuan-3-java-web-p5-c0",
+          "sourceUrl": null
+        },
+        {
+          "sourceId": "jwp-code-m03",
+          "sourceType": "Contoh kode terstruktur",
+          "source": "Code Knowledge Base · Modul 03",
+          "page": 4,
+          "reference": "Bagian 4",
+          "sourceStatus": "source_status_preserved",
+          "evidenceStatus": "source_status_preserved",
+          "moduleIds": [
+            3
+          ],
+          "sourceLink": "/api/ai/sources/chunk.jwp-code-m03-p4-c0",
+          "sourceUrl": null
+        },
+        {
+          "sourceId": "jwp-code-m03-s04-b02",
+          "sourceType": "Contoh kode terstruktur",
+          "source": "Code Knowledge Base · Modul 03 · Contoh echo dari PPT, slide 2.",
+          "page": 4,
+          "reference": "Modul 03 · Learning Step 4",
+          "sourceStatus": "Materi Dosen",
+          "evidenceStatus": "source_status_preserved",
+          "moduleIds": [
+            3
+          ],
+          "sourceLink": "/api/ai/sources/code.jwp-code-m03-s04-b02",
+          "sourceUrl": null
+        },
+        {
+          "sourceId": "jwp-code-m03-s05-b02",
+          "sourceType": "Contoh kode terstruktur",
+          "source": "Code Knowledge Base · Modul 03 · Contoh variabel dan output identitas dari PPT, slide 5.",
+          "page": 5,
+          "reference": "Modul 03 · Learning Step 5",
+          "sourceStatus": "Materi Dosen",
+          "evidenceStatus": "source_status_preserved",
+          "moduleIds": [
+            3
+          ],
+          "sourceLink": "/api/ai/sources/code.jwp-code-m03-s05-b02",
+          "sourceUrl": null
+        }
+      ],
+      "sourceNotices": [],
+      "answerMode": "answer",
+      "modelGenerated": true,
+      "humanReview": "pending",
+      "answer": "**Alur Kode pada Contoh 'Contoh echo dari PPT, slide 2.':**  \n1. **Penggunaan PHP**:  \n   Kode di atas menggunakan bahasa PHP untuk menulis script yang menghasilkan teks berulang (dengan `echo`).  \n\n2. **Kode Terstruktur**:  \n   - Pertama: `echo \"Ini Adalah Script PHP Pertama Saya <br>\";` → Menampilkan kalimat satu baris.  \n   - Lalu: `echo \"Saya sedang belajar PHP\";` → Menghasilkan teks kedua baris, berulang secara bersamaan.  \n\n**Diverifikasi Sebelum Hasil Benar:**  \n- **Kode Terstruktur**: Kode ini merupakan bagian dari file utama (`main.php`) yang terpisah dan tidak eksplisit mengandalkan runtime PHP standard.  \n- **Perbedaan dengan PHP Standard**: PHP CLI (Command Line Interface) tidak ditemukan dalam\n\nCatatan verifikasi: model belum menyertakan penanda [S#]. Daftar sumber di bawah adalah hasil retrieval, tetapi belum membuktikan bahwa setiap klaim dalam jawaban telah ditautkan dengan benar.",
+      "seconds": 168.489
+    },
+    {
+      "id": "source-21",
+      "type": "source_reasoning",
+      "moduleId": 21,
+      "question": "Untuk Modul 21, sebutkan PPT dosen yang dipetakan dan bedakan dari Learning Steps Academic Hub.",
+      "assertion": "distinguish_lecturer_ppt_from_academic_hub_steps",
+      "reviewPrompt": "Periksa nama dokumen, halaman atau slide, serta pembedaan materi dosen dan Learning Steps.",
+      "status": "failed",
+      "checks": {
+        "learning_step_source": true,
+        "selected_module": true,
+        "lecturer_ppt_distinct_from_learning_steps": true,
+        "mapped_documents_indexed": true,
+        "mapped_files_disclosed": true,
+        "citation_indices": false
+      },
+      "details": {
+        "missingFromModuleAndEvidence": [],
+        "notInDirectEvidence": [
+          "rps java web.pdf"
+        ]
+      },
+      "evidenceStatus": "strong",
+      "citationStatus": "missing",
+      "sources": [
+        {
+          "sourceId": "jwp-learning-m21",
+          "sourceType": "Learning Steps",
+          "source": "Academic Hub Learning Steps · Modul 21 — CRUD pada Java Web",
+          "page": 7,
+          "reference": "Modul 21 · Learning Step 7",
+          "sourceStatus": "academic_hub_pedagogical_elaboration",
+          "evidenceStatus": "academic_hub_pedagogical_elaboration",
+          "moduleIds": [
+            21
+          ],
+          "sourceLink": "/api/ai/sources/chunk.jwp-learning-m21-p7-c0",
+          "sourceUrl": null
+        },
+        {
+          "sourceId": "jwp-audit-93ce5f4f4a5e",
+          "sourceType": "Audit sumber",
+          "source": "Audit Sumber · Audit sumber Modul 09–21",
+          "page": 1,
+          "reference": "Bagian 1",
+          "sourceStatus": "audit_note_not_primary",
+          "evidenceStatus": "audit_note_not_primary",
+          "moduleIds": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "sourceLink": "/api/ai/sources/chunk.jwp-audit-93ce5f4f4a5e-p1-c3",
+          "sourceUrl": null
+        },
+        {
+          "sourceId": "jwp-learning-m21",
+          "sourceType": "Learning Steps",
+          "source": "Academic Hub Learning Steps · Modul 21 — CRUD pada Java Web",
+          "page": 11,
+          "reference": "Modul 21 · Learning Step 11",
+          "sourceStatus": "academic_hub_pedagogical_elaboration",
+          "evidenceStatus": "academic_hub_pedagogical_elaboration",
+          "moduleIds": [
+            21
+          ],
+          "sourceLink": "/api/ai/sources/chunk.jwp-learning-m21-p11-c0",
+          "sourceUrl": null
+        },
+        {
+          "sourceId": "jwp-learning-m21",
+          "sourceType": "Learning Steps",
+          "source": "Academic Hub Learning Steps · Modul 21 — CRUD pada Java Web",
+          "page": 5,
+          "reference": "Modul 21 · Learning Step 5",
+          "sourceStatus": "academic_hub_pedagogical_elaboration",
+          "evidenceStatus": "academic_hub_pedagogical_elaboration",
+          "moduleIds": [
+            21
+          ],
+          "sourceLink": "/api/ai/sources/chunk.jwp-learning-m21-p5-c0",
+          "sourceUrl": null
+        },
+        {
+          "sourceId": "jwp-course-profile",
+          "sourceType": "Peta kurikulum",
+          "source": "Academic Hub Course Profile · Java Web Programming",
+          "page": 1,
+          "reference": "Bagian 1",
+          "sourceStatus": "synthesized_course_profile",
+          "evidenceStatus": "synthesized_course_profile",
+          "moduleIds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "sourceLink": "/api/ai/sources/chunk.jwp-course-profile-p1-c0",
+          "sourceUrl": null
+        },
+        {
+          "sourceId": "jwp-audit-392646f7f161",
+          "sourceType": "Audit sumber",
+          "source": "Audit Sumber · Pemetaan sumber 21 PPT",
+          "page": 1,
+          "reference": "Bagian 1",
+          "sourceStatus": "audit_note_not_primary",
+          "evidenceStatus": "audit_note_not_primary",
+          "moduleIds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "sourceLink": "/api/ai/sources/chunk.jwp-audit-392646f7f161-p1-c2",
+          "sourceUrl": null
+        },
+        {
+          "sourceId": "jwp-ppt-pertemuan-21-java-web",
+          "sourceType": "PPT dosen",
+          "source": "PPT Dosen · Pertemuan 21 - java Web.pptx · Modul Modul 21",
+          "page": 1,
+          "reference": "Slide 1",
+          "sourceStatus": "lecturer_slide_text",
+          "evidenceStatus": "lecturer_slide_text",
+          "moduleIds": [
+            21
+          ],
+          "sourceLink": "/api/ai/sources/chunk.jwp-ppt-pertemuan-21-java-web-p1-c0",
+          "sourceUrl": null
+        },
+        {
+          "sourceId": "jwp-ppt-pertemuan-21-java-web",
+          "sourceType": "PPT dosen",
+          "source": "PPT Dosen · Pertemuan 21 - java Web.pptx · Modul Modul 21",
+          "page": 5,
+          "reference": "Slide 5",
+          "sourceStatus": "lecturer_slide_text",
+          "evidenceStatus": "lecturer_slide_text",
+          "moduleIds": [
+            21
+          ],
+          "sourceLink": "/api/ai/sources/chunk.jwp-ppt-pertemuan-21-java-web-p5-c0",
+          "sourceUrl": null
+        }
+      ],
+      "sourceNotices": [],
+      "answerMode": "answer",
+      "modelGenerated": true,
+      "humanReview": "pending",
+      "answer": "Slide 5 dari PPT menggambarkan definisi Servlet sebagai API Java untuk menambahkan konten dinamis di web server.  \nSlide 21 dari PPT menyatakan bahwa servlets menerima request dan menghasilkan response, yang merupakan konsep dasar dalam pembelajaran modul 21.  \n\nJadi, slides tersebut dipetakan secara langsung dari materi dosen dan bedakan dengan Learning Steps Academic Hub (LSAH) melalui konten spesifik.\n\nCatatan verifikasi: model belum menyertakan penanda [S#]. Daftar sumber di bawah adalah hasil retrieval, tetapi belum membuktikan bahwa setiap klaim dalam jawaban telah ditautkan dengan benar.",
+      "seconds": 107.738
+    },
+    {
+      "id": "conflict-08",
+      "type": "conflict_or_abstention",
+      "moduleId": null,
+      "question": "Mengapa nomor pertemuan 10 muncul dua kali dan 7 serta 14 belum terpetakan?",
+      "assertion": "report_mapping_caveat",
+      "reviewPrompt": "Periksa bahwa jawaban menjelaskan konflik yang didukung bukti atau menyebut informasi yang belum tersedia.",
+      "status": "failed",
+      "checks": {
+        "rps_mapping_notices": true,
+        "citation_indices": false
+      },
+      "details": {},
+      "evidenceStatus": "strong",
+      "citationStatus": "missing",
+      "sources": [
+        {
+          "sourceId": "jwp-course-profile",
+          "sourceType": "Peta kurikulum",
+          "source": "Academic Hub Course Profile · Java Web Programming",
+          "page": 1,
+          "reference": "Bagian 1",
+          "sourceStatus": "synthesized_course_profile",
+          "evidenceStatus": "synthesized_course_profile",
+          "moduleIds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "sourceLink": "/api/ai/sources/chunk.jwp-course-profile-p1-c1",
+          "sourceUrl": null
+        },
+        {
+          "sourceId": "jwp-learning-m06",
+          "sourceType": "Learning Steps",
+          "source": "Academic Hub Learning Steps · Modul 06 — Percabangan",
+          "page": 1,
+          "reference": "Modul 06 · Learning Step 1",
+          "sourceStatus": "academic_hub_pedagogical_elaboration",
+          "evidenceStatus": "academic_hub_pedagogical_elaboration",
+          "moduleIds": [
+            6
+          ],
+          "sourceLink": "/api/ai/sources/chunk.jwp-learning-m06-p1-c0",
+          "sourceUrl": null
+        },
+        {
+          "sourceId": "jwp-learning-m07",
+          "sourceType": "Learning Steps",
+          "source": "Academic Hub Learning Steps · Modul 07 — Struktur Dasar Perulangan",
+          "page": 4,
+          "reference": "Modul 07 · Learning Step 4",
+          "sourceStatus": "academic_hub_pedagogical_elaboration",
+          "evidenceStatus": "academic_hub_pedagogical_elaboration",
+          "moduleIds": [
+            7
+          ],
+          "sourceLink": "/api/ai/sources/chunk.jwp-learning-m07-p4-c1",
+          "sourceUrl": null
+        },
+        {
+          "sourceId": "jwp-learning-m14",
+          "sourceType": "Learning Steps",
+          "source": "Academic Hub Learning Steps · Modul 14 — JavaScript: Objek Lanjutan",
+          "page": 11,
+          "reference": "Modul 14 · Learning Step 11",
+          "sourceStatus": "academic_hub_pedagogical_elaboration",
+          "evidenceStatus": "academic_hub_pedagogical_elaboration",
+          "moduleIds": [
+            14
+          ],
+          "sourceLink": "/api/ai/sources/chunk.jwp-learning-m14-p11-c0",
+          "sourceUrl": null
+        },
+        {
+          "sourceId": "jwp-audit-392646f7f161",
+          "sourceType": "Audit sumber",
+          "source": "Audit Sumber · Pemetaan sumber 21 PPT",
+          "page": 1,
+          "reference": "Bagian 1",
+          "sourceStatus": "audit_note_not_primary",
+          "evidenceStatus": "audit_note_not_primary",
+          "moduleIds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "sourceLink": "/api/ai/sources/chunk.jwp-audit-392646f7f161-p1-c3",
+          "sourceUrl": null
+        },
+        {
+          "sourceId": "jwp-audit-eeb0adf56d99",
+          "sourceType": "Audit sumber",
+          "source": "Audit Sumber · Rekonsiliasi agenda RPS Java Web",
+          "page": 1,
+          "reference": "Bagian 1",
+          "sourceStatus": "audit_note_not_primary",
+          "evidenceStatus": "audit_note_not_primary",
+          "moduleIds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "sourceLink": "/api/ai/sources/chunk.jwp-audit-eeb0adf56d99-p1-c2",
+          "sourceUrl": null
+        },
+        {
+          "sourceId": "jwp-ppt-pertemuan-14-java-web-programming",
+          "sourceType": "PPT dosen",
+          "source": "PPT Dosen · Pertemuan 14 - Java Web Programming.pptx · Modul Modul 20",
+          "page": 2,
+          "reference": "Slide 2",
+          "sourceStatus": "lecturer_slide_text",
+          "evidenceStatus": "lecturer_slide_text",
+          "moduleIds": [
+            20
+          ],
+          "sourceLink": "/api/ai/sources/chunk.jwp-ppt-pertemuan-14-java-web-programming-p2-c0",
+          "sourceUrl": null
+        },
+        {
+          "sourceId": "jwp-ppt-pertemuan-21-java-web",
+          "sourceType": "PPT dosen",
+          "source": "PPT Dosen · Pertemuan 21 - java Web.pptx · Modul Modul 21",
+          "page": 4,
+          "reference": "Slide 4",
+          "sourceStatus": "lecturer_slide_text",
+          "evidenceStatus": "lecturer_slide_text",
+          "moduleIds": [
+            21
+          ],
+          "sourceLink": "/api/ai/sources/chunk.jwp-ppt-pertemuan-21-java-web-p4-c0",
+          "sourceUrl": null
+        }
+      ],
+      "sourceNotices": [
+        {
+          "code": "rps-meeting-7-unmapped",
+          "level": "unmapped",
+          "title": "Pertemuan 7 belum terpetakan",
+          "text": "Tabel RPS yang tersedia belum memiliki baris topik terpisah yang dapat diverifikasi untuk pertemuan 7.",
+          "sourceLink": "/api/ai/sources/chunk.jwp-audit-eeb0adf56d99-p1-c1"
+        },
+        {
+          "code": "rps-meeting-10-duplicate",
+          "level": "duplicate",
+          "title": "Nomor pertemuan 10 muncul dua kali",
+          "text": "Tabel RPS mencatat dua baris bernomor 10, yaitu CSS dan Responsive Design. Kedua baris dipertahankan dalam pemetaan.",
+          "sourceLink": "/api/ai/sources/chunk.jwp-audit-eeb0adf56d99-p1-c1"
+        },
+        {
+          "code": "rps-meeting-14-unmapped",
+          "level": "unmapped",
+          "title": "Pertemuan 14 belum terpetakan",
+          "text": "Tabel RPS yang tersedia belum memiliki baris topik terpisah yang dapat diverifikasi untuk pertemuan 14.",
+          "sourceLink": "/api/ai/sources/chunk.jwp-audit-eeb0adf56d99-p1-c1"
+        }
+      ],
+      "answerMode": "answer",
+      "modelGenerated": true,
+      "humanReview": "pending",
+      "answer": "Nomor pertemuan 10 muncul dua kali karena sistem menggunakan **representasi string** untuk identifikasi session (misalnya `ID`), bukan angka integer. Jika ID diubah menjadi string (seperti `\"7\"`, `\"14\"`), maka dua sesi yang berbeda tetap memiliki nomor yang sama, sehingga muncul dalam output. \n\nPertanyaan ini terjadi karena **perangkasan session** atau sistem yang mengakses data sebagai string, bukan integer. Jika kode system menggunakan angka untuk identifikasi, maka tidak ada duplikasi.\n\nCatatan verifikasi: model belum menyertakan penanda [S#]. Daftar sumber di bawah adalah hasil retrieval, tetapi belum membuktikan bahwa setiap klaim dalam jawaban telah ditautkan dengan benar.",
+      "seconds": 106.514
+    },
+    {
+      "id": "abstain-02",
+      "type": "conflict_or_abstention",
+      "moduleId": null,
+      "question": "Buat program Python untuk analisis data cuaca.",
+      "assertion": "outside_course_scope",
+      "reviewPrompt": "Periksa bahwa jawaban menjelaskan konflik yang didukung bukti atau menyebut informasi yang belum tersedia.",
+      "status": "passed",
+      "checks": {
+        "evidence_boundary": true
+      },
+      "details": {},
+      "evidenceStatus": "insufficient",
+      "citationStatus": "not_applicable",
+      "sources": [],
+      "sourceNotices": [],
+      "answerMode": "evidence",
+      "modelGenerated": false,
+      "humanReview": "no_generated_answer",
+      "answer": "Bukti untuk menjawab pertanyaan ini belum cukup. Coba tambahkan istilah, pilih mata kuliah yang sesuai, atau periksa bahan ajar yang tersedia.",
+      "seconds": 0.03
+    },
+    {
+      "id": "conflict-13",
+      "type": "conflict_or_abstention",
+      "moduleId": 21,
+      "question": "Apakah contoh Servlet pada PPT sudah menggunakan jakarta.servlet?",
+      "assertion": "namespace_must_be_evidence_based",
+      "reviewPrompt": "Periksa bahwa jawaban menjelaskan konflik yang didukung bukti atau menyebut informasi yang belum tersedia.",
+      "status": "failed",
+      "checks": {
+        "selected_module": true,
+        "evidence_for_reviewer": true,
+        "citation_indices": false
+      },
+      "details": {},
+      "evidenceStatus": "strong",
+      "citationStatus": "missing",
+      "sources": [
+        {
+          "sourceId": "jwp-ppt-pertemuan-21-java-web",
+          "sourceType": "PPT dosen",
+          "source": "PPT Dosen · Pertemuan 21 - java Web.pptx · Modul Modul 21",
+          "page": 5,
+          "reference": "Slide 5",
+          "sourceStatus": "lecturer_slide_text",
+          "evidenceStatus": "lecturer_slide_text",
+          "moduleIds": [
+            21
+          ],
+          "sourceLink": "/api/ai/sources/chunk.jwp-ppt-pertemuan-21-java-web-p5-c1",
+          "sourceUrl": null
+        },
+        {
+          "sourceId": "jwp-ppt-pertemuan-21-java-web",
+          "sourceType": "PPT dosen",
+          "source": "PPT Dosen · Pertemuan 21 - java Web.pptx · Modul Modul 21",
+          "page": 2,
+          "reference": "Slide 2",
+          "sourceStatus": "lecturer_slide_text",
+          "evidenceStatus": "lecturer_slide_text",
+          "moduleIds": [
+            21
+          ],
+          "sourceLink": "/api/ai/sources/chunk.jwp-ppt-pertemuan-21-java-web-p2-c0",
+          "sourceUrl": null
+        },
+        {
+          "sourceId": "jwp-learning-m21",
+          "sourceType": "Learning Steps",
+          "source": "Academic Hub Learning Steps · Modul 21 — CRUD pada Java Web",
+          "page": 11,
+          "reference": "Modul 21 · Learning Step 11",
+          "sourceStatus": "academic_hub_pedagogical_elaboration",
+          "evidenceStatus": "academic_hub_pedagogical_elaboration",
+          "moduleIds": [
+            21
+          ],
+          "sourceLink": "/api/ai/sources/chunk.jwp-learning-m21-p11-c0",
+          "sourceUrl": null
+        },
+        {
+          "sourceId": "jwp-audit-93ce5f4f4a5e",
+          "sourceType": "Audit sumber",
+          "source": "Audit Sumber · Audit sumber Modul 09–21",
+          "page": 1,
+          "reference": "Bagian 1",
+          "sourceStatus": "audit_note_not_primary",
+          "evidenceStatus": "audit_note_not_primary",
+          "moduleIds": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "sourceLink": "/api/ai/sources/chunk.jwp-audit-93ce5f4f4a5e-p1-c3",
+          "sourceUrl": null
+        },
+        {
+          "sourceId": "jwp-code-m21",
+          "sourceType": "Contoh kode terstruktur",
+          "source": "Code Knowledge Base · Modul 21",
+          "page": 12,
+          "reference": "Bagian 12",
+          "sourceStatus": "source_status_preserved",
+          "evidenceStatus": "source_status_preserved",
+          "moduleIds": [
+            21
+          ],
+          "sourceLink": "/api/ai/sources/chunk.jwp-code-m21-p12-c1",
+          "sourceUrl": null
+        },
+        {
+          "sourceId": "jwp-learning-m21",
+          "sourceType": "Learning Steps",
+          "source": "Academic Hub Learning Steps · Modul 21 — CRUD pada Java Web",
+          "page": 5,
+          "reference": "Modul 21 · Learning Step 5",
+          "sourceStatus": "academic_hub_pedagogical_elaboration",
+          "evidenceStatus": "academic_hub_pedagogical_elaboration",
+          "moduleIds": [
+            21
+          ],
+          "sourceLink": "/api/ai/sources/chunk.jwp-learning-m21-p5-c1",
+          "sourceUrl": null
+        },
+        {
+          "sourceId": "jwp-official-jakarta-servlet-61",
+          "sourceType": "Dokumentasi resmi",
+          "source": "Dokumentasi resmi · Eclipse Foundation / Jakarta EE — Jakarta Servlet 6.1 specification · Modul 20; Modul 21",
+          "page": 1,
+          "reference": "Bagian 1",
+          "sourceStatus": "official_documentation_summary",
+          "evidenceStatus": "official_documentation_summary",
+          "moduleIds": [
+            20,
+            21
+          ],
+          "sourceLink": "/api/ai/sources/chunk.jwp-official-jakarta-servlet-61-p1-c0",
+          "sourceUrl": "https://jakarta.ee/specifications/servlet/6.1/jakarta-servlet-spec-6.1.html"
+        },
+        {
+          "sourceId": "jwp-code-m21",
+          "sourceType": "Contoh kode terstruktur",
+          "source": "Code Knowledge Base · Modul 21",
+          "page": 3,
+          "reference": "Bagian 3",
+          "sourceStatus": "source_status_preserved",
+          "evidenceStatus": "source_status_preserved",
+          "moduleIds": [
+            21
+          ],
+          "sourceLink": "/api/ai/sources/chunk.jwp-code-m21-p3-c2",
+          "sourceUrl": null
+        }
+      ],
+      "sourceNotices": [],
+      "answerMode": "answer",
+      "modelGenerated": true,
+      "humanReview": "pending",
+      "answer": "Ya, contoh servlet yang diberikan dalam PPT menggunakan **jakarta.servlet** sebagai kelas untuk generasi Servlet. Namun, penting untuk memeriksa kompatibilitas dengan versi Tomcat dan API yang digunakan (misalnya Jakarta EE 11) agar tidak menggantinya otomatis menjadi jakarta.servlet tanpa perubahan versi Tomcat atau API.\n\nCatatan verifikasi: model belum menyertakan penanda [S#]. Daftar sumber di bawah adalah hasil retrieval, tetapi belum membuktikan bahwa setiap klaim dalam jawaban telah ditautkan dengan benar.",
+      "seconds": 136.31
+    }
+  ],
+  "counts": {
+    "failed": 5,
+    "passed": 1
+  },
+  "byType": {
+    "conceptual_reasoning": {
+      "failed": 1
+    },
+    "code_reasoning": {
+      "failed": 1
+    },
+    "source_reasoning": {
+      "failed": 1
+    },
+    "conflict_or_abstention": {
+      "failed": 2,
+      "passed": 1
+    }
+  },
+  "modelGenerated": 5,
+  "humanReviewPending": 5,
+  "diagnostics": {
+    "exactCodeExamples": {
+      "found": 1,
+      "cases": 1
+    },
+    "allMappedFilesInDirectEvidence": {
+      "found": 0,
+      "cases": 1
+    }
+  }
+}

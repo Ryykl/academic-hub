@@ -1,0 +1,102 @@
+{
+  "courseId": "PBO2",
+  "meetingNo": 13,
+  "version": 1,
+  "title": "Konektivitas Basis Data menggunakan JDBC",
+  "provenance": "Latihan tambahan Academic Hub untuk persiapan UAS. Topik pertemuan merujuk pada RPS Pemrograman Berorientasi Obyek 2, halaman PDF 7.",
+  "sourcePage": 7,
+  "objective": "Bangun koneksi aplikasi Java ke basis data relasional memakai JDBC DriverManager, kelas konfigurasi terpusat, dan penutupan sumber daya yang aman.",
+  "sections": [
+    {
+      "title": "Komponen inti koneksi JDBC",
+      "text": "JDBC menghubungkan program Java dengan DBMS seperti MySQL melalui driver khusus (mysql-connector-j). String koneksi memuat protokol, host, port, nama basis data, dan parameter zona waktu atau karakter."
+    },
+    {
+      "title": "Pusatkan konfigurasi koneksi",
+      "text": "Buat satu kelas utilitas koneksi (misalnya KoneksiDB) yang membaca URL, pengguna, dan sandi dari satu tempat. Jangan menyalin-tempel DriverManager.getConnection(...) dengan kredensial berbeda di setiap form."
+    },
+    {
+      "title": "Tutup sumber daya dengan try-with-resources",
+      "text": "Obyek Connection, PreparedStatement, dan ResultSet memegang sumber daya sistem. Gunakan blok try-with-resources agar semuanya otomatis tertutup meskipun terjadi SQLException di tengah jalan."
+    }
+  ],
+  "formula": "try (Connection con = DriverManager.getConnection(url, user, pass)) { ... }",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Apa manfaat utama membungkus obyek Connection, PreparedStatement, dan ResultSet dalam blok try-with-resources?",
+        "choices": [
+          [
+            "a",
+            "Sumber daya otomatis ditutup setelah blok selesai meski terjadi eksepsi"
+          ],
+          [
+            "b",
+            "Kueri SQL otomatis diterjemahkan ke bahasa Indonesia"
+          ],
+          [
+            "c",
+            "Driver JDBC tidak perlu ditambahkan ke classpath"
+          ],
+          [
+            "d",
+            "Basis data otomatis membuat tabel baru"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "try-with-resources memanggil close() secara otomatis sehingga mencegah kebocoran koneksi (connection leak)."
+      },
+      {
+        "id": "q2",
+        "prompt": "Format URL JDBC yang benar untuk menyambungkan ke database MySQL bernama akademik di komputer lokal port 3306 adalah?",
+        "choices": [
+          [
+            "a",
+            "http://localhost:3306/akademik"
+          ],
+          [
+            "b",
+            "jdbc:mysql://localhost:3306/akademik"
+          ],
+          [
+            "c",
+            "mysql:tcp://akademik:3306"
+          ],
+          [
+            "d",
+            "file:///localhost/akademik"
+          ]
+        ],
+        "answer": "b",
+        "explanation": "URL JDBC MySQL diawali skema jdbc:mysql:// diikuti host, port, dan nama database."
+      },
+      {
+        "id": "q3",
+        "prompt": "Apa yang perlu ditambahkan ke Libraries proyek NetBeans agar DriverManager bisa berkomunikasi dengan MySQL?",
+        "choices": [
+          [
+            "a",
+            "File JAR MySQL Connector/J (JDBC Driver)"
+          ],
+          [
+            "b",
+            "Browser Chrome"
+          ],
+          [
+            "c",
+            "File CSS Bootstrap"
+          ],
+          [
+            "d",
+            "Plugin PDF Viewer"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "JDBC memerlukan implementasi driver spesifik DBMS (Connector/J untuk MySQL) di classpath proyek."
+      }
+    ]
+  }
+}

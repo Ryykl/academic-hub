@@ -1,0 +1,102 @@
+{
+  "courseId": "OS",
+  "meetingNo": 11,
+  "version": 1,
+  "title": "Manajemen Deadlock",
+  "provenance": "Latihan tambahan Academic Hub untuk persiapan UAS. Topik pertemuan merujuk pada RPS Sistem Operasi, halaman PDF 11.",
+  "sourcePage": 11,
+  "objective": "Identifikasi empat syarat Coffman penyebab deadlock dan bedakan strategi pencegahan, penghindaran, deteksi, serta pemulihan.",
+  "sections": [
+    {
+      "title": "Empat syarat terjadinya deadlock (Coffman)",
+      "text": "Deadlock hanya terjadi jika keempat syarat terpenuhi bersamaan: Mutual Exclusion (sumber daya tidak dapat dibagi), Hold and Wait (proses menahan sumber daya sambil menunggu yang lain), No Preemption (sumber daya tidak bisa direbut paksa), dan Circular Wait (rantai saling tunggu melingkar)."
+    },
+    {
+      "title": "Pencegahan vs Penghindaran (Avoidance)",
+      "text": "Pencegahan (prevention) meniadakan minimal satu dari empat syarat Coffman secara struktural, misalnya mewajibkan urutan penguncian sumber daya untuk memutus Circular Wait. Penghindaran (avoidance) seperti Algoritma Banker memeriksa setiap permintaan sumber daya agar sistem selalu berada di safe state."
+    },
+    {
+      "title": "Deteksi dan pemulihan",
+      "text": "Beberapa sistem operasi membiarkan deadlock terjadi lalu mendeteksinya dengan memeriksa siklus pada resource allocation graph. Pemulihan dilakukan dengan menghentikan satu atau beberapa proses dalam siklus atau merebut sumber daya (rollback)."
+    }
+  ],
+  "formula": "Deadlock = Mutual Exclusion + Hold & Wait + No Preemption + Circular Wait (semua aktif bersamaan)",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Jika setiap proses diwajibkan meminta lock dalam urutan nomor ID yang menaik (misalnya Lock 1 dulu baru Lock 2), syarat deadlock mana yang diputus?",
+        "choices": [
+          [
+            "a",
+            "Circular Wait"
+          ],
+          [
+            "b",
+            "Mutual Exclusion"
+          ],
+          [
+            "c",
+            "Context Switch"
+          ],
+          [
+            "d",
+            "Virtual Memory"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Pengurutan permintaan sumber daya membuat rantai tunggu melingkar secara matematis mustahil terbentuk."
+      },
+      {
+        "id": "q2",
+        "prompt": "Algoritma Banker termasuk kategori penanganan deadlock yang mana?",
+        "choices": [
+          [
+            "a",
+            "Deadlock Avoidance (penghindaran dengan memeriksa safe state)"
+          ],
+          [
+            "b",
+            "Deadlock Ignorance"
+          ],
+          [
+            "c",
+            "CPU Round Robin"
+          ],
+          [
+            "d",
+            "Paging replacement"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Algoritma Banker hanya mengabulkan alokasi sumber daya jika sistem tetap memiliki urutan eksekusi aman (safe state)."
+      },
+      {
+        "id": "q3",
+        "prompt": "Apa yang terjadi jika salah satu dari empat syarat Coffman tidak terpenuhi?",
+        "choices": [
+          [
+            "a",
+            "Deadlock tidak dapat terjadi"
+          ],
+          [
+            "b",
+            "Deadlock tetap terjadi tetapi lebih lambat"
+          ],
+          [
+            "c",
+            "Sistem operasi langsung mati"
+          ],
+          [
+            "d",
+            "Semua proses otomatis berjalan paralel"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Keempat syarat Coffman bersifat perlu secara bersamaan; meniadakan satu syarat cukup untuk mencegah deadlock."
+      }
+    ]
+  }
+}

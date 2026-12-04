@@ -1,0 +1,9 @@
+Academic Hub v0.9.16
+P2.4 · Halaman masuk, dasbor mahasiswa, navigasi, dan AI Tutor
+P2.3 · Permintaan jawaban langsung ke Qwen3 dan diagnostik benchmark Ollama
+P2.2 · Rujukan langsung ke PPT, RPS, dan Learning Steps yang dipetakan per modul Java Web
+P2.1 · Tutor berbasis sumber, Knowledge Check, dan materi per pertemuan
+P1.1 · Tugas, kalender, penilaian, dan KRS (P1-07 sampai P1-23)
+P0.1 · Sinkronisasi progres Java Web (P0-01 sampai P0-06)
+Floating Action Dock + Global AI Tutor + Centralized Preferences
+Preserves v0.9.15 Knowledge Engine, 21 Java Web modules, 227 Learning Steps, and existing local data.

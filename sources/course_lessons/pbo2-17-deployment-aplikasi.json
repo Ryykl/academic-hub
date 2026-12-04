@@ -1,0 +1,102 @@
+{
+  "courseId": "PBO2",
+  "meetingNo": 17,
+  "version": 1,
+  "title": "Deployment Aplikasi",
+  "provenance": "Latihan tambahan Academic Hub untuk persiapan UAS. Topik pertemuan merujuk pada RPS Pemrograman Berorientasi Obyek 2, halaman PDF 10.",
+  "sourcePage": 10,
+  "objective": "Siapkan paket distribusi aplikasi desktop Java (.jar beserta folder lib dan konfigurasi) agar berjalan stabil di komputer target.",
+  "sections": [
+    {
+      "title": "Build paket JAR dan pustaka pendukung",
+      "text": "Di NetBeans, proses Clean and Build menghasilkan folder dist berisi berkas .jar utama dan subfolder lib yang menampung dependensi seperti driver JDBC dan pustaka laporan. Keduanya harus dibawa bersama saat dipindahkan ke komputer lain."
+    },
+    {
+      "title": "Pisahkan konfigurasi dari kode kompilasi",
+      "text": "Simpan alamat host database, port, dan nama database di file konfigurasi eksternal (seperti config.properties) agar pengguna atau admin dapat menyesuaikannya tanpa mengompilasi ulang kode sumber."
+    },
+    {
+      "title": "Daftar periksa sebelum serah terima",
+      "text": "Pastikan versi Java (JRE/JDK) di komputer target kompatibel dengan versi kompilasi proyek, skema SQL database sudah disiapkan dalam file .sql, dan jalur relatif aset (ikon/template laporan) tidak mengarah ke path absolut C:\\Users\\..."
+    }
+  ],
+  "formula": "Paket distribusi: dist/Aplikasi.jar + dist/lib/*.jar + config.properties + schema.sql",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Mengapa menyalin hanya file Aplikasi.jar tanpa folder dist/lib sering menyebabkan ClassNotFoundException di komputer target?",
+        "choices": [
+          [
+            "a",
+            "Pustaka pihak ketiga seperti JDBC driver disimpan di dalam folder lib yang dirujuk oleh MANIFEST.MF"
+          ],
+          [
+            "b",
+            "File JAR tidak memuat kode kelas proyek sendiri"
+          ],
+          [
+            "c",
+            "Windows melarang menjalankan file JAR"
+          ],
+          [
+            "d",
+            "Folder lib berisi sistem operasi Java"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "NetBeans meletakkan dependensi eksternal di dist/lib dan mencatat jalurnya di Class-Path manifest JAR."
+      },
+      {
+        "id": "q2",
+        "prompt": "Mengapa path absolut seperti C:\\Users\\Budi\\Documents\\logo.png harus dihindari saat deployment?",
+        "choices": [
+          [
+            "a",
+            "Path tersebut belum tentu ada di komputer pengguna lain sehingga aset gagal dimuat"
+          ],
+          [
+            "b",
+            "Java tidak mendukung karakter garis miring terbalik"
+          ],
+          [
+            "c",
+            "Ukuran file gambar menjadi dua kali lipat"
+          ],
+          [
+            "d",
+            "Database MySQL menolak path absolut"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Gunakan resource classpath atau path relatif agar aplikasi portabel di berbagai mesin."
+      },
+      {
+        "id": "q3",
+        "prompt": "Apa manfaat menyimpan pengaturan host dan nama database di file config.properties eksternal?",
+        "choices": [
+          [
+            "a",
+            "Pengaturan bisa disesuaikan di komputer target tanpa mengompilasi ulang file JAR"
+          ],
+          [
+            "b",
+            "Database tidak lagi membutuhkan driver JDBC"
+          ],
+          [
+            "c",
+            "Aplikasi bisa berjalan tanpa JRE"
+          ],
+          [
+            "d",
+            "Kecepatan CPU meningkat otomatis"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Konfigurasi eksternal memisahkan lingkungan deployment dari biner aplikasi."
+      }
+    ]
+  }
+}

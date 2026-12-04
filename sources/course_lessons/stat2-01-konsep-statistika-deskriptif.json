@@ -1,0 +1,111 @@
+{
+  "courseId": "STAT2",
+  "meetingNo": 1,
+  "version": 1,
+  "title": "Konsep Statistika Deskriptif",
+  "provenance": "Rangkaian pembelajaran disusun dari modul dosen Statistik II_P1.pptx (10 slide) dan RPS Statistik II halaman PDF 2.",
+  "sourcePage": 2,
+  "pptFile": "stat2/Statistik II_P1.pptx",
+  "objective": "Organisasi, sajikan, dan ringkas data memakai klasifikasi data, ukuran pemusatan (mean, median, modus), serta ukuran penyebaran (rentang, varians, standar deviasi).",
+  "sections": [
+    {
+      "title": "Langkah 1: Definisi dan tujuan statistika deskriptif",
+      "text": "Statistika deskriptif adalah metode untuk mengorganisasi, meringkas, dan menyajikan karakteristik utama kumpulan data secara kuantitatif. Tujuannya ada tiga: mengidentifikasi pola dan tren dalam data, menyampaikan informasi secara jelas dan ringkas, serta mendukung pengambilan keputusan awal berbasis data."
+    },
+    {
+      "title": "Langkah 2: Pengumpulan dan klasifikasi data",
+      "text": "Tahap awal statistika adalah mengumpulkan data yang akurat dan relevan melalui survei (mengambil data dari sampel), observasi (mencatat kejadian nyata), atau eksperimen (menguji perlakuan dan hipotesis). Data kemudian diklasifikasikan menjadi data kualitatif (bersifat deskriptif/kategori) dan data kuantitatif (bersifat numerik) agar pemilihan analisis tepat."
+    },
+    {
+      "title": "Langkah 3: Penyajian data visual dan tabular",
+      "text": "Data dapat disajikan dalam bentuk tabel, grafik batang (membandingkan kategori), grafik lingkaran (proporsi bagian terhadap keseluruhan), dan histogram (distribusi frekuensi data numerik kontinu). Pemilihan bentuk penyajian selalu mengikuti jenis data dan pesan yang ingin ditampilkan."
+    },
+    {
+      "title": "Langkah 4: Ukuran pemusatan dan penyebaran data",
+      "text": "Ukuran pemusatan menggambarkan nilai tipikal dataset: rata-rata (mean), median (nilai tengah setelah data diurutkan), dan modus (nilai yang paling sering muncul). Ukuran penyebaran menggambarkan variabilitas data: rentang (selisih nilai maksimum dan minimum), varians (rata-rata kuadrat selisih dari mean), serta standar deviasi (akar kuadrat varians)."
+    },
+    {
+      "title": "Langkah 5: Penerapan nyata dan batas cakupan",
+      "text": "Statistika deskriptif rutin dipakai untuk analisis tren penjualan, survei kepuasan pelanggan, dan profil demografi populasi. Ingat batas cakupannya: statistika deskriptif hanya meringkas data yang diamati dan belum menarik kesimpulan generalisasi ke populasi lebih luas (yang menjadi tugas statistika inferensi)."
+    }
+  ],
+  "formula": "Pemusatan: Mean, Median, Modus | Penyebaran: Rentang = Max - Min, SD = sqrt(Varians)",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Ukuran pemusatan mana yang paling tepat untuk menemukan nilai tengah setelah seluruh data numerik diurutkan dari terkecil hingga terbesar?",
+        "choices": [
+          [
+            "a",
+            "Median"
+          ],
+          [
+            "b",
+            "Modus"
+          ],
+          [
+            "c",
+            "Rentang"
+          ],
+          [
+            "d",
+            "Varians"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Median adalah nilai tengah pada kumpulan data yang telah diurutkan, sehingga lebih tahan terhadap nilai ekstrem."
+      },
+      {
+        "id": "q2",
+        "prompt": "Hubungan matematis antara standar deviasi dan varians adalah?",
+        "choices": [
+          [
+            "a",
+            "Standar deviasi adalah akar kuadrat dari varians"
+          ],
+          [
+            "b",
+            "Standar deviasi adalah dua kali nilai rentang"
+          ],
+          [
+            "c",
+            "Varians selalu lebih kecil dari nol"
+          ],
+          [
+            "d",
+            "Keduanya selalu sama dengan nilai modus"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Standar deviasi merupakan akar kuadrat dari varians sehingga satuannya kembali sama dengan data asli."
+      },
+      {
+        "id": "q3",
+        "prompt": "Bentuk penyajian data mana yang paling sesuai untuk memperlihatkan distribusi frekuensi data numerik kontinu dalam interval kelas?",
+        "choices": [
+          [
+            "a",
+            "Histogram"
+          ],
+          [
+            "b",
+            "Daftar teks tanpa angka"
+          ],
+          [
+            "c",
+            "Diagram alir kode"
+          ],
+          [
+            "d",
+            "Peta jaringan IP"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Histogram menampilkan sebaran frekuensi data numerik kontinu berdasarkan interval kelas yang saling berdempetan."
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const html = fs.readFileSync('index.html', 'utf8');
+const css = fs.readFileSync('css/workspace-ui.css', 'utf8');
+const start = html.indexOf('<div class="jwl-sidebar-scroll" id="jwlSidebarScroll"');
+const end = html.indexOf('</div>', start);
+assert.ok(start >= 0, 'JWL scroll region exists');
+assert.ok(html.indexOf('id="courseName"', start) > start, 'Course summary is inside scroll region');
+assert.ok(html.indexOf('id="chapterNav"', start) > start, 'Chapter navigation is inside scroll region');
+assert.ok(html.indexOf('class="sidebar-bottom"', end) > end, 'Continue/replay footer remains outside scroll region');
+assert.match(css, /\.jwl-sidebar-scroll[\s\S]*?overflow-y:\s*auto/);
+assert.match(css, /\.sidebar-bottom[\s\S]*?flex:\s*0\s+0\s+auto/);
+assert.match(css, /\.route-academic \.jwl-sidebar-scroll\s*\{\s*display:\s*none/);
+console.log('JWL sidebar independent scrolling: PASS');

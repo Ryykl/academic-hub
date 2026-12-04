@@ -1,0 +1,102 @@
+{
+  "courseId": "PBO2",
+  "meetingNo": 14,
+  "version": 1,
+  "title": "Pengenalan Operasi CRUD pada Basis Data",
+  "provenance": "Latihan tambahan Academic Hub untuk persiapan UAS. Topik pertemuan merujuk pada RPS Pemrograman Berorientasi Obyek 2, halaman PDF 7.",
+  "sourcePage": 7,
+  "objective": "Terapkan operasi Create, Retrieve, Update, dan Delete di Java memakai PreparedStatement dan tampilkan hasilnya ke JTable.",
+  "sections": [
+    {
+      "title": "PreparedStatement untuk keamanan dan kejelasan",
+      "text": "Selalu gunakan PreparedStatement dengan tanda tanya (?) sebagai parameter daripada menggabungkan string input pengguna langsung ke teks SQL. Cara ini mencegah serangan SQL Injection sekaligus menangani kutip dan tipe data dengan benar."
+    },
+    {
+      "title": "executeQuery vs executeUpdate",
+      "text": "Gunakan executeQuery() untuk perintah SELECT yang mengembalikan ResultSet. Gunakan executeUpdate() untuk INSERT, UPDATE, dan DELETE yang mengembalikan jumlah baris terdampak."
+    },
+    {
+      "title": "Menampilkan hasil ke JTable",
+      "text": "Kosongkan DefaultTableModel (setRowCount(0)) sebelum mengisi baris baru dari ResultSet agar data di tabel tidak menumpuk saat tombol Muat Ulang diklik."
+    }
+  ],
+  "formula": "PreparedStatement ps = con.prepareStatement(\"INSERT INTO barang(kode,nama) VALUES(?,?)\"); ps.executeUpdate();",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Mengapa PreparedStatement dengan parameter (?) jauh lebih aman daripada menggabungkan string SQL dengan tanda +?",
+        "choices": [
+          [
+            "a",
+            "Memisahkan struktur perintah SQL dari data input sehingga mencegah SQL Injection"
+          ],
+          [
+            "b",
+            "Menghapus kebutuhan koneksi JDBC"
+          ],
+          [
+            "c",
+            "Membuat tabel tidak memerlukan primary key"
+          ],
+          [
+            "d",
+            "Mengubah semua tipe data menjadi boolean"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Parameter pada PreparedStatement diikat sebagai nilai murni, bukan bagian dari sintaks SQL yang dieksekusi."
+      },
+      {
+        "id": "q2",
+        "prompt": "Metode PreparedStatement mana yang dipakai untuk menjalankan perintah INSERT, UPDATE, atau DELETE?",
+        "choices": [
+          [
+            "a",
+            "executeQuery()"
+          ],
+          [
+            "b",
+            "executeUpdate()"
+          ],
+          [
+            "c",
+            "next()"
+          ],
+          [
+            "d",
+            "getString()"
+          ]
+        ],
+        "answer": "b",
+        "explanation": "executeUpdate() menjalankan perintah modifikasi data dan mengembalikan jumlah baris yang berubah."
+      },
+      {
+        "id": "q3",
+        "prompt": "Apa yang terjadi jika DefaultTableModel pada JTable tidak dibersihkan (setRowCount(0)) sebelum memuat ulang data dari database?",
+        "choices": [
+          [
+            "a",
+            "Baris lama tetap ada sehingga data tampil berulang/ganda"
+          ],
+          [
+            "b",
+            "Database otomatis terhapus"
+          ],
+          [
+            "c",
+            "Program tidak bisa dikompilasi"
+          ],
+          [
+            "d",
+            "Kolom tabel hilang seluruhnya"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Menambah baris tanpa mengosongkan model lama menumpuk hasil baru di bawah baris sebelumnya."
+      }
+    ]
+  }
+}

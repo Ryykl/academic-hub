@@ -1,0 +1,102 @@
+{
+  "courseId": "OS",
+  "meetingNo": 17,
+  "version": 1,
+  "title": "Manajemen Sistem Terdistribusi",
+  "provenance": "Latihan tambahan Academic Hub untuk persiapan UAS. Topik pertemuan merujuk pada RPS Sistem Operasi, halaman PDF 17.",
+  "sourcePage": 17,
+  "objective": "Analisis tantangan utama sistem terdistribusi: sinkronisasi waktu, replikasi data, toleransi kesalahan, dan trade-off teorema CAP.",
+  "sections": [
+    {
+      "title": "Karakteristik sistem terdistribusi",
+      "text": "Sistem terdistribusi terdiri atas beberapa node independen yang berkomunikasi lewat jaringan namun tampak seperti satu sistem terpadu bagi pengguna. Tidak ada jam global yang persis sama dan kegagalan parsial (sebagian node mati) adalah hal normal."
+    },
+    {
+      "title": "Sinkronisasi waktu dan urutan kejadian",
+      "text": "Jam fisik antar server dapat meleset sehingga sinkronisasi memakai NTP penting untuk log. Untuk menentukan urutan sebab-akibat antarkejadian tanpa bergantung pada jam fisik semata, dipakai logical clock (seperti Lamport clock)."
+    },
+    {
+      "title": "Replikasi dan trade-off CAP",
+      "text": "Replikasi meningkatkan ketersediaan dan toleransi gagal. Saat partisi jaringan terjadi (Partition Tolerance), sistem harus memilih memprioritaskan konsistensi ketat (Consistency) atau tetap melayani semua permintaan (Availability)."
+    }
+  ],
+  "formula": "CAP saat partisi jaringan: pilih Consistency (CP) atau Availability (AP) | NTP / Logical Clock",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Menurut teorema CAP, ketika terjadi partisi jaringan antar node, pilihan trade-off utama sistem terdistribusi adalah antara?",
+        "choices": [
+          [
+            "a",
+            "Consistency dan Availability"
+          ],
+          [
+            "b",
+            "CPU dan RAM"
+          ],
+          [
+            "c",
+            "TCP dan UDP"
+          ],
+          [
+            "d",
+            "Stack dan Queue"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Saat jaringan terbelah, sistem harus memilih menolak tulisan demi menjaga data konsisten (CP) atau tetap menerima permintaan dengan risiko data sementara berbeda (AP)."
+      },
+      {
+        "id": "q2",
+        "prompt": "Apa yang dimaksud kegagalan parsial (partial failure) pada sistem terdistribusi?",
+        "choices": [
+          [
+            "a",
+            "Sebagian node atau tautan jaringan gagal sementara node lain tetap berjalan"
+          ],
+          [
+            "b",
+            "Seluruh listrik gedung padam bersamaan"
+          ],
+          [
+            "c",
+            "Satu program berhenti karena salah ketik sintaks"
+          ],
+          [
+            "d",
+            "Monitor gagal menampilkan warna"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Berbeda dari komputer tunggal, pada sistem terdistribusi satu komponen bisa rusak sementara bagian lain tetap aktif."
+      },
+      {
+        "id": "q3",
+        "prompt": "Mengapa jam fisik lokal masing-masing server saja tidak selalu cukup untuk menentukan urutan sebab-akibat pesan terdistribusi?",
+        "choices": [
+          [
+            "a",
+            "Jam fisik antar server bisa mengalami selisih (clock skew/drift)"
+          ],
+          [
+            "b",
+            "Server tidak memiliki jam sistem"
+          ],
+          [
+            "c",
+            "Jaringan selalu mengirim paket dalam nol milidetik"
+          ],
+          [
+            "d",
+            "Sistem terdistribusi tidak mencatat waktu"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Perbedaan tipis jam fisik dapat membuat peristiwa yang terjadi belakangan tercatat memiliki stempel waktu lebih awal."
+      }
+    ]
+  }
+}

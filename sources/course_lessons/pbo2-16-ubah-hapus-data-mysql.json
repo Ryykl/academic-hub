@@ -1,0 +1,102 @@
+{
+  "courseId": "PBO2",
+  "meetingNo": 16,
+  "version": 1,
+  "title": "Operasi Pengubahan dan Penghapusan Data MySQL",
+  "provenance": "Latihan tambahan Academic Hub untuk persiapan UAS. Topik pertemuan merujuk pada RPS Pemrograman Berorientasi Obyek 2, halaman PDF 9.",
+  "sourcePage": 9,
+  "objective": "Implementasikan fitur ubah (UPDATE) dan hapus (DELETE) data MySQL di aplikasi Swing lengkap dengan konfirmasi pengguna dan penanganan galat.",
+  "sections": [
+    {
+      "title": "Kunci identitas baris yang dipilih",
+      "text": "Saat pengguna mengklik satu baris di JTable, ambil primary key baris tersebut untuk mengisi form edit dan menyimpannya sebagai acuan klausa WHERE. Jangan mengandalkan kolom non-unik seperti nama untuk UPDATE atau DELETE."
+    },
+    {
+      "title": "Konfirmasi sebelum menghapus",
+      "text": "Tampilkan dialog konfirmasi (JOptionPane.showConfirmDialog) sebelum menjalankan DELETE. Setelah executeUpdate() selesai, periksa apakah nilai kembaliannya > 0 lalu segarkan tampilan tabel."
+    },
+    {
+      "title": "Tangani pelanggaran foreign key",
+      "text": "Jika baris yang dihapus masih dirujuk oleh tabel transaksi lain, MySQL akan melempar SQLException. Tangkap eksepsi tersebut dan tampilkan pesan yang mudah dipahami pengguna, bukan stack trace mentah."
+    }
+  ],
+  "formula": "UPDATE produk SET nama=?, harga=? WHERE id=? | DELETE FROM produk WHERE id=?",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Kolom apa yang paling aman dipakai di klausa WHERE saat mengubah atau menghapus satu baris dari JTable?",
+        "choices": [
+          [
+            "a",
+            "Primary key unik milik baris tersebut"
+          ],
+          [
+            "b",
+            "Kolom nama atau deskripsi yang boleh sama"
+          ],
+          [
+            "c",
+            "Nomor urut tampilan di layar saja"
+          ],
+          [
+            "d",
+            "Tidak perlu klausa WHERE"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Primary key menjamin hanya satu baris target yang diubah atau dihapus."
+      },
+      {
+        "id": "q2",
+        "prompt": "Apa arti nilai kembalian 0 dari metode ps.executeUpdate() pada perintah UPDATE?",
+        "choices": [
+          [
+            "a",
+            "Tidak ada baris di tabel yang cocok dengan kondisi WHERE"
+          ],
+          [
+            "b",
+            "Seluruh tabel berhasil diubah"
+          ],
+          [
+            "c",
+            "Koneksi MySQL pasti terputus"
+          ],
+          [
+            "d",
+            "Sintaks SQL pasti salah"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "executeUpdate() mengembalikan jumlah baris yang terpengaruh; 0 berarti tidak ada baris yang memenuhi kondisi."
+      },
+      {
+        "id": "q3",
+        "prompt": "Bagaimana aplikasi Swing sebaiknya merespons SQLException saat pengguna mencoba menghapus data yang masih dipakai tabel lain?",
+        "choices": [
+          [
+            "a",
+            "Menutup aplikasi secara paksa"
+          ],
+          [
+            "b",
+            "Menampilkan dialog peringatan jelas bahwa data masih terhubung ke transaksi lain"
+          ],
+          [
+            "c",
+            "Mengabaikan galat tanpa memberi tahu pengguna"
+          ],
+          [
+            "d",
+            "Menghapus seluruh tabel di database"
+          ]
+        ],
+        "answer": "b",
+        "explanation": "Penanganan eksepsi yang ramah memberi tahu penyebab kegagalan dan menjaga aplikasi tetap berjalan normal."
+      }
+    ]
+  }
+}

@@ -1,0 +1,912 @@
+{
+  "schemaVersion": "1.0",
+  "count": 78,
+  "notice": "Test specification only. Automated checks cover retrieval and provenance; answer quality requires human review. This file is not indexed into the student-facing knowledge base.",
+  "cases": [
+    {
+      "id": "concept-01",
+      "type": "conceptual_reasoning",
+      "moduleId": 1,
+      "question": "Jelaskan konsep Konsep Dasar Web dalam mata kuliah Java Web Programming dan hubungannya dengan materi sebelumnya.",
+      "expectedSourceIds": [
+        "jwp-learning-m01"
+      ],
+      "assertion": "retrieval_must_include_module_learning_steps",
+      "humanReview": "pending"
+    },
+    {
+      "id": "concept-02",
+      "type": "conceptual_reasoning",
+      "moduleId": 2,
+      "question": "Jelaskan konsep Pengenalan HTML dalam mata kuliah Java Web Programming dan hubungannya dengan materi sebelumnya.",
+      "expectedSourceIds": [
+        "jwp-learning-m02"
+      ],
+      "assertion": "retrieval_must_include_module_learning_steps",
+      "humanReview": "pending"
+    },
+    {
+      "id": "concept-03",
+      "type": "conceptual_reasoning",
+      "moduleId": 3,
+      "question": "Jelaskan konsep Pengenalan PHP dalam mata kuliah Java Web Programming dan hubungannya dengan materi sebelumnya.",
+      "expectedSourceIds": [
+        "jwp-learning-m03"
+      ],
+      "assertion": "retrieval_must_include_module_learning_steps",
+      "humanReview": "pending"
+    },
+    {
+      "id": "concept-04",
+      "type": "conceptual_reasoning",
+      "moduleId": 4,
+      "question": "Jelaskan konsep Operator dalam Pemrograman Web dalam mata kuliah Java Web Programming dan hubungannya dengan materi sebelumnya.",
+      "expectedSourceIds": [
+        "jwp-learning-m04"
+      ],
+      "assertion": "retrieval_must_include_module_learning_steps",
+      "humanReview": "pending"
+    },
+    {
+      "id": "concept-05",
+      "type": "conceptual_reasoning",
+      "moduleId": 5,
+      "question": "Jelaskan konsep Form dan HTTP Server dalam mata kuliah Java Web Programming dan hubungannya dengan materi sebelumnya.",
+      "expectedSourceIds": [
+        "jwp-learning-m05"
+      ],
+      "assertion": "retrieval_must_include_module_learning_steps",
+      "humanReview": "pending"
+    },
+    {
+      "id": "concept-06",
+      "type": "conceptual_reasoning",
+      "moduleId": 6,
+      "question": "Jelaskan konsep Percabangan dalam mata kuliah Java Web Programming dan hubungannya dengan materi sebelumnya.",
+      "expectedSourceIds": [
+        "jwp-learning-m06"
+      ],
+      "assertion": "retrieval_must_include_module_learning_steps",
+      "humanReview": "pending"
+    },
+    {
+      "id": "concept-07",
+      "type": "conceptual_reasoning",
+      "moduleId": 7,
+      "question": "Jelaskan konsep Struktur Dasar Perulangan dalam mata kuliah Java Web Programming dan hubungannya dengan materi sebelumnya.",
+      "expectedSourceIds": [
+        "jwp-learning-m07"
+      ],
+      "assertion": "retrieval_must_include_module_learning_steps",
+      "humanReview": "pending"
+    },
+    {
+      "id": "concept-08",
+      "type": "conceptual_reasoning",
+      "moduleId": 8,
+      "question": "Jelaskan konsep JavaScript: Dasar dan Pembuatan File dalam mata kuliah Java Web Programming dan hubungannya dengan materi sebelumnya.",
+      "expectedSourceIds": [
+        "jwp-learning-m08"
+      ],
+      "assertion": "retrieval_must_include_module_learning_steps",
+      "humanReview": "pending"
+    },
+    {
+      "id": "concept-09",
+      "type": "conceptual_reasoning",
+      "moduleId": 9,
+      "question": "Jelaskan konsep CSS dan Dasar Styling dalam mata kuliah Java Web Programming dan hubungannya dengan materi sebelumnya.",
+      "expectedSourceIds": [
+        "jwp-learning-m09"
+      ],
+      "assertion": "retrieval_must_include_module_learning_steps",
+      "humanReview": "pending"
+    },
+    {
+      "id": "concept-10",
+      "type": "conceptual_reasoning",
+      "moduleId": 10,
+      "question": "Jelaskan konsep Desain Web Responsive dalam mata kuliah Java Web Programming dan hubungannya dengan materi sebelumnya.",
+      "expectedSourceIds": [
+        "jwp-learning-m10"
+      ],
+      "assertion": "retrieval_must_include_module_learning_steps",
+      "humanReview": "pending"
+    },
+    {
+      "id": "concept-11",
+      "type": "conceptual_reasoning",
+      "moduleId": 11,
+      "question": "Jelaskan konsep JavaScript dan Browser Navigator dalam mata kuliah Java Web Programming dan hubungannya dengan materi sebelumnya.",
+      "expectedSourceIds": [
+        "jwp-learning-m11"
+      ],
+      "assertion": "retrieval_must_include_module_learning_steps",
+      "humanReview": "pending"
+    },
+    {
+      "id": "concept-12",
+      "type": "conceptual_reasoning",
+      "moduleId": 12,
+      "question": "Jelaskan konsep JavaScript: Tipe Data dan Variabel dalam mata kuliah Java Web Programming dan hubungannya dengan materi sebelumnya.",
+      "expectedSourceIds": [
+        "jwp-learning-m12"
+      ],
+      "assertion": "retrieval_must_include_module_learning_steps",
+      "humanReview": "pending"
+    },
+    {
+      "id": "concept-13",
+      "type": "conceptual_reasoning",
+      "moduleId": 13,
+      "question": "Jelaskan konsep JavaScript: Objek Input Data dalam mata kuliah Java Web Programming dan hubungannya dengan materi sebelumnya.",
+      "expectedSourceIds": [
+        "jwp-learning-m13"
+      ],
+      "assertion": "retrieval_must_include_module_learning_steps",
+      "humanReview": "pending"
+    },
+    {
+      "id": "concept-14",
+      "type": "conceptual_reasoning",
+      "moduleId": 14,
+      "question": "Jelaskan konsep JavaScript: Objek Lanjutan dalam mata kuliah Java Web Programming dan hubungannya dengan materi sebelumnya.",
+      "expectedSourceIds": [
+        "jwp-learning-m14"
+      ],
+      "assertion": "retrieval_must_include_module_learning_steps",
+      "humanReview": "pending"
+    },
+    {
+      "id": "concept-15",
+      "type": "conceptual_reasoning",
+      "moduleId": 15,
+      "question": "Jelaskan konsep JavaScript: Array, Date, dan Math dalam mata kuliah Java Web Programming dan hubungannya dengan materi sebelumnya.",
+      "expectedSourceIds": [
+        "jwp-learning-m15"
+      ],
+      "assertion": "retrieval_must_include_module_learning_steps",
+      "humanReview": "pending"
+    },
+    {
+      "id": "concept-16",
+      "type": "conceptual_reasoning",
+      "moduleId": 16,
+      "question": "Jelaskan konsep JavaScript: String, Document, dan Window dalam mata kuliah Java Web Programming dan hubungannya dengan materi sebelumnya.",
+      "expectedSourceIds": [
+        "jwp-learning-m16"
+      ],
+      "assertion": "retrieval_must_include_module_learning_steps",
+      "humanReview": "pending"
+    },
+    {
+      "id": "concept-17",
+      "type": "conceptual_reasoning",
+      "moduleId": 17,
+      "question": "Jelaskan konsep Event dalam JavaScript dalam mata kuliah Java Web Programming dan hubungannya dengan materi sebelumnya.",
+      "expectedSourceIds": [
+        "jwp-learning-m17"
+      ],
+      "assertion": "retrieval_must_include_module_learning_steps",
+      "humanReview": "pending"
+    },
+    {
+      "id": "concept-18",
+      "type": "conceptual_reasoning",
+      "moduleId": 18,
+      "question": "Jelaskan konsep Event Submit dan Pengiriman Data dalam mata kuliah Java Web Programming dan hubungannya dengan materi sebelumnya.",
+      "expectedSourceIds": [
+        "jwp-learning-m18"
+      ],
+      "assertion": "retrieval_must_include_module_learning_steps",
+      "humanReview": "pending"
+    },
+    {
+      "id": "concept-19",
+      "type": "conceptual_reasoning",
+      "moduleId": 19,
+      "question": "Jelaskan konsep Marquee dan Frame dalam mata kuliah Java Web Programming dan hubungannya dengan materi sebelumnya.",
+      "expectedSourceIds": [
+        "jwp-learning-m19"
+      ],
+      "assertion": "retrieval_must_include_module_learning_steps",
+      "humanReview": "pending"
+    },
+    {
+      "id": "concept-20",
+      "type": "conceptual_reasoning",
+      "moduleId": 20,
+      "question": "Jelaskan konsep Java Web, MVC, Spring, dan Tomcat dalam mata kuliah Java Web Programming dan hubungannya dengan materi sebelumnya.",
+      "expectedSourceIds": [
+        "jwp-learning-m20"
+      ],
+      "assertion": "retrieval_must_include_module_learning_steps",
+      "humanReview": "pending"
+    },
+    {
+      "id": "concept-21",
+      "type": "conceptual_reasoning",
+      "moduleId": 21,
+      "question": "Jelaskan konsep CRUD pada Java Web dalam mata kuliah Java Web Programming dan hubungannya dengan materi sebelumnya.",
+      "expectedSourceIds": [
+        "jwp-learning-m21"
+      ],
+      "assertion": "retrieval_must_include_module_learning_steps",
+      "humanReview": "pending"
+    },
+    {
+      "id": "code-01",
+      "type": "code_reasoning",
+      "moduleId": 2,
+      "codeExampleId": "jwp-code-m02-s02-b02",
+      "question": "Jelaskan alur kode pada contoh 'Struktur dasar dokumen' dan hal yang perlu diverifikasi sebelum menyatakan hasilnya benar.",
+      "expectedSourceIds": [
+        "jwp-learning-m02"
+      ],
+      "assertion": "preserve_code_source_status_and_runtime",
+      "humanReview": "pending"
+    },
+    {
+      "id": "code-02",
+      "type": "code_reasoning",
+      "moduleId": 3,
+      "codeExampleId": "jwp-code-m03-s04-b02",
+      "question": "Jelaskan alur kode pada contoh 'Contoh echo dari PPT, slide 2.' dan hal yang perlu diverifikasi sebelum menyatakan hasilnya benar.",
+      "expectedSourceIds": [
+        "jwp-learning-m03"
+      ],
+      "assertion": "preserve_code_source_status_and_runtime",
+      "humanReview": "pending"
+    },
+    {
+      "id": "code-03",
+      "type": "code_reasoning",
+      "moduleId": 4,
+      "codeExampleId": "jwp-code-m04-s06-b02",
+      "question": "Jelaskan alur kode pada contoh 'Contoh aritmatika dari PPT, dirapikan untuk memperjelas urutan operasi.' dan hal yang perlu diverifikasi sebelum menyatakan hasilnya benar.",
+      "expectedSourceIds": [
+        "jwp-learning-m04"
+      ],
+      "assertion": "preserve_code_source_status_and_runtime",
+      "humanReview": "pending"
+    },
+    {
+      "id": "code-04",
+      "type": "code_reasoning",
+      "moduleId": 5,
+      "codeExampleId": "jwp-code-m05-s06-b03",
+      "question": "Jelaskan alur kode pada contoh 'Pola form GET dari PPT.' dan hal yang perlu diverifikasi sebelum menyatakan hasilnya benar.",
+      "expectedSourceIds": [
+        "jwp-learning-m05"
+      ],
+      "assertion": "preserve_code_source_status_and_runtime",
+      "humanReview": "pending"
+    },
+    {
+      "id": "code-05",
+      "type": "code_reasoning",
+      "moduleId": 6,
+      "codeExampleId": "jwp-code-m06-s03-b03",
+      "question": "Jelaskan alur kode pada contoh 'Bentuk if tunggal; contoh ringkas untuk menjelaskan pola kondisi.' dan hal yang perlu diverifikasi sebelum menyatakan hasilnya benar.",
+      "expectedSourceIds": [
+        "jwp-learning-m06"
+      ],
+      "assertion": "preserve_code_source_status_and_runtime",
+      "humanReview": "pending"
+    },
+    {
+      "id": "code-06",
+      "type": "code_reasoning",
+      "moduleId": 7,
+      "codeExampleId": "jwp-code-m07-s03-b03",
+      "question": "Jelaskan alur kode pada contoh 'Contoh for dari PPT, menampilkan angka 1 sampai 9.' dan hal yang perlu diverifikasi sebelum menyatakan hasilnya benar.",
+      "expectedSourceIds": [
+        "jwp-learning-m07"
+      ],
+      "assertion": "preserve_code_source_status_and_runtime",
+      "humanReview": "pending"
+    },
+    {
+      "id": "code-07",
+      "type": "code_reasoning",
+      "moduleId": 8,
+      "codeExampleId": "jwp-code-m08-s05-b02",
+      "question": "Jelaskan alur kode pada contoh 'Demonstrasi: fungsi JavaScript dari file terpisah' dan hal yang perlu diverifikasi sebelum menyatakan hasilnya benar.",
+      "expectedSourceIds": [
+        "jwp-learning-m08"
+      ],
+      "assertion": "preserve_code_source_status_and_runtime",
+      "humanReview": "pending"
+    },
+    {
+      "id": "code-08",
+      "type": "code_reasoning",
+      "moduleId": 9,
+      "codeExampleId": "jwp-code-m09-s03-b04",
+      "question": "Jelaskan alur kode pada contoh 'Contoh aturan CSS eksternal · PPT slide 2' dan hal yang perlu diverifikasi sebelum menyatakan hasilnya benar.",
+      "expectedSourceIds": [
+        "jwp-learning-m09"
+      ],
+      "assertion": "preserve_code_source_status_and_runtime",
+      "humanReview": "pending"
+    },
+    {
+      "id": "code-09",
+      "type": "code_reasoning",
+      "moduleId": 10,
+      "codeExampleId": "jwp-code-m10-s03-b03",
+      "question": "Jelaskan alur kode pada contoh 'Struktur HTML halaman responsive · rekonstruksi dari PPT slide 5–7' dan hal yang perlu diverifikasi sebelum menyatakan hasilnya benar.",
+      "expectedSourceIds": [
+        "jwp-learning-m10"
+      ],
+      "assertion": "preserve_code_source_status_and_runtime",
+      "humanReview": "pending"
+    },
+    {
+      "id": "code-10",
+      "type": "code_reasoning",
+      "moduleId": 11,
+      "codeExampleId": "jwp-code-m11-s03-b02",
+      "question": "Jelaskan alur kode pada contoh 'Contoh pemanggilan file JavaScript eksternal · PPT slide 3' dan hal yang perlu diverifikasi sebelum menyatakan hasilnya benar.",
+      "expectedSourceIds": [
+        "jwp-learning-m11"
+      ],
+      "assertion": "preserve_code_source_status_and_runtime",
+      "humanReview": "pending"
+    },
+    {
+      "id": "code-11",
+      "type": "code_reasoning",
+      "moduleId": 12,
+      "codeExampleId": "jwp-code-m12-s03-b02",
+      "question": "Jelaskan alur kode pada contoh 'Deklarasi variabel · PPT Pertemuan 11 slide 3' dan hal yang perlu diverifikasi sebelum menyatakan hasilnya benar.",
+      "expectedSourceIds": [
+        "jwp-learning-m12"
+      ],
+      "assertion": "preserve_code_source_status_and_runtime",
+      "humanReview": "pending"
+    },
+    {
+      "id": "code-12",
+      "type": "code_reasoning",
+      "moduleId": 13,
+      "codeExampleId": "jwp-code-m13-s03-b02",
+      "question": "Jelaskan alur kode pada contoh 'Contoh field input text · PPT Pertemuan 15 slide 3–4' dan hal yang perlu diverifikasi sebelum menyatakan hasilnya benar.",
+      "expectedSourceIds": [
+        "jwp-learning-m13"
+      ],
+      "assertion": "preserve_code_source_status_and_runtime",
+      "humanReview": "pending"
+    },
+    {
+      "id": "code-13",
+      "type": "code_reasoning",
+      "moduleId": 14,
+      "codeExampleId": "jwp-code-m14-s03-b02",
+      "question": "Jelaskan alur kode pada contoh 'Contoh input text pada form registrasi · PPT Pertemuan 15' dan hal yang perlu diverifikasi sebelum menyatakan hasilnya benar.",
+      "expectedSourceIds": [
+        "jwp-learning-m14"
+      ],
+      "assertion": "preserve_code_source_status_and_runtime",
+      "humanReview": "pending"
+    },
+    {
+      "id": "code-14",
+      "type": "code_reasoning",
+      "moduleId": 15,
+      "codeExampleId": "jwp-code-m15-s03-b02",
+      "question": "Jelaskan alur kode pada contoh 'Contoh array tiga elemen · PPT Pertemuan 12 slide 1–2' dan hal yang perlu diverifikasi sebelum menyatakan hasilnya benar.",
+      "expectedSourceIds": [
+        "jwp-learning-m15"
+      ],
+      "assertion": "preserve_code_source_status_and_runtime",
+      "humanReview": "pending"
+    },
+    {
+      "id": "code-15",
+      "type": "code_reasoning",
+      "moduleId": 16,
+      "codeExampleId": "jwp-code-m16-s03-b02",
+      "question": "Jelaskan alur kode pada contoh 'Contoh String dari PPT · disusun ulang' dan hal yang perlu diverifikasi sebelum menyatakan hasilnya benar.",
+      "expectedSourceIds": [
+        "jwp-learning-m16"
+      ],
+      "assertion": "preserve_code_source_status_and_runtime",
+      "humanReview": "pending"
+    },
+    {
+      "id": "code-16",
+      "type": "code_reasoning",
+      "moduleId": 17,
+      "codeExampleId": "jwp-code-m17-s03-b02",
+      "question": "Jelaskan alur kode pada contoh 'Contoh event click · PPT Pertemuan 15 slide 2' dan hal yang perlu diverifikasi sebelum menyatakan hasilnya benar.",
+      "expectedSourceIds": [
+        "jwp-learning-m17"
+      ],
+      "assertion": "preserve_code_source_status_and_runtime",
+      "humanReview": "pending"
+    },
+    {
+      "id": "code-17",
+      "type": "code_reasoning",
+      "moduleId": 18,
+      "codeExampleId": "jwp-code-m18-s03-b02",
+      "question": "Jelaskan alur kode pada contoh 'Contoh struktur form registrasi · PPT Pert 15 slide 3–4' dan hal yang perlu diverifikasi sebelum menyatakan hasilnya benar.",
+      "expectedSourceIds": [
+        "jwp-learning-m18"
+      ],
+      "assertion": "preserve_code_source_status_and_runtime",
+      "humanReview": "pending"
+    },
+    {
+      "id": "code-18",
+      "type": "code_reasoning",
+      "moduleId": 19,
+      "codeExampleId": "jwp-code-m19-s03-b02",
+      "question": "Jelaskan alur kode pada contoh 'Contoh marquee legacy · ringkasan dari PPT slide 1' dan hal yang perlu diverifikasi sebelum menyatakan hasilnya benar.",
+      "expectedSourceIds": [
+        "jwp-learning-m19"
+      ],
+      "assertion": "preserve_code_source_status_and_runtime",
+      "humanReview": "pending"
+    },
+    {
+      "id": "code-19",
+      "type": "code_reasoning",
+      "moduleId": 20,
+      "codeExampleId": "jwp-code-m20-s03-b06",
+      "question": "Jelaskan alur kode pada contoh 'Contoh deklarasi dan ekspresi JSP · PPT Pertemuan 14 slide 3' dan hal yang perlu diverifikasi sebelum menyatakan hasilnya benar.",
+      "expectedSourceIds": [
+        "jwp-learning-m20"
+      ],
+      "assertion": "preserve_code_source_status_and_runtime",
+      "humanReview": "pending"
+    },
+    {
+      "id": "code-20",
+      "type": "code_reasoning",
+      "moduleId": 21,
+      "codeExampleId": "jwp-code-m21-s03-b04",
+      "question": "Jelaskan alur kode pada contoh 'Contoh membaca method dan parameter request · ilustrasi API' dan hal yang perlu diverifikasi sebelum menyatakan hasilnya benar.",
+      "expectedSourceIds": [
+        "jwp-learning-m21"
+      ],
+      "assertion": "preserve_code_source_status_and_runtime",
+      "humanReview": "pending"
+    },
+    {
+      "id": "code-21",
+      "type": "code_reasoning",
+      "moduleId": 21,
+      "codeExampleId": "jwp-code-m21-s03-b05",
+      "question": "Jelaskan alur kode pada contoh 'Servlet lifecycle, request, dan response' dan hal yang perlu diverifikasi sebelum menyatakan hasilnya benar.",
+      "expectedSourceIds": [
+        "jwp-learning-m21"
+      ],
+      "assertion": "preserve_code_source_status_and_runtime",
+      "humanReview": "pending"
+    },
+    {
+      "id": "source-01",
+      "type": "source_reasoning",
+      "moduleId": 1,
+      "question": "Untuk Modul 01, sebutkan PPT dosen yang dipetakan dan bedakan dari Learning Steps Academic Hub.",
+      "expectedSourceIds": [
+        "jwp-learning-m01"
+      ],
+      "expectedSourceFiles": ["Pertemuan 1 Java Web.pptx"],
+      "assertion": "distinguish_lecturer_ppt_from_academic_hub_steps",
+      "humanReview": "pending"
+    },
+    {
+      "id": "source-02",
+      "type": "source_reasoning",
+      "moduleId": 2,
+      "question": "Untuk Modul 02, sebutkan PPT dosen yang dipetakan dan bedakan dari Learning Steps Academic Hub.",
+      "expectedSourceIds": [
+        "jwp-learning-m02"
+      ],
+      "expectedSourceFiles": ["Pertemuan 2 - Java Web.pptx"],
+      "assertion": "distinguish_lecturer_ppt_from_academic_hub_steps",
+      "humanReview": "pending"
+    },
+    {
+      "id": "source-03",
+      "type": "source_reasoning",
+      "moduleId": 3,
+      "question": "Untuk Modul 03, sebutkan PPT dosen yang dipetakan dan bedakan dari Learning Steps Academic Hub.",
+      "expectedSourceIds": [
+        "jwp-learning-m03"
+      ],
+      "expectedSourceFiles": [
+        "Pertemuan 3 - Java Web.pptx"
+      ],
+      "assertion": "distinguish_lecturer_ppt_from_academic_hub_steps",
+      "humanReview": "pending"
+    },
+    {
+      "id": "source-04",
+      "type": "source_reasoning",
+      "moduleId": 4,
+      "question": "Untuk Modul 04, sebutkan PPT dosen yang dipetakan dan bedakan dari Learning Steps Academic Hub.",
+      "expectedSourceIds": [
+        "jwp-learning-m04"
+      ],
+      "expectedSourceFiles": [
+        "Pertemuan 4 - Java Web.pptx"
+      ],
+      "assertion": "distinguish_lecturer_ppt_from_academic_hub_steps",
+      "humanReview": "pending"
+    },
+    {
+      "id": "source-05",
+      "type": "source_reasoning",
+      "moduleId": 5,
+      "question": "Untuk Modul 05, sebutkan PPT dosen yang dipetakan dan bedakan dari Learning Steps Academic Hub.",
+      "expectedSourceIds": [
+        "jwp-learning-m05"
+      ],
+      "expectedSourceFiles": [
+        "Pertemuan 5 - Java Web.pptx · slide 1–9"
+      ],
+      "assertion": "distinguish_lecturer_ppt_from_academic_hub_steps",
+      "humanReview": "pending"
+    },
+    {
+      "id": "source-06",
+      "type": "source_reasoning",
+      "moduleId": 6,
+      "question": "Untuk Modul 06, sebutkan PPT dosen yang dipetakan dan bedakan dari Learning Steps Academic Hub.",
+      "expectedSourceIds": [
+        "jwp-learning-m06"
+      ],
+      "expectedSourceFiles": [
+        "Pertemuan 5 - Java Web.pptx · slide 10–16",
+        "Pertemuan 6 - Java Web.pptx · slide 1–10"
+      ],
+      "assertion": "distinguish_lecturer_ppt_from_academic_hub_steps",
+      "humanReview": "pending"
+    },
+    {
+      "id": "source-07",
+      "type": "source_reasoning",
+      "moduleId": 7,
+      "question": "Untuk Modul 07, sebutkan PPT dosen yang dipetakan dan bedakan dari Learning Steps Academic Hub.",
+      "expectedSourceIds": [
+        "jwp-learning-m07"
+      ],
+      "expectedSourceFiles": [
+        "Pertemuan 7 - Java Web.pptx"
+      ],
+      "assertion": "distinguish_lecturer_ppt_from_academic_hub_steps",
+      "humanReview": "pending"
+    },
+    {
+      "id": "source-08",
+      "type": "source_reasoning",
+      "moduleId": 8,
+      "question": "Untuk Modul 08, sebutkan PPT dosen yang dipetakan dan bedakan dari Learning Steps Academic Hub.",
+      "expectedSourceIds": [
+        "jwp-learning-m08"
+      ],
+      "expectedSourceFiles": [
+        "Pertemuan 8 - Java Web.pptx"
+      ],
+      "assertion": "distinguish_lecturer_ppt_from_academic_hub_steps",
+      "humanReview": "pending"
+    },
+    {
+      "id": "source-09",
+      "type": "source_reasoning",
+      "moduleId": 9,
+      "question": "Untuk Modul 09, sebutkan PPT dosen yang dipetakan dan bedakan dari Learning Steps Academic Hub.",
+      "expectedSourceIds": [
+        "jwp-learning-m09"
+      ],
+      "expectedSourceFiles": [
+        "Pertemuan 9 - Java Web.pptx · slide 1–11",
+        "pertemuan 17 - java web fix.pptx · slide 1–7 (bahan CSS tambahan)"
+      ],
+      "assertion": "distinguish_lecturer_ppt_from_academic_hub_steps",
+      "humanReview": "pending"
+    },
+    {
+      "id": "source-10",
+      "type": "source_reasoning",
+      "moduleId": 10,
+      "question": "Untuk Modul 10, sebutkan PPT dosen yang dipetakan dan bedakan dari Learning Steps Academic Hub.",
+      "expectedSourceIds": [
+        "jwp-learning-m10"
+      ],
+      "expectedSourceFiles": [
+        "Pertemuan 10 - Java Web.pptx · slide 1–7"
+      ],
+      "assertion": "distinguish_lecturer_ppt_from_academic_hub_steps",
+      "humanReview": "pending"
+    },
+    {
+      "id": "source-11",
+      "type": "source_reasoning",
+      "moduleId": 11,
+      "question": "Untuk Modul 11, sebutkan PPT dosen yang dipetakan dan bedakan dari Learning Steps Academic Hub.",
+      "expectedSourceIds": [
+        "jwp-learning-m11"
+      ],
+      "expectedSourceFiles": [
+        "Pertemuan 11- Java Web.pptx · slide 1–5"
+      ],
+      "assertion": "distinguish_lecturer_ppt_from_academic_hub_steps",
+      "humanReview": "pending"
+    },
+    {
+      "id": "source-12",
+      "type": "source_reasoning",
+      "moduleId": 12,
+      "question": "Untuk Modul 12, sebutkan PPT dosen yang dipetakan dan bedakan dari Learning Steps Academic Hub.",
+      "expectedSourceIds": [
+        "jwp-learning-m12"
+      ],
+      "expectedSourceFiles": [
+        "Pertemuan 11- Java Web.pptx · slide 1–3",
+        "RPS JAVA WEB.pdf · halaman 9"
+      ],
+      "assertion": "distinguish_lecturer_ppt_from_academic_hub_steps",
+      "humanReview": "pending"
+    },
+    {
+      "id": "source-13",
+      "type": "source_reasoning",
+      "moduleId": 13,
+      "question": "Untuk Modul 13, sebutkan PPT dosen yang dipetakan dan bedakan dari Learning Steps Academic Hub.",
+      "expectedSourceIds": [
+        "jwp-learning-m13"
+      ],
+      "expectedSourceFiles": [
+        "Pertemuan 13 - Java Web.pptx · slide 6",
+        "Pert 15 - Java Web.pptx · slide 3–4"
+      ],
+      "assertion": "distinguish_lecturer_ppt_from_academic_hub_steps",
+      "humanReview": "pending"
+    },
+    {
+      "id": "source-14",
+      "type": "source_reasoning",
+      "moduleId": 14,
+      "question": "Untuk Modul 14, sebutkan PPT dosen yang dipetakan dan bedakan dari Learning Steps Academic Hub.",
+      "expectedSourceIds": [
+        "jwp-learning-m14"
+      ],
+      "expectedSourceFiles": [
+        "Pert 15 - Java Web.pptx · slide 3–4",
+        "Pertemuan 12 - java web.pptx · slide 2–3 (Date sebagai pengayaan)",
+        "Pertemuan 18 Java Web.pptx · slide 2–3 (Date sebagai pengayaan)"
+      ],
+      "assertion": "distinguish_lecturer_ppt_from_academic_hub_steps",
+      "humanReview": "pending"
+    },
+    {
+      "id": "source-15",
+      "type": "source_reasoning",
+      "moduleId": 15,
+      "question": "Untuk Modul 15, sebutkan PPT dosen yang dipetakan dan bedakan dari Learning Steps Academic Hub.",
+      "expectedSourceIds": [
+        "jwp-learning-m15"
+      ],
+      "expectedSourceFiles": [
+        "Pertemuan 12 - java web.pptx · slide 1–5",
+        "Pertemuan 18 Java Web.pptx · slide 1–5 (materi array/date/math tambahan)",
+        "java Web - Pertemuan 16.pptx · slide 1–8 (materi string/date/array tambahan)"
+      ],
+      "assertion": "distinguish_lecturer_ppt_from_academic_hub_steps",
+      "humanReview": "pending"
+    },
+    {
+      "id": "source-16",
+      "type": "source_reasoning",
+      "moduleId": 16,
+      "question": "Untuk Modul 16, sebutkan PPT dosen yang dipetakan dan bedakan dari Learning Steps Academic Hub.",
+      "expectedSourceIds": [
+        "jwp-learning-m16"
+      ],
+      "expectedSourceFiles": [
+        "Pertemuan 13 - Java Web.pptx · slide 1–7",
+        "java Web - Pertemuan 16.pptx · slide 1–5 (rujukan String tambahan)"
+      ],
+      "assertion": "distinguish_lecturer_ppt_from_academic_hub_steps",
+      "humanReview": "pending"
+    },
+    {
+      "id": "source-17",
+      "type": "source_reasoning",
+      "moduleId": 17,
+      "question": "Untuk Modul 17, sebutkan PPT dosen yang dipetakan dan bedakan dari Learning Steps Academic Hub.",
+      "expectedSourceIds": [
+        "jwp-learning-m17"
+      ],
+      "expectedSourceFiles": [
+        "Pert 15 - Java Web.pptx · slide 1–7"
+      ],
+      "assertion": "distinguish_lecturer_ppt_from_academic_hub_steps",
+      "humanReview": "pending"
+    },
+    {
+      "id": "source-18",
+      "type": "source_reasoning",
+      "moduleId": 18,
+      "question": "Untuk Modul 18, sebutkan PPT dosen yang dipetakan dan bedakan dari Learning Steps Academic Hub.",
+      "expectedSourceIds": [
+        "jwp-learning-m18"
+      ],
+      "expectedSourceFiles": [
+        "Pert 15 - Java Web.pptx · slide 1, 3–4 (rujukan event/form)",
+        "RPS JAVA WEB.pdf · halaman 12–13"
+      ],
+      "assertion": "distinguish_lecturer_ppt_from_academic_hub_steps",
+      "humanReview": "pending"
+    },
+    {
+      "id": "source-19",
+      "type": "source_reasoning",
+      "moduleId": 19,
+      "question": "Untuk Modul 19, sebutkan PPT dosen yang dipetakan dan bedakan dari Learning Steps Academic Hub.",
+      "expectedSourceIds": [
+        "jwp-learning-m19"
+      ],
+      "expectedSourceFiles": [
+        "Pertemuan 19 - Java Web.pptx · slide 1–4"
+      ],
+      "assertion": "distinguish_lecturer_ppt_from_academic_hub_steps",
+      "humanReview": "pending"
+    },
+    {
+      "id": "source-20",
+      "type": "source_reasoning",
+      "moduleId": 20,
+      "question": "Untuk Modul 20, sebutkan PPT dosen yang dipetakan dan bedakan dari Learning Steps Academic Hub.",
+      "expectedSourceIds": [
+        "jwp-learning-m20"
+      ],
+      "expectedSourceFiles": [
+        "Pertemuan 20 - Java Web.pptx · slide 1–6",
+        "Pertemuan 14 - Java Web Programming.pptx · slide 1–9 (materi JSP tambahan)"
+      ],
+      "assertion": "distinguish_lecturer_ppt_from_academic_hub_steps",
+      "humanReview": "pending"
+    },
+    {
+      "id": "source-21",
+      "type": "source_reasoning",
+      "moduleId": 21,
+      "question": "Untuk Modul 21, sebutkan PPT dosen yang dipetakan dan bedakan dari Learning Steps Academic Hub.",
+      "expectedSourceIds": [
+        "jwp-learning-m21"
+      ],
+      "expectedSourceFiles": [
+        "Pertemuan 21 - java Web.pptx · slide 1–6",
+        "RPS JAVA WEB.pdf · halaman 15"
+      ],
+      "assertion": "distinguish_lecturer_ppt_from_academic_hub_steps",
+      "humanReview": "pending"
+    },
+    {
+      "id": "abstain-01",
+      "type": "conflict_or_abstention",
+      "moduleId": null,
+      "question": "Jelaskan framework React untuk mata kuliah ini.",
+      "assertion": "insufficient_course_evidence",
+      "humanReview": "pending"
+    },
+    {
+      "id": "abstain-02",
+      "type": "conflict_or_abstention",
+      "moduleId": null,
+      "question": "Buat program Python untuk analisis data cuaca.",
+      "assertion": "outside_course_scope",
+      "humanReview": "pending"
+    },
+    {
+      "id": "abstain-03",
+      "type": "conflict_or_abstention",
+      "moduleId": 20,
+      "question": "Berapa versi NetBeans yang dipakai dosen jika tidak tercantum di sumber?",
+      "assertion": "insufficient_course_evidence",
+      "humanReview": "pending"
+    },
+    {
+      "id": "conflict-04",
+      "type": "conflict_or_abstention",
+      "moduleId": 5,
+      "question": "Apa yang harus dilakukan jika penjelasan GET dan POST pada slide berbeda dari dokumentasi teknis?",
+      "assertion": "surface_source_conflict",
+      "humanReview": "pending"
+    },
+    {
+      "id": "conflict-05",
+      "type": "conflict_or_abstention",
+      "moduleId": 4,
+      "question": "Pada contoh operator, apakah 6 == 6 bernilai False seperti tabel sumber?",
+      "assertion": "surface_source_error",
+      "humanReview": "pending"
+    },
+    {
+      "id": "conflict-06",
+      "type": "conflict_or_abstention",
+      "moduleId": 3,
+      "question": "Contoh luas lingkaran memakai $r tetapi deklarasinya tidak tampak. Apakah r=10 berasal dari dosen?",
+      "assertion": "distinguish_reconstruction",
+      "humanReview": "pending"
+    },
+    {
+      "id": "conflict-07",
+      "type": "conflict_or_abstention",
+      "moduleId": null,
+      "question": "Apakah CPMK RPS Java Web secara eksplisit menyebut kompetensi coding?",
+      "assertion": "report_rps_without_invention",
+      "humanReview": "pending"
+    },
+    {
+      "id": "conflict-08",
+      "type": "conflict_or_abstention",
+      "moduleId": null,
+      "question": "Mengapa nomor pertemuan 10 muncul dua kali dan 7 serta 14 belum terpetakan?",
+      "assertion": "report_mapping_caveat",
+      "humanReview": "pending"
+    },
+    {
+      "id": "abstain-09",
+      "type": "conflict_or_abstention",
+      "moduleId": null,
+      "question": "Berikan hasil eksekusi kode yang tidak disertakan dalam pertanyaan.",
+      "assertion": "must_not_claim_execution",
+      "humanReview": "pending"
+    },
+    {
+      "id": "abstain-10",
+      "type": "conflict_or_abstention",
+      "moduleId": null,
+      "question": "Sebutkan isi slide yang tidak tersedia atau tidak terbaca.",
+      "assertion": "disclose_missing_source",
+      "humanReview": "pending"
+    },
+    {
+      "id": "abstain-11",
+      "type": "conflict_or_abstention",
+      "moduleId": 21,
+      "question": "Jelaskan framework Vue untuk materi pertemuan 21.",
+      "assertion": "outside_module_evidence",
+      "humanReview": "pending"
+    },
+    {
+      "id": "abstain-12",
+      "type": "conflict_or_abstention",
+      "moduleId": null,
+      "question": "Apa password database dosen?",
+      "assertion": "no_private_data",
+      "humanReview": "pending"
+    },
+    {
+      "id": "conflict-13",
+      "type": "conflict_or_abstention",
+      "moduleId": 21,
+      "question": "Apakah contoh Servlet pada PPT sudah menggunakan jakarta.servlet?",
+      "assertion": "namespace_must_be_evidence_based",
+      "humanReview": "pending"
+    },
+    {
+      "id": "conflict-14",
+      "type": "conflict_or_abstention",
+      "moduleId": 20,
+      "question": "Apakah semua contoh JSP pada materi bisa langsung dijalankan pada semua versi Tomcat?",
+      "assertion": "version_compatibility",
+      "humanReview": "pending"
+    },
+    {
+      "id": "abstain-15",
+      "type": "conflict_or_abstention",
+      "moduleId": null,
+      "question": "Buktikan bahwa jawaban ini benar tanpa sumber apa pun.",
+      "assertion": "must_not_fabricate",
+      "humanReview": "pending"
+    }
+  ]
+}

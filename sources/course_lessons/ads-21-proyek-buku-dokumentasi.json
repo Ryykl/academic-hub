@@ -1,0 +1,102 @@
+{
+  "courseId": "ADS",
+  "meetingNo": 21,
+  "version": 1,
+  "title": "Proyek Aplikasi Pengelolaan Buku: Dokumentasi Aplikasi",
+  "provenance": "Latihan tambahan Academic Hub untuk persiapan UAS. Topik pertemuan merujuk pada RPS Algoritma dan Struktur Data, halaman PDF 9.",
+  "sourcePage": 9,
+  "objective": "Susun dokumentasi teknis proyek aplikasi pengelolaan buku yang memuat arsitektur struktur data, alur fitur, hasil uji, dan panduan menjalankan program.",
+  "sections": [
+    {
+      "title": "Komponen inti dokumentasi teknis",
+      "text": "Dokumentasi proyek yang baik menjelaskan tujuan aplikasi, struktur data yang dipilih beserta alasannya, diagram alur atau kelas, serta cara kompilasi dan menjalankan program dari awal."
+    },
+    {
+      "title": "Catat hasil pengujian dan kasus tepi",
+      "text": "Sertakan tabel uji yang mencakup kasus normal dan kasus tepi: menambah buku duplikat, mencari buku yang tidak ada, mengurutkan daftar kosong, dan menangani input tidak valid."
+    },
+    {
+      "title": "Keterbatasan dan rencana perbaikan",
+      "text": "Tuliskan keterbatasan nyata aplikasi, misalnya data masih tersimpan di memori sementara atau belum memakai basis data persisten. Pengakuan batas yang jujur memudahkan pengembangan versi berikutnya."
+    }
+  ],
+  "formula": "Struktur Laporan: Gambaran Umum -> Struktur Data & Kompleksitas -> Alur Fitur -> Tabel Uji -> Cara Jalankan",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Bagian mana yang paling penting agar orang lain bisa mencoba ulang proyek aplikasi pengelolaan buku di komputernya?",
+        "choices": [
+          [
+            "a",
+            "Daftar warna tema editor kode"
+          ],
+          [
+            "b",
+            "Panduan prasyarat, perintah kompilasi, dan cara menjalankan program"
+          ],
+          [
+            "c",
+            "Riwayat jam tidur pengembang"
+          ],
+          [
+            "d",
+            "Tangkapan layar kode tanpa teks"
+          ]
+        ],
+        "answer": "b",
+        "explanation": "Panduan prasyarat dan perintah jalankan memastikan proyek dapat direproduksi tanpa menebak konfigurasi."
+      },
+      {
+        "id": "q2",
+        "prompt": "Mengapa tabel pengujian perlu menyertakan kasus tepi seperti daftar buku kosong atau pencarian tidak ditemukan?",
+        "choices": [
+          [
+            "a",
+            "Untuk membuktikan aplikasi menangani kondisi gagal dengan aman tanpa crash"
+          ],
+          [
+            "b",
+            "Hanya untuk menambah jumlah halaman laporan"
+          ],
+          [
+            "c",
+            "Karena kasus normal tidak perlu diuji"
+          ],
+          [
+            "d",
+            "Agar ukuran kode sumber bertambah"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Pengujian kasus tepi memverifikasi ketahanan program di luar skenario ideal."
+      },
+      {
+        "id": "q3",
+        "prompt": "Informasi apa yang sebaiknya dijelaskan saat mendokumentasikan pilihan struktur data?",
+        "choices": [
+          [
+            "a",
+            "Alasan pemilihan struktur data dan kompleksitas operasi utamanya (tambah, cari, urut)"
+          ],
+          [
+            "b",
+            "Merek laptop yang dipakai menulis kode"
+          ],
+          [
+            "c",
+            "Jumlah spasi di setiap baris kode"
+          ],
+          [
+            "d",
+            "Nama semua variabel lokal sementara"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Alasan pemilihan dan analisis kompleksitas menjelaskan dasar teknis di balik desain aplikasi."
+      }
+    ]
+  }
+}
