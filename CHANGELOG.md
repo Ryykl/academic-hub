@@ -1,5 +1,36 @@
 # Changelog
 
+## v0.9.16 P2.8 · Lima mata kuliah baru di pembaca belajar
+
+- `js/app.js` memuat bab dari enam berkas data tambahan (Statistik II, ADS, JK, OS, PBD2, PBO2) dan hanya menampilkan bab milik mata kuliah yang dapat diakses akun. Pola akses, navigasi sebelumnya/berikutnya per mata kuliah, dan penilaian kuis di layar mengikuti Statistik II dari P2.5. Tautan langsung ke bab mata kuliah tanpa akses ditolak dengan aturan yang sama.
+- Perbaikan dari P2.6 dan P2.7: nama grup ADS, PBD2, dan PBO2 sebelumnya tebakan dari singkatan. Kini mengikuti nama di `js/academic-data.js`: "Algoritma dan Struktur Data", "Perancangan Basis Data 2", dan "Pemrograman Berorientasi Obyek 2". Label sumber slide ikut berubah. `js/course-data-ads.js`, `js/course-data-pbd2.js`, dan `js/course-data-pbo2.js` dibuat ulang dengan konverter; JK, OS, dan Statistik II tidak berubah.
+- `tests/verify-stat2-modules.py` kini memeriksa bahwa `app.js` memuat keenam global data dan bahwa nama grup tiap berkas data sama dengan nama mata kuliah di katalog dan di konverter (61 pemeriksaan).
+- Belum termasuk: `js/academic-hub.js` dan `js/role-portal.js` masih menghitung progres dan ringkasan hanya untuk Java Web, dan pembaca belajar belum diuji di peramban dengan akun demo yang memiliki akses ke mata kuliah baru. Dua temuan UI yang disebut pada sesi sebelumnya belum dirinci dan tidak dikerjakan di sini.
+
+## v0.9.16 P2.7 · Data ADS, JK, OS, PBD2, PBO2 untuk server dan halaman
+
+- Lima berkas data baru dibuat dengan `tools/convert_lessons_to_modules.py --course <KODE> --output js/course-data-<kode>.js`: `js/course-data-ads.js` (8 bab, ID 111-121), `js/course-data-jk.js` (7 bab, ID 211-220), `js/course-data-os.js` (7 bab, ID 311-320), `js/course-data-pbd2.js` (7 bab, ID 408-414), dan `js/course-data-pbo2.js` (7 bab, ID 511-520). Hanya pertemuan yang punya berkas JSON di `sources/course_lessons` yang menjadi bab; pertemuan tanpa berkas tidak muncul.
+- `learning_progress.py` membaca kelima berkas itu selain `course-data.js` dan `course-data-stat2.js`, sehingga server menerima dan memvalidasi progres langkah untuk 71 bab (21 Java Web, 14 Statistik II, 36 mata kuliah baru).
+- `index.html` memuat kelima berkas data setelah data Statistik II dan sebelum `js/app.js`.
+- Belum termasuk: `js/app.js` belum diubah, jadi pembaca belajar belum menampilkan bab lima mata kuliah ini di antarmuka.
+- `tests/verify-stat2-modules.py` menambah pemeriksaan data lima mata kuliah baru (blok ID, courseId, ID langkah unik, kesamaan dengan keluaran konverter, akhir baris LF, validasi kunci progres di server, urutan tag script).
+
+## v0.9.16 P2.6 · Konverter modul untuk semua mata kuliah
+
+- `tools/convert_lessons_to_modules.py` memakai daftar `COURSES` (STAT2, ADS, JK, OS, PBD2, PBO2) dan opsi `--course`. Keluaran Statistik II tetap identik byte demi byte; nama global, label sumber slide, grup, dan nama berkas keluaran mengikuti mata kuliah.
+- Blok ID bab: Java Web 1-21, STAT2 22-35 (basis 21 dipertahankan), lalu satu blok 100 ID per mata kuliah baru (ADS 101+, JK 201+, OS 301+, PBD2 401+, PBO2 501+) agar penambahan pertemuan tidak menggeser ID mata kuliah lain. Konverter menolak blok yang bertumpang tindih, `meetingNo` di luar kapasitas, dan `courseId` yang tidak cocok.
+- `STEP_KEY` di `learning_progress.py` dan `knowledge_check.py` menerima ID bab 1-3 digit (sebelumnya 1-2 digit, maksimum 99). Belum ada data ADS/JK/OS/PBD2/PBO2 yang tersambung ke aplikasi.
+- Uji baru di `tests/verify-stat2-modules.py`: registri konverter, tidak ada tumpang tindih ID, dan `STEP_KEY` 3 digit.
+
+## v0.9.16 P2.5 · Modul Statistik II di pembaca belajar
+
+- 14 bab Statistik II (ID 22–35, 82 langkah) tampil di pembaca belajar sebagai grup tersendiri, hanya untuk akun yang memiliki akses ke mata kuliah tersebut. Tautan langsung ke bab Statistik II ditolak bagi akun tanpa akses.
+- Progres per langkah dan posisi baca bab Statistik II tersimpan di server. Server membaca `js/course-data-stat2.js` selain `js/course-data.js`.
+- Progres, pencapaian, dan ringkasan Java Web hanya menghitung 21 bab Java Web. Navigasi sebelumnya dan berikutnya tidak berpindah antarmata kuliah.
+- Kuis Statistik II dinilai di layar dan tidak masuk Knowledge Check tersimpan, yang tetap khusus Java Web. Server menolak percobaan Knowledge Check di luar bab Java Web.
+- AI Tutor membuka dari bab Statistik II dengan cakupan mata kuliah Statistik II. Modul dan langkah hanya dikirim untuk Java Web.
+- Konverter `tools/convert_lessons_to_modules.py` menambahkan `courseId` pada setiap bab dan selalu menulis akhir baris LF (sebelumnya CRLF bila dijalankan di Windows). Uji baru: `python tests/verify-stat2-modules.py`.
+
 ## v0.9.16 P2.4 · Halaman masuk dan ruang belajar
 
 - Halaman masuk menempatkan formulir lebih dulu, menampilkan status saat masuk diproses, dan menyediakan akses akun demo per peran.

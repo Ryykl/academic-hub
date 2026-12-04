@@ -34,7 +34,7 @@
   };
   function javaWebProgress() {
     try {
-      const meta = window.JWL_APP_API?.getProgress?.() || {};
+      const meta = window.JWL_APP_API?.getProgress?.('JWP') || {};
       const total = Array.isArray(window.JWL_COURSE_DATA) ? window.JWL_COURSE_DATA.reduce((n, chapter) => n + (Array.isArray(chapter.steps) ? chapter.steps.length : 0), 0) : 227;
       const completed = Array.isArray(meta.completed) ? new Set(meta.completed.map(String)).size : 0;
       const done = Math.min(completed, total);

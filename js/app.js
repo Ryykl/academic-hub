@@ -5,7 +5,15 @@
   if (window.AH_LMS_READY) await window.AH_LMS_READY;
   if (window.AH_COURSE_LESSONS_READY) await window.AH_COURSE_LESSONS_READY;
 
-  const chapters = Array.isArray(window.JWL_COURSE_DATA) ? window.JWL_COURSE_DATA : [];
+  const jwpChapters = Array.isArray(window.JWL_COURSE_DATA) ? window.JWL_COURSE_DATA : [];
+  // Bab mata kuliah lain (Statistik II, ADS, JK, OS, PBD2, PBO2) hanya tampil untuk akun yang punya akses ke mata kuliahnya.
+  // Urutan global mengikuti blok ID bab di konverter dan learning_progress.py.
+  const extraCourseGlobals = ['STAT2_COURSE_DATA', 'ADS_COURSE_DATA', 'JK_COURSE_DATA', 'OS_COURSE_DATA', 'PBD2_COURSE_DATA', 'PBO2_COURSE_DATA'];
+  const extraChapters = extraCourseGlobals
+    .flatMap(name => Array.isArray(window[name]) ? window[name] : [])
+    .filter(chapter => hasCourseAccess(chapter.courseId));
+  const chapters = [...jwpChapters, ...extraChapters];
+  const jwpChapterIds = new Set(jwpChapters.map(chapter => Number(chapter.id)));
   const availableSteps = chapters.flatMap(chapter =>
     (chapter.steps || []).map((step, stepIndex) => ({ chapterId: chapter.id, stepIndex, chapter, step }))
   );
@@ -177,6 +185,11 @@
   function totalCompleted() { return meta.completed.length; }
   function percentage(done, total) { return total ? Math.round((done / total) * 100) : null; }
   function chapterById(id) { return chapters.find(item => item.id === Number(id)); }
+  function chapterCourseId(id) { return chapterById(id)?.courseId || 'JWP'; }
+  // Navigasi sebelumnya/berikutnya tidak berpindah ke mata kuliah lain.
+  function sameCourseStep(candidate, chapterId) {
+    return candidate && chapterCourseId(candidate.chapterId) === chapterCourseId(chapterId) ? candidate : null;
+  }
   function flatIndex(chapterId, stepIndex) {
     return availableSteps.findIndex(item => item.chapterId === chapterId && item.stepIndex === stepIndex);
   }
@@ -358,7 +371,8 @@
     if (continueButton) {
       const hasIncompleteStep = availableSteps.some(item => !meta.completed.includes(activityKey(item.chapterId, item.stepIndex)));
       continueButton.disabled = !hasUsableLastActive && !hasIncompleteStep;
-      continueButton.textContent = hasUsableLastActive ? 'Lanjutkan Java Web' : hasIncompleteStep ? 'Mulai Java Web' : 'Materi selesai';
+      const lessonScope = extraChapters.length ? 'belajar' : 'Java Web';
+      continueButton.textContent = hasUsableLastActive ? `Lanjutkan ${lessonScope}` : hasIncompleteStep ? `Mulai ${lessonScope}` : 'Materi selesai';
     }
     updateProgressUI();
   }
@@ -520,7 +534,7 @@
     const context = currentStepContext();
     if (!context) return;
     const index = flatIndex(context.chapterId, context.stepIndex);
-    const next = availableSteps[index + direction];
+    const next = sameCourseStep(availableSteps[index + direction], context.chapterId);
     if (next) {
       selectStep(next.chapterId, next.stepIndex, { push: false, focus: true });
       window.scrollTo({ top: 0, behavior: motionEnabled() ? 'smooth' : 'auto' });
@@ -531,7 +545,8 @@
 
   function openEndOfAvailableContent() {
     const context = currentStepContext();
-    const allDone = totalCompleted() === availableSteps.length;
+    const scopeSteps = context ? availableSteps.filter(item => chapterCourseId(item.chapterId) === chapterCourseId(context.chapterId)) : availableSteps;
+    const allDone = scopeSteps.every(item => meta.completed.includes(activityKey(item.chapterId, item.stepIndex)));
     const nextOutline = context ? chapters.find(chapter => chapter.id > context.chapterId && !Array.isArray(chapter.steps)) : null;
     const selectedChapter = allDone ? (context?.chapterId || meta.lastActive.chapterId) : (nextOutline?.id || context?.chapterId || meta.lastActive.chapterId);
     showIndex(selectedChapter, true);
@@ -856,8 +871,8 @@
     const { chapter, step, chapterId, stepIndex, key } = context;
     const totalInChapter = chapter.steps.length;
     const globalIndex = flatIndex(chapterId, stepIndex);
-    const previous = availableSteps[globalIndex - 1];
-    const next = availableSteps[globalIndex + 1];
+    const previous = sameCourseStep(availableSteps[globalIndex - 1], chapterId);
+    const next = sameCourseStep(availableSteps[globalIndex + 1], chapterId);
     const typeLabels = { READING: 'Bacaan', CONCEPT: 'Konsep', GUIDED: chapterId <= 2 ? 'Latihan HTML' : 'Latihan terbimbing', CHALLENGE: chapterId <= 2 ? 'Coding challenge' : 'Tugas mandiri', CHECKPOINT: 'Knowledge check' };
     const type = typeLabels[step.type] || 'Materi';
     const quizQuestionCount = (step.blocks || []).reduce((count, block) => count + (block.type === 'quiz' ? (Array.isArray(block.questions) ? block.questions.length : (block.question ? 1 : 0)) : 0), 0);
@@ -894,7 +909,7 @@
           </details>
         </div>
       </header>
-      <div class="lesson-body">${quizQuestionCount && knowledgeLearnerId ? '<div class="knowledge-sync"><p data-knowledge-status role="status"></p><button type="button" class="text-link quiz-retry" data-knowledge-refresh hidden>Muat ulang riwayat</button></div>' : ''}${blocks}</div>
+      <div class="lesson-body">${quizQuestionCount && knowledgeLearnerId && chapterCourseId(chapterId) === 'JWP' ? '<div class="knowledge-sync"><p data-knowledge-status role="status"></p><button type="button" class="text-link quiz-retry" data-knowledge-refresh hidden>Muat ulang riwayat</button></div>' : ''}${blocks}</div>
       <footer class="lesson-footer">
         <div class="completion-area"><span class="completion-label">${completed ? 'Selesai' : 'Belum selesai'}</span><button class="complete-button ${completed ? 'completed' : ''}" id="markComplete" type="button" ${completionEligible ? '' : 'disabled'}>${completed ? 'Batalkan tanda selesai' : 'Tandai selesai'}</button><span class="completion-label" id="completionHint" ${completionEligible ? 'hidden' : ''}>${safe(completionHint)}</span></div>
         <nav class="lesson-navigation" aria-label="Navigasi langkah">
@@ -1441,7 +1456,7 @@
     state.emptyPrompt = false;
     state.error = '';
     const choice = state.selected;
-    if (knowledgeLearnerId) {
+    if (knowledgeLearnerId && chapterCourseId(context.chapterId) === 'JWP') {
       state.pending = true;
       refreshQuizQuestion(quizKey, questionIndex);
       const checking = quizQuestionElement(quizKey, questionIndex);
@@ -1727,6 +1742,11 @@
 
   function getTutorContext() {
     const lesson = currentStepContext();
+    const lessonCourse = lesson ? chapterCourseId(lesson.chapterId) : null;
+    if (lesson && lessonCourse !== 'JWP' && hasCourseAccess(lessonCourse)) {
+      // Tutor hanya memahami modul dan langkah Java Web; mata kuliah lain dikirim sebatas cakupan mata kuliah.
+      return { courseId:lessonCourse, stepTitle:lesson.step.title };
+    }
     if (lesson && hasCourseAccess('JWP')) {
       return { courseId:'JWP', moduleId:lesson.chapterId, stepId:lesson.step.id || lesson.key, stepIndex:lesson.stepIndex, stepTitle:lesson.step.title };
     }
@@ -1742,8 +1762,8 @@
     if (!match || !bootstrap?.authenticated) return false;
     const chapterId = Number(match[1]);
     const stepIndex = Number(match[2]);
-    if (!hasCourseAccess('JWP') || !isAvailable(chapterId, stepIndex)) {
-      announce('Rujukan langkah Java Web tidak tersedia untuk akun ini.');
+    if (!isAvailable(chapterId, stepIndex) || !hasCourseAccess(chapterCourseId(chapterId))) {
+      announce('Rujukan langkah belajar tidak tersedia untuk akun ini.');
       return false;
     }
     setRoute({ type:'lesson', chapterId, stepIndex }, {
@@ -2064,7 +2084,12 @@
     navigateAcademic,
     getRoute: () => ({ ...route }),
     getTutorContext,
-    getProgress: () => ({ completed: [...meta.completed] }),
+    // Tanpa argumen: semua langkah selesai. Dengan 'JWP': hanya langkah pada 21 bab Java Web.
+    getProgress: scope => ({
+      completed: scope === 'JWP'
+        ? meta.completed.filter(key => jwpChapterIds.has(Number(String(key).split(':')[0])))
+        : [...meta.completed]
+    }),
     continueLearning,
     showIndex: () => showIndex(meta.lastActive.chapterId, true),
     returnToAcademicHub,

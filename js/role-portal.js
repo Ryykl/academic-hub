@@ -689,7 +689,7 @@
     const curriculumTotal = curriculumSteps.length;
     let jwp = { done: 0, total: curriculumTotal, pct: 0 };
     try {
-      const meta = window.JWL_APP_API?.getProgress?.() || {};
+      const meta = window.JWL_APP_API?.getProgress?.('JWP') || {};
       const completed = Array.isArray(meta.completed) ? meta.completed : [];
       const normalized = new Set();
       completed.forEach(key => {
@@ -1144,7 +1144,7 @@
   function renderLearnerAnalytics(user) {
     let academic={completedMeetings:0}; try{academic=JSON.parse(localStorage.getItem('jwlAcademicHub_state_v1')||'{}');}catch(_){}
     const meetingDone=Array.isArray(academic.completedMeetings)?academic.completedMeetings.length:0;
-    const jwp=(()=>{try{const m=window.JWL_APP_API?.getProgress?.()||{};const total=(window.JWL_COURSE_DATA||[]).reduce((n,ch)=>n+(ch.steps||[]).length,0);return {done:Math.min(total,new Set(m.completed||[]).size),total};}catch(_){return {done:0,total:227};}})();
+    const jwp=(()=>{try{const m=window.JWL_APP_API?.getProgress?.('JWP')||{};const total=(window.JWL_COURSE_DATA||[]).reduce((n,ch)=>n+(ch.steps||[]).length,0);return {done:Math.min(total,new Set(m.completed||[]).size),total};}catch(_){return {done:0,total:227};}})();
     const enrolledCourses=visibleToLearner(user);
     const assignmentCount=state.assignments.filter(a=>a.status==='published'&&enrolled(user.id,a.courseId)).length;
     const submitted=state.submissions.filter(s=>s.userId===user.id).length;
@@ -1164,7 +1164,7 @@
   }
 
   function renderAchievements(user) {
-    const done=window.JWL_APP_API?.getProgress?.()?.completed?.length||0;
+    const done=window.JWL_APP_API?.getProgress?.('JWP')?.completed?.length||0;
     const submissions=state.submissions.filter(s=>s.userId===user.id).length;
     const notes=state.notes.filter(n=>n.userId===user.id).length;
     const visitedWorkspace=state.history.some(item=>item.userId===user.id&&item.page!=='achievements');
