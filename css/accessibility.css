@@ -1,0 +1,33 @@
+/* Kursor titik dan pengaturan aksesibilitas. */
+@font-face { font-family: 'OpenDyslexic'; src: url('../assets/fonts/opendyslexic/opendyslexic-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'OpenDyslexic'; src: url('../assets/fonts/opendyslexic/opendyslexic-latin-700-normal.woff2') format('woff2'); font-weight: 700 900; font-display: swap; }
+
+html.a11y-dot-on, html.a11y-dot-on *:not(input, textarea, select, [contenteditable="true"]) { cursor: none !important; }
+.a11y-dot { position: fixed; left: 0; top: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%;
+  background: rgba(255, 138, 76, .45); border: 1px solid rgba(255, 255, 255, .85); box-shadow: 0 0 0 1px rgba(0, 0, 0, .45);
+  pointer-events: none; z-index: 2147483647; opacity: 0; transition: width .15s, height .15s, margin .15s, background-color .15s; }
+.a11y-dot.is-visible { opacity: 1; }
+.a11y-dot.is-link { width: 26px; height: 26px; margin: -13px 0 0 -13px; background: rgba(255, 138, 76, .22); }
+.a11y-dot.is-down { background: rgba(255, 138, 76, .65); }
+
+html.a11y-dyslexic body, html.a11y-dyslexic body *:not(pre, pre *, code, code *, kbd, textarea) { font-family: 'OpenDyslexic', Arial, sans-serif !important; }
+html.a11y-spacing .main-content :is(p, li, td, th, dd, label), html.a11y-spacing main :is(p, li) { line-height: 1.9 !important; letter-spacing: .05em !important; word-spacing: .12em !important; }
+html.a11y-size-1 main { zoom: 1.12; }
+html.a11y-size-2 main { zoom: 1.25; }
+html.a11y-contrast body { filter: none; }
+html.a11y-contrast main :is(p, li, td, th, dd, small, span, label) { color: inherit !important; opacity: 1 !important; }
+html.a11y-contrast main { filter: contrast(1.2); }
+html.a11y-contrast :is(a, button, input, select, textarea, summary):focus-visible { outline: 3px solid #ffd400 !important; outline-offset: 2px; }
+html.a11y-links main a { text-decoration: underline !important; text-underline-offset: 3px; }
+html.a11y-calm *, html.a11y-calm *::before, html.a11y-calm *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+
+.a11y-toggle { position: fixed; right: 26px; bottom: 86px; z-index: 9000; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25); background: #1c1f24; color: #fff; font: 700 15px/1 Arial, sans-serif; box-shadow: 0 8px 24px rgba(0,0,0,.3); cursor: pointer; }
+.a11y-panel { position: fixed; right: 18px; bottom: 144px; z-index: 9001; width: min(320px, calc(100vw - 36px)); max-height: calc(100vh - 164px); overflow: auto; padding: 16px; border-radius: 16px; border: 1px solid rgba(255,255,255,.14); background: #16181c; color: #f4f4f5; font: 14px/1.5 Arial, sans-serif; box-shadow: 0 24px 60px rgba(0,0,0,.4); }
+.a11y-panel[hidden] { display: none; }
+.a11y-panel h2 { margin: 0 0 10px; font-size: 16px; color: inherit; }
+.a11y-panel label { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 36px; }
+.a11y-panel input[type="checkbox"] { width: 18px; height: 18px; accent-color: #ff8a4c; }
+.a11y-panel select, .a11y-panel button { min-height: 34px; border-radius: 8px; border: 1px solid #4b5058; background: #23262c; color: #fff; padding: 4px 10px; font: inherit; }
+.a11y-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid #34383f; }
+.a11y-status { margin: 8px 0 0; font-size: 12px; color: #c9ccd2; }
+@media print { .a11y-dot, .a11y-toggle, .a11y-panel { display: none !important; } }

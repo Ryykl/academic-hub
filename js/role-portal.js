@@ -24,8 +24,8 @@
     lastVisit: ''
   });
   const demoUsers = [
-    { id:'demo-learner', name:'Mahasiswa Demo', email:'learner@academichub.local', role:'learner', status:'active', studentId:'SI-2026-001', program:DATA.program },
-    { id:'demo-lecturer', name:'Dosen Demo', email:'lecturer@academichub.local', role:'lecturer', status:'active', employeeId:'DSN-DEMO' },
+    { id:'demo-learner', name:'Ibnu Fajril Huda', email:'learner@academichub.local', role:'learner', status:'active', studentId:'SI-2026-001', program:DATA.program },
+    { id:'demo-lecturer', name:'Angga Pramadjaya, S.Kom., M.M., M.Kom.', email:'lecturer@academichub.local', role:'lecturer', status:'active', employeeId:'DSN-DEMO' },
     { id:'demo-admin', name:'Administrator', email:'admin@academichub.local', role:'admin', status:'active', employeeId:'ADM-001' }
   ];
   let activeUserId = BOOT?.authenticated ? BOOT.user?.id : null;

@@ -35,8 +35,8 @@ function createContext(role, { saveState = async()=>({ok:true}), reload = () => 
     createElement:()=>stubElement()
   };
   const users = [
-    {id:'demo-learner',name:'Mahasiswa Demo',email:'learner@academichub.local',role:'learner',status:'active',studentId:'SI-001'},
-    {id:'demo-lecturer',name:'Dosen Demo',email:'lecturer@academichub.local',role:'lecturer',status:'active',employeeId:'DSN-001'},
+    {id:'demo-learner',name:'Ibnu Fajril Huda',email:'learner@academichub.local',role:'learner',status:'active',studentId:'SI-001'},
+    {id:'demo-lecturer',name:'Angga Pramadjaya, S.Kom., M.M., M.Kom.',email:'lecturer@academichub.local',role:'lecturer',status:'active',employeeId:'DSN-001'},
     {id:'demo-admin',name:'Administrator',email:'admin@academichub.local',role:'admin',status:'active',employeeId:'ADM-001'}
   ];
   const user = users.find(u=>u.role===role) || null;

@@ -34,7 +34,7 @@ const checks = [
   ['Data-derived hero bars do not animate away from their actual values', /\.ed-mini-bars\[data-data-chart="true"\] i\s*\{\s*animation:\s*none;\s*transform:\s*none\s*;?\s*\}/.test(motionCss)],
   ['Hero chart exposes a semantic label and empty-data state', role.includes('role="img" aria-label="${visualBars.length') && role.includes('ed-mini-bars-empty')],
   ['First Steps achievement depends on a recorded workspace visit', role.includes("state.history.some(item=>item.userId===user.id&&item.page!=='achievements')") && role.includes("['First Steps','Mengunjungi ruang akademik','✓',visitedWorkspace]") && !role.includes("['First Steps','Membuka ruang akademik','✓',true]")],
-  ['Intentional demo accounts remain available and named as demos', role.includes("name:'Mahasiswa Demo'") && role.includes("name:'Dosen Demo'") && role.includes("email:'admin@academichub.local'")],
+  ['Intentional demo accounts remain available with the chosen names', role.includes("name:'Ibnu Fajril Huda'") && role.includes("name:'Angga Pramadjaya, S.Kom., M.M., M.Kom.'") && role.includes("email:'admin@academichub.local'")],
   ['Functional empty states remain in the Learner portal', role.includes("empty('Belum ada materi yang dipublikasikan'") && role.includes("empty('Belum ada tugas aktif'") && role.includes('Belum ada agenda mendatang.')],
   ['RPS course structure remains intact: 21 chapters, all 21 with active Learning Steps', courseChapters.length===21 && courseChapters.filter(chapter=>Array.isArray(chapter.steps)&&chapter.steps.length>0).length===21 && courseChapters.filter(chapter=>(!Array.isArray(chapter.steps)||chapter.steps.length===0)&&Array.isArray(chapter.topics)&&chapter.summary).length===0]
 ];

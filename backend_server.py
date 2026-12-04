@@ -46,8 +46,8 @@ MAX_BODY = 45 * 1024 * 1024
 DB_LOCK = threading.RLock()
 
 DEMO_USERS = [
-    {"id": "demo-learner", "name": "Mahasiswa Demo", "email": "learner@academichub.local", "role": "learner", "password": "learner123", "status": "active", "studentId": "SI-2026-001", "program": "Sistem Informasi"},
-    {"id": "demo-lecturer", "name": "Dosen Demo", "email": "lecturer@academichub.local", "role": "lecturer", "password": "lecturer123", "status": "active", "employeeId": "DSN-DEMO", "assignedCourseIds": []},
+    {"id": "demo-learner", "name": "Ibnu Fajril Huda", "email": "learner@academichub.local", "role": "learner", "password": "learner123", "status": "active", "studentId": "SI-2026-001", "program": "Sistem Informasi"},
+    {"id": "demo-lecturer", "name": "Angga Pramadjaya, S.Kom., M.M., M.Kom.", "email": "lecturer@academichub.local", "role": "lecturer", "password": "lecturer123", "status": "active", "employeeId": "DSN-DEMO", "assignedCourseIds": []},
     {"id": "demo-admin", "name": "Administrator", "email": "admin@academichub.local", "role": "admin", "password": "admin123", "status": "active", "employeeId": "ADM-001"},
 ]
 RECORD_TYPES = ["materials", "assignments", "assessments", "submissions", "grades", "attendance", "announcements", "calendarEvents", "notes", "bookmarks", "history"]
@@ -236,6 +236,11 @@ def init_db() -> None:
                             (c["id"], c.get("code", ""), c["name"], int(c.get("sks", 3)), json_dumps(c)))
             con.execute("INSERT OR IGNORE INTO app_config(key,payload_json) VALUES('semester',?)", (json_dumps(default_state(seed)["semester"]),))
             con.execute("INSERT OR IGNORE INTO app_config(key,payload_json) VALUES('courseOverrides',?)", (json_dumps({}),))
+
+        # Rename the original placeholder accounts once; names edited later are kept.
+        for demo_id, old_name in (("demo-learner", "Mahasiswa Demo"), ("demo-lecturer", "Dosen Demo")):
+            new_name = next(u["name"] for u in DEMO_USERS if u["id"] == demo_id)
+            con.execute("UPDATE users SET name=? WHERE id=? AND name=?", (new_name, demo_id, old_name))
 
         am_init(con, seed)
         lms_init(con)
