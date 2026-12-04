@@ -10,8 +10,16 @@ from typing import Any
 
 
 COURSE_DATA = Path(__file__).resolve().parent / "js" / "course-data.js"
+# Bab mata kuliah lain tidak boleh bentrok dengan 21 bab Java Web: STAT2 memakai ID 22-35,
+# lalu satu blok 100 ID per mata kuliah (ADS 101+, JK 201+, OS 301+, PBD2 401+, PBO2 501+).
+# Berkas js/course-data-<kode>.js dibuat oleh tools/convert_lessons_to_modules.py --course <KODE>.
+EXTRA_COURSE_CODES = ("STAT2", "ADS", "JK", "OS", "PBD2", "PBO2")
+EXTRA_COURSE_DATA = tuple(
+    (code, Path(__file__).resolve().parent / "js" / f"course-data-{code.lower()}.js", f"window.{code}_COURSE_DATA =")
+    for code in EXTRA_COURSE_CODES
+)
 STEP_ID = re.compile(r"[A-Za-z0-9_-]{1,80}")
-STEP_KEY = re.compile(r"(\d{1,2}):([A-Za-z0-9_-]{1,80})")
+STEP_KEY = re.compile(r"(\d{1,3}):([A-Za-z0-9_-]{1,80})")
 OPERATION_ID = re.compile(r"[A-Za-z0-9_-]{1,100}")
 MAX_REVISION = (1 << 53) - 1
 
@@ -28,12 +36,30 @@ def init(con: sqlite3.Connection) -> None:
     """)
 
 
+def _read_chapters(path: Path, marker: str) -> list[dict]:
+    # The generated JS file is also the browser's source for step identities and order.
+    text = path.read_text(encoding="utf-8")
+    data = text.split(marker, 1)[1].strip().removesuffix(";")
+    return json.loads(data)
+
+
+@lru_cache(maxsize=1)
+def jwp_chapter_ids() -> frozenset[int]:
+    """ID bab Java Web saja; dipakai fitur yang khusus Java Web, misalnya Knowledge Check."""
+    return frozenset(chapter["id"] for chapter in _read_chapters(COURSE_DATA, "window.JWL_COURSE_DATA ="))
+
+
 @lru_cache(maxsize=1)
 def curriculum() -> dict[int, list[dict]]:
-    # The generated JS file is also the browser's source for step identities and order.
-    text = COURSE_DATA.read_text(encoding="utf-8")
-    data = text.split("window.JWL_COURSE_DATA =", 1)[1].strip().removesuffix(";")
-    return {chapter["id"]: chapter["steps"] for chapter in json.loads(data)}
+    chapters = {chapter["id"]: chapter["steps"] for chapter in _read_chapters(COURSE_DATA, "window.JWL_COURSE_DATA =")}
+    for course_id, path, marker in EXTRA_COURSE_DATA:
+        if not path.exists():
+            continue
+        for chapter in _read_chapters(path, marker):
+            if chapter["id"] in chapters:
+                raise ValueError(f"ID bab {chapter['id']} pada {course_id} bentrok dengan kurikulum lain.")
+            chapters[chapter["id"]] = chapter["steps"]
+    return chapters
 
 
 def integer(value: Any) -> int | None:

@@ -1,6 +1,7 @@
 window.STAT2_COURSE_DATA = [
   {
     "id": 22,
+    "courseId": "STAT2",
     "group": "Statistik II",
     "title": "Konsep Statistika Deskriptif",
     "description": "Organisasi, sajikan, dan ringkas data memakai klasifikasi data, ukuran pemusatan (mean, median, modus), serta ukuran penyebaran (rentang, varians, standar deviasi).",
@@ -133,6 +134,7 @@ window.STAT2_COURSE_DATA = [
   },
   {
     "id": 23,
+    "courseId": "STAT2",
     "group": "Statistik II",
     "title": "Konsep Statistika Inferensi",
     "description": "Terapkan konsep populasi, sampel representatif, distribusi sampling, estimasi parameter, interval kepercayaan, dan uji hipotesis (Galat Tipe I dan II).",
@@ -265,6 +267,7 @@ window.STAT2_COURSE_DATA = [
   },
   {
     "id": 24,
+    "courseId": "STAT2",
     "group": "Statistik II",
     "title": "Korelasi Product Moment Pearson",
     "description": "Hitung koefisien Pearson dari pasangan data kuantitatif, lalu jelaskan arah hubungan linier dan batas kesimpulannya.",
@@ -364,6 +367,7 @@ window.STAT2_COURSE_DATA = [
   },
   {
     "id": 25,
+    "courseId": "STAT2",
     "group": "Statistik II",
     "title": "Analisis Korelasi Rank Spearman",
     "description": "Hitung dan tafsirkan korelasi Rank Spearman (rho) untuk data ordinal atau data non-normal yang berhubungan secara monotonik.",
@@ -496,6 +500,7 @@ window.STAT2_COURSE_DATA = [
   },
   {
     "id": 26,
+    "courseId": "STAT2",
     "group": "Statistik II",
     "title": "Analisis Korelasi Point Serial",
     "description": "Hitung dan tafsirkan koefisien korelasi antara dua variabel berurutan (X dan Y), periksa asumsinya, serta pahami konteks serial waktu maupun point-biserial.",
@@ -628,6 +633,7 @@ window.STAT2_COURSE_DATA = [
   },
   {
     "id": 27,
+    "courseId": "STAT2",
     "group": "Statistik II",
     "title": "Analisis Ragam (ANOVA)",
     "description": "Terapkan ANOVA untuk membandingkan rata-rata lebih dari dua kelompok, bedakan ANOVA satu arah/dua arah/MANOVA, dan lakukan uji post-hoc.",
@@ -760,6 +766,7 @@ window.STAT2_COURSE_DATA = [
   },
   {
     "id": 28,
+    "courseId": "STAT2",
     "group": "Statistik II",
     "title": "Regresi Linier Sederhana",
     "description": "Susun persamaan regresi linier sederhana Y = a + bX, tafsirkan intersep dan kemiringan, serta evaluasi signifikansi model (Uji F, Uji t) dan R^2.",
@@ -892,6 +899,7 @@ window.STAT2_COURSE_DATA = [
   },
   {
     "id": 29,
+    "courseId": "STAT2",
     "group": "Statistik II",
     "title": "Korelasi Ganda",
     "description": "Analisis kekuatan hubungan simultan antara satu variabel dependen dengan dua atau lebih variabel independen, periksa asumsi multikolinearitas, dan tafsirkan R serta R^2.",
@@ -1024,6 +1032,7 @@ window.STAT2_COURSE_DATA = [
   },
   {
     "id": 30,
+    "courseId": "STAT2",
     "group": "Statistik II",
     "title": "Regresi Ganda",
     "description": "Susun model regresi berganda memakai OLS, uji signifikansi simultan (Uji F) dan parsial (Uji t), serta evaluasi asumsi dan keterbatasannya.",
@@ -1156,6 +1165,7 @@ window.STAT2_COURSE_DATA = [
   },
   {
     "id": 31,
+    "courseId": "STAT2",
     "group": "Statistik II",
     "title": "Korelasi Parsial",
     "description": "Hitung dan tafsirkan korelasi parsial untuk melihat hubungan murni antara dua variabel setelah mengontrol variabel pengganggu.",
@@ -1288,6 +1298,7 @@ window.STAT2_COURSE_DATA = [
   },
   {
     "id": 32,
+    "courseId": "STAT2",
     "group": "Statistik II",
     "title": "Uji Normalitas",
     "description": "Pilih dan tafsirkan uji normalitas Kolmogorov-Smirnov dan Shapiro-Wilk untuk menentukan kesiapan data bagi analisis parametrik atau perlunya transformasi.",
@@ -1420,6 +1431,7 @@ window.STAT2_COURSE_DATA = [
   },
   {
     "id": 33,
+    "courseId": "STAT2",
     "group": "Statistik II",
     "title": "Uji Linieritas",
     "description": "Evaluasi kelurusan hubungan antara variabel bebas dan terikat melalui uji grafik, regresi, dan analisis residual serta pahami pembacaan p-value secara tepat.",
@@ -1552,6 +1564,7 @@ window.STAT2_COURSE_DATA = [
   },
   {
     "id": 34,
+    "courseId": "STAT2",
     "group": "Statistik II",
     "title": "Uji Homogenitas",
     "description": "Pilih dan jalankan uji homogenitas varians (Levene, Bartlett, atau Fligner-Killeen) sesuai karakteristik data serta tafsirkan implikasinya bagi ANOVA.",
@@ -1684,6 +1697,7 @@ window.STAT2_COURSE_DATA = [
   },
   {
     "id": 35,
+    "courseId": "STAT2",
     "group": "Statistik II",
     "title": "Uji Validitas",
     "description": "Bedakan validitas konten, kriteria, dan konstruk serta terapkan lima langkah pengujian validitas dan teknik analisis statistiknya.",

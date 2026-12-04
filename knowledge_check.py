@@ -5,12 +5,12 @@ import json
 import re
 from datetime import datetime
 
-from learning_progress import curriculum, get_step
+from learning_progress import curriculum, get_step, jwp_chapter_ids
 from lms_management import can_access_course
 
 
 ATTEMPT_ID = re.compile(r'[a-zA-Z0-9_-]{1,100}')
-STEP_KEY = re.compile(r'([1-9][0-9]?):([a-zA-Z0-9_-]{1,100})')
+STEP_KEY = re.compile(r'([1-9][0-9]{0,2}):([a-zA-Z0-9_-]{1,100})')
 
 # Assigned to the actual question order in each module's formative check.
 REVIEW_STEPS = {
@@ -69,6 +69,9 @@ def questions(block):
 
 def locate_question(chapter_id, step_key, block_index, question_index):
     if type(chapter_id) is not int or not isinstance(step_key, str):
+        raise ValueError('Langkah Knowledge Check tidak valid.')
+    if chapter_id not in jwp_chapter_ids():
+        # Knowledge Check tersimpan hanya berlaku untuk kurikulum Java Web.
         raise ValueError('Langkah Knowledge Check tidak valid.')
     match = STEP_KEY.fullmatch(step_key)
     if not match or int(match[1]) != chapter_id:

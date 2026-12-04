@@ -1,7 +1,8 @@
-"""Konversi sources/course_lessons/stat2-*.json menjadi modul gaya JWL_COURSE_DATA.
+"""Konversi sources/course_lessons/<kode>-*.json menjadi modul gaya JWL_COURSE_DATA.
 
+Satu konverter untuk semua mata kuliah di COURSES. Pilih dengan --course (bawaan STAT2).
 Skrip ini hanya membaca berkas sumber dan menulis berkas baru ke _draft/.
-Berkas yang sudah ada tidak pernah ditimpa.
+Berkas yang sudah ada tidak pernah ditimpa kecuali dengan --force.
 """
 from __future__ import annotations
 
@@ -9,32 +10,89 @@ import argparse
 import json
 import re
 import sys
+from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LESSONS_DIR = ROOT / "sources" / "course_lessons"
-DEFAULT_OUTPUT = ROOT / "_draft" / "course-data-stat2.js"
-COURSE_ID = "STAT2"
-GROUP = "Statistik II"
 WORDS_PER_MINUTE = 180
-# js/app.js builds progress keys as `${chapterId}:${step.id || stepIndex}` and
-# learning_progress.py only accepts a 1-2 digit chapter number (STEP_KEY).
-# Java Web owns chapters 1-21, so STAT2 starts at 22 to avoid key collisions.
-CHAPTER_ID_BASE = 21
+# js/app.js builds progress keys as `${chapterId}:${step.id || stepIndex}` and the
+# server (learning_progress.py, knowledge_check.py) validates the chapter number
+# with STEP_KEY. Chapter IDs must stay unique across ALL courses and <= MAX_CHAPTER_ID.
+MAX_CHAPTER_ID = 999
 
 
-def load_lessons() -> list[dict]:
-    pattern = f"{COURSE_ID.lower()}-*.json"
+@dataclass(frozen=True)
+class Course:
+    course_id: str
+    group: str          # nama grup di pembaca belajar
+    chapter_base: int   # ID bab = chapter_base + meetingNo
+    ppt_label: str      # awalan label sumber slide
+    capacity: int       # jumlah pertemuan maksimum sebelum menabrak blok ID berikutnya
+
+    @property
+    def global_name(self) -> str:
+        return f"{self.course_id}_COURSE_DATA"
+
+    @property
+    def output_name(self) -> str:
+        return f"course-data-{self.course_id.lower()}.js"
+
+
+# Java Web (JWP) memakai bab 1-21 dan STAT2 bab 22-35 (basis 21, dipertahankan agar progres
+# tersimpan tetap valid). Mata kuliah baru memakai blok 100 ID tersendiri supaya penambahan
+# pertemuan di satu mata kuliah tidak menggeser ID mata kuliah lain.
+# Nama grup mengikuti nama mata kuliah di js/academic-data.js (diperiksa oleh tests/verify-stat2-modules.py).
+COURSES: dict[str, Course] = {c.course_id: c for c in (
+    Course("STAT2", "Statistik II", 21, "PPT Statistik II", 78),
+    Course("ADS", "Algoritma dan Struktur Data", 100, "PPT Algoritma dan Struktur Data", 99),
+    Course("JK", "Jaringan Komputer", 200, "PPT Jaringan Komputer", 99),
+    Course("OS", "Sistem Operasi", 300, "PPT Sistem Operasi", 99),
+    Course("PBD2", "Perancangan Basis Data 2", 400, "PPT Perancangan Basis Data 2", 99),
+    Course("PBO2", "Pemrograman Berorientasi Obyek 2", 500, "PPT Pemrograman Berorientasi Obyek 2", 99),
+)}
+
+# Kompatibilitas dengan kode/tes yang masih mengimpor konstanta lama.
+COURSE_ID = "STAT2"
+GROUP = COURSES[COURSE_ID].group
+CHAPTER_ID_BASE = COURSES[COURSE_ID].chapter_base
+DEFAULT_OUTPUT = ROOT / "_draft" / COURSES[COURSE_ID].output_name
+
+
+def get_course(course_id: str) -> Course:
+    try:
+        return COURSES[course_id.upper()]
+    except KeyError:
+        raise SystemExit(f"Mata kuliah {course_id!r} tidak dikenal. Pilihan: {', '.join(COURSES)}.") from None
+
+
+def check_id_ranges() -> None:
+    """Pastikan blok ID antarmata kuliah tidak bertumpang tindih dan tidak melewati batas server."""
+    spans = sorted((c.chapter_base + 1, c.chapter_base + c.capacity, c.course_id) for c in COURSES.values())
+    previous_end, previous_id = 21, "JWP"  # Java Web: bab 1-21
+    for start, end, course_id in spans:
+        if start <= previous_end:
+            raise SystemExit(f"Blok ID {course_id} ({start}-{end}) bertumpang tindih dengan {previous_id}.")
+        if end > MAX_CHAPTER_ID:
+            raise SystemExit(f"Blok ID {course_id} ({start}-{end}) melewati MAX_CHAPTER_ID={MAX_CHAPTER_ID}.")
+        previous_end, previous_id = end, course_id
+
+
+def load_lessons(course_id: str = COURSE_ID) -> list[dict]:
+    course = get_course(course_id)
+    pattern = f"{course.course_id.lower()}-*.json"
     lessons = [json.loads(path.read_text(encoding="utf-8")) for path in sorted(LESSONS_DIR.glob(pattern))]
     if not lessons:
         raise SystemExit(f"Tidak ada berkas {pattern} di {LESSONS_DIR}.")
     seen: set[int] = set()
     for lesson in lessons:
-        if lesson.get("courseId") != COURSE_ID:
+        if lesson.get("courseId") != course.course_id:
             raise SystemExit(f"courseId tidak sesuai pada pertemuan {lesson.get('meetingNo')}.")
         meeting = lesson.get("meetingNo")
         if not isinstance(meeting, int) or meeting < 1:
             raise SystemExit("meetingNo harus bilangan bulat positif.")
+        if meeting > course.capacity:
+            raise SystemExit(f"meetingNo {meeting} melebihi kapasitas {course.capacity} bab untuk {course.course_id}.")
         if meeting in seen:
             raise SystemExit(f"meetingNo ganda: {meeting}.")
         seen.add(meeting)
@@ -140,7 +198,8 @@ def practice_step(practice: dict | None) -> dict | None:
     return {"title": "Latihan interpretasi", "type": "CHECKPOINT", "duration": "2 min", "blocks": blocks}
 
 
-def chapter_from_lesson(lesson: dict) -> dict:
+def chapter_from_lesson(lesson: dict, course_id: str | None = None) -> dict:
+    course = get_course(course_id or lesson.get("courseId") or COURSE_ID)
     steps = [section_step(section, index) for index, section in enumerate(lesson.get("sections", []))]
     if not steps:
         raise SystemExit(f"Pertemuan {lesson['meetingNo']} tidak memiliki sections.")
@@ -157,13 +216,14 @@ def chapter_from_lesson(lesson: dict) -> dict:
     if practice:
         steps.append(practice)
 
-    chapter_id = CHAPTER_ID_BASE + lesson["meetingNo"]
+    chapter_id = course.chapter_base + lesson["meetingNo"]
     for index, step in enumerate(steps, start=1):
         step["id"] = f"m{chapter_id}-s{index:02d}"
 
     chapter = {
         "id": chapter_id,
-        "group": GROUP,
+        "courseId": course.course_id,
+        "group": course.group,
         "title": str(lesson.get("title", "")).strip(),
         "description": str(lesson.get("objective", "")).strip(),
     }
@@ -171,7 +231,7 @@ def chapter_from_lesson(lesson: dict) -> dict:
     ppt_file = str(lesson.get("pptFile", "")).strip()
     if ppt_file:
         chapter["sourceFiles"] = [ppt_file]
-        source_label = f"PPT Statistik II pertemuan {lesson['meetingNo']}"
+        source_label = f"{course.ppt_label} pertemuan {lesson['meetingNo']}"
         for step in steps:
             step["sourceSlides"] = source_label
 
@@ -179,25 +239,31 @@ def chapter_from_lesson(lesson: dict) -> dict:
     return chapter
 
 
-def render(chapters: list[dict]) -> str:
+def render(chapters: list[dict], course_id: str = COURSE_ID) -> str:
     body = json.dumps(chapters, ensure_ascii=False, indent=2)
-    return f"window.STAT2_COURSE_DATA = {body};\n"
+    return f"window.{get_course(course_id).global_name} = {body};\n"
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--course", default=COURSE_ID, help=f"kode mata kuliah: {', '.join(COURSES)} (bawaan {COURSE_ID})")
+    parser.add_argument("--output", type=Path, default=None, help="bawaan: _draft/course-data-<kode>.js")
     parser.add_argument("--force", action="store_true", help="izinkan menimpa berkas keluaran yang sudah ada")
     args = parser.parse_args()
 
-    output = args.output if args.output.is_absolute() else ROOT / args.output
+    check_id_ranges()
+    course = get_course(args.course)
+    output = args.output or ROOT / "_draft" / course.output_name
+    output = output if output.is_absolute() else ROOT / output
     if output.exists() and not args.force:
         raise SystemExit(f"Berkas {output} sudah ada. Hapus manual atau jalankan dengan --force.")
 
-    chapters = [chapter_from_lesson(lesson) for lesson in load_lessons()]
+    chapters = [chapter_from_lesson(lesson, course.course_id) for lesson in load_lessons(course.course_id)]
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(render(chapters), encoding="utf-8")
-    print(f"Ditulis {output} ({len(chapters)} chapter).")
+    # Selalu LF agar keluaran identik di Windows dan Linux (write_text di Windows menulis CRLF).
+    with output.open("w", encoding="utf-8", newline="\n") as handle:
+        handle.write(render(chapters, course.course_id))
+    print(f"Ditulis {output} ({len(chapters)} chapter, {course.course_id}).")
     return 0
 
 
