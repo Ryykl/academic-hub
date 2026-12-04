@@ -1,0 +1,132 @@
+{
+  "courseId": "PBO2",
+  "meetingNo": 4,
+  "version": 1,
+  "title": "Java Swing: Window dan Swing Menu",
+  "provenance": "Latihan tambahan Academic Hub. Topik dan capaian pertemuan 4 mengikuti RPS Pemrograman Berorientasi Obyek 2, halaman PDF 3. Isi penjelasan, contoh, dan soal dikembangkan oleh Academic Hub dari topik RPS tersebut, bukan dari PPT dosen.",
+  "sourcePage": 3,
+  "objective": "Identifikasi dan gunakan komponen Swing Window (JFrame, JDialog, JPanel) serta Swing Menu (JMenuBar, JMenu, JMenuItem, JPopupMenu) beserta dialog bawaan JOptionPane.",
+  "sections": [
+    {
+      "title": "Window: JFrame, JDialog, dan JPanel",
+      "text": "JFrame adalah jendela utama aplikasi dengan bilah judul, tombol tutup, dan content pane tempat komponen ditambahkan. JDialog adalah jendela sekunder yang biasanya bergantung pada jendela lain dan dapat bersifat modal (menghalangi interaksi dengan jendela induk sampai ditutup). JPanel adalah kontainer tanpa bingkai untuk mengelompokkan komponen dan menyusunnya dengan layout sendiri, sehingga antarmuka kompleks dibangun dari panel bersarang.",
+      "points": [
+        "setTitle, setSize, dan pack: mengatur judul dan ukuran. pack() menyesuaikan ukuran dengan isi.",
+        "setLocationRelativeTo(null): menaruh jendela di tengah layar.",
+        "setDefaultCloseOperation: EXIT_ON_CLOSE mengakhiri aplikasi, DISPOSE_ON_CLOSE hanya menutup jendela itu, HIDE_ON_CLOSE menyembunyikannya.",
+        "setResizable(false): melarang pengguna mengubah ukuran jendela."
+      ]
+    },
+    {
+      "title": "Struktur menu: bilah, menu, dan item",
+      "text": "Menu disusun dari tiga tingkat. JMenuBar dipasang pada jendela dengan setJMenuBar. Di dalamnya ada JMenu (misalnya Berkas, Edit, Bantuan), dan di dalam JMenu ada JMenuItem sebagai perintah. Jenis item lain: JCheckBoxMenuItem (pilihan hidup atau mati), JRadioButtonMenuItem (satu dari beberapa pilihan), dan JSeparator untuk garis pemisah. Dua kemudahan akses papan ketik penting bagi pengguna: mnemonic (huruf bergaris bawah yang dipakai bersama Alt) dan accelerator (pintasan langsung seperti Ctrl+S).",
+      "code": {
+        "language": "java",
+        "caption": "Jendela dengan menu Berkas, pilihan, pintasan, dan konfirmasi keluar.",
+        "code": "import javax.swing.*;\nimport java.awt.event.KeyEvent;\nimport java.awt.event.InputEvent;\n\npublic class AplikasiMenu {\n    public static void main(String[] args) {\n        SwingUtilities.invokeLater(() -> {\n            JFrame frame = new JFrame(\"Aplikasi Menu\");\n            frame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);\n            JTextArea area = new JTextArea();\n            frame.add(new JScrollPane(area));\n\n            JMenuBar bar = new JMenuBar();\n            JMenu berkas = new JMenu(\"Berkas\");\n            berkas.setMnemonic(KeyEvent.VK_B);\n\n            JMenuItem baru = new JMenuItem(\"Baru\");\n            baru.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_N, InputEvent.CTRL_DOWN_MASK));\n            baru.addActionListener(e -> area.setText(\"\"));\n\n            JCheckBoxMenuItem bungkus = new JCheckBoxMenuItem(\"Bungkus baris\");\n            bungkus.addActionListener(e -> area.setLineWrap(bungkus.isSelected()));\n\n            JMenuItem keluar = new JMenuItem(\"Keluar\");\n            keluar.addActionListener(e -> keluarAplikasi(frame));\n\n            berkas.add(baru);\n            berkas.add(bungkus);\n            berkas.addSeparator();\n            berkas.add(keluar);\n            bar.add(berkas);\n            frame.setJMenuBar(bar);\n\n            frame.addWindowListener(new java.awt.event.WindowAdapter() {\n                @Override public void windowClosing(java.awt.event.WindowEvent e) { keluarAplikasi(frame); }\n            });\n            frame.setSize(480, 320);\n            frame.setLocationRelativeTo(null);\n            frame.setVisible(true);\n        });\n    }\n\n    static void keluarAplikasi(JFrame frame) {\n        int pilih = JOptionPane.showConfirmDialog(frame, \"Keluar dari aplikasi?\", \"Konfirmasi\",\n                JOptionPane.YES_NO_OPTION);\n        if (pilih == JOptionPane.YES_OPTION) frame.dispose();\n    }\n}"
+      }
+    },
+    {
+      "title": "Popup menu dan dialog bawaan",
+      "text": "JPopupMenu adalah menu konteks yang muncul saat klik kanan. Cara paling singkat memasangnya adalah setComponentPopupMenu pada komponen. JOptionPane menyediakan dialog siap pakai sehingga tidak perlu membuat JDialog sendiri untuk kebutuhan umum.",
+      "points": [
+        "showMessageDialog: memberi tahu pengguna, dengan ikon informasi, peringatan, atau galat.",
+        "showConfirmDialog: bertanya ya atau tidak dan mengembalikan pilihan.",
+        "showInputDialog: meminta satu nilai teks dari pengguna.",
+        "Argumen pertama adalah komponen induk (agar dialog tampil di atas jendela itu), atau null untuk di tengah layar."
+      ],
+      "code": {
+        "language": "java",
+        "caption": "Menu konteks pada area teks dan dialog masukan.",
+        "code": "JPopupMenu popup = new JPopupMenu();\nJMenuItem salin = new JMenuItem(\"Salin semua\");\nsalin.addActionListener(e -> {\n    area.selectAll();\n    area.copy();\n});\npopup.add(salin);\narea.setComponentPopupMenu(popup);\n\nString nama = JOptionPane.showInputDialog(frame, \"Nama Anda:\");\nif (nama != null && !nama.isBlank())\n    JOptionPane.showMessageDialog(frame, \"Halo, \" + nama, \"Sapaan\", JOptionPane.INFORMATION_MESSAGE);"
+      },
+      "callout": {
+        "title": "Fragmen",
+        "text": "Potongan di atas melengkapi contoh AplikasiMenu dan memakai variabel area dan frame dari contoh tersebut."
+      }
+    },
+    {
+      "title": "Merancang menu yang baik",
+      "text": "Menu yang baik mengikuti kebiasaan pengguna. Letakkan Berkas di paling kiri dan Bantuan di paling kanan, kelompokkan perintah yang berhubungan dengan pemisah, dan beri pintasan standar (Ctrl+N, Ctrl+S, Ctrl+Q) pada perintah yang sering dipakai. Nama item harus berupa kata kerja yang jelas, dan perintah yang membutuhkan dialog lanjutan diakhiri tanda elipsis seperti \"Simpan sebagai...\". Nonaktifkan item yang tidak berlaku saat itu dengan setEnabled(false) alih-alih menyembunyikannya, agar pengguna tahu fitur itu ada. Untuk perubahan yang tidak dapat dibatalkan, selalu minta konfirmasi."
+    }
+  ],
+  "formula": "JFrame -> setJMenuBar(JMenuBar) -> JMenu -> JMenuItem;  mnemonic = Alt + huruf,  accelerator = pintasan langsung",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Urutan hierarki komponen menu pada Swing yang benar adalah...",
+        "choices": [
+          [
+            "a",
+            "JMenuBar berisi JMenu, dan JMenu berisi JMenuItem"
+          ],
+          [
+            "b",
+            "JMenuItem berisi JMenuBar"
+          ],
+          [
+            "c",
+            "JMenu berisi JFrame"
+          ],
+          [
+            "d",
+            "JMenuBar langsung berisi JMenuItem"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Bilah menu menampung menu, dan setiap menu menampung item perintah."
+      },
+      {
+        "id": "q2",
+        "prompt": "Opsi setDefaultCloseOperation yang hanya menutup satu jendela tanpa mengakhiri aplikasi adalah...",
+        "choices": [
+          [
+            "a",
+            "DISPOSE_ON_CLOSE"
+          ],
+          [
+            "b",
+            "EXIT_ON_CLOSE"
+          ],
+          [
+            "c",
+            "DO_NOTHING_ON_CLOSE"
+          ],
+          [
+            "d",
+            "Tidak ada, Java selalu mengakhiri aplikasi"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "DISPOSE_ON_CLOSE melepas jendela itu saja. EXIT_ON_CLOSE mengakhiri seluruh aplikasi."
+      },
+      {
+        "id": "q3",
+        "prompt": "Dialog modal berarti...",
+        "choices": [
+          [
+            "a",
+            "menghalangi interaksi dengan jendela induk sampai dialog ditutup"
+          ],
+          [
+            "b",
+            "dapat dipindahkan ke layar lain secara otomatis"
+          ],
+          [
+            "c",
+            "tidak dapat ditutup"
+          ],
+          [
+            "d",
+            "berjalan di thread terpisah"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Dialog modal menahan input ke jendela induk, cocok untuk meminta keputusan yang harus diselesaikan dahulu."
+      }
+    ]
+  }
+}

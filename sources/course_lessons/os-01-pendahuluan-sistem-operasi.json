@@ -1,0 +1,134 @@
+{
+  "courseId": "OS",
+  "meetingNo": 1,
+  "version": 1,
+  "title": "Pendahuluan Sistem Operasi",
+  "provenance": "Latihan tambahan Academic Hub. Topik dan capaian pertemuan 1 mengikuti RPS Sistem Operasi, halaman PDF 2. Isi penjelasan, contoh, dan soal dikembangkan oleh Academic Hub dari topik RPS tersebut, bukan dari PPT dosen.",
+  "sourcePage": 2,
+  "objective": "Jelaskan fungsi dan peran sistem operasi sebagai pengelola sumber daya, bedakan jenis-jenisnya, dan terangkan perbedaan mode user dan mode kernel beserta system call.",
+  "sections": [
+    {
+      "title": "Apa itu sistem operasi",
+      "text": "Sistem operasi (SO) adalah perangkat lunak yang berada di antara pengguna atau aplikasi dan perangkat keras. Ia memiliki dua peran yang saling melengkapi. Sebagai mesin yang diperluas (extended machine), SO menyembunyikan kerumitan perangkat keras: aplikasi cukup meminta \"baca berkas ini\" tanpa tahu merek disk atau cara kerja kontrolernya. Sebagai pengelola sumber daya (resource manager), SO membagi CPU, memori, penyimpanan, perangkat I/O, dan jaringan di antara banyak program secara adil, aman, dan efisien. Tanpa SO, setiap program harus mengurus perangkat keras sendiri dan dua program yang berjalan bersamaan akan saling merusak."
+    },
+    {
+      "title": "Fungsi utama sistem operasi",
+      "text": "Tugas SO dapat dikelompokkan menjadi beberapa bidang yang menjadi kerangka mata kuliah ini.",
+      "points": [
+        "Manajemen proses: membuat, menjadwalkan, menyinkronkan, dan mengakhiri proses (deadlock, concurrency, dan scheduling CPU pada pertemuan 11, 13, dan 14).",
+        "Manajemen memori: mengalokasikan dan melindungi ruang memori, termasuk memori virtual (pertemuan 4).",
+        "Manajemen berkas dan penyimpanan: struktur direktori, izin akses, dan penyimpanan permanen.",
+        "Manajemen perangkat I/O: driver, buffering, dan penjadwalan akses (pertemuan 5).",
+        "Proteksi dan keamanan: memisahkan pengguna dan proses serta mengendalikan akses (pertemuan 7).",
+        "Antarmuka pengguna: antarmuka baris perintah (CLI) dan grafis (GUI), serta antarmuka program berupa system call."
+      ]
+    },
+    {
+      "title": "Perkembangan dan jenis sistem operasi",
+      "text": "Sistem operasi berkembang mengikuti perangkat keras. Generasi awal memproses pekerjaan secara batch tanpa interaksi. Multiprogramming menjaga CPU tetap sibuk dengan menyimpan beberapa pekerjaan di memori. Time-sharing memberi tiap pengguna irisan waktu CPU sehingga tampak interaktif. Munculnya komputer pribadi, ponsel, dan komputasi awan membawa SO ke bentuk yang kita pakai sekarang.",
+      "points": [
+        "Batch: pekerjaan dikumpulkan lalu dijalankan berurutan tanpa interaksi.",
+        "Time-sharing atau multitasking: banyak proses bergantian memakai CPU dengan irisan waktu pendek.",
+        "Real-time: menjamin respons dalam batas waktu tertentu. Hard real-time (misalnya kendali pesawat) tidak boleh terlambat sama sekali, soft real-time (misalnya pemutar video) menoleransi keterlambatan kecil.",
+        "Terdistribusi: banyak komputer bekerja sebagai satu sistem, dibahas pada pertemuan 17.",
+        "Embedded dan mobile: dirancang untuk sumber daya terbatas dan perangkat khusus, misalnya Android dan RTOS pada mikrokontroler."
+      ]
+    },
+    {
+      "title": "Mode user, mode kernel, dan system call",
+      "text": "Agar program yang salah atau jahat tidak merusak sistem, prosesor menyediakan setidaknya dua mode. Pada mode kernel, kode boleh menjalankan semua instruksi, termasuk mengakses perangkat dan mengatur memori. Pada mode user, instruksi berbahaya itu dilarang. Aplikasi berjalan di mode user. Ketika aplikasi memerlukan layanan yang hanya boleh dikerjakan kernel, misalnya membuka berkas, ia melakukan system call. Instruksi khusus (trap) memindahkan eksekusi ke kernel, kernel memeriksa permintaan dan menjalankannya, lalu mengembalikan kendali ke mode user. Dengan cara ini kernel menjadi satu-satunya pintu resmi menuju perangkat keras.",
+      "code": {
+        "language": "bash",
+        "caption": "Melihat system call yang dipakai perintah cat pada Linux.",
+        "code": "# membuat berkas contoh lalu menelusuri system call yang dipanggil cat\necho \"halo\" > catatan.txt\nstrace -e trace=openat,read,write cat catatan.txt\n\n# keluaran (disingkat) menunjukkan rangkaian system call:\n# openat(AT_FDCWD, \"catatan.txt\", O_RDONLY) = 3\n# read(3, \"halo\\n\", 131072)                  = 5\n# write(1, \"halo\\n\", 5)                      = 5"
+      },
+      "callout": {
+        "title": "Dua mode, satu aturan",
+        "text": "Setiap system call mengubah mode dari user ke kernel dan kembali. Perpindahan ini memerlukan biaya, itulah sebabnya program yang sering melakukan system call kecil lebih lambat daripada yang membaca data dalam potongan besar."
+      }
+    },
+    {
+      "title": "Proses menyalakan komputer dan contoh sistem operasi",
+      "text": "Saat komputer dinyalakan, firmware (BIOS atau UEFI) menguji perangkat keras lalu memuat bootloader dari penyimpanan. Bootloader memuat kernel ke memori, kernel menginisialisasi perangkat dan memori, lalu menjalankan proses pertama pada ruang user (misalnya systemd pada Linux). Proses pertama itu memulai layanan lain sampai layar login muncul. Contoh SO yang banyak dipakai adalah Linux (server, Android, embedded), Windows, macOS, dan iOS. Ketika membandingkannya, bedakan kernel (inti yang berjalan di mode kernel) dari sistem operasi secara keseluruhan (kernel ditambah pustaka, utilitas, dan antarmuka pengguna)."
+    }
+  ],
+  "formula": "Sistem operasi = mesin yang diperluas (abstraksi) + pengelola sumber daya;  aplikasi (mode user) -> system call -> kernel (mode kernel) -> perangkat keras",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Mengapa aplikasi harus memakai system call untuk mengakses perangkat keras?",
+        "choices": [
+          [
+            "a",
+            "Karena instruksi akses perangkat hanya boleh dijalankan pada mode kernel demi proteksi sistem"
+          ],
+          [
+            "b",
+            "Karena aplikasi tidak memiliki memori"
+          ],
+          [
+            "c",
+            "Karena system call lebih cepat daripada instruksi biasa"
+          ],
+          [
+            "d",
+            "Karena perangkat keras hanya dapat dipakai satu program seumur hidup"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Mode user membatasi instruksi berbahaya. System call adalah pintu resmi ke kernel yang memeriksa permintaan lebih dulu."
+      },
+      {
+        "id": "q2",
+        "prompt": "Sistem kendali rem pesawat harus merespons dalam batas waktu mutlak. Jenis sistem operasinya adalah...",
+        "choices": [
+          [
+            "a",
+            "hard real-time"
+          ],
+          [
+            "b",
+            "batch"
+          ],
+          [
+            "c",
+            "time-sharing"
+          ],
+          [
+            "d",
+            "soft real-time"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Pada hard real-time keterlambatan satu kali pun dianggap kegagalan. Soft real-time menoleransi keterlambatan kecil."
+      },
+      {
+        "id": "q3",
+        "prompt": "Peran sistem operasi sebagai resource manager berarti...",
+        "choices": [
+          [
+            "a",
+            "membagi CPU, memori, dan perangkat I/O di antara banyak program secara adil dan aman"
+          ],
+          [
+            "b",
+            "menyediakan bahasa pemrograman bagi pengguna"
+          ],
+          [
+            "c",
+            "menggantikan peran perangkat keras"
+          ],
+          [
+            "d",
+            "menyimpan seluruh program di BIOS"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Pengelolaan sumber daya bersama adalah fungsi inti SO. Menyembunyikan kerumitan perangkat keras adalah peran sebagai mesin yang diperluas."
+      }
+    ]
+  }
+}

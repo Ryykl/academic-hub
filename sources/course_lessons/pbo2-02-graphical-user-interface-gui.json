@@ -1,0 +1,134 @@
+{
+  "courseId": "PBO2",
+  "meetingNo": 2,
+  "version": 1,
+  "title": "Graphical User Interface (GUI)",
+  "provenance": "Latihan tambahan Academic Hub. Topik dan capaian pertemuan 2 mengikuti RPS Pemrograman Berorientasi Obyek 2, halaman PDF 2. Isi penjelasan, contoh, dan soal dikembangkan oleh Academic Hub dari topik RPS tersebut, bukan dari PPT dosen.",
+  "sourcePage": 2,
+  "objective": "Pahami karakteristik GUI: komponen, pemrograman berbasis event, prinsip desain antarmuka, dan pilihan toolkit GUI Java.",
+  "sections": [
+    {
+      "title": "Apa itu GUI dan bedanya dengan CLI",
+      "text": "Antarmuka baris perintah (CLI) meminta pengguna mengetik perintah dan program mengendalikan alur: program bertanya, pengguna menjawab. Pada antarmuka grafis (GUI), pengguna berinteraksi dengan elemen visual (jendela, menu, tombol, kotak teks, tabel) memakai papan ketik dan penunjuk, dan pengguna yang mengendalikan alur. GUI lebih mudah dipelajari dan cocok untuk banyak tugas, tetapi pemrogramannya lebih kompleks karena program harus siap menerima aksi apa pun dari pengguna kapan saja. Aplikasi administrasi, kasir, dan inventaris adalah contoh aplikasi desktop yang hampir selalu memakai GUI."
+    },
+    {
+      "title": "Karakteristik GUI",
+      "text": "Beberapa ciri khas membedakan program GUI dari program konsol biasa.",
+      "points": [
+        "Berbasis komponen: antarmuka dirakit dari komponen siap pakai yang dapat dikonfigurasi dan disusun.",
+        "Berbasis event (event-driven): program menunggu kejadian seperti klik, ketikan, atau perubahan ukuran jendela, lalu menjalankan penangan (handler) yang sesuai.",
+        "Responsif: antarmuka harus tetap tanggap meskipun ada proses di belakang layar.",
+        "Hierarki kontainer: komponen diletakkan dalam kontainer (jendela, panel) yang dapat bersarang.",
+        "Konsisten dengan platform: perilaku mengikuti kebiasaan pengguna, misalnya Ctrl+S untuk menyimpan."
+      ]
+    },
+    {
+      "title": "Pemrograman berbasis event",
+      "text": "Pada program konsol alurnya linear dari baris pertama ke terakhir. Pada GUI, setelah antarmuka ditampilkan, program masuk ke perulangan penerima event. Setiap aksi pengguna menghasilkan event yang diteruskan ke pendengar (listener) yang didaftarkan pada komponen. Tiga unsur selalu hadir: sumber event (misalnya tombol), obyek event (informasi kejadian), dan listener (kode yang bereaksi). Konsekuensi pentingnya, kode penangan harus singkat. Bila sebuah penangan melakukan pekerjaan lama, seluruh antarmuka membeku karena perulangan event tertahan. Topik ini diperdalam pada pertemuan 5."
+    },
+    {
+      "title": "Prinsip desain antarmuka yang baik",
+      "text": "Antarmuka yang baik membantu pengguna menyelesaikan tugas dengan sedikit usaha dan sedikit kesalahan.",
+      "points": [
+        "Konsistensi: tata letak, istilah, dan warna sama di seluruh form.",
+        "Umpan balik: setiap aksi mendapat respons yang terlihat, misalnya pesan berhasil disimpan atau indikator memuat.",
+        "Pencegahan kesalahan: batasi input lewat komponen yang sesuai (kotak pilihan untuk nilai tetap, bukan kotak teks bebas).",
+        "Pesan galat yang jelas: sebutkan apa yang salah dan cara memperbaikinya.",
+        "Pengelompokan dan urutan: kolom terkait diletakkan berdekatan, urutan fokus mengikuti alur pengisian.",
+        "Aksesibilitas: kontras cukup, ukuran huruf memadai, dan semua fungsi dapat dijalankan dengan papan ketik."
+      ]
+    },
+    {
+      "title": "Toolkit GUI di Java dan struktur komponennya",
+      "text": "Java menyediakan beberapa toolkit. AWT adalah yang paling awal dan memakai komponen asli platform. Swing dibangun di atas AWT, digambar oleh Java sendiri sehingga tampilannya konsisten di berbagai sistem, dan menjadi fokus mata kuliah ini karena didukung penuh oleh perancang visual NetBeans. JavaFX adalah penerus yang lebih modern dengan dukungan CSS dan FXML. Pada Swing, komponen dikelompokkan menjadi kontainer tingkat atas (JFrame, JDialog), kontainer perantara (JPanel, JScrollPane), dan komponen dasar (JLabel, JButton, JTextField, JComboBox, JTable). Semua komponen Swing diturunkan dari JComponent.",
+      "code": {
+        "language": "java",
+        "caption": "Jendela Swing paling sederhana.",
+        "code": "import javax.swing.*;\n\npublic class JendelaPertama {\n    public static void main(String[] args) {\n        SwingUtilities.invokeLater(() -> {\n            JFrame frame = new JFrame(\"Jendela Pertama\");\n            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);\n            frame.add(new JLabel(\"Halo, Swing!\", SwingConstants.CENTER));\n            frame.setSize(320, 160);\n            frame.setLocationRelativeTo(null);   // di tengah layar\n            frame.setVisible(true);\n        });\n    }\n}"
+      },
+      "callout": {
+        "title": "Event Dispatch Thread",
+        "text": "Semua pembuatan dan perubahan komponen Swing harus dilakukan di Event Dispatch Thread (EDT). SwingUtilities.invokeLater memastikan hal itu. Pekerjaan lama sebaiknya dijalankan di thread lain, misalnya dengan SwingWorker, agar antarmuka tidak membeku."
+      }
+    }
+  ],
+  "formula": "CLI: program mengendalikan alur;  GUI: pengguna mengendalikan alur lewat event;  sumber event -> event -> listener",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Perbedaan mendasar alur program GUI dibanding program konsol adalah...",
+        "choices": [
+          [
+            "a",
+            "GUI menunggu event dari pengguna, sehingga alurnya digerakkan oleh event"
+          ],
+          [
+            "b",
+            "GUI tidak memakai variabel"
+          ],
+          [
+            "c",
+            "program konsol tidak dapat membaca input"
+          ],
+          [
+            "d",
+            "GUI selalu berjalan lebih cepat"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Pada GUI program masuk ke perulangan penerima event dan bereaksi terhadap aksi pengguna secara tidak berurutan."
+      },
+      {
+        "id": "q2",
+        "prompt": "Mengapa penangan event sebaiknya tidak melakukan pekerjaan yang sangat lama?",
+        "choices": [
+          [
+            "a",
+            "Karena antarmuka membeku selama penangan masih berjalan di thread event"
+          ],
+          [
+            "b",
+            "Karena listener hanya boleh memiliki satu baris"
+          ],
+          [
+            "c",
+            "Karena event akan hilang selamanya"
+          ],
+          [
+            "d",
+            "Karena Java melarang perulangan di listener"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Penangan berjalan di Event Dispatch Thread. Selama thread itu sibuk, antarmuka tidak dapat menggambar ulang atau menerima aksi baru."
+      },
+      {
+        "id": "q3",
+        "prompt": "Komponen mana yang termasuk kontainer tingkat atas pada Swing?",
+        "choices": [
+          [
+            "a",
+            "JFrame"
+          ],
+          [
+            "b",
+            "JButton"
+          ],
+          [
+            "c",
+            "JLabel"
+          ],
+          [
+            "d",
+            "JTextField"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "JFrame dan JDialog adalah jendela tingkat atas. JButton, JLabel, dan JTextField adalah komponen yang diletakkan di dalam kontainer."
+      }
+    ]
+  }
+}

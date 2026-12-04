@@ -1,0 +1,144 @@
+{
+  "courseId": "OS",
+  "meetingNo": 10,
+  "version": 1,
+  "title": "Pengelolaan Sistem Operasi pada Jaringan",
+  "provenance": "Latihan tambahan Academic Hub. Topik dan capaian pertemuan 10 mengikuti RPS Sistem Operasi, halaman PDF 10. Isi penjelasan, contoh, dan soal dikembangkan oleh Academic Hub dari topik RPS tersebut, bukan dari PPT dosen.",
+  "sourcePage": 10,
+  "objective": "Kelola sistem operasi untuk mendukung layanan jaringan: konfigurasi dan diagnosis dasar, pengelolaan layanan, berbagi berkas, keamanan melalui firewall dan SSH, serta pemantauan.",
+  "sections": [
+    {
+      "title": "Peran sistem operasi dalam jaringan",
+      "text": "Sistem operasi jaringan menyediakan kemampuan berkomunikasi dan berbagi sumber daya. Di tingkat dasar, SO menjalankan tumpukan protokol (TCP/IP), mengelola kartu jaringan lewat driver, dan menyediakan soket sebagai antarmuka bagi aplikasi. Di atasnya SO dapat berfungsi sebagai server untuk berbagai layanan.",
+      "points": [
+        "DHCP: memberi alamat IP otomatis kepada klien.",
+        "DNS: menerjemahkan nama domain menjadi alamat IP.",
+        "Berbagi berkas: SMB atau Samba (umum untuk Windows), NFS (umum untuk Unix).",
+        "Akses jarak jauh: SSH untuk terminal, RDP untuk desktop Windows.",
+        "Web dan basis data: server HTTP dan DBMS yang diakses lewat jaringan."
+      ]
+    },
+    {
+      "title": "Konfigurasi dan diagnosis dasar",
+      "text": "Pengelolaan jaringan dimulai dari memastikan konfigurasi benar dan menelusuri masalah secara berlapis, dari bawah ke atas. Periksa antarmuka dan alamat IP, rute ke gateway, resolusi nama, baru kemudian layanan di port tertentu. Perintah Linux memakai paket iproute2, sedangkan Windows memakai ipconfig dan perintah sejenis.",
+      "code": {
+        "language": "bash",
+        "caption": "Rangkaian diagnosis jaringan dasar di Linux.",
+        "code": "ip addr show                 # alamat IP dan status antarmuka\nip route                     # tabel rute, termasuk default gateway\nping -c 3 192.168.1.1        # uji ke gateway (lapisan jaringan)\nping -c 3 8.8.8.8            # uji ke internet tanpa DNS\nnslookup unpam.ac.id         # uji resolusi nama (DNS)\nss -tulpn                    # port yang sedang didengarkan beserta prosesnya\n# Windows: ipconfig /all, route print, tracert, netstat -ano"
+      },
+      "callout": {
+        "title": "Urutan menelusuri masalah",
+        "text": "Jika ping ke gateway gagal, periksa kabel, antarmuka, atau IP. Jika ping ke 8.8.8.8 berhasil tetapi nama domain gagal, masalahnya di DNS. Jika keduanya berhasil tetapi layanan tidak terbuka, periksa proses layanan dan firewall."
+      }
+    },
+    {
+      "title": "Mengelola layanan jaringan",
+      "text": "Layanan jaringan berjalan sebagai daemon yang dikelola oleh init system. Pada Linux modern perintahnya systemctl: mulai, hentikan, muat ulang konfigurasi, dan aktifkan saat boot. Praktik yang baik adalah memasang hanya layanan yang dibutuhkan, karena setiap layanan yang berjalan adalah satu pintu masuk tambahan bagi penyerang.",
+      "code": {
+        "language": "bash",
+        "caption": "Mengelola layanan SSH dengan systemctl.",
+        "code": "sudo systemctl status ssh        # status layanan\nsudo systemctl enable --now ssh   # aktifkan sekarang dan saat boot\nsudo systemctl restart ssh        # muat ulang setelah mengubah konfigurasi\nsudo journalctl -u ssh -n 20      # 20 baris log terakhir layanan"
+      }
+    },
+    {
+      "title": "Berbagi berkas dan manajemen akses",
+      "text": "Berbagi berkas melibatkan dua lapis izin yang keduanya harus mengizinkan. Pertama izin berbagi (share) yang menentukan siapa yang boleh mengakses folder lewat jaringan. Kedua izin sistem berkas (NTFS atau izin Unix) pada folder itu sendiri. Hak yang berlaku adalah irisan keduanya, yakni yang paling ketat. Kelola akses lewat grup, bukan pengguna satu per satu: tambahkan pengguna ke grup, lalu beri grup izin ke folder. Cara ini memudahkan perubahan saat ada pegawai atau mahasiswa baru dan menghindari izin yang berserakan. Untuk lingkungan yang banyak pengguna, akun terpusat (misalnya Active Directory atau LDAP) menghindari pengelolaan akun di tiap komputer."
+    },
+    {
+      "title": "Keamanan jaringan di tingkat sistem operasi",
+      "text": "Firewall bawaan SO menyaring lalu lintas masuk dan keluar berdasarkan aturan. Kebijakan dasar yang baik adalah tolak semua yang masuk kecuali yang secara eksplisit diizinkan. Akses jarak jauh sebaiknya memakai SSH dengan kunci publik dan menonaktifkan login kata sandi serta login root langsung.",
+      "code": {
+        "language": "bash",
+        "caption": "Firewall sederhana dengan ufw dan pengerasan SSH.",
+        "code": "sudo ufw default deny incoming\nsudo ufw default allow outgoing\nsudo ufw allow 22/tcp          # SSH\nsudo ufw allow 80/tcp          # HTTP, hanya jika server web dipakai\nsudo ufw enable\nsudo ufw status verbose\n\n# /etc/ssh/sshd_config (lalu restart layanan ssh)\n# PermitRootLogin no\n# PasswordAuthentication no"
+      },
+      "callout": {
+        "title": "Peringatan",
+        "text": "Aktifkan aturan izin untuk SSH sebelum mengaktifkan firewall pada server jarak jauh. Jika tidak, sesi Anda sendiri dapat terputus dan Anda kehilangan akses."
+      }
+    },
+    {
+      "title": "Pemantauan, log, dan pencadangan",
+      "text": "Sistem yang melayani jaringan perlu dipantau agar masalah terdeteksi sebelum pengguna mengeluh. Pantau penggunaan CPU, memori, disk, dan bandwidth, serta ketersediaan layanan. Kumpulkan dan baca log (journalctl, /var/log, atau Event Viewer pada Windows), terutama percobaan login gagal berulang. Jadwalkan pencadangan data dan konfigurasi secara berkala, simpan salinan di lokasi terpisah, dan uji pemulihan secara rutin karena cadangan yang tidak pernah diuji belum dapat dipercaya. Dokumentasikan konfigurasi sehingga pengelola lain dapat memulihkan layanan."
+    }
+  ],
+  "formula": "Diagnosis berlapis: antarmuka -> IP -> gateway -> DNS -> layanan -> firewall;  izin berlaku = irisan izin berbagi dan izin sistem berkas",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Ping ke 8.8.8.8 berhasil, tetapi ping ke nama domain gagal. Penyebab yang paling mungkin adalah...",
+        "choices": [
+          [
+            "a",
+            "masalah resolusi nama (DNS)"
+          ],
+          [
+            "b",
+            "kabel jaringan putus"
+          ],
+          [
+            "c",
+            "alamat IP komputer salah"
+          ],
+          [
+            "d",
+            "gateway mati"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Konektivitas IP berfungsi (alamat tujuan dijangkau), sehingga yang gagal adalah penerjemahan nama menjadi alamat oleh DNS."
+      },
+      {
+        "id": "q2",
+        "prompt": "Sebuah folder dibagikan lewat jaringan dengan izin share \"baca saja\", sementara izin sistem berkas mengizinkan \"tulis\". Hak efektif pengguna lewat jaringan adalah...",
+        "choices": [
+          [
+            "a",
+            "hanya baca, karena yang berlaku adalah izin yang paling ketat"
+          ],
+          [
+            "b",
+            "baca dan tulis"
+          ],
+          [
+            "c",
+            "tulis saja"
+          ],
+          [
+            "d",
+            "tidak ada akses sama sekali"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Hak efektif adalah irisan izin share dan izin sistem berkas, sehingga yang paling membatasi menang."
+      },
+      {
+        "id": "q3",
+        "prompt": "Praktik pengerasan SSH yang tepat adalah...",
+        "choices": [
+          [
+            "a",
+            "memakai kunci publik serta menonaktifkan login root dan login kata sandi"
+          ],
+          [
+            "b",
+            "membuka SSH untuk semua orang dengan kata sandi sederhana"
+          ],
+          [
+            "c",
+            "menonaktifkan firewall agar SSH lancar"
+          ],
+          [
+            "d",
+            "menyimpan kunci privat di server publik"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Kunci publik jauh lebih sulit ditebak daripada kata sandi, dan menonaktifkan login root mengurangi permukaan serangan."
+      }
+    ]
+  }
+}

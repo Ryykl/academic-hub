@@ -18,7 +18,7 @@ server = support["server"]
 def validate_json_catalog():
     lessons_dir = ROOT / "sources" / "course_lessons"
     files = sorted(lessons_dir.glob("*.json"))
-    check(len(files) == 71, f"Expected 71 lesson JSON files (64 existing + 7 new PBD2 lessons), found {len(files)}")
+    check(len(files) == 92, f"Expected 92 lesson JSON files (71 existing + 21 new ADS, OS, and PBO2 lessons from RPS), found {len(files)}")
     seen = set()
     by_course = {}
     for path in files:
@@ -38,7 +38,7 @@ def validate_json_catalog():
             for q in qs:
                 keys = [k for k, _ in q["choices"]]
                 check(q["answer"] in keys and bool(q.get("explanation")), f"Valid answer key in {path.name}:{q['id']}")
-    expected_counts = {"ADS": 8, "JK": 21, "PBD2": 14, "PBO2": 7, "OS": 7, "STAT2": 14}
+    expected_counts = {"ADS": 15, "JK": 21, "PBD2": 14, "PBO2": 14, "OS": 14, "STAT2": 14}
     check(by_course == expected_counts, f"Per-course lesson counts match {expected_counts}: got {by_course}")
 
 
@@ -54,7 +54,7 @@ def exercise_quiz_api():
 
             catalog = request(learner, "/api/course-lessons")
             total_authored = sum(1 for c in catalog["courses"] for m in c["meetings"] if m["hasLesson"])
-            check(total_authored == 71, f"Catalog exposes all 71 authored lessons (got {total_authored})")
+            check(total_authored == 92, f"Catalog exposes all 92 authored lessons (got {total_authored})")
 
             stat9 = request(learner, "/api/course-lessons/STAT2/9")
             check(stat9["lesson"].get("pptUrl") == "/api/course-lessons/STAT2/9/ppt" and len(stat9["lesson"]["sections"]) == 5,

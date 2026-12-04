@@ -106,12 +106,40 @@ def read_duration(text: str) -> str:
 
 
 def section_step(section: dict, index: int) -> dict:
+    """Satu section menjadi satu langkah. Selain "text", section boleh memuat:
+    "points" (daftar butir), "code" ({language, caption, code, note}) dan "callout" ({title, text}).
+    Urutan blok: teks, butir, kode, callout."""
     text = str(section.get("text", "")).strip()
+    blocks: list[dict] = [{"type": "p", "text": text}] if text else []
+    words = len(re.findall(r"\S+", text))
+    points = [str(item).strip() for item in section.get("points", []) if str(item).strip()]
+    if points:
+        blocks.append({"type": "list", "items": points})
+        words += sum(len(re.findall(r"\S+", item)) for item in points)
+    code = section.get("code")
+    if isinstance(code, dict) and str(code.get("code", "")).strip():
+        snippet = {
+            "type": "snippet",
+            "language": str(code.get("language", "text")),
+            "code": str(code["code"]).rstrip("\n"),
+            "caption": str(code.get("caption", "Contoh kode")),
+            "sourceStatus": "Latihan tambahan",
+            "execution": "display-only",
+        }
+        if code.get("note"):
+            snippet["note"] = str(code["note"])
+        blocks.append(snippet)
+        words += 40
+    callout = section.get("callout")
+    if isinstance(callout, dict) and callout.get("text"):
+        blocks.append({"type": "callout", "title": str(callout.get("title", "Catatan")), "text": str(callout["text"])})
+        words += len(re.findall(r"\S+", str(callout["text"])))
+    minutes = max(2, round(words / WORDS_PER_MINUTE))
     return {
         "title": str(section.get("title", f"Langkah {index + 1}")).strip(),
         "type": "READING" if index % 2 == 0 else "CONCEPT",
-        "duration": read_duration(text),
-        "blocks": [{"type": "p", "text": text}] if text else [],
+        "duration": f"{minutes} min read",
+        "blocks": blocks,
     }
 
 

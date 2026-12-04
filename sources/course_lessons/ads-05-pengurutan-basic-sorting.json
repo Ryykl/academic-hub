@@ -1,0 +1,131 @@
+{
+  "courseId": "ADS",
+  "meetingNo": 5,
+  "version": 1,
+  "title": "Pengurutan Data dalam Array dengan Basic Sorting Algorithm",
+  "provenance": "Latihan tambahan Academic Hub. Topik dan capaian pertemuan 5 mengikuti RPS Algoritma dan Struktur Data, halaman PDF 3. Isi penjelasan, contoh, dan soal dikembangkan oleh Academic Hub dari topik RPS tersebut, bukan dari PPT dosen.",
+  "sourcePage": 3,
+  "objective": "Implementasikan bubble sort, selection sort, dan insertion sort, telusuri tiap langkahnya pada contoh kecil, dan bandingkan kompleksitas serta sifatnya.",
+  "sections": [
+    {
+      "title": "Konsep pengurutan",
+      "text": "Pengurutan menyusun elemen berdasarkan kunci tertentu, naik (ascending) atau turun (descending). Dua sifat penting dipakai untuk membandingkan algoritma. Pertama, stabil: elemen berkunci sama tetap berada pada urutan relatif semula, penting saat mengurutkan rekaman berdasarkan satu kolom lalu kolom lain. Kedua, in-place: pengurutan dilakukan di array yang sama tanpa memori tambahan sebanding n. Tiga algoritma dasar di pertemuan ini sama-sama in-place dan berkompleksitas O(n^2) pada kasus umum, sehingga cocok untuk data kecil dan untuk belajar."
+    },
+    {
+      "title": "Bubble sort",
+      "text": "Bubble sort berulang kali membandingkan dua elemen bersebelahan dan menukarnya bila urutannya salah. Setelah satu putaran, elemen terbesar \"menggelembung\" ke posisi akhir. Putaran diulang pada bagian yang tersisa. Untuk {5, 1, 4, 2}: putaran 1 menghasilkan {1, 4, 2, 5}, putaran 2 menghasilkan {1, 2, 4, 5}, putaran 3 tidak ada pertukaran sehingga selesai. Penanda swapped membuat algoritma berhenti lebih awal pada data yang sudah terurut (kasus terbaik O(n)).",
+      "code": {
+        "language": "cpp",
+        "caption": "Bubble sort dengan penanda pertukaran.",
+        "code": "#include <iostream>\n#include <utility>\nusing namespace std;\n\nvoid bubbleSort(int a[], int n) {\n    for (int i = 0; i < n - 1; i++) {\n        bool swapped = false;\n        for (int j = 0; j < n - 1 - i; j++) {\n            if (a[j] > a[j + 1]) {\n                swap(a[j], a[j + 1]);\n                swapped = true;\n            }\n        }\n        if (!swapped) break;\n    }\n}\n\nint main() {\n    int a[] = {5, 1, 4, 2};\n    bubbleSort(a, 4);\n    for (int x : a) cout << x << \" \";\n    cout << endl;\n    return 0;\n}"
+      }
+    },
+    {
+      "title": "Selection sort",
+      "text": "Selection sort membagi array menjadi bagian terurut di kiri dan bagian belum terurut di kanan. Pada tiap putaran, ia mencari elemen terkecil di bagian belum terurut lalu menukarnya ke posisi pertama bagian itu. Jumlah perbandingan selalu sekitar n^2/2 apa pun kondisi datanya, tetapi jumlah pertukaran paling banyak n-1. Karena itu ia berguna ketika operasi menukar sangat mahal. Kelemahannya, ia tidak stabil karena pertukaran jarak jauh dapat melewati elemen berkunci sama.",
+      "code": {
+        "language": "cpp",
+        "caption": "Selection sort.",
+        "code": "#include <iostream>\n#include <utility>\nusing namespace std;\n\nvoid selectionSort(int a[], int n) {\n    for (int i = 0; i < n - 1; i++) {\n        int minIdx = i;\n        for (int j = i + 1; j < n; j++)\n            if (a[j] < a[minIdx]) minIdx = j;\n        if (minIdx != i) swap(a[i], a[minIdx]);\n    }\n}\n\nint main() {\n    int a[] = {29, 10, 14, 37, 13};\n    selectionSort(a, 5);\n    for (int x : a) cout << x << \" \";\n    cout << endl;\n    return 0;\n}"
+      }
+    },
+    {
+      "title": "Insertion sort",
+      "text": "Insertion sort bekerja seperti menyusun kartu di tangan. Elemen pertama dianggap sudah terurut. Untuk tiap elemen berikutnya (disebut key), geser elemen yang lebih besar di bagian terurut satu langkah ke kanan, lalu sisipkan key pada celah yang terbentuk. Algoritma ini stabil, in-place, dan sangat cepat pada data yang hampir terurut (mendekati O(n)), sehingga dipakai sebagai tahap akhir pada beberapa pengurutan hibrida di pustaka standar.",
+      "code": {
+        "language": "cpp",
+        "caption": "Insertion sort dengan penggeseran.",
+        "code": "#include <iostream>\nusing namespace std;\n\nvoid insertionSort(int a[], int n) {\n    for (int i = 1; i < n; i++) {\n        int key = a[i];\n        int j = i - 1;\n        while (j >= 0 && a[j] > key) {\n            a[j + 1] = a[j];\n            j--;\n        }\n        a[j + 1] = key;\n    }\n}\n\nint main() {\n    int a[] = {12, 11, 13, 5, 6};\n    insertionSort(a, 5);\n    for (int x : a) cout << x << \" \";\n    cout << endl;\n    return 0;\n}"
+      }
+    },
+    {
+      "title": "Perbandingan dan cara memilih",
+      "text": "Ketiga algoritma berprinsip sederhana dan mudah dibuktikan benar, namun kuadratik. Untuk ribuan data masih nyaman, untuk ratusan ribu data sudah terlalu lambat sehingga perlu algoritma lanjutan pada pertemuan berikutnya.",
+      "points": [
+        "Bubble sort: terbaik O(n) (dengan penanda), terburuk O(n^2), stabil, banyak pertukaran.",
+        "Selection sort: selalu O(n^2) perbandingan, pertukaran paling sedikit (maksimum n-1), tidak stabil.",
+        "Insertion sort: terbaik O(n), terburuk O(n^2), stabil, unggul pada data hampir terurut atau berukuran kecil.",
+        "Ketiganya in-place dengan memori tambahan O(1)."
+      ]
+    }
+  ],
+  "formula": "Bubble / Selection / Insertion: O(n^2) kasus umum;  Bubble dan Insertion terbaik O(n);  Selection pertukaran <= n-1",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Algoritma pengurutan dasar mana yang paling cepat pada data yang hampir terurut?",
+        "choices": [
+          [
+            "a",
+            "Insertion sort"
+          ],
+          [
+            "b",
+            "Selection sort"
+          ],
+          [
+            "c",
+            "Bubble sort tanpa penanda pertukaran"
+          ],
+          [
+            "d",
+            "Ketiganya sama persis"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Insertion sort hanya menggeser sedikit elemen bila data hampir terurut sehingga mendekati O(n). Selection sort tetap O(n^2) perbandingan."
+      },
+      {
+        "id": "q2",
+        "prompt": "Setelah putaran pertama bubble sort pada {5, 1, 4, 2} (naik), isi array menjadi...",
+        "choices": [
+          [
+            "a",
+            "{1, 4, 2, 5}"
+          ],
+          [
+            "b",
+            "{1, 2, 4, 5}"
+          ],
+          [
+            "c",
+            "{1, 5, 4, 2}"
+          ],
+          [
+            "d",
+            "{2, 1, 4, 5}"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "5 ditukar maju melewati 1, 4, dan 2 sehingga berhenti di posisi akhir; elemen lain bergeser satu langkah ke kiri."
+      },
+      {
+        "id": "q3",
+        "prompt": "Apa arti algoritma pengurutan \"stabil\"?",
+        "choices": [
+          [
+            "a",
+            "Elemen berkunci sama mempertahankan urutan relatif semula"
+          ],
+          [
+            "b",
+            "Algoritma tidak pernah menghasilkan galat"
+          ],
+          [
+            "c",
+            "Waktu eksekusinya selalu sama untuk semua data"
+          ],
+          [
+            "d",
+            "Algoritma tidak memakai memori tambahan"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Stabilitas menyangkut urutan elemen berkunci sama. Sifat tidak memakai memori tambahan disebut in-place."
+      }
+    ]
+  }
+}

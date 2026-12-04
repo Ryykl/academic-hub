@@ -1,0 +1,135 @@
+{
+  "courseId": "ADS",
+  "meetingNo": 8,
+  "version": 1,
+  "title": "Pengurutan dengan Library C++",
+  "provenance": "Latihan tambahan Academic Hub. Topik dan capaian pertemuan 8 mengikuti RPS Algoritma dan Struktur Data, halaman PDF 4. Isi penjelasan, contoh, dan soal dikembangkan oleh Academic Hub dari topik RPS tersebut, bukan dari PPT dosen.",
+  "sourcePage": 4,
+  "objective": "Gunakan std::sort dan std::stable_sort dari header algorithm, tulis comparator untuk urutan kustom, dan kombinasikan dengan pencarian biner pustaka standar.",
+  "sections": [
+    {
+      "title": "Mengapa memakai pustaka standar",
+      "text": "Menulis algoritma pengurutan sendiri bagus untuk belajar, tetapi untuk aplikasi nyata pustaka standar hampir selalu lebih baik: sudah teruji, dioptimalkan, dan menghindari bug halus pada batas indeks. Fungsi std::sort di header algorithm umumnya diimplementasikan sebagai introsort, yaitu quick sort yang beralih ke heap sort bila rekursi terlalu dalam dan ke insertion sort untuk bagian kecil, sehingga terjamin O(n log n)."
+    },
+    {
+      "title": "std::sort pada array dan vector",
+      "text": "std::sort menerima dua iterator: awal dan satu posisi setelah akhir. Untuk array biasa, awalnya adalah nama array dan akhirnya nama array ditambah jumlah elemen. Untuk vector, pakai begin() dan end(). Urutan bawaan adalah naik. Untuk urutan turun, tambahkan argumen ketiga greater<int>().",
+      "code": {
+        "language": "cpp",
+        "caption": "Mengurutkan array dan vector, naik dan turun.",
+        "code": "#include <algorithm>\n#include <functional>\n#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int a[] = {42, 7, 19, 3, 25};\n    sort(a, a + 5);                              // naik\n    for (int x : a) cout << x << \" \";\n    cout << endl;\n\n    vector<int> v = {42, 7, 19, 3, 25};\n    sort(v.begin(), v.end(), greater<int>());    // turun\n    for (int x : v) cout << x << \" \";\n    cout << endl;\n    return 0;\n}"
+      }
+    },
+    {
+      "title": "Comparator kustom dan lambda",
+      "text": "Untuk rekaman seperti buku, urutan tidak bisa ditentukan oleh operator < bawaan. Berikan comparator: fungsi atau lambda yang menerima dua elemen dan mengembalikan true jika elemen pertama harus berada sebelum elemen kedua. Comparator boleh membandingkan beberapa kunci sekaligus, misalnya urutkan berdasarkan tahun terbit turun, dan bila sama berdasarkan judul naik. Contoh ini relevan untuk proyek pengelolaan buku pada pertemuan 19.",
+      "code": {
+        "language": "cpp",
+        "caption": "Mengurutkan daftar buku dengan lambda dua kunci.",
+        "code": "#include <algorithm>\n#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nstruct Buku {\n    string judul;\n    int tahun;\n};\n\nint main() {\n    vector<Buku> daftar = {\n        {\"Struktur Data\", 2019}, {\"Algoritma\", 2021},\n        {\"Basis Data\", 2019}, {\"Jaringan\", 2021}\n    };\n    sort(daftar.begin(), daftar.end(), [](const Buku& x, const Buku& y) {\n        if (x.tahun != y.tahun) return x.tahun > y.tahun;   // tahun turun\n        return x.judul < y.judul;                           // judul naik\n    });\n    for (const Buku& b : daftar) cout << b.tahun << \" \" << b.judul << endl;\n    return 0;\n}"
+      },
+      "callout": {
+        "title": "Aturan comparator",
+        "text": "Comparator harus berupa strict weak ordering. Pakai < atau >, jangan pernah <= atau >=. Comparator yang mengembalikan true untuk dua elemen sama dapat membuat std::sort melampaui batas array dan membuat program crash."
+      }
+    },
+    {
+      "title": "std::stable_sort dan pengurutan sebagian",
+      "text": "std::sort tidak menjamin urutan elemen berkunci sama. Bila urutan relatif itu harus dipertahankan, gunakan std::stable_sort (umumnya merge sort, O(n log n) dengan memori tambahan). Jika hanya perlu k elemen teratas dari data besar, std::partial_sort(awal, awal + k, akhir) lebih hemat daripada mengurutkan semuanya. Untuk memeriksa apakah data sudah terurut, tersedia std::is_sorted.",
+      "points": [
+        "sort: cepat, tidak stabil, in-place.",
+        "stable_sort: stabil, bisa memakai memori tambahan.",
+        "partial_sort: hanya k elemen pertama yang dijamin terurut.",
+        "nth_element: menempatkan elemen ke-k pada posisinya, berguna untuk median."
+      ]
+    },
+    {
+      "title": "Memadukan pengurutan dan pencarian biner pustaka",
+      "text": "Setelah data terurut, pencarian biner tersedia sebagai binary_search (mengembalikan true atau false), lower_bound (iterator ke elemen pertama yang tidak lebih kecil dari kunci), dan upper_bound. Selisih iterator dengan begin() memberi indeks. Pola urutkan sekali lalu cari berulang kali ini sesuai dengan pembahasan pertemuan 4.",
+      "code": {
+        "language": "cpp",
+        "caption": "Mengurutkan lalu mencari dengan lower_bound.",
+        "code": "#include <algorithm>\n#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    vector<int> v = {42, 7, 19, 3, 25};\n    sort(v.begin(), v.end());\n    auto it = lower_bound(v.begin(), v.end(), 19);\n    if (it != v.end() && *it == 19)\n        cout << \"Ditemukan di indeks \" << (it - v.begin()) << endl;\n    else\n        cout << \"Tidak ada\" << endl;\n    return 0;\n}"
+      }
+    }
+  ],
+  "formula": "sort(awal, akhir, comp) = O(n log n);  comp(x, y) true berarti x sebelum y;  gunakan < atau >, bukan <= atau >=",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Cara yang benar mengurutkan vector<int> v secara menurun dengan pustaka standar adalah...",
+        "choices": [
+          [
+            "a",
+            "sort(v.begin(), v.end(), greater<int>());"
+          ],
+          [
+            "b",
+            "sort(v, greater);"
+          ],
+          [
+            "c",
+            "v.sort(desc);"
+          ],
+          [
+            "d",
+            "sort(v.end(), v.begin());"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "sort menerima dua iterator dan comparator opsional. greater<int>() membuat urutan turun."
+      },
+      {
+        "id": "q2",
+        "prompt": "Mengapa comparator dengan operator <= berbahaya pada std::sort?",
+        "choices": [
+          [
+            "a",
+            "Melanggar strict weak ordering sehingga perilaku tidak terdefinisi dan dapat crash"
+          ],
+          [
+            "b",
+            "Membuat urutan selalu menurun"
+          ],
+          [
+            "c",
+            "Hanya lebih lambat sedikit"
+          ],
+          [
+            "d",
+            "Tidak dapat dikompilasi"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Untuk dua elemen sama, comparator harus mengembalikan false. <= mengembalikan true sehingga syarat strict weak ordering dilanggar."
+      },
+      {
+        "id": "q3",
+        "prompt": "Fungsi pustaka mana yang tepat bila urutan relatif elemen berkunci sama harus dipertahankan?",
+        "choices": [
+          [
+            "a",
+            "std::stable_sort"
+          ],
+          [
+            "b",
+            "std::sort"
+          ],
+          [
+            "c",
+            "std::partial_sort"
+          ],
+          [
+            "d",
+            "std::nth_element"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "stable_sort menjamin kestabilan, sedangkan sort tidak."
+      }
+    ]
+  }
+}

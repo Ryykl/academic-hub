@@ -1,0 +1,139 @@
+{
+  "courseId": "ADS",
+  "meetingNo": 2,
+  "version": 1,
+  "title": "Variabel dan Array",
+  "provenance": "Latihan tambahan Academic Hub. Topik dan capaian pertemuan 2 mengikuti RPS Algoritma dan Struktur Data, halaman PDF 2. Isi penjelasan, contoh, dan soal dikembangkan oleh Academic Hub dari topik RPS tersebut, bukan dari PPT dosen.",
+  "sourcePage": 2,
+  "objective": "Buat program C++ yang menyimpan kumpulan data bertipe sama dalam array satu dan dua dimensi, menelusurinya dengan perulangan, dan menghindari kesalahan batas indeks.",
+  "sections": [
+    {
+      "title": "Variabel dan tipe data dasar",
+      "text": "Variabel adalah nama untuk sebuah lokasi memori yang menyimpan satu nilai. Di C++, tipe harus dinyatakan saat deklarasi, dan tipe itu menentukan ukuran memori serta operasi yang valid. Variabel lokal yang tidak diinisialisasi berisi nilai sampah, sehingga biasakan memberi nilai awal saat mendeklarasikan.",
+      "points": [
+        "int untuk bilangan bulat (umumnya 4 byte), double untuk bilangan desimal presisi ganda, char untuk satu karakter, bool untuk benar atau salah.",
+        "string (dari header string) menyimpan teks dan dapat tumbuh sesuai isinya.",
+        "const menandai nilai yang tidak boleh diubah, misalnya const int MAKS = 100."
+      ]
+    },
+    {
+      "title": "Array satu dimensi",
+      "text": "Array menyimpan sejumlah elemen bertipe sama di lokasi memori yang berurutan. Elemen diakses dengan indeks yang dimulai dari 0, sehingga array berukuran n memiliki indeks valid 0 sampai n-1. Karena elemen berurutan dan berukuran sama, alamat elemen ke-i dapat dihitung langsung (alamat dasar ditambah i kali ukuran tipe), itulah sebabnya akses lewat indeks berlangsung O(1).",
+      "code": {
+        "language": "cpp",
+        "caption": "Mengisi, menampilkan, dan menjumlahkan array nilai.",
+        "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    const int N = 5;\n    int nilai[N] = {80, 65, 90, 72, 85};\n\n    int total = 0;\n    for (int i = 0; i < N; i++) {\n        cout << \"nilai[\" << i << \"] = \" << nilai[i] << endl;\n        total += nilai[i];\n    }\n    cout << \"Rata-rata: \" << (double) total / N << endl;\n    return 0;\n}"
+      }
+    },
+    {
+      "title": "Pola penelusuran: total, maksimum, dan penghitungan",
+      "text": "Sebagian besar soal array berpola sama: telusuri semua elemen satu kali sambil memperbarui sebuah penampung. Untuk total, penampungnya dimulai dari 0. Untuk maksimum, mulai dari elemen pertama (bukan dari 0, karena data bisa bernilai negatif) lalu bandingkan dengan elemen berikutnya. Untuk menghitung banyak elemen yang memenuhi syarat, naikkan penghitung setiap kali syarat terpenuhi.",
+      "code": {
+        "language": "cpp",
+        "caption": "Mencari nilai maksimum beserta indeksnya dan menghitung yang lulus.",
+        "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int nilai[] = {80, 65, 90, 72, 85};\n    int n = sizeof(nilai) / sizeof(nilai[0]);\n\n    int maks = nilai[0], idxMaks = 0, lulus = 0;\n    for (int i = 0; i < n; i++) {\n        if (nilai[i] > maks) { maks = nilai[i]; idxMaks = i; }\n        if (nilai[i] >= 70) lulus++;\n    }\n    cout << \"Maks \" << maks << \" di indeks \" << idxMaks << \", lulus \" << lulus << endl;\n    return 0;\n}"
+      },
+      "callout": {
+        "title": "sizeof",
+        "text": "sizeof(nilai) / sizeof(nilai[0]) hanya benar di blok tempat array dideklarasikan. Setelah array dikirim ke fungsi, ia menjadi pointer dan ukurannya harus dikirim sebagai parameter terpisah."
+      }
+    },
+    {
+      "title": "Array dua dimensi (matriks)",
+      "text": "Array dua dimensi dipakai untuk data berbentuk tabel, misalnya nilai beberapa mahasiswa pada beberapa mata kuliah. Deklarasinya int m[baris][kolom], dan elemennya diakses dengan dua indeks. Di memori, C++ menyimpan baris demi baris (row-major), sehingga menelusuri dengan perulangan luar untuk baris dan perulangan dalam untuk kolom lebih ramah cache daripada sebaliknya.",
+      "code": {
+        "language": "cpp",
+        "caption": "Menjumlahkan tiap baris pada matriks nilai 3 mahasiswa x 4 tugas.",
+        "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int nilai[3][4] = {\n        {80, 70, 90, 85},\n        {60, 75, 65, 70},\n        {95, 90, 88, 92}\n    };\n    for (int i = 0; i < 3; i++) {\n        int jumlah = 0;\n        for (int j = 0; j < 4; j++) jumlah += nilai[i][j];\n        cout << \"Mahasiswa \" << i + 1 << \": \" << jumlah << endl;\n    }\n    return 0;\n}"
+      }
+    },
+    {
+      "title": "Kesalahan umum dan alternatifnya",
+      "text": "Kesalahan paling sering adalah mengakses indeks di luar batas, misalnya nilai[5] pada array berukuran 5. C++ tidak menghentikan program dengan pesan jelas; perilakunya tidak terdefinisi, sehingga bisa tampak berjalan namun merusak data lain. Kesalahan lain adalah lupa menginisialisasi, memakai kondisi i <= n alih-alih i < n pada perulangan, dan mengira ukuran array bisa diubah setelah dideklarasikan.",
+      "points": [
+        "Gunakan i < n untuk batas atas perulangan.",
+        "Bila jumlah data tidak diketahui sebelum program berjalan, gunakan std::vector yang ukurannya dapat berubah dan menyediakan at(i) dengan pemeriksaan batas.",
+        "Inisialisasi array dengan = {0} agar semua elemen bernilai nol."
+      ]
+    }
+  ],
+  "formula": "int a[n]; indeks valid 0 .. n-1;  alamat a[i] = alamat dasar + i * ukuran tipe  (akses O(1))",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Array int nilai[5] dideklarasikan. Indeks mana yang valid?",
+        "choices": [
+          [
+            "a",
+            "0 sampai 4"
+          ],
+          [
+            "b",
+            "1 sampai 5"
+          ],
+          [
+            "c",
+            "0 sampai 5"
+          ],
+          [
+            "d",
+            "1 sampai 4"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Indeks array C++ dimulai dari 0, sehingga array berukuran 5 memiliki indeks 0, 1, 2, 3, dan 4."
+      },
+      {
+        "id": "q2",
+        "prompt": "Mengapa mencari nilai maksimum sebaiknya dimulai dengan maks = nilai[0] dan bukan maks = 0?",
+        "choices": [
+          [
+            "a",
+            "Karena semua elemen mungkin bernilai negatif sehingga 0 akan salah dianggap maksimum"
+          ],
+          [
+            "b",
+            "Karena nilai[0] selalu yang terbesar"
+          ],
+          [
+            "c",
+            "Karena maks = 0 menyebabkan galat kompilasi"
+          ],
+          [
+            "d",
+            "Karena array tidak boleh bernilai 0"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Jika seluruh data negatif, penampung yang dimulai dari 0 tidak pernah tergantikan sehingga hasilnya keliru."
+      },
+      {
+        "id": "q3",
+        "prompt": "Apa yang terjadi bila program menulis ke nilai[5] pada array berukuran 5 di C++?",
+        "choices": [
+          [
+            "a",
+            "Perilaku tidak terdefinisi: dapat merusak data lain tanpa pesan galat yang jelas"
+          ],
+          [
+            "b",
+            "Array otomatis membesar menjadi 6 elemen"
+          ],
+          [
+            "c",
+            "Kompilator selalu menolak kode itu"
+          ],
+          [
+            "d",
+            "Nilai ditulis ke indeks 0"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "C++ tidak memeriksa batas array biasa. Penulisan di luar batas menimpa memori lain dan hasilnya tidak dapat diprediksi."
+      }
+    ]
+  }
+}

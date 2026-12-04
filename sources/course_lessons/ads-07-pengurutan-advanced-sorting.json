@@ -1,0 +1,131 @@
+{
+  "courseId": "ADS",
+  "meetingNo": 7,
+  "version": 1,
+  "title": "Pengurutan Data dalam Array dengan Advanced Sorting",
+  "provenance": "Latihan tambahan Academic Hub. Topik dan capaian pertemuan 7 mengikuti RPS Algoritma dan Struktur Data, halaman PDF 4. Isi penjelasan, contoh, dan soal dikembangkan oleh Academic Hub dari topik RPS tersebut, bukan dari PPT dosen.",
+  "sourcePage": 4,
+  "objective": "Terapkan algoritma pengurutan lanjutan merge sort dan quick sort, jelaskan strategi divide and conquer, dan tentukan algoritma yang tepat menurut ukuran dan sifat data.",
+  "sections": [
+    {
+      "title": "Mengapa perlu algoritma O(n log n)",
+      "text": "Algoritma kuadratik menjadi tidak praktis pada data besar. Untuk n = 1.000.000, n kuadrat adalah sekitar satu triliun langkah, sedangkan n log n hanya sekitar dua puluh juta. Algoritma pengurutan lanjutan mencapai O(n log n) dengan strategi divide and conquer: pecah masalah menjadi bagian lebih kecil, selesaikan tiap bagian (biasanya secara rekursif), lalu gabungkan hasilnya."
+    },
+    {
+      "title": "Merge sort",
+      "text": "Merge sort membelah array menjadi dua bagian di tengah, mengurutkan masing-masing secara rekursif, lalu menggabungkan dua bagian terurut menjadi satu dengan membandingkan elemen terdepan keduanya. Pembelahan menghasilkan sekitar log n tingkat, dan tiap tingkat melakukan penggabungan total n langkah, sehingga kompleksitasnya O(n log n) pada semua kasus. Merge sort stabil, tetapi memerlukan memori tambahan O(n) untuk array sementara.",
+      "code": {
+        "language": "cpp",
+        "caption": "Merge sort rekursif dengan array sementara.",
+        "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nvoid gabung(vector<int>& a, int kiri, int tengah, int kanan) {\n    vector<int> temp;\n    int i = kiri, j = tengah + 1;\n    while (i <= tengah && j <= kanan)\n        temp.push_back(a[i] <= a[j] ? a[i++] : a[j++]);   // <= menjaga stabilitas\n    while (i <= tengah) temp.push_back(a[i++]);\n    while (j <= kanan) temp.push_back(a[j++]);\n    for (int k = 0; k < (int) temp.size(); k++) a[kiri + k] = temp[k];\n}\n\nvoid mergeSort(vector<int>& a, int kiri, int kanan) {\n    if (kiri >= kanan) return;\n    int tengah = kiri + (kanan - kiri) / 2;\n    mergeSort(a, kiri, tengah);\n    mergeSort(a, tengah + 1, kanan);\n    gabung(a, kiri, tengah, kanan);\n}\n\nint main() {\n    vector<int> a = {38, 27, 43, 3, 9, 82, 10};\n    mergeSort(a, 0, (int) a.size() - 1);\n    for (int x : a) cout << x << \" \";\n    cout << endl;\n    return 0;\n}"
+      }
+    },
+    {
+      "title": "Quick sort",
+      "text": "Quick sort memilih satu elemen sebagai pivot, lalu menyusun ulang array (partisi) sehingga semua elemen yang lebih kecil dari pivot berada di kirinya dan yang lebih besar di kanannya. Pivot kemudian berada di posisi akhirnya, dan dua bagian diurutkan secara rekursif. Rata-rata O(n log n) dengan konstanta kecil dan in-place, sehingga sering paling cepat dalam praktik. Namun bila pivot selalu elemen terkecil atau terbesar (misalnya memilih elemen pertama pada data yang sudah terurut), rekursi menjadi tidak seimbang dan jatuh ke O(n^2).",
+      "code": {
+        "language": "cpp",
+        "caption": "Quick sort dengan partisi Lomuto dan pivot elemen terakhir.",
+        "code": "#include <iostream>\n#include <utility>\nusing namespace std;\n\nint partisi(int a[], int low, int high) {\n    int pivot = a[high];\n    int i = low - 1;\n    for (int j = low; j < high; j++) {\n        if (a[j] < pivot) {\n            i++;\n            swap(a[i], a[j]);\n        }\n    }\n    swap(a[i + 1], a[high]);\n    return i + 1;\n}\n\nvoid quickSort(int a[], int low, int high) {\n    if (low < high) {\n        int p = partisi(a, low, high);\n        quickSort(a, low, p - 1);\n        quickSort(a, p + 1, high);\n    }\n}\n\nint main() {\n    int a[] = {10, 7, 8, 9, 1, 5};\n    quickSort(a, 0, 5);\n    for (int x : a) cout << x << \" \";\n    cout << endl;\n    return 0;\n}"
+      },
+      "callout": {
+        "title": "Mengurangi kasus terburuk",
+        "text": "Pilih pivot secara acak atau gunakan median dari tiga elemen (awal, tengah, akhir). Cara ini membuat kasus O(n^2) sangat jarang terjadi pada data nyata."
+      }
+    },
+    {
+      "title": "Heap sort dan shell sort secara ringkas",
+      "text": "Dua algoritma lain sering disebut bersama. Heap sort membangun struktur heap lalu mengambil elemen terbesar berulang kali; ia O(n log n) pada semua kasus dan in-place, tetapi tidak stabil dan kurang ramah cache. Shell sort adalah perbaikan insertion sort yang membandingkan elemen berjarak (gap) lalu mengecilkan gap sampai 1; kompleksitasnya bergantung pada urutan gap, dan praktis untuk data menengah tanpa rekursi."
+    },
+    {
+      "title": "Memilih algoritma",
+      "text": "Tidak ada algoritma terbaik untuk semua situasi. Pertimbangkan ukuran data, kondisi awal, kebutuhan stabilitas, dan batas memori.",
+      "points": [
+        "Data kecil (puluhan elemen) atau hampir terurut: insertion sort sudah cukup.",
+        "Butuh kepastian O(n log n) dan stabilitas, memori tambahan diperbolehkan: merge sort.",
+        "Butuh kecepatan rata-rata dan memori terbatas: quick sort dengan pivot acak.",
+        "Butuh jaminan O(n log n) tanpa memori tambahan: heap sort.",
+        "Pustaka standar C++ memakai kombinasi (introsort), yang dibahas pada pertemuan 8."
+      ]
+    }
+  ],
+  "formula": "Merge sort: T(n) = 2T(n/2) + O(n) = O(n log n);  Quick sort: rata-rata O(n log n), terburuk O(n^2)",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Apa kelemahan utama merge sort dibanding quick sort?",
+        "choices": [
+          [
+            "a",
+            "Memerlukan memori tambahan sebanding n"
+          ],
+          [
+            "b",
+            "Kompleksitas terburuknya O(n^2)"
+          ],
+          [
+            "c",
+            "Tidak stabil"
+          ],
+          [
+            "d",
+            "Tidak dapat dipakai untuk bilangan bulat"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Merge sort selalu O(n log n) dan stabil, namun penggabungan memakai array sementara berukuran O(n)."
+      },
+      {
+        "id": "q2",
+        "prompt": "Kondisi apa yang membuat quick sort jatuh ke O(n^2)?",
+        "choices": [
+          [
+            "a",
+            "Pivot selalu elemen terkecil atau terbesar sehingga partisi sangat tidak seimbang"
+          ],
+          [
+            "b",
+            "Array berukuran genap"
+          ],
+          [
+            "c",
+            "Array berisi bilangan negatif"
+          ],
+          [
+            "d",
+            "Rekursi berhenti di dua elemen"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Bila partisi selalu memisahkan satu elemen dari sisanya, kedalaman rekursi menjadi n dan total langkah kuadratik."
+      },
+      {
+        "id": "q3",
+        "prompt": "Strategi divide and conquer pada merge sort terdiri dari...",
+        "choices": [
+          [
+            "a",
+            "membelah, mengurutkan tiap bagian secara rekursif, lalu menggabungkan hasilnya"
+          ],
+          [
+            "b",
+            "mencari elemen terkecil berulang kali"
+          ],
+          [
+            "c",
+            "menukar elemen bersebelahan sampai terurut"
+          ],
+          [
+            "d",
+            "menyisipkan elemen ke bagian terurut"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Membelah, menyelesaikan bagian, dan menggabungkan adalah tiga tahap divide and conquer. Pilihan lain menjelaskan selection, bubble, dan insertion sort."
+      }
+    ]
+  }
+}

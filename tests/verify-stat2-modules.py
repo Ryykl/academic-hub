@@ -19,7 +19,7 @@ import learning_progress
 
 CLIENT = runpy.run_path(str(ROOT / "tests" / "verify-backend.py"))["Client"]
 NEW_COURSES = ("ADS", "JK", "OS", "PBD2", "PBO2")
-SUPPORTED_BLOCKS = {"p", "callout", "h", "list", "cards", "quiz", "code", "snippet", "php-playground", "multi-file"}
+SUPPORTED_BLOCKS = {"p", "callout", "h", "list", "cards", "quiz", "code", "snippet", "php-playground", "multi-file", "sql-lab"}
 
 
 def check(condition, message):

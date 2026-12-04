@@ -1,0 +1,128 @@
+{
+  "courseId": "ADS",
+  "meetingNo": 10,
+  "version": 1,
+  "title": "Perancangan Aplikasi dengan Tipe Data Abstrak",
+  "provenance": "Latihan tambahan Academic Hub. Topik dan capaian pertemuan 10 mengikuti RPS Algoritma dan Struktur Data, halaman PDF 5. Isi penjelasan, contoh, dan soal dikembangkan oleh Academic Hub dari topik RPS tersebut, bukan dari PPT dosen.",
+  "sourcePage": 5,
+  "objective": "Rancang aplikasi sederhana dengan tipe data abstrak: tentukan operasi, sembunyikan representasi internal dalam class, dan uji operasi tanpa bergantung pada implementasinya.",
+  "sections": [
+    {
+      "title": "Tipe data abstrak: nilai dan operasi",
+      "text": "Tipe data abstrak (ADT) mendefinisikan himpunan nilai dan operasi yang sah, bukan cara menyimpannya. Pemakai ADT hanya memanggil operasi, sedangkan penyusun ADT bebas mengganti representasi internal selama operasi tetap berperilaku sama. Contoh: ADT DaftarMahasiswa memiliki operasi tambah, cari, hapus, dan jumlah. Di dalamnya boleh array statis, vector, atau linked list. Pemakainya tidak perlu berubah ketika representasi diganti.",
+      "points": [
+        "Konstruktor: membuat ADT dalam keadaan awal yang valid.",
+        "Selektor: mengambil informasi tanpa mengubah (jumlah, cari).",
+        "Pengubah: mengubah isi (tambah, hapus).",
+        "Predikat: pertanyaan ya atau tidak (penuh, kosong)."
+      ]
+    },
+    {
+      "title": "Langkah merancang aplikasi berbasis ADT",
+      "text": "Rancangan dimulai dari kebutuhan, bukan dari kode. Tulis lebih dulu apa yang harus dapat dilakukan aplikasi, kelompokkan menjadi data dan operasi, tetapkan prasyarat serta hasil tiap operasi, baru kemudian pilih struktur data dan tulis implementasinya.",
+      "points": [
+        "Identifikasi entitas: misalnya Buku (judul, pengarang, tahun) dan Koleksi (kumpulan Buku).",
+        "Tetapkan operasi per entitas beserta masukan dan keluaran.",
+        "Tentukan kasus batas: koleksi penuh, kosong, atau buku tidak ditemukan.",
+        "Pilih representasi internal yang paling cocok dengan operasi yang sering dipakai.",
+        "Tulis pengujian untuk tiap operasi sebelum menyambungkannya ke menu aplikasi."
+      ]
+    },
+    {
+      "title": "Implementasi ADT dengan class di C++",
+      "text": "Class C++ cocok untuk ADT karena data dapat dibuat private (enkapsulasi) dan operasi dipublikasikan lewat fungsi anggota. Di bawah ini ADT Koleksi menyimpan buku di vector. Bagian private tidak dapat disentuh dari luar, sehingga pemakai tidak bisa merusak invarian class, misalnya dengan menambah buku tanpa judul.",
+      "code": {
+        "language": "cpp",
+        "caption": "ADT KoleksiBuku dengan operasi tambah, cari, dan hapus.",
+        "code": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nstruct Buku {\n    string judul;\n    int tahun;\n};\n\nclass KoleksiBuku {\nprivate:\n    vector<Buku> isi;\npublic:\n    bool tambah(const string& judul, int tahun) {\n        if (judul.empty()) return false;         // menjaga invarian\n        isi.push_back({judul, tahun});\n        return true;\n    }\n    int cari(const string& judul) const {\n        for (size_t i = 0; i < isi.size(); i++)\n            if (isi[i].judul == judul) return (int) i;\n        return -1;\n    }\n    bool hapus(const string& judul) {\n        int i = cari(judul);\n        if (i < 0) return false;\n        isi.erase(isi.begin() + i);\n        return true;\n    }\n    int jumlah() const { return (int) isi.size(); }\n};\n\nint main() {\n    KoleksiBuku k;\n    k.tambah(\"Algoritma\", 2021);\n    k.tambah(\"Basis Data\", 2019);\n    cout << k.jumlah() << \" buku, Basis Data di indeks \" << k.cari(\"Basis Data\") << endl;\n    k.hapus(\"Algoritma\");\n    cout << k.jumlah() << \" buku\" << endl;\n    return 0;\n}"
+      }
+    },
+    {
+      "title": "Mengganti representasi tanpa mengubah pemakai",
+      "text": "Keuntungan ADT terlihat saat kebutuhan berubah. Misalkan koleksi menjadi besar dan pencarian perlu cepat. Penyusun dapat mengganti vector menjadi vector yang selalu terurut dan memakai pencarian biner di dalam cari(), atau memakai map. Kode menu dan seluruh pemakai KoleksiBuku tidak perlu diubah karena antarmukanya sama. Ini juga menjelaskan mengapa fungsi anggota yang tidak mengubah isi ditandai const: ia menjadi bagian dari kontrak yang dapat diperiksa kompilator."
+    },
+    {
+      "title": "Menguji ADT dan menyiapkan proyek",
+      "text": "Uji setiap operasi pada kasus normal dan kasus batas. Untuk KoleksiBuku: tambah judul kosong harus ditolak, cari judul yang tidak ada mengembalikan -1, hapus pada koleksi kosong mengembalikan false, dan jumlah berkurang tepat satu setelah hapus yang berhasil. Rancangan ADT yang rapi pada pertemuan ini adalah dasar proyek aplikasi pengelolaan buku (fitur pengurutan, pencarian, dan dokumentasi) pada pertemuan 19 sampai 21."
+    }
+  ],
+  "formula": "ADT = himpunan nilai + operasi;  pemakai bergantung pada operasi, bukan representasi;  data private, operasi public",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Apa keuntungan utama memisahkan antarmuka dan implementasi pada ADT?",
+        "choices": [
+          [
+            "a",
+            "Representasi internal dapat diganti tanpa mengubah kode pemakai"
+          ],
+          [
+            "b",
+            "Program otomatis berjalan lebih cepat"
+          ],
+          [
+            "c",
+            "Tidak perlu menguji operasi"
+          ],
+          [
+            "d",
+            "Memori yang dipakai selalu lebih kecil"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Selama operasi berperilaku sama, pemakai tidak terpengaruh perubahan representasi."
+      },
+      {
+        "id": "q2",
+        "prompt": "Dalam class KoleksiBuku, mengapa data isi dibuat private?",
+        "choices": [
+          [
+            "a",
+            "Agar pemakai tidak dapat merusak invarian class dan hanya mengubah data lewat operasi"
+          ],
+          [
+            "b",
+            "Karena vector tidak boleh public"
+          ],
+          [
+            "c",
+            "Agar kompilasi lebih cepat"
+          ],
+          [
+            "d",
+            "Agar fungsi anggota tidak perlu mengembalikan nilai"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Enkapsulasi menjaga data tetap valid karena semua perubahan melewati operasi yang memeriksa aturan."
+      },
+      {
+        "id": "q3",
+        "prompt": "Operasi cari(judul) pada KoleksiBuku dikelompokkan sebagai...",
+        "choices": [
+          [
+            "a",
+            "selektor, karena hanya membaca dan tidak mengubah isi"
+          ],
+          [
+            "b",
+            "konstruktor"
+          ],
+          [
+            "c",
+            "pengubah"
+          ],
+          [
+            "d",
+            "destruktor"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Selektor mengambil informasi tanpa mengubah keadaan, itulah sebabnya cari ditandai const."
+      }
+    ]
+  }
+}

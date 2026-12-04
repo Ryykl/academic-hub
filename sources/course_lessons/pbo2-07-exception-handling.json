@@ -1,0 +1,137 @@
+{
+  "courseId": "PBO2",
+  "meetingNo": 7,
+  "version": 1,
+  "title": "Exception Handling",
+  "provenance": "Latihan tambahan Academic Hub. Topik dan capaian pertemuan 7 mengikuti RPS Pemrograman Berorientasi Obyek 2, halaman PDF 4. Isi penjelasan, contoh, dan soal dikembangkan oleh Academic Hub dari topik RPS tersebut, bukan dari PPT dosen.",
+  "sourcePage": 4,
+  "objective": "Pahami langkah penanganan eksepsi di Java: jenis exception, try-catch-finally, throw dan throws, exception kustom, try-with-resources, dan menyampaikan galat ke pengguna aplikasi GUI.",
+  "sections": [
+    {
+      "title": "Apa itu exception",
+      "text": "Exception adalah kejadian tak normal yang mengganggu alur program, misalnya pembagian dengan nol, mengubah teks \"abc\" menjadi angka, membuka berkas yang tidak ada, atau koneksi basis data yang terputus. Tanpa penanganan, exception menghentikan program dan mencetak jejak tumpukan (stack trace). Pada aplikasi desktop hal ini berarti jendela tiba-tiba hilang atau aksi tidak berhasil tanpa penjelasan. Penanganan exception memisahkan kode normal dari kode penanganan galat dan memungkinkan program pulih atau berhenti dengan sopan."
+    },
+    {
+      "title": "Hierarki dan jenis exception",
+      "text": "Semua exception adalah turunan Throwable. Throwable memiliki dua cabang: Error (masalah berat dari JVM seperti OutOfMemoryError, tidak untuk ditangkap) dan Exception. Di bawah Exception, Java membedakan dua kelompok.",
+      "points": [
+        "Checked exception (turunan Exception selain RuntimeException): kompilator mewajibkan ditangani atau dideklarasikan dengan throws. Contoh: IOException, SQLException.",
+        "Unchecked exception (turunan RuntimeException): tidak dipaksa oleh kompilator karena biasanya akibat bug. Contoh: NullPointerException, ArrayIndexOutOfBoundsException, NumberFormatException, ArithmeticException.",
+        "Aturan praktis: kesalahan yang dapat terjadi walau program benar (berkas hilang, jaringan putus) cocok sebagai checked. Kesalahan karena pemrograman keliru (argumen null) cocok sebagai unchecked."
+      ]
+    },
+    {
+      "title": "try, catch, finally, dan multi-catch",
+      "text": "Kode yang berisiko diletakkan di blok try. Bila terjadi exception, eksekusi lompat ke blok catch yang cocok. Blok finally selalu dijalankan, ada exception atau tidak, dan dipakai untuk membersihkan sumber daya. Urutan catch harus dari yang paling khusus ke yang paling umum, karena catch pertama yang cocok menang. Sejak Java 7, beberapa tipe dapat ditangkap bersama dengan tanda |.",
+      "code": {
+        "language": "java",
+        "caption": "Mengubah teks menjadi angka dengan penanganan berlapis.",
+        "code": "public class DemoTryCatch {\n    static int bagi(String a, String b) {\n        try {\n            int x = Integer.parseInt(a.trim());\n            int y = Integer.parseInt(b.trim());\n            return x / y;\n        } catch (NumberFormatException e) {\n            System.out.println(\"Bukan angka: \" + e.getMessage());\n            return 0;\n        } catch (ArithmeticException e) {\n            System.out.println(\"Tidak bisa membagi dengan nol\");\n            return 0;\n        } finally {\n            System.out.println(\"Selesai memproses \" + a + \" / \" + b);\n        }\n    }\n\n    public static void main(String[] args) {\n        System.out.println(bagi(\"10\", \"2\"));\n        System.out.println(bagi(\"10\", \"0\"));\n        System.out.println(bagi(\"sepuluh\", \"2\"));\n    }\n}"
+      }
+    },
+    {
+      "title": "throw, throws, dan exception kustom",
+      "text": "throw melempar exception secara eksplisit, dan throws pada deklarasi metode memberi tahu pemanggil bahwa metode itu dapat melempar checked exception sehingga pemanggil wajib menanganinya. Exception kustom dibuat dengan mewarisi Exception atau RuntimeException, berguna untuk menyatakan kesalahan aturan bisnis, misalnya saldo tidak cukup. Nama dan pesan yang jelas membantu penanganan dan pelacakan. Jika menangkap exception lalu melemparkan jenis lain, sertakan exception asli sebagai penyebab agar jejaknya tidak hilang.",
+      "code": {
+        "language": "java",
+        "caption": "Exception kustom untuk aturan bisnis dan penyertaan penyebab.",
+        "code": "public class DemoKustom {\n    static class SaldoKurangException extends Exception {\n        SaldoKurangException(String pesan) { super(pesan); }\n    }\n\n    static class Rekening {\n        private long saldo;\n        Rekening(long saldo) { this.saldo = saldo; }\n        void tarik(long jumlah) throws SaldoKurangException {\n            if (jumlah <= 0) throw new IllegalArgumentException(\"Jumlah harus positif\");\n            if (jumlah > saldo) throw new SaldoKurangException(\"Saldo \" + saldo + \" kurang dari \" + jumlah);\n            saldo -= jumlah;\n        }\n    }\n\n    public static void main(String[] args) {\n        Rekening r = new Rekening(100_000);\n        try {\n            r.tarik(150_000);\n        } catch (SaldoKurangException e) {\n            System.out.println(\"Gagal: \" + e.getMessage());\n        }\n    }\n}"
+      }
+    },
+    {
+      "title": "try-with-resources dan praktik di aplikasi GUI",
+      "text": "Sumber daya seperti berkas, koneksi, dan statement harus ditutup walau terjadi exception. try-with-resources menutupnya otomatis untuk semua obyek yang mengimplementasikan AutoCloseable, dan lebih ringkas daripada menutup manual di finally. Pada aplikasi GUI, exception yang berasal dari tindakan pengguna harus diubah menjadi pesan yang dapat dipahami lewat JOptionPane, sedangkan rincian teknis (stack trace) dicatat ke log untuk pengembang.",
+      "points": [
+        "Jangan menelan exception dengan blok catch kosong, karena kesalahan menjadi tak terlihat.",
+        "Tangkap exception pada tingkat yang mampu menanganinya, bukan di semua tempat.",
+        "Jangan menangkap Exception atau Throwable secara luas kecuali di batas terluar (misalnya penangan galat global).",
+        "Tampilkan pesan ramah kepada pengguna dan simpan rinciannya di log.",
+        "Gunakan finally atau try-with-resources untuk menutup sumber daya."
+      ],
+      "code": {
+        "language": "java",
+        "caption": "try-with-resources membaca berkas dan menyampaikan galat ke pengguna.",
+        "code": "import javax.swing.JOptionPane;\nimport java.io.BufferedReader;\nimport java.io.FileReader;\nimport java.io.IOException;\n\npublic class DemoBerkas {\n    static String bacaBaris(String path) throws IOException {\n        try (BufferedReader in = new BufferedReader(new FileReader(path))) {\n            return in.readLine();\n        }   // in ditutup otomatis, juga bila terjadi IOException\n    }\n\n    public static void main(String[] args) {\n        try {\n            System.out.println(bacaBaris(\"data.txt\"));\n        } catch (IOException e) {\n            System.err.println(\"Detail teknis: \" + e);   // untuk log\n            if (!java.awt.GraphicsEnvironment.isHeadless())\n                JOptionPane.showMessageDialog(null, \"Berkas data.txt tidak dapat dibaca.\", \"Galat\", JOptionPane.ERROR_MESSAGE);\n        }\n    }\n}"
+      }
+    }
+  ],
+  "formula": "try { berisiko } catch (Khusus e) { ... } catch (Umum e) { ... } finally { selalu dijalankan };  checked = wajib ditangani;  unchecked = RuntimeException",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Exception mana yang termasuk checked exception?",
+        "choices": [
+          [
+            "a",
+            "IOException"
+          ],
+          [
+            "b",
+            "NullPointerException"
+          ],
+          [
+            "c",
+            "ArithmeticException"
+          ],
+          [
+            "d",
+            "NumberFormatException"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "IOException adalah checked sehingga wajib ditangani atau dideklarasikan. Ketiga lainnya turunan RuntimeException (unchecked)."
+      },
+      {
+        "id": "q2",
+        "prompt": "Blok finally pada try-catch-finally...",
+        "choices": [
+          [
+            "a",
+            "selalu dijalankan, baik terjadi exception maupun tidak"
+          ],
+          [
+            "b",
+            "hanya dijalankan bila terjadi exception"
+          ],
+          [
+            "c",
+            "hanya dijalankan bila tidak ada exception"
+          ],
+          [
+            "d",
+            "tidak pernah dijalankan setelah return"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "finally dipakai untuk membersihkan sumber daya karena dijalankan pada kedua kondisi."
+      },
+      {
+        "id": "q3",
+        "prompt": "Mengapa catch dengan Exception sebaiknya diletakkan setelah catch yang lebih khusus?",
+        "choices": [
+          [
+            "a",
+            "Karena catch pertama yang cocok yang dijalankan, sehingga catch umum di depan menutupi yang khusus"
+          ],
+          [
+            "b",
+            "Karena Exception tidak boleh ditangkap"
+          ],
+          [
+            "c",
+            "Karena urutan tidak berpengaruh"
+          ],
+          [
+            "d",
+            "Karena Java mengurutkan catch secara abjad"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Kompilator bahkan menolak catch khusus yang tidak dapat dicapai karena sudah tertutup catch yang lebih umum di atasnya."
+      }
+    ]
+  }
+}

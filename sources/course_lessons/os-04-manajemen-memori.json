@@ -1,0 +1,133 @@
+{
+  "courseId": "OS",
+  "meetingNo": 4,
+  "version": 1,
+  "title": "Manajemen Memori",
+  "provenance": "Latihan tambahan Academic Hub. Topik dan capaian pertemuan 4 mengikuti RPS Sistem Operasi, halaman PDF 4. Isi penjelasan, contoh, dan soal dikembangkan oleh Academic Hub dari topik RPS tersebut, bukan dari PPT dosen.",
+  "sourcePage": 4,
+  "objective": "Terapkan konsep manajemen memori: alokasi kontigu, paging dengan perhitungan alamat, memori virtual, algoritma penggantian halaman, dan thrashing.",
+  "sections": [
+    {
+      "title": "Tujuan dan alamat logis versus fisik",
+      "text": "Memori utama terbatas dan dipakai bersama banyak proses, sehingga SO perlu mengalokasikan, melindungi, dan memanfaatkannya secara efisien. Program tidak menulis alamat fisik secara langsung. Ia memakai alamat logis (virtual), dan perangkat keras Memory Management Unit (MMU) menerjemahkannya menjadi alamat fisik pada saat program berjalan. Dengan penerjemahan ini setiap proses merasa memiliki ruang alamat sendiri yang dimulai dari nol, SO dapat memindahkan proses di memori, dan proses tidak dapat membaca memori proses lain."
+    },
+    {
+      "title": "Alokasi kontigu dan fragmentasi",
+      "text": "Pada alokasi kontigu, setiap proses menempati satu blok memori yang berurutan. Ketika memilih lubang kosong untuk proses baru dikenal tiga strategi: first fit (lubang pertama yang cukup), best fit (lubang terkecil yang cukup), dan worst fit (lubang terbesar). Contoh: lubang berukuran 100, 500, 200, 300, dan 600 KB menerima proses 212, 417, 112, dan 426 KB berurutan. First fit menempatkan 212 di 500 (sisa 288), 417 di 600 (sisa 183), 112 di sisa 288, dan 426 tidak muat. Best fit menempatkan 212 di 300, 417 di 500, 112 di 200, dan 426 di 600, sehingga semua proses tertampung. Worst fit gagal menampung 426 seperti first fit.",
+      "points": [
+        "Fragmentasi eksternal: total memori kosong cukup, tetapi terpecah menjadi lubang kecil yang tidak berurutan. Solusinya pemadatan (compaction) atau paging.",
+        "Fragmentasi internal: blok yang diberikan lebih besar daripada permintaan, selisihnya terbuang di dalam blok."
+      ]
+    },
+    {
+      "title": "Paging dan perhitungan alamat",
+      "text": "Paging memecah ruang alamat logis menjadi halaman (page) berukuran tetap dan memori fisik menjadi bingkai (frame) berukuran sama. Halaman dapat ditempatkan di bingkai mana pun, sehingga fragmentasi eksternal hilang. Tabel halaman mencatat halaman mana berada di bingkai mana. Alamat logis dipecah menjadi nomor halaman dan offset.",
+      "points": [
+        "Ukuran halaman 1 KB (1.024 byte), alamat logis 5.000. Nomor halaman = 5.000 div 1.024 = 4, offset = 5.000 mod 1.024 = 904.",
+        "Bila tabel halaman menyatakan halaman 4 berada di bingkai 7, alamat fisik = 7 x 1.024 + 904 = 8.072.",
+        "Proses 3.000 byte pada halaman 1.024 byte memerlukan 3 halaman. Ruang terbuang di halaman terakhir (fragmentasi internal) = 3 x 1.024 - 3.000 = 72 byte."
+      ],
+      "callout": {
+        "title": "TLB",
+        "text": "Mengakses tabel halaman di memori menambah satu akses memori pada setiap referensi. Translation Lookaside Buffer (TLB) adalah cache perangkat keras berisi terjemahan terbaru. Contoh: waktu akses TLB 10 ns, memori 100 ns, rasio hit TLB 80 persen. Waktu akses efektif = 0,8 x (10 + 100) + 0,2 x (10 + 100 + 100) = 88 + 42 = 130 ns."
+      }
+    },
+    {
+      "title": "Memori virtual dan demand paging",
+      "text": "Memori virtual memungkinkan program lebih besar daripada memori fisik karena hanya halaman yang dipakai yang dimuat. Pada demand paging, halaman dibawa dari disk ke memori hanya ketika diakses. Jika program mengakses halaman yang belum ada di memori, terjadi page fault: perangkat keras memicu trap ke SO, SO mencari bingkai kosong, membaca halaman dari disk, memperbarui tabel halaman, lalu mengulang instruksi yang gagal. Karena akses disk ribuan kali lebih lambat daripada memori, laju page fault yang tinggi sangat memperlambat sistem."
+    },
+    {
+      "title": "Algoritma penggantian halaman",
+      "text": "Ketika tidak ada bingkai kosong, SO memilih halaman korban untuk diganti. Pada string referensi 7,0,1,2,0,3,0,4,2,3,0,3,2,1,2,0,1,7,0,1 dengan tiga bingkai, algoritma berikut menghasilkan jumlah page fault yang berbeda.",
+      "points": [
+        "FIFO (halaman tertua diganti): 15 page fault. Sederhana, tetapi dapat membuang halaman yang sering dipakai.",
+        "LRU (halaman paling lama tidak dipakai diganti): 12 page fault. Mendekati optimal pada praktik, namun perlu catatan waktu akses.",
+        "Optimal (halaman yang baru dipakai paling akhir di masa depan diganti): 9 page fault. Tidak dapat diterapkan karena memerlukan pengetahuan masa depan, dipakai sebagai pembanding.",
+        "Anomali Belady: pada FIFO, menambah bingkai dapat menambah page fault. String 1,2,3,4,1,2,5,1,2,3,4,5 menghasilkan 9 fault dengan 3 bingkai tetapi 10 fault dengan 4 bingkai."
+      ]
+    },
+    {
+      "title": "Thrashing dan cara mengatasinya",
+      "text": "Thrashing terjadi ketika sistem lebih sibuk memindahkan halaman daripada menjalankan program. Penyebabnya, jumlah bingkai yang dimiliki proses lebih kecil daripada kumpulan halaman yang aktif dipakai (working set), sehingga hampir setiap akses menghasilkan page fault. Pemanfaatan CPU turun, lalu penjadwal yang melihat CPU menganggur menambah lebih banyak proses, memperparah keadaan. Penanggulangannya meliputi menjaga derajat multiprogramming sesuai memori yang ada, memberi tiap proses bingkai sebanyak working set-nya, memantau frekuensi page fault, dan menambah memori fisik."
+    }
+  ],
+  "formula": "Alamat fisik = nomor bingkai x ukuran halaman + offset;  waktu akses efektif = h x (t_TLB + t_mem) + (1 - h) x (t_TLB + 2 x t_mem)",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Ukuran halaman 1.024 byte. Alamat logis 5.000 berada pada halaman nomor berapa dan berapa offsetnya?",
+        "choices": [
+          [
+            "a",
+            "halaman 4, offset 904"
+          ],
+          [
+            "b",
+            "halaman 5, offset 0"
+          ],
+          [
+            "c",
+            "halaman 4, offset 1.000"
+          ],
+          [
+            "d",
+            "halaman 3, offset 904"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "5.000 div 1.024 = 4 dan 5.000 mod 1.024 = 904."
+      },
+      {
+        "id": "q2",
+        "prompt": "Apa yang dimaksud fragmentasi internal pada paging?",
+        "choices": [
+          [
+            "a",
+            "Ruang yang terbuang di halaman terakhir karena ukuran proses tidak habis dibagi ukuran halaman"
+          ],
+          [
+            "b",
+            "Lubang memori kosong yang terpisah-pisah di antara proses"
+          ],
+          [
+            "c",
+            "Kerusakan tabel halaman"
+          ],
+          [
+            "d",
+            "Halaman yang tersimpan di disk"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Fragmentasi internal adalah sisa ruang di dalam blok yang dialokasikan. Lubang antar proses disebut fragmentasi eksternal."
+      },
+      {
+        "id": "q3",
+        "prompt": "Gejala thrashing adalah...",
+        "choices": [
+          [
+            "a",
+            "laju page fault sangat tinggi sehingga CPU lebih banyak menunggu disk daripada mengeksekusi program"
+          ],
+          [
+            "b",
+            "CPU selalu 100 persen digunakan untuk perhitungan"
+          ],
+          [
+            "c",
+            "memori fisik tidak terpakai sama sekali"
+          ],
+          [
+            "d",
+            "proses tidak pernah mengalami page fault"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Thrashing terjadi saat bingkai tidak cukup untuk working set, sehingga hampir setiap akses menimbulkan page fault."
+      }
+    ]
+  }
+}

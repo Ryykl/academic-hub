@@ -1,0 +1,138 @@
+{
+  "courseId": "OS",
+  "meetingNo": 8,
+  "version": 1,
+  "title": "Virtualisasi Sistem Operasi",
+  "provenance": "Latihan tambahan Academic Hub. Topik dan capaian pertemuan 8 mengikuti RPS Sistem Operasi, halaman PDF 8. Isi penjelasan, contoh, dan soal dikembangkan oleh Academic Hub dari topik RPS tersebut, bukan dari PPT dosen.",
+  "sourcePage": 8,
+  "objective": "Pahami konsep virtualisasi dan implementasi mesin virtual: jenis hypervisor, teknik virtualisasi, perbedaan mesin virtual dan kontainer, serta langkah membuat mesin virtual.",
+  "sections": [
+    {
+      "title": "Konsep virtualisasi",
+      "text": "Virtualisasi menciptakan versi tiruan dari sumber daya fisik sehingga satu mesin fisik dapat menjalankan beberapa lingkungan terpisah. Pada virtualisasi sistem operasi, satu komputer (host) menjalankan beberapa mesin virtual (virtual machine, VM), masing-masing berisi SO tamu (guest) lengkap yang merasa memiliki CPU, memori, disk, dan jaringan sendiri. Lapisan perangkat lunak yang membuat dan mengelola VM disebut hypervisor atau virtual machine monitor. Manfaatnya antara lain pemakaian perangkat keras yang lebih efisien, isolasi antar-aplikasi, kemudahan membuat dan memindahkan lingkungan, serta lingkungan uji yang aman untuk mencoba konfigurasi atau perangkat lunak berisiko."
+    },
+    {
+      "title": "Hypervisor tipe 1 dan tipe 2",
+      "text": "Hypervisor dibedakan menurut letaknya.",
+      "points": [
+        "Tipe 1 (bare-metal): berjalan langsung di atas perangkat keras tanpa SO host. Kinerja dan isolasinya baik sehingga dipakai di pusat data. Contoh: VMware ESXi, Microsoft Hyper-V, Xen, dan KVM yang berbasis kernel Linux.",
+        "Tipe 2 (hosted): berjalan sebagai aplikasi biasa di atas SO host. Mudah dipasang di laptop untuk belajar dan pengujian, tetapi ada lapisan tambahan sehingga lebih lambat. Contoh: Oracle VirtualBox dan VMware Workstation."
+      ],
+      "callout": {
+        "title": "Catatan KVM",
+        "text": "KVM mengubah kernel Linux menjadi hypervisor sehingga sering digolongkan tipe 1, walau Linux tetap berfungsi sebagai SO host biasa. Pembagian tipe 1 dan 2 adalah alat bantu, bukan batas yang kaku."
+      }
+    },
+    {
+      "title": "Teknik virtualisasi",
+      "text": "Tantangan utama virtualisasi adalah instruksi sensitif milik SO tamu yang seharusnya hanya boleh dijalankan pada mode paling berhak. Tiga pendekatan telah dipakai.",
+      "points": [
+        "Full virtualization dengan binary translation: hypervisor menerjemahkan instruksi sensitif saat berjalan sehingga SO tamu tidak perlu diubah.",
+        "Paravirtualization: SO tamu dimodifikasi agar memanggil hypervisor (hypercall) alih-alih instruksi sensitif. Lebih efisien, tetapi memerlukan SO tamu yang dikenal.",
+        "Virtualisasi berbantuan perangkat keras: prosesor menyediakan mode khusus (Intel VT-x, AMD-V) sehingga SO tamu tidak diubah dan kinerja baik. Ini yang dipakai saat ini. Pemetaan memori tamu ke memori fisik dibantu juga oleh fitur seperti EPT atau NPT."
+      ]
+    },
+    {
+      "title": "Mesin virtual dibanding kontainer",
+      "text": "Kontainer adalah alternatif yang lebih ringan. Alih-alih menjalankan SO tamu lengkap, kontainer berbagi kernel host dan diisolasi memakai fitur kernel: namespace membatasi apa yang dapat dilihat proses (proses, jaringan, sistem berkas) dan cgroup membatasi sumber daya yang dapat dipakai. Kontainer dimulai dalam hitungan detik dan hemat memori, tetapi isolasinya lebih tipis karena kernel yang sama dipakai bersama. Kerentanan kernel dapat memengaruhi semua kontainer. Mesin virtual memberi isolasi lebih kuat dan memungkinkan SO tamu berbeda dari host.",
+      "points": [
+        "Mesin virtual: SO tamu sendiri, isolasi kuat, boot lebih lama, memori lebih besar.",
+        "Kontainer: berbagi kernel host, ringan dan cepat, isolasi lebih lemah, SO tamu harus sejenis kernel host."
+      ],
+      "code": {
+        "language": "bash",
+        "caption": "Menjalankan kontainer sederhana dengan batas sumber daya (Docker).",
+        "code": "docker run --rm -it --memory=256m --cpus=0.5 alpine:3 sh\n# di dalam kontainer: proses hanya melihat dirinya sendiri\nps aux\nexit"
+      }
+    },
+    {
+      "title": "Praktik membuat mesin virtual dan hal yang perlu diperhatikan",
+      "text": "Langkah umum membuat mesin virtual di hypervisor tipe 2 seperti VirtualBox adalah berikut. Aktifkan fitur virtualisasi (VT-x atau AMD-V) di BIOS atau UEFI. Buat VM baru dan pilih jenis SO tamu. Tetapkan jumlah inti CPU, memori, dan ukuran disk virtual. Hubungkan berkas ISO pemasang SO sebagai media boot, lalu pasang SO seperti pada komputer biasa. Pilih mode jaringan sesuai kebutuhan: NAT untuk akses keluar saja, bridged agar VM tampil sebagai perangkat sendiri di jaringan, atau host-only untuk jaringan terisolasi. Setelah selesai, buat snapshot sebagai titik pulih sebelum eksperimen.",
+      "points": [
+        "Jangan mengalokasikan memori atau inti melebihi kemampuan host agar host dan VM tidak saling melambat.",
+        "Snapshot bukan pengganti cadangan karena bergantung pada disk virtual yang sama.",
+        "VM yang tidak diperbarui tetap rentan, sama seperti komputer fisik.",
+        "Banyak VM yang berebut disk atau jaringan yang sama dapat menurunkan kinerja semuanya."
+      ]
+    }
+  ],
+  "formula": "Satu mesin fisik -> hypervisor -> banyak VM (SO tamu sendiri);  kontainer berbagi kernel host (namespace + cgroup)",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Hypervisor yang berjalan langsung di atas perangkat keras tanpa SO host disebut...",
+        "choices": [
+          [
+            "a",
+            "hypervisor tipe 1 (bare-metal)"
+          ],
+          [
+            "b",
+            "hypervisor tipe 2 (hosted)"
+          ],
+          [
+            "c",
+            "emulator"
+          ],
+          [
+            "d",
+            "kontainer"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Tipe 1 berjalan di atas perangkat keras. Tipe 2 berjalan sebagai aplikasi di atas SO host."
+      },
+      {
+        "id": "q2",
+        "prompt": "Perbedaan utama kontainer dan mesin virtual adalah...",
+        "choices": [
+          [
+            "a",
+            "kontainer berbagi kernel host sedangkan mesin virtual menjalankan SO tamu sendiri"
+          ],
+          [
+            "b",
+            "kontainer memerlukan hypervisor tipe 1"
+          ],
+          [
+            "c",
+            "mesin virtual tidak dapat diisolasi"
+          ],
+          [
+            "d",
+            "kontainer selalu lebih aman"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Berbagi kernel membuat kontainer ringan namun isolasinya lebih tipis dibanding VM dengan SO tamu sendiri."
+      },
+      {
+        "id": "q3",
+        "prompt": "Fitur prosesor apa yang membantu virtualisasi tanpa mengubah SO tamu?",
+        "choices": [
+          [
+            "a",
+            "Intel VT-x atau AMD-V"
+          ],
+          [
+            "b",
+            "Hyper-Threading saja"
+          ],
+          [
+            "c",
+            "Cache L3"
+          ],
+          [
+            "d",
+            "Mode sleep"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "VT-x dan AMD-V menyediakan mode eksekusi khusus untuk hypervisor sehingga instruksi sensitif SO tamu ditangani tanpa terjemahan perangkat lunak."
+      }
+    ]
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "courseId": "PBO2",
+  "meetingNo": 1,
+  "version": 1,
+  "title": "Pengantar Object Oriented Programming",
+  "provenance": "Latihan tambahan Academic Hub. Topik dan capaian pertemuan 1 mengikuti RPS Pemrograman Berorientasi Obyek 2, halaman PDF 1. Isi penjelasan, contoh, dan soal dikembangkan oleh Academic Hub dari topik RPS tersebut, bukan dari PPT dosen.",
+  "sourcePage": 1,
+  "objective": "Bedakan kelas, obyek, atribut, dan metode, terapkan empat pilar OOP dalam Java, dan kaitkan dengan struktur aplikasi desktop yang akan dibangun.",
+  "sections": [
+    {
+      "title": "Dari prosedural ke berorientasi obyek",
+      "text": "Pada pemrograman prosedural, program disusun sebagai kumpulan fungsi yang mengolah data terpisah. Ketika aplikasi membesar, data dan fungsi yang mengubahnya mudah tercecer dan saling merusak. Pemrograman berorientasi obyek (OOP) menyatukan data dan perilaku yang berkaitan dalam satu unit bernama obyek, sehingga program mencerminkan entitas dunia nyata: mahasiswa, buku, transaksi, atau tombol di layar. Aplikasi desktop Java pada mata kuliah ini, yang memiliki jendela, tombol, tabel, dan akses basis data, hampir seluruhnya terbentuk dari obyek yang bekerja sama."
+    },
+    {
+      "title": "Kelas, obyek, atribut, dan metode",
+      "text": "Kelas (class) adalah cetak biru yang mendefinisikan atribut dan metode. Obyek (object) adalah wujud nyata yang dibuat dari kelas dengan kata kunci new. Dari satu kelas dapat dibuat banyak obyek, masing-masing memiliki nilai atribut sendiri.",
+      "points": [
+        "Atribut (field): data milik obyek, misalnya nim, nama, dan ipk.",
+        "Metode (method): perilaku yang dapat dilakukan obyek, misalnya tampilkan() atau hitungPredikat().",
+        "Konstruktor: metode khusus bernama sama dengan kelas yang dipanggil saat obyek dibuat untuk mengisi keadaan awal.",
+        "this: rujukan ke obyek yang sedang menjalankan metode, dipakai untuk membedakan atribut dari parameter bernama sama.",
+        "static: anggota milik kelas, bukan milik obyek tertentu, misalnya penghitung jumlah obyek."
+      ],
+      "code": {
+        "language": "java",
+        "caption": "Kelas Mahasiswa dengan enkapsulasi dan penghitung static.",
+        "code": "public class Mahasiswa {\n    private final String nim;\n    private String nama;\n    private double ipk;\n    private static int jumlah = 0;\n\n    public Mahasiswa(String nim, String nama, double ipk) {\n        this.nim = nim;\n        this.nama = nama;\n        setIpk(ipk);\n        jumlah++;\n    }\n\n    public String getNim() { return nim; }\n    public String getNama() { return nama; }\n    public double getIpk() { return ipk; }\n\n    public void setIpk(double ipk) {\n        if (ipk < 0 || ipk > 4) throw new IllegalArgumentException(\"IPK harus 0 sampai 4\");\n        this.ipk = ipk;\n    }\n\n    public static int getJumlah() { return jumlah; }\n\n    public String tampilkan() {\n        return nim + \" - \" + nama + \" (IPK \" + ipk + \")\";\n    }\n\n    public static void main(String[] args) {\n        Mahasiswa a = new Mahasiswa(\"2024001\", \"Ayu\", 3.6);\n        Mahasiswa b = new Mahasiswa(\"2024002\", \"Budi\", 3.1);\n        System.out.println(a.tampilkan());\n        System.out.println(b.tampilkan());\n        System.out.println(\"Jumlah obyek: \" + Mahasiswa.getJumlah());\n    }\n}"
+      }
+    },
+    {
+      "title": "Empat pilar OOP",
+      "text": "Empat konsep inilah yang membuat OOP berguna ketika program makin besar.",
+      "points": [
+        "Enkapsulasi: menyembunyikan atribut (private) dan hanya membuka akses lewat metode, sehingga nilai dapat divalidasi, seperti setIpk di atas.",
+        "Pewarisan (inheritance): kelas turunan memakai ulang atribut dan metode kelas induk lewat extends, lalu menambah atau mengubahnya.",
+        "Polimorfisme: obyek bertipe induk dapat berperilaku sesuai kelas turunannya karena metode yang dipanggil ditentukan saat program berjalan (overriding).",
+        "Abstraksi: menyajikan hanya hal penting lewat kelas abstrak atau interface, dan menyembunyikan detail implementasi."
+      ]
+    },
+    {
+      "title": "Pewarisan, polimorfisme, dan interface",
+      "text": "Contoh berikut memperlihatkan kelas induk Orang, dua kelas turunan, dan polimorfisme. Variabel bertipe Orang di dalam array dapat berisi Mahasiswa maupun Dosen. Pemanggilan info() otomatis memilih versi yang sesuai dengan jenis obyek sebenarnya. Interface (kontrak berisi metode tanpa isi) dipakai bila beberapa kelas yang tidak berhubungan perlu menyediakan kemampuan yang sama, misalnya Comparable atau ActionListener pada Swing.",
+      "code": {
+        "language": "java",
+        "caption": "Pewarisan dan polimorfisme melalui overriding.",
+        "code": "public class DemoPolimorfisme {\n    static class Orang {\n        protected String nama;\n        Orang(String nama) { this.nama = nama; }\n        String info() { return \"Orang: \" + nama; }\n    }\n\n    static class MahasiswaX extends Orang {\n        private final String nim;\n        MahasiswaX(String nama, String nim) { super(nama); this.nim = nim; }\n        @Override String info() { return \"Mahasiswa: \" + nama + \" (\" + nim + \")\"; }\n    }\n\n    static class Dosen extends Orang {\n        private final String nidn;\n        Dosen(String nama, String nidn) { super(nama); this.nidn = nidn; }\n        @Override String info() { return \"Dosen: \" + nama + \" [\" + nidn + \"]\"; }\n    }\n\n    public static void main(String[] args) {\n        Orang[] daftar = { new MahasiswaX(\"Ayu\", \"2024001\"), new Dosen(\"Pak Budi\", \"0412\"), new Orang(\"Tamu\") };\n        for (Orang o : daftar) System.out.println(o.info());\n    }\n}"
+      }
+    },
+    {
+      "title": "Mengapa ini penting untuk aplikasi desktop",
+      "text": "Pada aplikasi Swing, JButton, JTextField, dan JTable adalah obyek dari kelas yang membentuk hierarki pewarisan (semuanya turunan JComponent). Penanganan klik dilakukan dengan obyek yang mengimplementasikan interface ActionListener. Struktur proyek yang baik juga memakai OOP: kelas model (Mahasiswa) menyimpan data, kelas akses data mengurus basis data, dan form hanya mengatur tampilan. Pemisahan tanggung jawab ini akan terus dipakai pada pertemuan GUI, JDBC, dan CRUD."
+    }
+  ],
+  "formula": "Kelas = cetak biru (atribut + metode);  Obyek = new Kelas(...);  Pilar: enkapsulasi, pewarisan, polimorfisme, abstraksi",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Apa hubungan kelas dan obyek?",
+        "choices": [
+          [
+            "a",
+            "Kelas adalah cetak biru, obyek adalah wujud nyata yang dibuat dari kelas dengan new"
+          ],
+          [
+            "b",
+            "Obyek adalah cetak biru, kelas adalah salinannya"
+          ],
+          [
+            "c",
+            "Keduanya sama persis"
+          ],
+          [
+            "d",
+            "Kelas hanya ada saat program tidak berjalan"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Satu kelas dapat melahirkan banyak obyek, masing-masing memiliki nilai atribut sendiri."
+      },
+      {
+        "id": "q2",
+        "prompt": "Atribut dibuat private dan diakses melalui getter dan setter. Konsep ini disebut...",
+        "choices": [
+          [
+            "a",
+            "enkapsulasi"
+          ],
+          [
+            "b",
+            "pewarisan"
+          ],
+          [
+            "c",
+            "overloading"
+          ],
+          [
+            "d",
+            "kompilasi"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Enkapsulasi menyembunyikan data dan memberi akses terkendali sehingga nilai dapat divalidasi."
+      },
+      {
+        "id": "q3",
+        "prompt": "Variabel bertipe Orang menyimpan obyek Dosen, lalu info() dipanggil dan yang berjalan adalah versi milik Dosen. Ini contoh...",
+        "choices": [
+          [
+            "a",
+            "polimorfisme melalui overriding"
+          ],
+          [
+            "b",
+            "enkapsulasi"
+          ],
+          [
+            "c",
+            "overloading konstruktor"
+          ],
+          [
+            "d",
+            "pengecualian"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Metode yang dieksekusi ditentukan jenis obyek sebenarnya saat program berjalan, bukan tipe variabelnya."
+      }
+    ]
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "courseId": "OS",
+  "meetingNo": 2,
+  "version": 1,
+  "title": "Arsitektur dan Struktur Sistem Operasi",
+  "provenance": "Latihan tambahan Academic Hub. Topik dan capaian pertemuan 2 mengikuti RPS Sistem Operasi, halaman PDF 3. Isi penjelasan, contoh, dan soal dikembangkan oleh Academic Hub dari topik RPS tersebut, bukan dari PPT dosen.",
+  "sourcePage": 3,
+  "objective": "Bandingkan struktur monolitik, berlapis, microkernel, modular, dan hybrid beserta contoh dan trade-off-nya, serta jelaskan hubungan API dan system call.",
+  "sections": [
+    {
+      "title": "Komponen dan tujuan perancangan",
+      "text": "Sistem operasi modern terdiri dari kernel, pustaka sistem, program utilitas, dan antarmuka pengguna. Perancang SO menghadapi dua pertanyaan besar. Pertama, mekanisme dan kebijakan: mekanisme adalah cara melakukan sesuatu (misalnya pewaktu yang memotong proses), kebijakan adalah keputusan apa yang dilakukan (misalnya berapa lama irisan waktu). Memisahkan keduanya membuat kebijakan dapat diubah tanpa menulis ulang mekanisme. Kedua, seberapa banyak fungsi ditaruh di dalam kernel, karena kode kernel cepat tetapi berisiko: satu bug dapat menjatuhkan seluruh sistem."
+    },
+    {
+      "title": "Struktur monolitik dan berlapis",
+      "text": "Pada struktur monolitik, seluruh layanan (penjadwalan, memori, sistem berkas, driver) dijalankan sebagai satu program besar di kernel space. Pemanggilan antarkomponen berupa pemanggilan fungsi biasa sehingga sangat cepat, tetapi sulit dirawat dan satu kesalahan driver dapat merusak seluruh kernel. UNIX klasik dan kernel Linux berakar pada pendekatan ini. Pada struktur berlapis, SO dibagi menjadi lapisan bernomor, lapisan atas hanya boleh memakai lapisan di bawahnya. Verifikasi dan pelacakan bug menjadi mudah karena tiap lapisan diuji bertahap, namun mendefinisikan urutan lapisan yang sempurna sulit dan tiap lapisan menambah beban pemanggilan. Contoh historisnya adalah sistem THE."
+    },
+    {
+      "title": "Microkernel, modular, dan hybrid",
+      "text": "Microkernel menyisakan di kernel hanya fungsi minimum: komunikasi antarproses (IPC), penjadwalan dasar, dan pengelolaan memori tingkat rendah. Driver, sistem berkas, dan protokol jaringan berjalan sebagai proses biasa di ruang user. Hasilnya lebih aman dan andal karena driver yang rusak tidak menjatuhkan kernel, tetapi komunikasi lewat pesan menambah overhead. Contoh: Minix, QNX, dan Mach. Pendekatan modular memuat komponen kernel sebagai modul yang dapat dipasang saat berjalan, misalnya Linux dengan loadable kernel module. Pendekatan hybrid menggabungkan keduanya: Windows NT dan XNU pada macOS memiliki desain microkernel tetapi memindahkan banyak layanan kembali ke kernel demi kinerja.",
+      "points": [
+        "Monolitik: cepat, sederhana secara konsep, sulit diisolasi dari kegagalan.",
+        "Berlapis: mudah diverifikasi, overhead antarlapisan, urutan lapisan sulit ditentukan.",
+        "Microkernel: modular dan aman, overhead IPC.",
+        "Modular: fleksibel (memuat driver saat dibutuhkan) dengan kecepatan mendekati monolitik.",
+        "Hybrid: kompromi praktis yang dipakai sebagian besar SO komersial."
+      ],
+      "code": {
+        "language": "bash",
+        "caption": "Melihat dan mengelola modul kernel pada Linux.",
+        "code": "lsmod | head -5            # daftar modul kernel yang sedang dimuat\nmodinfo e1000e             # informasi sebuah modul (jika tersedia)\nsudo modprobe loop         # memuat modul bernama loop\nsudo modprobe -r loop      # melepas modul tersebut"
+      }
+    },
+    {
+      "title": "API dan system call",
+      "text": "Programmer jarang memanggil system call secara langsung. Mereka memakai API (application programming interface), misalnya pustaka C pada sistem POSIX atau Win32 API pada Windows. Fungsi API seperti fopen atau CreateFile membungkus satu atau beberapa system call, menyiapkan parameter, lalu memicu trap ke kernel. Manfaatnya portabilitas: program yang memakai API standar dapat dikompilasi ulang di SO lain, sedangkan nomor dan detail system call berbeda tiap SO.",
+      "points": [
+        "Kontrol proses: membuat proses baru (fork), menjalankan program (exec), menunggu, mengakhiri.",
+        "Manajemen berkas: open, read, write, close, dan operasi direktori.",
+        "Manajemen perangkat: meminta dan melepas perangkat, membaca atau menulis.",
+        "Pemeliharaan informasi: mengambil waktu, atribut proses.",
+        "Komunikasi: pipe, socket, dan memori bersama.",
+        "Proteksi: mengatur izin akses."
+      ]
+    },
+    {
+      "title": "Memilih struktur: ringkasan trade-off",
+      "text": "Tidak ada struktur yang menang dalam segala hal. Sistem kendali industri yang menuntut keandalan tinggi cenderung memilih microkernel, sedangkan server serbaguna yang mengutamakan throughput dan dukungan driver yang luas cenderung memilih kernel monolitik modular seperti Linux. Mesin virtual (dibahas pada pertemuan 8) dapat dilihat sebagai pendekatan lain: satu mesin fisik menyediakan banyak mesin tiruan sehingga beberapa SO berjalan bersamaan. Ketika menganalisis sebuah SO, jawab empat pertanyaan: apa yang berjalan di mode kernel, bagaimana komponen berkomunikasi, bagaimana driver dimuat, dan apa dampak kegagalan satu komponen."
+    }
+  ],
+  "formula": "Mekanisme (bagaimana) dipisahkan dari kebijakan (apa);  monolitik: cepat tetapi rapuh;  microkernel: aman tetapi overhead IPC",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Pada arsitektur microkernel, di mana driver perangkat umumnya dijalankan?",
+        "choices": [
+          [
+            "a",
+            "Sebagai proses di ruang user"
+          ],
+          [
+            "b",
+            "Di dalam kernel sebagai satu program besar"
+          ],
+          [
+            "c",
+            "Di BIOS"
+          ],
+          [
+            "d",
+            "Di dalam perangkat keras secara permanen"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Microkernel hanya menyimpan fungsi minimum di kernel. Driver yang crash tidak menjatuhkan kernel."
+      },
+      {
+        "id": "q2",
+        "prompt": "Kelemahan utama microkernel dibandingkan kernel monolitik adalah...",
+        "choices": [
+          [
+            "a",
+            "overhead komunikasi antarproses karena layanan saling mengirim pesan"
+          ],
+          [
+            "b",
+            "tidak dapat memuat driver"
+          ],
+          [
+            "c",
+            "tidak mendukung multitasking"
+          ],
+          [
+            "d",
+            "selalu memerlukan lebih banyak CPU inti"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Layanan yang terpisah harus berkomunikasi lewat IPC, yang lebih mahal daripada pemanggilan fungsi dalam satu kernel."
+      },
+      {
+        "id": "q3",
+        "prompt": "Hubungan antara fungsi API seperti fopen dan system call adalah...",
+        "choices": [
+          [
+            "a",
+            "API membungkus system call sehingga program lebih portabel"
+          ],
+          [
+            "b",
+            "API menggantikan kernel"
+          ],
+          [
+            "c",
+            "system call dipanggil setelah proses berakhir"
+          ],
+          [
+            "d",
+            "keduanya sama persis pada semua SO"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Fungsi API menyiapkan parameter lalu memicu system call. Nomor dan detail system call berbeda antar SO, sedangkan API standar memberi portabilitas."
+      }
+    ]
+  }
+}

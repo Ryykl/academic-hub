@@ -1,0 +1,135 @@
+{
+  "courseId": "PBO2",
+  "meetingNo": 10,
+  "version": 1,
+  "title": "Pemrograman Aplikasi Multi-Form",
+  "provenance": "Latihan tambahan Academic Hub. Topik dan capaian pertemuan 10 mengikuti RPS Pemrograman Berorientasi Obyek 2, halaman PDF 6. Isi penjelasan, contoh, dan soal dikembangkan oleh Academic Hub dari topik RPS tersebut, bukan dari PPT dosen.",
+  "sourcePage": 6,
+  "objective": "Rancang aplikasi dengan banyak form: pilih antara JFrame, JDialog, dan CardLayout, kirim data antar form dengan aman, serta kelola siklus hidup jendela.",
+  "sections": [
+    {
+      "title": "Mengapa aplikasi memerlukan banyak form",
+      "text": "Aplikasi nyata jarang cukup dengan satu layar. Aplikasi perpustakaan, misalnya, memiliki form login, menu utama, form data anggota, form peminjaman, dan dialog pemilihan buku. Memadatkan semuanya ke satu jendela membuatnya sesak dan sulit dirawat. Memecahnya menjadi beberapa form membuat tiap layar fokus pada satu tugas dan dapat dikembangkan terpisah. Tantangannya adalah bagaimana form saling membuka, bertukar data, dan ditutup dengan benar."
+    },
+    {
+      "title": "Memilih cara membangun banyak layar",
+      "text": "Ada tiga pendekatan, masing-masing cocok untuk situasi berbeda.",
+      "points": [
+        "Beberapa JFrame: setiap layar berjendela utama sendiri. Mudah dipahami, tetapi banyak jendela sejajar membingungkan pengguna dan memperumit pengelolaan, sehingga sebaiknya dibatasi.",
+        "JFrame utama dengan JDialog: form tambahan berupa dialog yang terikat pada jendela utama. Cocok untuk memasukkan atau memilih data, terutama bila dialog bersifat modal sehingga alurnya jelas.",
+        "Satu JFrame dengan CardLayout: layar ditumpuk sebagai kartu dan ditukar sesuai kebutuhan. Cocok untuk aplikasi bergaya wizard atau navigasi halaman tanpa jendela baru."
+      ],
+      "callout": {
+        "title": "Saran",
+        "text": "Pakai satu JFrame utama. Untuk tugas sampingan pakai JDialog modal, dan untuk perpindahan halaman besar pakai CardLayout. Pengecualian biasanya hanya form login yang berdiri sendiri sebelum jendela utama dibuka."
+      }
+    },
+    {
+      "title": "Mengirim data antar form",
+      "text": "Form tidak boleh saling mengubah komponen internal form lain (misalnya mengakses kolom teks dari luar), karena membuat keduanya saling bergantung dan rapuh. Ada tiga cara yang lebih bersih. Pertama, kirim data lewat konstruktor atau setter ketika membuka form. Kedua, form kedua mengembalikan hasil lewat metode getter setelah dialog modal ditutup. Ketiga, form kedua memberi tahu pemanggil lewat callback (interface fungsional atau Consumer) sehingga pemanggil tidak perlu tahu isi form kedua. Contoh berikut memadukan dialog modal dan callback.",
+      "code": {
+        "language": "java",
+        "caption": "Form utama membuka dialog modal pemilihan buku dan menerima hasilnya.",
+        "code": "import javax.swing.*;\nimport java.awt.*;\nimport java.util.function.Consumer;\n\npublic class FormUtama {\n    static class DialogPilihBuku extends JDialog {\n        DialogPilihBuku(JFrame induk, Consumer<String> saatDipilih) {\n            super(induk, \"Pilih Buku\", true);              // true = modal\n            JComboBox<String> daftar = new JComboBox<>(new String[] {\"Algoritma\", \"Basis Data\", \"Jaringan\"});\n            JButton ok = new JButton(\"Pilih\");\n            ok.addActionListener(e -> {\n                saatDipilih.accept((String) daftar.getSelectedItem());   // callback ke pemanggil\n                dispose();                                               // tutup dialog saja\n            });\n            setLayout(new FlowLayout());\n            add(daftar);\n            add(ok);\n            pack();\n            setLocationRelativeTo(induk);\n        }\n    }\n\n    public static void main(String[] args) {\n        SwingUtilities.invokeLater(() -> {\n            JFrame frame = new JFrame(\"Peminjaman\");\n            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);\n            JLabel buku = new JLabel(\"Belum ada buku dipilih\", SwingConstants.CENTER);\n            JButton pilih = new JButton(\"Pilih buku...\");\n            pilih.addActionListener(e ->\n                    new DialogPilihBuku(frame, judul -> buku.setText(\"Dipilih: \" + judul)).setVisible(true));\n            frame.add(buku, BorderLayout.CENTER);\n            frame.add(pilih, BorderLayout.SOUTH);\n            frame.setSize(320, 140);\n            frame.setLocationRelativeTo(null);\n            frame.setVisible(true);\n        });\n    }\n}"
+      }
+    },
+    {
+      "title": "Berpindah halaman dengan CardLayout",
+      "text": "Pada CardLayout, setiap layar adalah JPanel yang ditambahkan ke panel induk dengan sebuah nama, lalu show(panel, nama) menampilkan salah satunya. Semua kartu hidup dalam satu jendela sehingga data dapat dibagikan lewat obyek model yang sama, bukan lewat pengiriman antar jendela.",
+      "code": {
+        "language": "java",
+        "caption": "Dua halaman bertukar dalam satu jendela dengan CardLayout.",
+        "code": "import javax.swing.*;\nimport java.awt.*;\n\npublic class DemoKartu {\n    public static void main(String[] args) {\n        SwingUtilities.invokeLater(() -> {\n            JFrame frame = new JFrame(\"Kartu\");\n            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);\n            CardLayout kartu = new CardLayout();\n            JPanel isi = new JPanel(kartu);\n\n            JPanel beranda = new JPanel();\n            JButton keData = new JButton(\"Ke data anggota\");\n            beranda.add(new JLabel(\"Beranda\"));\n            beranda.add(keData);\n\n            JPanel data = new JPanel();\n            JButton kembali = new JButton(\"Kembali\");\n            data.add(new JLabel(\"Data anggota\"));\n            data.add(kembali);\n\n            isi.add(beranda, \"beranda\");\n            isi.add(data, \"data\");\n            keData.addActionListener(e -> kartu.show(isi, \"data\"));\n            kembali.addActionListener(e -> kartu.show(isi, \"beranda\"));\n\n            frame.add(isi);\n            frame.setSize(300, 120);\n            frame.setLocationRelativeTo(null);\n            frame.setVisible(true);\n        });\n    }\n}"
+      }
+    },
+    {
+      "title": "Siklus hidup jendela dan kesalahan umum",
+      "text": "Pengelolaan penutupan jendela sering menjadi sumber bug. EXIT_ON_CLOSE di jendela sekunder mengakhiri seluruh aplikasi, padahal pengguna hanya ingin menutup satu form. Pakai DISPOSE_ON_CLOSE (atau dispose() pada dialog) agar hanya jendela itu yang ditutup dan sumber dayanya dilepas. Hal lain yang perlu diperhatikan adalah membuka form baru setiap kali tombol ditekan tanpa menutup yang lama sehingga menumpuk di memori, menyimpan referensi ke form yang sudah ditutup, dan mengubah komponen Swing dari thread selain EDT. Jika sebuah form sering dibuka, pertimbangkan membuatnya sekali lalu menampilkan dan menyembunyikannya, sambil memastikan keadaannya disegarkan setiap kali dibuka.",
+      "points": [
+        "Satu form utama memegang referensi ke model data yang dibagikan.",
+        "Form sekunder menerima data lewat konstruktor, mengembalikan hasil lewat getter atau callback.",
+        "Gunakan dispose() untuk menutup jendela, System.exit hanya di satu tempat (keluar aplikasi).",
+        "Segarkan data form saat dibuka kembali, jangan mengandalkan isi dari sesi sebelumnya."
+      ]
+    }
+  ],
+  "formula": "JFrame utama + JDialog modal (setVisible(true) menahan alur sampai dialog ditutup);  data antar form: konstruktor, getter, atau callback;  CardLayout.show(panel, nama)",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Sebuah dialog dibuat modal. Dampaknya adalah...",
+        "choices": [
+          [
+            "a",
+            "jendela induk tidak dapat dipakai sampai dialog ditutup"
+          ],
+          [
+            "b",
+            "dialog tidak dapat berisi tombol"
+          ],
+          [
+            "c",
+            "dialog berjalan di thread terpisah dari jendela induk"
+          ],
+          [
+            "d",
+            "jendela induk otomatis tertutup"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Dialog modal menahan interaksi dengan jendela induk sehingga cocok untuk meminta keputusan yang harus diselesaikan."
+      },
+      {
+        "id": "q2",
+        "prompt": "Cara yang lebih bersih untuk memberikan hasil dari form kedua ke form pertama adalah...",
+        "choices": [
+          [
+            "a",
+            "lewat getter atau callback, tanpa mengakses komponen internal form kedua"
+          ],
+          [
+            "b",
+            "mengubah langsung kolom teks di form kedua dari luar"
+          ],
+          [
+            "c",
+            "menyimpannya di variabel global tanpa batas"
+          ],
+          [
+            "d",
+            "menutup form pertama"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Callback dan getter menjaga enkapsulasi sehingga perubahan tampilan di satu form tidak merusak form lainnya."
+      },
+      {
+        "id": "q3",
+        "prompt": "Mengapa EXIT_ON_CLOSE sebaiknya tidak dipakai pada jendela sekunder?",
+        "choices": [
+          [
+            "a",
+            "Menutup satu form akan mengakhiri seluruh aplikasi"
+          ],
+          [
+            "b",
+            "Karena tidak dapat dikompilasi pada JDialog"
+          ],
+          [
+            "c",
+            "Karena membuat jendela tidak dapat dibuka lagi"
+          ],
+          [
+            "d",
+            "Karena menyembunyikan menu"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "EXIT_ON_CLOSE memanggil System.exit. Untuk jendela sekunder gunakan DISPOSE_ON_CLOSE atau dispose()."
+      }
+    ]
+  }
+}

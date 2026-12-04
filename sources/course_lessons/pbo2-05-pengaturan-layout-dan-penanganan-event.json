@@ -1,0 +1,135 @@
+{
+  "courseId": "PBO2",
+  "meetingNo": 5,
+  "version": 1,
+  "title": "Pengaturan Layout dan Penanganan Event",
+  "provenance": "Latihan tambahan Academic Hub. Topik dan capaian pertemuan 5 mengikuti RPS Pemrograman Berorientasi Obyek 2, halaman PDF 3. Isi penjelasan, contoh, dan soal dikembangkan oleh Academic Hub dari topik RPS tersebut, bukan dari PPT dosen.",
+  "sourcePage": 3,
+  "objective": "Rancang layout antarmuka dengan layout manager Swing dan tangani event aksi, papan ketik, dan tetikus dengan listener, adapter, dan lambda.",
+  "sections": [
+    {
+      "title": "Mengapa memakai layout manager",
+      "text": "Meletakkan komponen dengan koordinat tetap (null layout) tampak mudah, tetapi rusak ketika ukuran jendela berubah, resolusi layar berbeda, atau teks diterjemahkan ke bahasa lain. Layout manager menyusun komponen secara otomatis berdasarkan aturan, sehingga antarmuka beradaptasi. Setiap kontainer memiliki satu layout manager, dan antarmuka kompleks dibuat dengan menyarangkan panel yang masing-masing memakai layout berbeda."
+    },
+    {
+      "title": "Layout manager yang umum",
+      "text": "Pilih layout menurut bentuk susunan yang dikehendaki.",
+      "points": [
+        "FlowLayout: komponen berderet ke kanan lalu turun baris, bawaan JPanel. Cocok untuk deretan tombol.",
+        "BorderLayout: lima wilayah (NORTH, SOUTH, EAST, WEST, CENTER), bawaan content pane JFrame. Wilayah CENTER mengambil sisa ruang, ideal untuk area utama dengan bilah di tepi.",
+        "GridLayout: kisi baris dan kolom dengan sel berukuran sama. Cocok untuk papan kalkulator atau pasangan label dan kolom isian.",
+        "BoxLayout: menyusun satu arah, vertikal atau horizontal, dengan kendali perataan.",
+        "GridBagLayout: kisi fleksibel dengan sel berukuran berbeda dan penggabungan sel, paling kuat tetapi paling rumit. Perancang visual NetBeans banyak memakainya.",
+        "CardLayout: menumpuk beberapa panel dan hanya menampilkan satu, cocok untuk wizard atau perpindahan halaman."
+      ]
+    },
+    {
+      "title": "Contoh formulir: layout bersarang dan penanganan aksi",
+      "text": "Contoh berikut mengubah suhu Celsius menjadi Fahrenheit. Layar utama memakai BorderLayout. Bagian tengah memakai GridLayout dua kolom untuk pasangan label dan kolom isian, dan bagian bawah memakai FlowLayout untuk tombol. Tombol mendaftarkan ActionListener berbentuk lambda. Perhatikan bahwa pengguna dapat salah mengetik, sehingga konversi dibungkus penanganan kesalahan (dibahas pada pertemuan 7).",
+      "code": {
+        "language": "java",
+        "caption": "Konversi suhu dengan layout bersarang dan ActionListener.",
+        "code": "import javax.swing.*;\nimport java.awt.*;\n\npublic class KonversiSuhu {\n    public static void main(String[] args) {\n        SwingUtilities.invokeLater(() -> {\n            JFrame frame = new JFrame(\"Konversi Suhu\");\n            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);\n\n            JTextField celsius = new JTextField(8);\n            JTextField hasil = new JTextField(8);\n            hasil.setEditable(false);\n\n            JPanel isian = new JPanel(new GridLayout(2, 2, 8, 8));\n            isian.setBorder(BorderFactory.createEmptyBorder(12, 12, 4, 12));\n            isian.add(new JLabel(\"Celsius:\"));\n            isian.add(celsius);\n            isian.add(new JLabel(\"Fahrenheit:\"));\n            isian.add(hasil);\n\n            JButton hitung = new JButton(\"Hitung\");\n            JButton bersih = new JButton(\"Bersihkan\");\n            hitung.addActionListener(e -> {\n                try {\n                    double c = Double.parseDouble(celsius.getText().trim());\n                    hasil.setText(String.format(\"%.1f\", c * 9 / 5 + 32));\n                } catch (NumberFormatException ex) {\n                    JOptionPane.showMessageDialog(frame, \"Masukkan angka yang valid.\", \"Input salah\",\n                            JOptionPane.WARNING_MESSAGE);\n                }\n            });\n            bersih.addActionListener(e -> { celsius.setText(\"\"); hasil.setText(\"\"); celsius.requestFocus(); });\n\n            JPanel tombol = new JPanel(new FlowLayout(FlowLayout.RIGHT));\n            tombol.add(bersih);\n            tombol.add(hitung);\n\n            frame.setLayout(new BorderLayout());\n            frame.add(isian, BorderLayout.CENTER);\n            frame.add(tombol, BorderLayout.SOUTH);\n            frame.getRootPane().setDefaultButton(hitung);   // Enter menjalankan Hitung\n            frame.pack();\n            frame.setLocationRelativeTo(null);\n            frame.setVisible(true);\n        });\n    }\n}"
+      }
+    },
+    {
+      "title": "Model event: sumber, event, dan listener",
+      "text": "Penanganan event di Java memakai model delegasi. Komponen sumber mendaftarkan listener dengan addXxxListener. Ketika kejadian terjadi, komponen membuat obyek event (ActionEvent, KeyEvent, MouseEvent) dan memanggil metode listener. Listener ditulis dengan tiga cara: kelas tersendiri yang mengimplementasikan interface, kelas anonim, atau lambda untuk interface dengan satu metode seperti ActionListener. Untuk interface dengan banyak metode (MouseListener memiliki lima), pakai kelas adapter (MouseAdapter, KeyAdapter, WindowAdapter) dan override hanya metode yang dibutuhkan.",
+      "points": [
+        "ActionListener: aksi utama komponen (klik tombol, Enter pada kolom teks, pilihan item menu).",
+        "KeyListener atau KeyAdapter: keyPressed, keyReleased, keyTyped untuk menangkap ketikan.",
+        "MouseListener atau MouseAdapter: klik, tekan, lepas, masuk, dan keluar area komponen.",
+        "DocumentListener: perubahan isi kolom teks secara langsung.",
+        "WindowListener atau WindowAdapter: pembukaan, penutupan, dan pengaktifan jendela."
+      ],
+      "code": {
+        "language": "java",
+        "caption": "Adapter untuk tetikus dan papan ketik pada satu label.",
+        "code": "import javax.swing.*;\nimport java.awt.event.*;\n\npublic class DemoEvent {\n    public static void main(String[] args) {\n        SwingUtilities.invokeLater(() -> {\n            JFrame frame = new JFrame(\"Demo Event\");\n            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);\n            JLabel status = new JLabel(\"Gerakkan tetikus atau ketik di kolom\", SwingConstants.CENTER);\n            JTextField kolom = new JTextField();\n\n            status.addMouseListener(new MouseAdapter() {\n                @Override public void mouseEntered(MouseEvent e) { status.setText(\"Tetikus masuk\"); }\n                @Override public void mouseClicked(MouseEvent e) { status.setText(\"Klik di \" + e.getX() + \",\" + e.getY()); }\n            });\n            kolom.addKeyListener(new KeyAdapter() {\n                @Override public void keyPressed(KeyEvent e) {\n                    if (e.getKeyCode() == KeyEvent.VK_ESCAPE) kolom.setText(\"\");\n                }\n            });\n\n            frame.add(status, java.awt.BorderLayout.CENTER);\n            frame.add(kolom, java.awt.BorderLayout.SOUTH);\n            frame.setSize(360, 140);\n            frame.setLocationRelativeTo(null);\n            frame.setVisible(true);\n        });\n    }\n}"
+      }
+    },
+    {
+      "title": "Praktik yang baik",
+      "text": "Beri nama komponen yang bermakna (tombolSimpan, bukan jButton1) karena nama bawaan perancang visual cepat membingungkan. Jaga penangan event tetap pendek: ambil input, panggil metode di kelas logika, lalu tampilkan hasilnya. Jangan menaruh kueri basis data atau perhitungan berat langsung di dalam penangan. Atur urutan fokus dan tombol bawaan (setDefaultButton) agar formulir nyaman dioperasikan dengan papan ketik. Hindari null layout kecuali untuk kebutuhan sangat khusus."
+    }
+  ],
+  "formula": "Sumber event --addXxxListener--> listener;  BorderLayout: 5 wilayah;  GridLayout: kisi sama besar;  adapter = listener dengan metode kosong",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Mengapa layout manager lebih baik daripada penempatan koordinat tetap (null layout)?",
+        "choices": [
+          [
+            "a",
+            "Komponen menyesuaikan diri saat ukuran jendela, resolusi, atau teks berubah"
+          ],
+          [
+            "b",
+            "Layout manager membuat program tanpa event"
+          ],
+          [
+            "c",
+            "Null layout tidak dapat dikompilasi"
+          ],
+          [
+            "d",
+            "Layout manager mempercepat koneksi basis data"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Layout manager menyusun komponen berdasarkan aturan sehingga antarmuka tetap rapi di berbagai kondisi."
+      },
+      {
+        "id": "q2",
+        "prompt": "Kelas adapter seperti MouseAdapter berguna karena...",
+        "choices": [
+          [
+            "a",
+            "kita cukup mengoverride metode yang dibutuhkan, tanpa mengimplementasikan semua metode interface"
+          ],
+          [
+            "b",
+            "ia membuat event terjadi lebih cepat"
+          ],
+          [
+            "c",
+            "ia menggantikan kebutuhan listener"
+          ],
+          [
+            "d",
+            "ia menyembunyikan komponen"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "MouseListener memiliki banyak metode. Adapter menyediakan implementasi kosong sehingga kode lebih ringkas."
+      },
+      {
+        "id": "q3",
+        "prompt": "Layout manager bawaan content pane JFrame adalah...",
+        "choices": [
+          [
+            "a",
+            "BorderLayout"
+          ],
+          [
+            "b",
+            "FlowLayout"
+          ],
+          [
+            "c",
+            "GridLayout"
+          ],
+          [
+            "d",
+            "CardLayout"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "BorderLayout adalah bawaan content pane JFrame. FlowLayout adalah bawaan JPanel."
+      }
+    ]
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "courseId": "OS",
+  "meetingNo": 5,
+  "version": 1,
+  "title": "Manajemen Perangkat Input/Output",
+  "provenance": "Latihan tambahan Academic Hub. Topik dan capaian pertemuan 5 mengikuti RPS Sistem Operasi, halaman PDF 5. Isi penjelasan, contoh, dan soal dikembangkan oleh Academic Hub dari topik RPS tersebut, bukan dari PPT dosen.",
+  "sourcePage": 5,
+  "objective": "Pahami teknik manajemen perangkat I/O: controller dan driver, polling, interrupt, dan DMA, lapisan perangkat lunak I/O, buffering, serta penjadwalan disk.",
+  "sections": [
+    {
+      "title": "Jenis perangkat dan controller",
+      "text": "Perangkat I/O sangat beragam, dari papan ketik sampai disk dan kartu jaringan. SO mengelompokkannya agar penanganannya seragam. Perangkat blok (block device), misalnya disk, menyimpan data dalam blok berukuran tetap dan dapat diakses acak. Perangkat karakter, misalnya papan ketik dan port serial, mengirim aliran byte tanpa dapat dicari ke posisi tertentu. Perangkat jaringan memakai antarmuka soket. Setiap perangkat memiliki controller, yaitu elektronik yang mengendalikan perangkat dan menyediakan register untuk dibaca atau ditulis CPU. Register dapat diakses lewat ruang alamat I/O terpisah (port-mapped) atau diperlakukan seperti alamat memori (memory-mapped I/O)."
+    },
+    {
+      "title": "Teknik transfer data: polling, interrupt, dan DMA",
+      "text": "Ada tiga cara CPU berkomunikasi dengan perangkat, dengan beban CPU yang makin ringan.",
+      "points": [
+        "Polling (programmed I/O): CPU berulang kali memeriksa status perangkat sampai siap. Sederhana tetapi memboroskan CPU saat perangkat lambat.",
+        "Interrupt-driven I/O: CPU memerintahkan perangkat lalu mengerjakan hal lain. Ketika selesai, perangkat mengirim interrupt dan CPU menjalankan interrupt handler. Efisien, tetapi setiap interrupt tetap mengganggu CPU.",
+        "Direct Memory Access (DMA): untuk transfer besar, DMA controller memindahkan data langsung antara perangkat dan memori tanpa melibatkan CPU per byte. CPU hanya menerima satu interrupt di akhir transfer."
+      ],
+      "callout": {
+        "title": "Kapan memilih apa",
+        "text": "Perangkat cepat yang mengirim data dalam blok besar (disk, jaringan) memakai DMA. Perangkat lambat dan jarang aktif (papan ketik) memakai interrupt. Polling dapat unggul pada perangkat yang hampir selalu siap karena menghindari biaya interrupt."
+      }
+    },
+    {
+      "title": "Lapisan perangkat lunak I/O",
+      "text": "Perangkat lunak I/O disusun berlapis agar aplikasi tidak perlu mengenal perangkat tertentu. Lapisan paling bawah adalah interrupt handler yang menangani sinyal dari perangkat. Di atasnya device driver, kode khusus perangkat yang menerjemahkan perintah umum menjadi perintah controller. Lalu perangkat lunak independen perangkat yang menyediakan antarmuka seragam, penamaan, proteksi, buffering, dan pelaporan galat. Paling atas adalah pustaka dan program di ruang user. Pada Unix, perangkat tampil sebagai berkas khusus di direktori /dev sehingga perintah baca dan tulis yang sama dapat dipakai untuk berkas biasa maupun perangkat."
+    },
+    {
+      "title": "Buffering, caching, dan spooling",
+      "text": "Tiga teknik perangkat lunak meningkatkan kinerja I/O. Buffering menyimpan data sementara di memori untuk menutup perbedaan kecepatan antara produsen dan konsumen data, misalnya antara jaringan yang cepat dan proses yang lambat. Caching menyimpan salinan data yang sering dipakai di memori yang lebih cepat, misalnya cache blok disk. Spooling menampung keluaran untuk perangkat yang tidak dapat dipakai bersama, seperti printer: tiap proses menulis ke antrian (spool) lalu daemon pencetak mengambil pekerjaan satu per satu, sehingga proses tidak menunggu printer bebas."
+    },
+    {
+      "title": "Penjadwalan disk",
+      "text": "Pada disk magnetik, waktu akses didominasi seek time, yaitu waktu menggerakkan kepala ke silinder tujuan. Algoritma penjadwalan mengurutkan permintaan untuk meminimalkan gerakan kepala. Contoh klasik: antrean permintaan silinder 98, 183, 37, 122, 14, 124, 65, 67, kepala di silinder 53, disk berkapasitas silinder 0 sampai 199.",
+      "points": [
+        "FCFS (first come first served): dilayani sesuai urutan datang. Total gerakan 640 silinder. Adil tetapi kepala bolak-balik jauh.",
+        "SSTF (shortest seek time first): pilih permintaan terdekat dari posisi kepala. Total 236 silinder dengan urutan 65, 67, 37, 14, 98, 122, 124, 183. Dapat membuat permintaan yang jauh menunggu terlalu lama (starvation).",
+        "SCAN (elevator): kepala bergerak ke satu ujung sambil melayani, lalu berbalik. Bergerak ke arah 0 dulu: total 236 silinder. Tidak menimbulkan starvation.",
+        "C-SCAN: melayani hanya pada satu arah lalu melompat kembali ke awal tanpa melayani. Bergerak ke arah 199: total 382 silinder, termasuk lompatan, dengan waktu tunggu lebih merata.",
+        "Pada SSD tidak ada kepala yang bergerak, sehingga penjadwalan ini kurang relevan dan SO lebih mengatur antrean dan penulisan."
+      ]
+    }
+  ],
+  "formula": "Polling (CPU menunggu) -> Interrupt (perangkat memberi tahu) -> DMA (transfer tanpa CPU);  total gerakan kepala = jumlah selisih antar silinder yang dikunjungi",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Teknik apa yang paling cocok untuk memindahkan blok data besar dari disk ke memori dengan beban CPU paling kecil?",
+        "choices": [
+          [
+            "a",
+            "DMA"
+          ],
+          [
+            "b",
+            "Polling"
+          ],
+          [
+            "c",
+            "Interrupt untuk setiap byte"
+          ],
+          [
+            "d",
+            "Memuat data lewat papan ketik"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "DMA controller memindahkan data langsung ke memori dan hanya memicu satu interrupt saat transfer selesai."
+      },
+      {
+        "id": "q2",
+        "prompt": "Mengapa printer biasanya memakai spooling?",
+        "choices": [
+          [
+            "a",
+            "Printer tidak dapat dipakai bersama, sehingga pekerjaan ditampung di antrean agar proses tidak menunggu"
+          ],
+          [
+            "b",
+            "Agar printer mencetak lebih cepat dari kecepatan fisiknya"
+          ],
+          [
+            "c",
+            "Karena printer tidak memerlukan driver"
+          ],
+          [
+            "d",
+            "Agar data langsung tersimpan permanen"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Spooling menampung keluaran sehingga banyak proses dapat menyerahkan pekerjaan cetak tanpa menunggu printer bebas."
+      },
+      {
+        "id": "q3",
+        "prompt": "Pada penjadwalan disk SSTF, risiko utamanya adalah...",
+        "choices": [
+          [
+            "a",
+            "starvation bagi permintaan yang jauh dari posisi kepala"
+          ],
+          [
+            "b",
+            "total gerakan kepala selalu terbesar"
+          ],
+          [
+            "c",
+            "tidak dapat dipakai pada disk magnetik"
+          ],
+          [
+            "d",
+            "kepala tidak pernah bergerak"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "SSTF terus memilih permintaan terdekat, sehingga permintaan yang jauh dapat tertunda lama jika permintaan baru di dekat kepala terus berdatangan."
+      }
+    ]
+  }
+}

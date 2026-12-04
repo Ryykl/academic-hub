@@ -1,0 +1,135 @@
+{
+  "courseId": "PBO2",
+  "meetingNo": 8,
+  "version": 1,
+  "title": "Validasi Input dengan Kontrol",
+  "provenance": "Latihan tambahan Academic Hub. Topik dan capaian pertemuan 8 mengikuti RPS Pemrograman Berorientasi Obyek 2, halaman PDF 5. Isi penjelasan, contoh, dan soal dikembangkan oleh Academic Hub dari topik RPS tersebut, bukan dari PPT dosen.",
+  "sourcePage": 5,
+  "objective": "Analisis permasalahan validasi input aplikasi dan terapkan validasi dengan pemilihan kontrol yang tepat, pemeriksaan format, serta pesan galat yang jelas.",
+  "sections": [
+    {
+      "title": "Mengapa validasi diperlukan",
+      "text": "Data yang dimasukkan pengguna tidak boleh dipercaya begitu saja. Pengguna dapat salah ketik, melewatkan kolom wajib, atau memasukkan nilai yang mustahil seperti usia negatif. Data tidak valid yang lolos dapat menimbulkan exception, merusak perhitungan, atau mengotori basis data sehingga laporan akhir salah. Validasi yang baik berlapis: kontrol antarmuka mencegah kesalahan sejak awal, pemeriksaan di kode memverifikasi aturan, dan basis data menegakkan batasan sebagai pertahanan terakhir."
+    },
+    {
+      "title": "Jenis aturan validasi",
+      "text": "Sebelum menulis kode, daftar aturan setiap kolom. Daftar ini juga menjadi dasar kasus uji.",
+      "points": [
+        "Wajib isi: kolom tidak boleh kosong setelah spasi di tepi dibuang.",
+        "Tipe data: harus berupa angka bulat, desimal, atau tanggal.",
+        "Rentang: nilai harus berada di antara batas bawah dan atas, misalnya nilai 0 sampai 100.",
+        "Panjang: jumlah karakter minimum dan maksimum, misalnya NIM tepat 8 digit.",
+        "Format: pola tertentu seperti alamat surel atau nomor telepon, diperiksa dengan ekspresi reguler.",
+        "Keunikan dan keterkaitan: NIM tidak boleh ganda dan kode jurusan harus ada. Pemeriksaan ini memerlukan basis data."
+      ]
+    },
+    {
+      "title": "Memilih kontrol yang membatasi input",
+      "text": "Cara terbaik mencegah input salah adalah tidak memberi kesempatan salah. Pilih kontrol menurut jenis data.",
+      "points": [
+        "JComboBox atau JRadioButton untuk pilihan tetap (jenis kelamin, program studi) sehingga tidak ada salah ketik.",
+        "JSpinner dengan SpinnerNumberModel untuk angka dalam rentang tertentu, dengan batas bawah, batas atas, dan langkah.",
+        "JCheckBox untuk pilihan ya atau tidak.",
+        "JFormattedTextField atau pemilih tanggal untuk format khusus.",
+        "JPasswordField untuk kata sandi, dan ambil isinya sebagai char[] lewat getPassword.",
+        "JTextField bebas hanya untuk teks yang memang tidak terbatas, lalu validasi dengan kode."
+      ]
+    },
+    {
+      "title": "Validasi di kode: kumpulkan semua galat",
+      "text": "Untuk formulir dengan banyak kolom, jangan berhenti di galat pertama. Kumpulkan semua pesan galat lalu tampilkan sekaligus, sehingga pengguna memperbaiki semuanya dalam satu kali coba. Pisahkan logika validasi dari form: metode validasi menerima nilai teks dan mengembalikan daftar galat, sehingga dapat diuji tanpa membuka jendela.",
+      "code": {
+        "language": "java",
+        "caption": "Metode validasi formulir mahasiswa yang mengembalikan daftar galat.",
+        "code": "import java.util.ArrayList;\nimport java.util.List;\nimport java.util.regex.Pattern;\n\npublic class ValidasiMahasiswa {\n    private static final Pattern NIM = Pattern.compile(\"\\\\d{8}\");\n    private static final Pattern EMAIL = Pattern.compile(\"^[\\\\w.+-]+@[\\\\w-]+(\\\\.[\\\\w-]+)+$\");\n\n    public static List<String> validasi(String nim, String nama, String email, String ipkTeks) {\n        List<String> galat = new ArrayList<>();\n        if (!NIM.matcher(nim.trim()).matches()) galat.add(\"NIM harus 8 digit angka.\");\n        if (nama.trim().isEmpty()) galat.add(\"Nama wajib diisi.\");\n        if (!EMAIL.matcher(email.trim()).matches()) galat.add(\"Format surel tidak valid.\");\n        try {\n            double ipk = Double.parseDouble(ipkTeks.trim().replace(',', '.'));\n            if (ipk < 0 || ipk > 4) galat.add(\"IPK harus antara 0 dan 4.\");\n        } catch (NumberFormatException e) {\n            galat.add(\"IPK harus berupa angka.\");\n        }\n        return galat;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(validasi(\"2024001\", \" \", \"ayu@kampus\", \"4,5\"));\n        System.out.println(validasi(\"20240001\", \"Ayu\", \"ayu@kampus.ac.id\", \"3,6\"));\n    }\n}"
+      },
+      "callout": {
+        "title": "Catatan",
+        "text": "Contoh memakai ekspresi reguler sederhana untuk surel. Ekspresi yang benar-benar mencakup semua alamat sah sangat rumit, jadi pemeriksaan format hanyalah penyaring awal, bukan bukti bahwa alamat itu aktif."
+      }
+    },
+    {
+      "title": "Validasi interaktif dan pesan galat",
+      "text": "Validasi dapat dilakukan saat tombol Simpan ditekan, atau saat pengguna meninggalkan kolom lewat InputVerifier, yang menahan fokus pada kolom hingga isinya valid. Gunakan InputVerifier hati-hati karena menahan fokus dapat membuat pengguna merasa terjebak. Pesan galat yang baik menyebut kolom yang salah, aturan yang dilanggar, dan cara memperbaikinya. \"Input salah\" tidak membantu, sedangkan \"NIM harus 8 digit angka\" jelas. Setelah galat ditampilkan, arahkan fokus ke kolom pertama yang bermasalah dengan requestFocus. Terakhir, jangan mengandalkan antarmuka saja: validasi yang sama harus diterapkan di lapisan data karena data juga dapat masuk dari sumber lain."
+    }
+  ],
+  "formula": "Validasi berlapis: kontrol yang membatasi -> pemeriksaan di kode -> batasan basis data;  kumpulkan semua galat, tampilkan sekaligus",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Kontrol mana yang paling tepat untuk kolom program studi dengan pilihan terbatas?",
+        "choices": [
+          [
+            "a",
+            "JComboBox"
+          ],
+          [
+            "b",
+            "JTextField bebas"
+          ],
+          [
+            "c",
+            "JTextArea"
+          ],
+          [
+            "d",
+            "JPasswordField"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Kotak pilihan mencegah salah ketik karena pengguna hanya dapat memilih nilai yang tersedia."
+      },
+      {
+        "id": "q2",
+        "prompt": "Mengapa mengumpulkan semua pesan galat lebih baik daripada berhenti di galat pertama?",
+        "choices": [
+          [
+            "a",
+            "Pengguna dapat memperbaiki semua kolom sekaligus dalam satu kali coba"
+          ],
+          [
+            "b",
+            "Karena Java tidak mengizinkan return lebih dari sekali"
+          ],
+          [
+            "c",
+            "Karena galat pertama selalu tidak penting"
+          ],
+          [
+            "d",
+            "Agar program berjalan lebih lambat"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Menampilkan seluruh masalah sekaligus menghemat waktu dan membuat pengguna tidak berulang kali mengirim formulir."
+      },
+      {
+        "id": "q3",
+        "prompt": "Apa yang terjadi bila Integer.parseInt(\"abc\") dipanggil tanpa penanganan?",
+        "choices": [
+          [
+            "a",
+            "NumberFormatException dilempar"
+          ],
+          [
+            "b",
+            "Hasilnya 0"
+          ],
+          [
+            "c",
+            "Hasilnya -1"
+          ],
+          [
+            "d",
+            "Program otomatis meminta input ulang"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "parseInt melempar NumberFormatException untuk teks yang bukan bilangan bulat, sehingga perlu dibungkus try-catch saat memvalidasi."
+      }
+    ]
+  }
+}

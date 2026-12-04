@@ -1,0 +1,141 @@
+{
+  "courseId": "ADS",
+  "meetingNo": 1,
+  "version": 1,
+  "title": "Pengantar Struktur Data",
+  "provenance": "Latihan tambahan Academic Hub. Topik dan capaian pertemuan 1 mengikuti RPS Algoritma dan Struktur Data, halaman PDF 1. Isi penjelasan, contoh, dan soal dikembangkan oleh Academic Hub dari topik RPS tersebut, bukan dari PPT dosen.",
+  "sourcePage": 1,
+  "objective": "Jelaskan peranan algoritma dan struktur data dalam pemrograman, kelompokkan jenis struktur data, dan bandingkan efisiensi dua pendekatan sederhana dengan notasi Big-O.",
+  "sections": [
+    {
+      "title": "Algoritma dan struktur data saling melengkapi",
+      "text": "Algoritma adalah urutan langkah terhingga untuk menyelesaikan suatu masalah. Struktur data adalah cara menyimpan dan mengatur data di memori agar algoritma bisa bekerja dengan efisien. Keduanya tidak bisa dipisahkan: algoritma pengurutan yang cepat tetap lambat jika datanya disimpan di struktur yang sulit diakses, dan struktur yang rapi tidak berguna tanpa algoritma yang memanfaatkannya. Ungkapan klasik dari Niklaus Wirth merangkum hubungan ini: program adalah algoritma ditambah struktur data.",
+      "points": [
+        "Algoritma menjawab pertanyaan \"langkah apa yang dilakukan\".",
+        "Struktur data menjawab pertanyaan \"data disimpan dan diakses dengan cara apa\".",
+        "Pilihan struktur data menentukan operasi mana yang murah (misalnya akses acak) dan mana yang mahal (misalnya menyisip di tengah)."
+      ],
+      "callout": {
+        "title": "Ukuran baik-buruk",
+        "text": "Sebuah solusi dinilai dari kebenaran, waktu eksekusi (jumlah langkah), dan pemakaian memori. Ketiganya sering saling menukar: algoritma yang lebih cepat kadang memerlukan memori tambahan."
+      }
+    },
+    {
+      "title": "Klasifikasi struktur data",
+      "text": "Struktur data dapat dikelompokkan dengan beberapa sudut pandang. Pengelompokan ini membantu memilih struktur yang tepat sebelum menulis kode.",
+      "points": [
+        "Primitif dan non-primitif: int, double, char, dan bool adalah tipe primitif; array, list, stack, queue, tree, dan map dibangun dari tipe primitif.",
+        "Linear dan non-linear: pada struktur linear (array, linked list, stack, queue) elemen tersusun berurutan, sedangkan pada non-linear (tree, graph) satu elemen dapat terhubung ke banyak elemen.",
+        "Statis dan dinamis: array biasa berukuran tetap sejak dideklarasikan, sedangkan vector dan linked list dapat tumbuh atau menyusut saat program berjalan.",
+        "Homogen dan heterogen: array menyimpan tipe yang sama, sedangkan struct atau class dapat menggabungkan tipe berbeda dalam satu rekaman, misalnya NIM, nama, dan IPK mahasiswa."
+      ],
+      "callout": {
+        "title": "Peta mata kuliah",
+        "text": "Pertemuan berikutnya membahas array (pertemuan 2), pencarian dan pengurutan (pertemuan 4 sampai 8), tipe data abstrak (pertemuan 10), lalu List, Stack, Queue, dan Map."
+      }
+    },
+    {
+      "title": "Tipe data abstrak (ADT)",
+      "text": "Tipe data abstrak mendefinisikan sekumpulan nilai beserta operasi yang boleh dilakukan padanya, tanpa menentukan bagaimana nilai itu disimpan. Stack, misalnya, didefinisikan oleh operasi push, pop, dan peek yang berprinsip last in first out. Stack boleh diimplementasikan dengan array atau linked list tanpa mengubah cara pemakainya menulis program. Pemisahan antara apa yang dilakukan (antarmuka) dan bagaimana melakukannya (implementasi) membuat program mudah diubah dan diuji. Topik ini diperdalam pada pertemuan 10."
+    },
+    {
+      "title": "Mengapa pilihan struktur data penting: contoh pencarian",
+      "text": "Bayangkan mencari satu NIM di antara satu juta data. Jika data tidak terurut, satu-satunya cara adalah memeriksa dari awal sampai ketemu, yaitu paling banyak satu juta langkah. Jika data sudah terurut dalam array, pencarian biner cukup membelah rentang menjadi dua pada tiap langkah, sehingga hanya sekitar 20 langkah (karena 2 pangkat 20 kira-kira satu juta). Selisih satu juta berbanding dua puluh inilah alasan mempelajari struktur data. Program di bawah menghitung jumlah langkah kedua pendekatan.",
+      "code": {
+        "language": "cpp",
+        "caption": "Membandingkan jumlah langkah pencarian linear dan biner (hitungan sederhana).",
+        "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    const int n = 1000000;\n    vector<int> data(n);\n    for (int i = 0; i < n; i++) data[i] = i * 2;   // data terurut naik\n    int target = 1999998;                           // elemen terakhir\n\n    int langkahLinear = 0;\n    for (int i = 0; i < n; i++) {\n        langkahLinear++;\n        if (data[i] == target) break;\n    }\n\n    int langkahBiner = 0, low = 0, high = n - 1;\n    while (low <= high) {\n        langkahBiner++;\n        int mid = low + (high - low) / 2;\n        if (data[mid] == target) break;\n        if (data[mid] < target) low = mid + 1; else high = mid - 1;\n    }\n    cout << \"Linear: \" << langkahLinear << \" langkah\\n\";\n    cout << \"Biner : \" << langkahBiner << \" langkah\\n\";\n    return 0;\n}"
+      }
+    },
+    {
+      "title": "Notasi Big-O untuk membandingkan algoritma",
+      "text": "Big-O menyatakan bagaimana jumlah langkah tumbuh ketika ukuran data n membesar, dengan mengabaikan konstanta dan suku yang kecil. Kita tidak menghitung detik, karena detik bergantung pada komputer, melainkan laju pertumbuhannya. Memahami urutan pertumbuhan ini adalah modal untuk membaca pertemuan pencarian dan pengurutan.",
+      "points": [
+        "O(1) konstan: akses elemen array lewat indeks.",
+        "O(log n) logaritmik: pencarian biner pada data terurut.",
+        "O(n) linear: menelusuri semua elemen, misalnya pencarian sekuensial atau menghitung total.",
+        "O(n log n): pengurutan efisien seperti merge sort dan quick sort rata-rata.",
+        "O(n^2) kuadratik: dua perulangan bersarang, misalnya bubble sort. Untuk n = 100.000 sudah sekitar sepuluh miliar langkah."
+      ]
+    }
+  ],
+  "formula": "Program = Algoritma + Struktur Data;  O(1) < O(log n) < O(n) < O(n log n) < O(n^2)",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Mana pernyataan yang paling tepat tentang hubungan algoritma dan struktur data?",
+        "choices": [
+          [
+            "a",
+            "Keduanya saling bergantung: struktur data menentukan operasi mana yang murah bagi algoritma"
+          ],
+          [
+            "b",
+            "Struktur data hanya penting untuk basis data, bukan program biasa"
+          ],
+          [
+            "c",
+            "Algoritma yang benar selalu cepat, apa pun struktur datanya"
+          ],
+          [
+            "d",
+            "Struktur data adalah bahasa pemrograman untuk menulis algoritma"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Algoritma bekerja pada data. Struktur yang dipilih menentukan biaya tiap operasi, sehingga keduanya harus dirancang bersama."
+      },
+      {
+        "id": "q2",
+        "prompt": "Array berukuran tetap, sedangkan linked list dapat bertambah saat program berjalan. Perbedaan ini termasuk pengelompokan...",
+        "choices": [
+          [
+            "a",
+            "statis dan dinamis"
+          ],
+          [
+            "b",
+            "primitif dan non-primitif"
+          ],
+          [
+            "c",
+            "linear dan non-linear"
+          ],
+          [
+            "d",
+            "homogen dan heterogen"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Ukuran yang tetap sejak deklarasi disebut statis, ukuran yang dapat berubah saat eksekusi disebut dinamis."
+      },
+      {
+        "id": "q3",
+        "prompt": "Pencarian biner pada satu juta elemen terurut memerlukan sekitar berapa langkah paling banyak?",
+        "choices": [
+          [
+            "a",
+            "sekitar 20 langkah"
+          ],
+          [
+            "b",
+            "sekitar 1.000 langkah"
+          ],
+          [
+            "c",
+            "sekitar 500.000 langkah"
+          ],
+          [
+            "d",
+            "satu juta langkah"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Setiap langkah membuang separuh rentang, sehingga banyak langkah kira-kira log2(1.000.000), yaitu sekitar 20."
+      }
+    ]
+  }
+}

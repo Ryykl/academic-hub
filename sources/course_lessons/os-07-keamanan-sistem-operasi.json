@@ -1,0 +1,127 @@
+{
+  "courseId": "OS",
+  "meetingNo": 7,
+  "version": 1,
+  "title": "Keamanan Sistem Operasi",
+  "provenance": "Latihan tambahan Academic Hub. Topik dan capaian pertemuan 7 mengikuti RPS Sistem Operasi, halaman PDF 7. Isi penjelasan, contoh, dan soal dikembangkan oleh Academic Hub dari topik RPS tersebut, bukan dari PPT dosen.",
+  "sourcePage": 7,
+  "objective": "Pahami dan terapkan mekanisme keamanan sistem operasi: tujuan keamanan, autentikasi, kontrol akses, ancaman umum dan mitigasinya, serta audit.",
+  "sections": [
+    {
+      "title": "Tujuan keamanan dan jenis ancaman",
+      "text": "Keamanan SO berpijak pada tiga tujuan yang disebut segitiga CIA: kerahasiaan (confidentiality) yaitu data hanya dapat dibaca pihak berwenang, integritas (integrity) yaitu data tidak diubah tanpa izin, dan ketersediaan (availability) yaitu layanan tetap dapat dipakai. Ancaman terhadap tujuan itu antara lain malware (virus, worm, ransomware), pencurian kredensial, eskalasi hak istimewa (privilege escalation), eksploitasi kerentanan perangkat lunak seperti buffer overflow, dan serangan penolakan layanan. Selain ancaman dari luar, kesalahan konfigurasi dan pengguna yang diberi hak berlebihan adalah penyebab insiden yang sangat sering."
+    },
+    {
+      "title": "Autentikasi: membuktikan identitas",
+      "text": "Autentikasi memverifikasi bahwa pengguna benar-benar orang yang diklaim. Faktornya ada tiga: sesuatu yang diketahui (kata sandi), sesuatu yang dimiliki (token, ponsel), dan sesuatu yang melekat (sidik jari). Autentikasi multifaktor menggabungkan lebih dari satu faktor sehingga pencurian satu faktor saja tidak cukup. SO tidak boleh menyimpan kata sandi dalam bentuk asli. Yang disimpan adalah hasil hash dengan salt acak per pengguna, menggunakan fungsi hash yang sengaja lambat (misalnya bcrypt, scrypt, atau yescrypt). Salt membuat dua pengguna dengan kata sandi sama memiliki hash berbeda dan menggagalkan tabel hash yang sudah dihitung sebelumnya."
+    },
+    {
+      "title": "Otorisasi dan kontrol akses",
+      "text": "Setelah identitas terbukti, otorisasi menentukan apa yang boleh dilakukan. Model yang umum adalah kontrol akses diskresioner: pemilik sumber daya menentukan izinnya. Unix memberi tiga set izin (pemilik, grup, lainnya) berupa r (baca, bernilai 4), w (tulis, 2), dan x (eksekusi, 1). Izin 640 berarti pemilik 6 (rw-), grup 4 (r--), lainnya 0 (---). Sistem yang lebih rinci memakai access control list (ACL) per pengguna, atau kontrol akses wajib seperti SELinux dan AppArmor yang menerapkan kebijakan sistem walau pemilik berkehendak lain. Prinsip pedomannya adalah hak istimewa minimum: setiap pengguna dan proses hanya diberi hak yang benar-benar dibutuhkan.",
+      "code": {
+        "language": "bash",
+        "caption": "Mengatur izin berkas di Linux.",
+        "code": "touch laporan.txt\nchmod 640 laporan.txt          # pemilik rw-, grup r--, lainnya ---\nls -l laporan.txt              # -rw-r----- 1 budi staf ... laporan.txt\nchmod o+r laporan.txt          # menambah izin baca untuk lainnya (hati-hati)\nsudo chown budi:staf laporan.txt\nsudo -l                        # melihat perintah apa yang boleh dijalankan dengan sudo"
+      }
+    },
+    {
+      "title": "Mekanisme proteksi di dalam sistem operasi",
+      "text": "Selain izin berkas, SO memakai beberapa lapisan pertahanan.",
+      "points": [
+        "Isolasi proses: setiap proses memiliki ruang alamat virtual sendiri sehingga tidak dapat membaca memori proses lain (pertemuan 4).",
+        "Mode user dan kernel: instruksi sensitif hanya boleh dijalankan kernel.",
+        "Address Space Layout Randomization (ASLR): menempatkan area memori pada alamat acak sehingga eksploit sulit menebak lokasi kode.",
+        "No-execute (NX atau DEP): menandai area data sebagai tidak dapat dieksekusi sehingga kode yang disuntikkan ke stack atau heap tidak berjalan.",
+        "Sandbox dan kontainer: membatasi akses sebuah aplikasi ke berkas, jaringan, dan system call.",
+        "Pembaruan keamanan: menutup kerentanan yang sudah diketahui secepat mungkin."
+      ],
+      "callout": {
+        "title": "Buffer overflow",
+        "text": "Program yang menyalin data ke penyangga tanpa memeriksa panjangnya dapat menimpa memori di sebelahnya, termasuk alamat kembali fungsi. Penyerang memanfaatkannya untuk mengalihkan eksekusi. ASLR, NX, dan canary stack mempersulit eksploitasi, tetapi perbaikan sebenarnya adalah kode yang memeriksa batas."
+      }
+    },
+    {
+      "title": "Audit, log, dan pengerasan sistem",
+      "text": "Pencegahan tidak pernah sempurna, sehingga SO perlu mencatat kejadian penting: login berhasil dan gagal, penggunaan hak istimewa, perubahan konfigurasi, dan akses ke berkas sensitif. Log ini dipakai untuk mendeteksi serangan dan menelusuri insiden (pertemuan 20 membahas audit lebih jauh). Pengerasan (hardening) sistem mencakup mematikan layanan yang tidak dipakai, menutup port yang tidak perlu, mengganti kata sandi bawaan, mewajibkan autentikasi kuat, memisahkan akun administrator dari akun harian, dan mengaktifkan enkripsi disk. Cadangan data yang teruji adalah pertahanan terakhir terhadap ransomware."
+    }
+  ],
+  "formula": "Keamanan = kerahasiaan + integritas + ketersediaan;  autentikasi (siapa) -> otorisasi (boleh apa) -> audit (apa yang terjadi);  chmod: r=4, w=2, x=1",
+  "practice": {
+    "type": "quiz",
+    "instruction": "Pilih satu jawaban paling tepat untuk tiap pertanyaan cek konsep berikut.",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Izin berkas Unix 640 berarti...",
+        "choices": [
+          [
+            "a",
+            "pemilik baca dan tulis, grup baca, lainnya tidak punya akses"
+          ],
+          [
+            "b",
+            "pemilik baca saja, grup tulis, lainnya eksekusi"
+          ],
+          [
+            "c",
+            "semua pengguna dapat membaca dan menulis"
+          ],
+          [
+            "d",
+            "hanya grup yang memiliki akses penuh"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "6 = 4 + 2 (rw), 4 = r, 0 = tidak ada izin untuk kelompok lainnya."
+      },
+      {
+        "id": "q2",
+        "prompt": "Mengapa SO menyimpan kata sandi sebagai hash dengan salt, bukan teks asli?",
+        "choices": [
+          [
+            "a",
+            "Agar kebocoran basis data tidak langsung membuka kata sandi dan hash yang sama tidak muncul untuk dua pengguna"
+          ],
+          [
+            "b",
+            "Agar kata sandi dapat dipulihkan jika pengguna lupa"
+          ],
+          [
+            "c",
+            "Agar proses login lebih cepat"
+          ],
+          [
+            "d",
+            "Karena hash tidak mungkin diserang sama sekali"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Hash satu arah menyulitkan pemulihan kata sandi, dan salt acak membuat hash berbeda serta menggagalkan tabel hash yang dihitung sebelumnya."
+      },
+      {
+        "id": "q3",
+        "prompt": "Prinsip hak istimewa minimum (least privilege) berarti...",
+        "choices": [
+          [
+            "a",
+            "setiap pengguna dan proses hanya diberi hak yang diperlukan untuk tugasnya"
+          ],
+          [
+            "b",
+            "semua pengguna diberi hak administrator agar tidak terhambat"
+          ],
+          [
+            "c",
+            "hak akses tidak pernah dicabut"
+          ],
+          [
+            "d",
+            "hanya administrator yang boleh membuka berkas"
+          ]
+        ],
+        "answer": "a",
+        "explanation": "Membatasi hak memperkecil kerusakan bila akun atau proses disusupi."
+      }
+    ]
+  }
+}

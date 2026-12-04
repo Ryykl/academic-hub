@@ -555,7 +555,7 @@ window.ACADEMIC_DATA = {
       "name": "Perancangan Basis Data 2",
       "code": "",
       "sks": 2,
-      "lecturer": "Hafizhah Mardivta, S.Kom., M.Kom.",
+      "lecturer": "Merlin Diana",
       "program": "Sistem Informasi S1",
       "semester": "III",
       "cpmk": "Mahasiswa mampu mengembangkan perancangan sistem basis data dengan menggunakan permodelan Diagram ER yang efektif dan efisien secara mandiri.",
