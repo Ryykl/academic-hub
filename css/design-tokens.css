@@ -270,4 +270,22 @@ body:is([data-theme="mint"], [data-theme="forest"]) .ah-floating-action { border
 :is(.a11y-seg, .mp-tabs, #editorialNav, .academic-nav) :is(button, a) { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 html.is-sliding, html.is-sliding * { -webkit-user-select: none !important; user-select: none !important; }
 html.is-sliding:not(.a11y-dot-on) * { cursor: grabbing !important; }
-:is(.a11y-seg, .mp-tabs, #editorialNav, .academic-nav) :is(button, a) { transition: background-color .18s var(--ah-ease), color .18s var(--ah-ease); }
+
+/* Indikator geser: warnanya mengikuti tampilan terpilih tiap komponen. */
+.slide-root { isolation: isolate; }
+.slide-static { position: relative; }
+.slide-pill { position: absolute; top: 0; left: 0; z-index: -1; box-sizing: border-box; pointer-events: none; will-change: transform, width, height; }
+.slide-pill-solid { border-radius: 999px; background: var(--ed-ink); }
+.slide-pill-soft { border-radius: 14px; background: color-mix(in srgb, var(--ed-accent) 18%, transparent); }
+.slide-pill-line::after { position: absolute; right: 0; bottom: 1px; left: 0; height: 2px; border-radius: 3px; background: var(--ed-accent); content: ""; }
+html.slide-handoff :is(.a11y-seg, .mp-tabs, #editorialNav, .academic-nav) *, html.slide-handoff #editorialNav .editorial-nav-link::after { transition: none !important; }
+html body .slide-root.slide-root-solid button { border-color: transparent !important; background: transparent !important; color: var(--ed-ink) !important; transition: color .12s linear !important; }
+html body .slide-root .slide-pill-solid { z-index: 1; overflow: hidden; }
+.slide-labels { position: absolute; top: 0; left: 0; }
+.slide-labels > span { position: absolute; display: flex; align-items: center; justify-content: center; color: var(--ed-bg); white-space: pre; }
+html body #appShell #editorialNav.slide-root .editorial-nav-link { background: transparent !important; color: var(--ed-muted) !important; transition: color .12s linear !important; }
+html body #appShell #editorialNav.slide-root .editorial-nav-link::after { opacity: 0 !important; transition: none !important; }
+html body #appShell #editorialNav.slide-root .editorial-nav-link.slide-over { color: var(--ed-accent) !important; }
+html body #appShell .academic-nav.slide-root .academic-nav-link { background: transparent !important; box-shadow: none !important; transition: color .12s linear !important; }
+html body #appShell .academic-nav.slide-root .academic-nav-link .nav-link-icon { background: color-mix(in srgb, var(--ed-ink) 7%, transparent) !important; color: var(--ed-accent) !important; transform: none !important; transition: background-color .12s linear, color .12s linear !important; }
+html body #appShell .academic-nav.slide-root .academic-nav-link.slide-over .nav-link-icon { background: var(--ed-accent) !important; color: var(--ed-on-accent) !important; }
