@@ -875,3 +875,6 @@ body[data-theme="ember"] .ed-feature-tag,body[data-theme="mint"] .ed-feature-tag
   animation: none; transform: none;
 }
 }
+
+/* Statistik: dua kolom di layar sempit agar angka tidak meluber */
+@media (max-width:640px) { .academic-stat-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
