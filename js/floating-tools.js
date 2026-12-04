@@ -19,19 +19,20 @@
         <span class="ah-trigger-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
       </button>
       <section class="ah-floating-panel ah-ai-panel" id="ahAiPanel" role="dialog" aria-modal="false" aria-labelledby="ahAiTitle" hidden>
-        <header class="ah-panel-header"><div><h2 id="ahAiTitle" tabindex="-1">AI Tutor</h2><p id="ahAiStatus" class="ah-ai-status" role="status">Memeriksa Ollama…</p></div><button class="ah-panel-close" type="button" data-ah-close aria-label="Tutup AI Tutor">×</button></header>
+        <header class="ah-panel-header"><span class="ah-ai-avatar" aria-hidden="true">${I('sparkle')}</span><div><h2 id="ahAiTitle" tabindex="-1">AI Tutor</h2><p id="ahAiStatus" class="ah-ai-status" role="status">Memeriksa Ollama…</p></div><button class="ah-panel-close" type="button" data-ah-close aria-label="Tutup AI Tutor">×</button></header>
         <div class="ah-ai-context">
           <label>Mata kuliah<select id="ahAiCourse" disabled><option value="">Memuat mata kuliah…</option></select></label>
           <label>Modul Java Web<select id="ahAiModule" disabled><option value="">Semua modul Java Web</option></select></label>
           <label class="ah-ai-step-field" id="ahAiStepLabel" hidden>Langkah belajar<select id="ahAiStep" disabled></select></label>
         </div>
         <div class="ah-ai-log" id="ahAiLog" role="log" aria-label="Percakapan dan hasil pencarian"><p class="ah-ai-welcome">Cari rujukan dari materi kuliah atau minta penjelasan dari AI Tutor.</p></div>
+        <div class="ah-ai-chips" role="group" aria-label="Awali pertanyaan"><button type="button" data-ai-prompt="Jelaskan konsep ">Jelaskan konsep</button><button type="button" data-ai-prompt="Beri contoh sederhana untuk ">Beri contoh</button><button type="button" data-ai-prompt="Buatkan latihan soal tentang ">Latihan soal</button></div>
         <div class="ah-ai-composer">
-          <label for="ahAiQuestion">Pertanyaan atau kata kunci</label>
-          <textarea id="ahAiQuestion" rows="2" maxlength="2000" placeholder="Contoh: Apa fungsi servlet?"></textarea>
+          <label class="ah-ai-sr" for="ahAiQuestion">Pertanyaan atau kata kunci</label>
+          <textarea id="ahAiQuestion" rows="2" maxlength="2000" placeholder="Tanya sesuatu, misalnya: apa fungsi servlet?"></textarea>
           <div class="ah-ai-composer-actions">
             <button class="ah-ai-search" id="ahAiSearch" type="button" disabled>Cari sumber</button>
-            <button class="ah-ai-send" id="ahAiSend" type="button" disabled>Kirim pertanyaan</button>
+            <button class="ah-ai-send" id="ahAiSend" type="button" aria-label="Kirim pertanyaan" title="Kirim pertanyaan" disabled>${I('up')}</button>
           </div>
         </div>
         <footer class="ah-panel-footer"><button class="ah-ai-new" id="ahAiNew" type="button">Percakapan baru</button><a id="ahAiFull" href="intelligence.html#assistant">Buka AI Tutor lengkap</a></footer>
@@ -287,6 +288,10 @@
       void sendQuestion();
     }
   });
+  aiPanel.querySelectorAll('[data-ai-prompt]').forEach(button => button.addEventListener('click', () => {
+    questionInput.value = button.dataset.aiPrompt;
+    questionInput.focus();
+  }));
   $('ahAiNew').addEventListener('click', () => { clearConversation('Percakapan baru siap.'); questionInput.focus(); });
   const selectionChanged = () => clearConversation(`Percakapan baru · ${scope.label()}`);
   courseSelect.addEventListener('change', () => { scope.courseChanged(); selectionChanged(); });
