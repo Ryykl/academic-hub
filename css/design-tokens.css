@@ -268,7 +268,6 @@ body:is([data-theme="mint"], [data-theme="forest"]) .ah-floating-action { border
 /* Tahan lalu geser. */
 :is(.a11y-seg, .mp-tabs, #editorialNav) { touch-action: pan-y; }
 :is(.a11y-seg, .mp-tabs, #editorialNav, .academic-nav) :is(button, a) { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-.slide-thumb { position: fixed; top: 0; left: 0; z-index: 2147483000; box-sizing: border-box; border: 2px solid var(--ed-accent, #ff9770); border-radius: 999px; background: color-mix(in srgb, var(--ed-accent, #ff9770) 22%, transparent); box-shadow: 0 8px 22px rgba(0,0,0,.22); pointer-events: none; }
-.slide-thumb.is-ready { transition: transform .18s var(--ah-ease), width .18s var(--ah-ease), height .18s var(--ah-ease); }
 html.is-sliding, html.is-sliding * { -webkit-user-select: none !important; user-select: none !important; }
 html.is-sliding:not(.a11y-dot-on) * { cursor: grabbing !important; }
+:is(.a11y-seg, .mp-tabs, #editorialNav, .academic-nav) :is(button, a) { transition: background-color .18s var(--ah-ease), color .18s var(--ah-ease); }

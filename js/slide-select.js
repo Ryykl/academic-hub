@@ -25,38 +25,46 @@
     }
     return best;
   }
+  const stateOf = item => ({ active: item.classList.contains('active'), pressed: item.getAttribute('aria-pressed'), current: item.getAttribute('aria-current') });
+  function restore(item, state) {
+    item.classList.toggle('active', state.active);
+    for (const [name, value] of [['aria-pressed', state.pressed], ['aria-current', state.current]]) {
+      if (value === null) item.removeAttribute(name); else item.setAttribute(name, value);
+    }
+  }
+  // Tampilan "terpilih" milik komponen dipindahkan ke butir yang sedang dilewati, jadi warnanya sama persis.
   function move(item) {
     if (!item) return;
     drag.target = item;
-    const box = item.getBoundingClientRect();
-    Object.assign(drag.thumb.style, { width: `${box.width}px`, height: `${box.height}px`, transform: `translate(${box.left}px, ${box.top}px)` });
+    for (const [other, state] of drag.saved) {
+      const on = other === item;
+      restore(other, {
+        active: drag.look.active && on,
+        pressed: state.pressed === null ? null : String(on),
+        current: state.current === null && !(drag.look.current && on) ? null : on ? drag.look.current || 'false' : 'false'
+      });
+    }
   }
   function arm() {
-    if (!drag || drag.thumb) return;
-    drag.thumb = document.createElement('div');
-    drag.thumb.className = 'slide-thumb';
-    drag.thumb.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(drag.thumb);
+    if (!drag || drag.saved) return;
+    const items = [...drag.root.querySelectorAll(drag.item)].filter(visible);
+    drag.saved = new Map(items.map(item => [item, stateOf(item)]));
+    const states = [...drag.saved.values()];
+    drag.look = { active: states.some(state => state.active), current: states.map(state => state.current).find(value => value && value !== 'false') };
     document.documentElement.classList.add('is-sliding');
-    move(drag.start);
-    drag.thumb.getBoundingClientRect();
-    drag.thumb.classList.add('is-ready');
     move(nearest(drag.x, drag.y));
   }
   function end(commit) {
     if (!drag) return;
-    const { thumb, target, start, timer } = drag;
+    const { saved, target, timer } = drag;
     clearTimeout(timer);
     drag = null;
-    if (!thumb) return;
-    thumb.remove();
+    if (!saved) return;
+    for (const [item, state] of saved) restore(item, state);
     document.documentElement.classList.remove('is-sliding');
-    if (commit && target) {
-      if (target !== start) target.click();
-      else start.click();
-    }
     // Klik bawaan browser setelah geseran diabaikan agar pilihan tidak terpicu dua kali.
     swallowUntil = performance.now() + 60;
+    if (commit && target) target.click();
   }
 
   document.addEventListener('pointerdown', event => {
@@ -65,7 +73,7 @@
       const start = event.target.closest?.(`${group.root} ${group.item}`);
       if (!start) continue;
       const root = start.closest(group.root.split(' ').pop());
-      drag = { ...group, root, start, target: start, id: event.pointerId, x: event.clientX, y: event.clientY, x0: event.clientX, y0: event.clientY, touch: event.pointerType === 'touch', thumb: null };
+      drag = { ...group, root, start, target: start, id: event.pointerId, x: event.clientX, y: event.clientY, x0: event.clientX, y0: event.clientY, touch: event.pointerType === 'touch', saved: null };
       drag.timer = setTimeout(arm, HOLD);
       return;
     }
@@ -73,7 +81,7 @@
   document.addEventListener('pointermove', event => {
     if (!drag || event.pointerId !== drag.id) return;
     drag.x = event.clientX; drag.y = event.clientY;
-    if (!drag.thumb) {
+    if (!drag.saved) {
       const dx = Math.abs(drag.x - drag.x0); const dy = Math.abs(drag.y - drag.y0);
       if (Math.max(dx, dy) < 7) return;
       const along = drag.axis === 'x' ? dx > dy : dy > dx;
@@ -84,14 +92,14 @@
   }, true);
   document.addEventListener('pointerup', event => {
     if (!drag || event.pointerId !== drag.id) return;
-    const armed = Boolean(drag.thumb);
+    const armed = Boolean(drag.saved);
     if (armed) event.preventDefault();
     end(true);
   }, true);
   document.addEventListener('pointercancel', () => end(false), true);
-  document.addEventListener('keydown', event => { if (event.key === 'Escape' && drag?.thumb) { event.stopImmediatePropagation(); end(false); } }, true);
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && drag?.saved) { event.stopImmediatePropagation(); end(false); } }, true);
   window.addEventListener('blur', () => end(false));
-  document.addEventListener('touchmove', event => { if (drag?.thumb) event.preventDefault(); }, { passive: false });
+  document.addEventListener('touchmove', event => { if (drag?.saved) event.preventDefault(); }, { passive: false });
   document.addEventListener('contextmenu', event => { if (drag?.touch) event.preventDefault(); }, true);
   document.addEventListener('dragstart', event => { if (drag) event.preventDefault(); }, true);
   document.addEventListener('click', event => {
