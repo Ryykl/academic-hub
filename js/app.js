@@ -196,6 +196,16 @@
   function chapterDisplayLabel(id) {
     return chapterCourseId(id) === 'JWP' ? `Modul ${chapterDisplayNumber(id)}` : `Pertemuan ${chapterDisplayNumber(id)}`;
   }
+  // Mata kuliah yang sedang dibuka. Pembaca belajar hanya menampilkan bab dari satu mata kuliah.
+  function activeCourseId() {
+    return chapterCourseId(route.type === 'lesson' ? route.chapterId : (route.selectedChapterId || selectedIndexChapter));
+  }
+  function courseChapters(courseId) { return chapters.filter(chapter => chapterCourseId(chapter.id) === courseId); }
+  function courseSteps(courseId) { return availableSteps.filter(item => chapterCourseId(item.chapterId) === courseId); }
+  function courseTitle(courseId) {
+    if (courseId === 'JWP') return 'Java Web Lab';
+    return (window.ACADEMIC_DATA?.courses || []).find(course => course.id === courseId)?.name || courseChapters(courseId)[0]?.group || courseId;
+  }
   // Navigasi sebelumnya/berikutnya tidak berpindah ke mata kuliah lain.
   function sameCourseStep(candidate, chapterId) {
     return candidate && chapterCourseId(candidate.chapterId) === chapterCourseId(chapterId) ? candidate : null;
@@ -211,8 +221,9 @@
   }
 
   function updateProgressUI() {
-    const total = availableSteps.length;
-    const done = totalCompleted();
+    const scope = courseSteps(activeCourseId());
+    const total = scope.length;
+    const done = scope.filter(item => meta.completed.includes(activityKey(item.chapterId, item.stepIndex))).length;
     const pct = percentage(done, total);
     if ($('courseProgressText')) $('courseProgressText').textContent = `${done}/${total} langkah tersedia selesai`;
     if ($('courseProgressPercent')) $('courseProgressPercent').textContent = pct === null ? '—' : `${pct}%`;
@@ -222,7 +233,7 @@
       $('courseProgressBar').setAttribute('aria-valuenow', String(done));
       $('courseProgressBar').setAttribute('aria-valuetext', total ? `${done} dari ${total} langkah tersedia selesai` : 'Belum ada langkah tersedia');
     }
-    if ($('chapterTotal')) $('chapterTotal').textContent = `${chapters.length} CHAPTER`;
+    if ($('chapterTotal')) $('chapterTotal').textContent = `${courseChapters(activeCourseId()).length} CHAPTER`;
   }
 
   function jwlNavigationIdentity() {
@@ -252,7 +263,7 @@
     const host = $('jwlRecentlyOpened');
     if (!host) return;
     const prefs = readJwlNavigationPreferences();
-    const recent = (prefs.recentChapters || []).map(chapterById).filter(Boolean).slice(0,5);
+    const recent = (prefs.recentChapters || []).map(chapterById).filter(chapter => chapter && chapterCourseId(chapter.id) === activeCourseId()).slice(0,5);
     if (!recent.length) {
       host.innerHTML = '<div class="jwl-recent-heading">RECENTLY OPENED</div><p class="jwl-recent-empty">Chapter yang baru dibuka akan muncul di sini.</p>';
       return;
@@ -294,24 +305,26 @@
     const brandTitle = document.querySelector('.brand-copy strong');
     const brandSub = document.querySelector('.brand-copy span');
     const brandMark = document.querySelector('.brand-symbol');
-    if (brandTitle) brandTitle.textContent = isAcademic ? 'Academic Hub' : 'Java Web Lab';
+    const labTitle = courseTitle(activeCourseId());
+    if (brandTitle) brandTitle.textContent = isAcademic ? 'Academic Hub' : labTitle;
     if (brandSub) brandSub.textContent = isAcademic ? ({learner:'Personal Learning Space',lecturer:'Teaching & Course Management',admin:'Academic Administration'}[role] || 'Ruang akademik') : 'Interactive Learning Workspace';
-    if (brandMark) brandMark.textContent = isAcademic ? 'AH' : 'JWL';
+    if (brandMark) brandMark.textContent = isAcademic ? 'AH' : activeCourseId() === 'JWP' ? 'JWL' : activeCourseId().slice(0, 3);
     const context = $('mastheadContext');
-    if (context) context.textContent = isAcademic ? (window.JWL_ACADEMIC_HUB?.contextLabel?.(route) || 'Academic Hub') : 'Java Web Lab';
+    if (context) context.textContent = isAcademic ? (window.JWL_ACADEMIC_HUB?.contextLabel?.(route) || 'Academic Hub') : labTitle;
     const headerSub = document.querySelector('.editorial-brand-sub');
     if (headerSub) headerSub.textContent = isAcademic
       ? ({learner:'LEARNER WORKSPACE',lecturer:'LECTURER WORKSPACE',admin:'ADMINISTRATOR WORKSPACE'}[role] || 'ACADEMIC WORKSPACE')
-      : 'JAVA WEB LAB';
+      : activeCourseId() !== 'JWP' ? labTitle.toUpperCase() : 'JAVA WEB LAB';
     $('brandHome')?.setAttribute('aria-label', isAcademic ? 'Academic Hub home' : 'Kembali ke Academic Hub');
-    $('openIndex')?.setAttribute('aria-label', isAcademic ? 'Buka navigasi Academic Hub' : 'Buka navigasi Java Web Lab');
+    $('openIndex')?.setAttribute('aria-label', isAcademic ? 'Buka navigasi Academic Hub' : `Buka navigasi ${labTitle}`);
   }
 
   function renderSidebar() {
     const nav = $('chapterNav');
     if (!nav) return;
     const prefs = readJwlNavigationPreferences();
-    const groups = [...new Set(chapters.map(chapter => chapter.group))];
+    const scoped = courseChapters(activeCourseId());
+    const groups = [...new Set(scoped.map(chapter => chapter.group))];
     const activeChapterId = route.type === 'lesson' ? route.chapterId : (route.selectedChapterId || selectedIndexChapter);
     const activeChapter = chapterById(activeChapterId);
     if (activeChapter?.group && prefs.expandedChapterGroups[activeChapter.group] === false) {
@@ -320,7 +333,7 @@
     }
     let html = '';
     for (const group of groups) {
-      const matches = chapters.filter(chapter => {
+      const matches = scoped.filter(chapter => {
         const searchText = `${chapter.id} ${chapter.title} ${chapter.summary || ''} ${(chapter.topics || []).join(' ')}`.toLowerCase();
         return chapter.group === group && (!sidebarSearch || searchText.includes(sidebarSearch));
       });
@@ -379,9 +392,9 @@
     });
     const continueButton = $('sidebarContinueLearning');
     if (continueButton) {
-      const hasIncompleteStep = availableSteps.some(item => !meta.completed.includes(activityKey(item.chapterId, item.stepIndex)));
+      const hasIncompleteStep = courseSteps(activeCourseId()).some(item => !meta.completed.includes(activityKey(item.chapterId, item.stepIndex)));
       continueButton.disabled = !hasUsableLastActive && !hasIncompleteStep;
-      const lessonScope = extraChapters.length ? 'belajar' : 'Java Web';
+      const lessonScope = activeCourseId() === 'JWP' ? 'Java Web' : 'belajar';
       continueButton.textContent = hasUsableLastActive ? `Lanjutkan ${lessonScope}` : hasIncompleteStep ? `Mulai ${lessonScope}` : 'Materi selesai';
     }
     updateProgressUI();
@@ -503,20 +516,23 @@
     setRoute({ type: 'index', selectedChapterId: selectedIndexChapter }, { push, focus: true, announceText: 'Indeks kurikulum dibuka.' });
   }
 
-  function continueLearning() {
+  function continueLearning(requestedCourse) {
+    // Dipakai juga sebagai event handler, jadi argumen non-string berarti mata kuliah yang sedang dibuka.
+    const courseId = typeof requestedCourse === 'string' ? requestedCourse : activeCourseId();
     let destination = null;
     let isResume = false;
-    if (hasUsableLastActive && isAvailable(meta.lastActive.chapterId, meta.lastActive.stepIndex)) {
+    if (hasUsableLastActive && isAvailable(meta.lastActive.chapterId, meta.lastActive.stepIndex)
+        && chapterCourseId(meta.lastActive.chapterId) === courseId) {
       destination = meta.lastActive;
       isResume = true;
     } else {
       // First-time learners should enter the first unfinished available lesson,
       // not be sent to the index and asked to choose manually.
-      const firstIncomplete = availableSteps.find(item => !meta.completed.includes(activityKey(item.chapterId, item.stepIndex)));
+      const firstIncomplete = courseSteps(courseId).find(item => !meta.completed.includes(activityKey(item.chapterId, item.stepIndex)));
       if (firstIncomplete) destination = { chapterId: firstIncomplete.chapterId, stepIndex: firstIncomplete.stepIndex };
     }
     if (!destination || !isAvailable(destination.chapterId, destination.stepIndex)) {
-      showIndex(selectedIndexChapter, true);
+      showCourseIndex(courseId);
       return;
     }
     setRoute(
@@ -528,6 +544,12 @@
         announceText: isResume ? 'Melanjutkan aktivitas belajar terakhir.' : 'Memulai pembelajaran dari langkah pertama yang belum selesai.'
       }
     );
+  }
+
+  function showCourseIndex(courseId) {
+    const remembered = [route.selectedChapterId, selectedIndexChapter, meta.lastActive.chapterId]
+      .find(id => chapterById(id) && chapterCourseId(id) === courseId);
+    showIndex(remembered || courseChapters(courseId)[0]?.id, true);
   }
 
   function goBack() {
@@ -1708,8 +1730,8 @@
       window.JWL_ACADEMIC_HUB.bind($('mainContent'), {
         currentRoute: route,
         navigateAcademic,
-        continueLearning,
-        showIndex: () => showIndex(meta.lastActive.chapterId, true),
+        continueLearning: () => continueLearning('JWP'),
+        showIndex: () => showCourseIndex('JWP'),
         openCourseModules: (courseId, mode) => window.JWL_APP_API.openCourseModules(courseId, mode),
         refresh: () => render()
       });
@@ -2138,8 +2160,8 @@
       setRoute({ type: 'lesson', chapterId: next.chapterId, stepIndex: next.stepIndex }, { push: true });
       return true;
     },
-    continueLearning,
-    showIndex: () => showIndex(meta.lastActive.chapterId, true),
+    continueLearning: () => continueLearning('JWP'),
+    showIndex: () => showCourseIndex('JWP'),
     returnToAcademicHub,
     refreshNavigation: () => { renderSidebar(); syncWorkspaceChrome(route.type === 'academic'); }
   };

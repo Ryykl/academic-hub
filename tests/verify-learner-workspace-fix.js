@@ -12,13 +12,13 @@ const checks = [
   ['top navigation is hidden when workspace is constrained', /@container academic-workspace \(max-width:\s*1280px\)[\s\S]*?editorial-nav[\s\S]*?display:\s*none/.test(css)],
   ['header actions stay on one line', /editorial-header-actions[\s\S]*?flex-wrap:\s*nowrap/.test(css)],
   ['active sidebar item is revealed in its own scroll area', /activeLink\.getBoundingClientRect\(\)/.test(portal) && /nav\.scrollTop/.test(portal)],
-  ['continue action finds first unfinished available lesson', /availableSteps\.find\(item => !meta\.completed\.includes\(activityKey\(item\.chapterId, item\.stepIndex\)\)\)/.test(app)],
+  ['continue action finds first unfinished available lesson', /courseSteps\(courseId\)\.find\(item => !meta\.completed\.includes\(activityKey\(item\.chapterId, item\.stepIndex\)\)\)/.test(app)],
   ['first-time index action is enabled when an unfinished lesson exists', /hasUsableLastActive \|\| hasIncompleteStep \? '' : 'disabled'/.test(app)],
   ['index action label distinguishes start and resume', /hasUsableLastActive \? 'Lanjutkan belajar' : hasIncompleteStep \? 'Mulai belajar'/.test(app)],
   ['workspace stylesheet loads after the theme', /workspace-ui\.css\?v=/.test(html) && html.indexOf("css/workspace-ui.css") > html.indexOf("css/editorial-motion.css")],
 ];
 
-const fnMatch = app.match(/function continueLearning\(\) \{[\s\S]*?\n  \}/);
+const fnMatch = app.match(/function continueLearning\([^)]*\) \{[\s\S]*?\n  \}/);
 if (!fnMatch) {
   checks.push(['continueLearning implementation can be isolated for behavior tests', false]);
 } else {
@@ -32,6 +32,10 @@ if (!fnMatch) {
         {chapterId:1,stepIndex:1},
         {chapterId:2,stepIndex:0},
       ],
+      activeCourseId: () => 'JWP',
+      chapterCourseId: () => 'JWP',
+      courseSteps: () => sandbox.availableSteps,
+      showCourseIndex: () => { sandbox.indexShown = true; },
       activityKey: (chapterId, stepIndex) => `${chapterId}:${stepIndex}`,
       isAvailable: (chapterId, stepIndex) => (chapterId === 1 && stepIndex < 2) || (chapterId === 2 && stepIndex === 0),
       setRoute: (route, options) => { sandbox.route = route; sandbox.options = options; },
