@@ -164,9 +164,10 @@ window.AH_LMS_READY = (async () => {
     const files = sqlTask
       ? {'sik.sql':'-- Tempel atau tulis isi sik.sql di sini, atau pakai tombol Impor file.\n-- Ctrl+Enter menjalankan file SQL yang sedang dibuka.\ncreate database if not exists sik;\nuse sik;\n','index.html':'<!doctype html>\n<html lang="id">\n<head>\n  <meta charset="utf-8">\n  <title>Rekam Medis</title>\n  <link rel="stylesheet" href="style.css">\n</head>\n<body>\n  <h1>Rekam Medis</h1>\n</body>\n</html>\n','style.css':'body { font-family: system-ui, sans-serif; margin: 2rem; }\n'}
       : {'index.html':'<!doctype html>\n<html lang="id">\n<head>\n  <meta charset="utf-8">\n  <title>Proyek</title>\n  <link rel="stylesheet" href="style.css">\n</head>\n<body>\n  <h1>Proyek</h1>\n  <script src="script.js"></script>\n</body>\n</html>\n','style.css':'body { font-family: system-ui, sans-serif; margin: 2rem; }\n','script.js':'// Tulis kode JavaScript di sini.\n'};
-    const markup = window.JWL_MULTI_FILE_PLAYGROUND?.render({files, entry:'index.html', sql:true,
+    const starter = /rekam medis/i.test(assignment.title) ? window.AH_STARTERS?.rekamMedis : null;
+    const markup = window.JWL_MULTI_FILE_PLAYGROUND?.render({files: starter || files, entry:'index.html', sql:true,
       task:'Kerjakan proyek langsung di sini. Draf tersimpan otomatis di perangkat ini dan belum dikirim ke dosen.',
-      note:'File .jsp dan .java bisa diedit dan disalin, tetapi tidak dijalankan di browser. SQL dan HTML/CSS/JS bisa dijalankan.'}, `lms-task:${assignment.id}`);
+      note:'File .jsp dan .java bisa diedit dan disalin, tetapi tidak dijalankan di browser. SQL dan HTML/CSS/JS bisa dijalankan.'}, starter ? `lms-task:${assignment.id}:rm1` : `lms-task:${assignment.id}`);
     return markup ? `<details class="lms-disclosure" open><summary>Workspace proyek (SQL, HTML, CSS)</summary>${markup}</details>` : '';
   }
 

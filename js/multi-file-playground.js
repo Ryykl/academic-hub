@@ -7,10 +7,10 @@
   'use strict';
 
   const STORAGE_VERSION = 1; // Existing v1 local drafts remain compatible.
-  const MAX_FILES = 12;
+  const MAX_FILES = 48;
   const MAX_FILE_BYTES = 250000;
   const MAX_TOTAL_BYTES = 800000;
-  const ALLOWED_EXTENSIONS = new Set(['html', 'htm', 'js', 'css', 'json', 'txt', 'svg', 'xml', 'java', 'jsp', 'properties', 'sql', 'md', 'gradle']);
+  const ALLOWED_EXTENSIONS = new Set(['jspf', 'html', 'htm', 'js', 'css', 'json', 'txt', 'svg', 'xml', 'java', 'jsp', 'properties', 'sql', 'md', 'gradle']);
   const states = new Map();
 
   const safe = window.AH_ESCAPE_HTML;
@@ -39,7 +39,7 @@
   }
 
   function validFileName(name) {
-    return /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}\.[A-Za-z0-9]{1,8}$/.test(name)
+    return /^(?:WEB-INF\/)?[A-Za-z0-9][A-Za-z0-9._-]{0,63}\.[A-Za-z0-9]{1,8}$/.test(name)
       && ALLOWED_EXTENSIONS.has(extensionOf(name))
       && !name.includes('..');
   }
@@ -140,7 +140,7 @@
         <div class="mfp-file-tabs" role="tablist" aria-label="File latihan">${renderTabs(state)}</div>
         <div class="mfp-file-actions">
           <button class="mfp-tool-button" type="button" data-mfp-add-file>＋ Tambah file</button>
-          ${block.sql ? '<button class="mfp-tool-button" type="button" data-mfp-import>⬆ Impor file</button><input type="file" data-mfp-import-input multiple hidden accept=".sql,.html,.htm,.css,.js,.json,.txt,.svg,.xml,.java,.jsp,.properties,.md,.gradle">' : ''}
+          ${block.sql ? '<button class="mfp-tool-button" type="button" data-mfp-import>⬆ Impor file</button><input type="file" data-mfp-import-input multiple hidden accept=".sql,.html,.htm,.css,.js,.json,.txt,.svg,.xml,.java,.jsp,.jspf,.properties,.md,.gradle">' : ''}
           <button class="mfp-tool-button" type="button" data-mfp-set-entry ${!state.sourceOnly && (extensionOf(state.activeFile) === 'html' || extensionOf(state.activeFile) === 'htm') ? (state.activeFile === state.entry ? 'hidden' : '') : 'hidden'}>Jadikan halaman utama</button>
           <button class="mfp-tool-button mfp-danger" type="button" data-mfp-remove-file ${state.activeFile === state.entry ? 'hidden' : ''}>Hapus file</button>
         </div>
