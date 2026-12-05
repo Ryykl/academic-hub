@@ -8,8 +8,8 @@
 
   const STORAGE_VERSION = 1; // Existing v1 local drafts remain compatible.
   const MAX_FILES = 12;
-  const MAX_FILE_BYTES = 80000;
-  const MAX_TOTAL_BYTES = 300000;
+  const MAX_FILE_BYTES = 250000;
+  const MAX_TOTAL_BYTES = 800000;
   const ALLOWED_EXTENSIONS = new Set(['html', 'htm', 'js', 'css', 'json', 'txt', 'svg', 'xml', 'java', 'jsp', 'properties', 'sql', 'md', 'gradle']);
   const states = new Map();
 
@@ -140,6 +140,7 @@
         <div class="mfp-file-tabs" role="tablist" aria-label="File latihan">${renderTabs(state)}</div>
         <div class="mfp-file-actions">
           <button class="mfp-tool-button" type="button" data-mfp-add-file>＋ Tambah file</button>
+          ${block.sql ? '<button class="mfp-tool-button" type="button" data-mfp-import>⬆ Impor file</button><input type="file" data-mfp-import-input multiple hidden accept=".sql,.html,.htm,.css,.js,.json,.txt,.svg,.xml,.java,.jsp,.properties,.md,.gradle">' : ''}
           <button class="mfp-tool-button" type="button" data-mfp-set-entry ${!state.sourceOnly && (extensionOf(state.activeFile) === 'html' || extensionOf(state.activeFile) === 'htm') ? (state.activeFile === state.entry ? 'hidden' : '') : 'hidden'}>Jadikan halaman utama</button>
           <button class="mfp-tool-button mfp-danger" type="button" data-mfp-remove-file ${state.activeFile === state.entry ? 'hidden' : ''}>Hapus file</button>
         </div>
@@ -156,7 +157,7 @@
             <span class="code-task">File aktif: <strong data-mfp-active-file>${safe(state.activeFile)}</strong></span>
             <div class="mfp-run-buttons">
               <button class="mfp-tool-button" type="button" data-mfp-reset>Reset</button>
-              ${state.sourceOnly ? '<button class="mfp-tool-button" type="button" data-mfp-copy>Salin file aktif</button>' : '<button class="run-button" type="button" data-mfp-run>▶ Jalankan</button>'}
+              ${state.sourceOnly ? '<button class="mfp-tool-button" type="button" data-mfp-copy>Salin file aktif</button>' : `${block.sql ? `<button class="run-button" type="button" data-mfp-run-sql ${extensionOf(state.activeFile) === 'sql' ? '' : 'hidden'}>▶ Jalankan SQL</button>` : ''}<button class="run-button" type="button" data-mfp-run>▶ Jalankan preview</button>`}
             </div>
           </div>
         </div>
@@ -164,6 +165,7 @@
           ${sourceOnlyPanel}
         </div>
       </div>
+      ${block.sql ? '<div class="mfp-sql-panel"><div class="pane-heading"><strong>Hasil SQL</strong><span class="pane-status" data-mfp-sql-status>Pilih file .sql, lalu tekan Jalankan SQL.</span></div><div class="sql-lab-output" data-mfp-sql-output aria-live="polite"></div><p class="mfp-preview-footnote">Simulator SQLite di browser yang menerjemahkan perintah MySQL (create database, use, show tables, desc, auto_increment). Bukan MariaDB asli. Tidak ada data yang dikirim ke server.</p></div>' : ''}
     </section>`;
   }
 
@@ -193,6 +195,8 @@
     const setEntry = container.querySelector('[data-mfp-set-entry]');
     const saveStatus = container.querySelector('[data-mfp-save-status]');
     const dirtyStatus = container.querySelector('[data-mfp-dirty-status]');
+    const runSql = container.querySelector('[data-mfp-run-sql]');
+    if (runSql) runSql.hidden = extensionOf(state.activeFile) !== 'sql';
     if (tabs) tabs.innerHTML = renderTabs(state);
     if (editor) {
       editor.value = state.files[state.activeFile] || '';
@@ -426,9 +430,66 @@
     renderWorkspace(container, state);
   }
 
+  async function runSql(container, state) {
+    saveActiveEditor(container, state);
+    const out = container.querySelector('[data-mfp-sql-output]');
+    const status = container.querySelector('[data-mfp-sql-status]');
+    const lab = window.AH_SQL_LAB;
+    if (!out || !status) return;
+    const name = extensionOf(state.activeFile) === 'sql' ? state.activeFile : Object.keys(state.files).find(n => extensionOf(n) === 'sql');
+    if (!name) { status.textContent = 'Belum ada file .sql.'; return; }
+    if (!lab) { out.innerHTML = '<p class="sql-error">Mesin SQL belum tersedia pada build ini.</p>'; return; }
+    status.textContent = `Menjalankan ${name}…`;
+    try {
+      const session = await lab.createSession();
+      const results = session.runScript(state.files[name]);
+      session.close();
+      const errors = results.filter(r => r.type === 'error').length;
+      out.innerHTML = lab.renderResults(results) || '<p class="sql-note">Tidak ada perintah untuk dijalankan.</p>';
+      status.textContent = `${name}: ${results.length} perintah dijalankan${errors ? `, ${errors} error` : ', tanpa error'}`;
+    } catch (error) {
+      out.innerHTML = `<p class="sql-error">${safe(error.message || error)}</p>`;
+      status.textContent = `${name}: gagal dijalankan`;
+    }
+  }
+
+  function importFiles(container, state, fileList) {
+    const files = Array.from(fileList || []);
+    const status = container.querySelector('[data-mfp-save-status]');
+    const problems = [];
+    let pending = files.length;
+    if (!pending) return;
+    files.forEach(file => {
+      const name = file.name;
+      if (!validFileName(name)) { problems.push(`${name}: nama atau ekstensi tidak didukung`); if (!--pending) finish(); return; }
+      if (file.size > MAX_FILE_BYTES) { problems.push(`${name}: lebih dari ${Math.round(MAX_FILE_BYTES / 1000)} KB`); if (!--pending) finish(); return; }
+      if (!Object.prototype.hasOwnProperty.call(state.files, name) && Object.keys(state.files).length >= MAX_FILES) { problems.push(`${name}: batas ${MAX_FILES} file tercapai`); if (!--pending) finish(); return; }
+      const reader = new FileReader();
+      reader.onload = () => { state.files[name] = String(reader.result || ''); state.activeFile = name; if (!--pending) finish(); };
+      reader.onerror = () => { problems.push(`${name}: gagal dibaca`); if (!--pending) finish(); };
+      reader.readAsText(file);
+    });
+    function finish() {
+      persist(state);
+      renderWorkspace(container, state);
+      if (problems.length) window.alert('Sebagian file tidak diimpor:\n' + problems.join('\n'));
+      else if (status) status.textContent = 'File diimpor dan disimpan di perangkat ini.';
+    }
+  }
+
   function bind(root) {
     if (!root || root.dataset.mfpBound === 'true') return;
     root.dataset.mfpBound = 'true';
+
+    root.addEventListener('keydown', event => {
+      if (!(event.ctrlKey || event.metaKey) || event.key !== 'Enter') return;
+      const editor = event.target.closest('[data-mfp-editor]');
+      const container = editor && editor.closest('[data-mfp-key]');
+      const state = container && states.get(container.dataset.mfpKey);
+      if (!state || extensionOf(state.activeFile) !== 'sql' || !container.querySelector('[data-mfp-run-sql]')) return;
+      event.preventDefault();
+      runSql(container, state);
+    });
 
     root.addEventListener('input', event => {
       const editor = event.target.closest('[data-mfp-editor]');
@@ -445,6 +506,15 @@
       updateGutter(container, editor.value);
     });
 
+    root.addEventListener('change', event => {
+      const input = event.target.closest('[data-mfp-import-input]');
+      if (!input) return;
+      const container = input.closest('[data-mfp-key]');
+      const state = container && states.get(container.dataset.mfpKey);
+      if (state) importFiles(container, state, input.files);
+      input.value = '';
+    });
+
     root.addEventListener('scroll', event => {
       const editor = event.target.closest('[data-mfp-editor]');
       if (!editor) return;
@@ -453,7 +523,7 @@
     }, true);
 
     root.addEventListener('click', event => {
-      const button = event.target.closest('[data-mfp-file], [data-mfp-add-file], [data-mfp-set-entry], [data-mfp-remove-file], [data-mfp-reset], [data-mfp-run], [data-mfp-copy]');
+      const button = event.target.closest('[data-mfp-file], [data-mfp-add-file], [data-mfp-set-entry], [data-mfp-remove-file], [data-mfp-reset], [data-mfp-run], [data-mfp-run-sql], [data-mfp-import], [data-mfp-copy]');
       if (!button) return;
       const container = button.closest('[data-mfp-key]');
       const state = container && states.get(container.dataset.mfpKey);
@@ -474,6 +544,10 @@
         removeFile(container, state);
       } else if (button.hasAttribute('data-mfp-reset')) {
         reset(container, state);
+      } else if (button.hasAttribute('data-mfp-run-sql')) {
+        runSql(container, state);
+      } else if (button.hasAttribute('data-mfp-import')) {
+        container.querySelector('[data-mfp-import-input]')?.click();
       } else if (button.hasAttribute('data-mfp-run')) {
         run(container, state);
       } else if (button.hasAttribute('data-mfp-copy')) {

@@ -159,6 +159,17 @@ window.AH_LMS_READY = (async () => {
     </div>`;
   }
 
+  function projectWorkspace(assignment) {
+    const sqlTask = /sql|database|basis data/i.test(`${assignment.title} ${assignment.instructions||''}`);
+    const files = sqlTask
+      ? {'sik.sql':'-- Tempel atau tulis isi sik.sql di sini, atau pakai tombol Impor file.\n-- Ctrl+Enter menjalankan file SQL yang sedang dibuka.\ncreate database if not exists sik;\nuse sik;\n','index.html':'<!doctype html>\n<html lang="id">\n<head>\n  <meta charset="utf-8">\n  <title>Rekam Medis</title>\n  <link rel="stylesheet" href="style.css">\n</head>\n<body>\n  <h1>Rekam Medis</h1>\n</body>\n</html>\n','style.css':'body { font-family: system-ui, sans-serif; margin: 2rem; }\n'}
+      : {'index.html':'<!doctype html>\n<html lang="id">\n<head>\n  <meta charset="utf-8">\n  <title>Proyek</title>\n  <link rel="stylesheet" href="style.css">\n</head>\n<body>\n  <h1>Proyek</h1>\n  <script src="script.js"></script>\n</body>\n</html>\n','style.css':'body { font-family: system-ui, sans-serif; margin: 2rem; }\n','script.js':'// Tulis kode JavaScript di sini.\n'};
+    const markup = window.JWL_MULTI_FILE_PLAYGROUND?.render({files, entry:'index.html', sql:true,
+      task:'Kerjakan proyek langsung di sini. Draf tersimpan otomatis di perangkat ini dan belum dikirim ke dosen.',
+      note:'File .jsp dan .java bisa diedit dan disalin, tetapi tidak dijalankan di browser. SQL dan HTML/CSS/JS bisa dijalankan.'}, `lms-task:${assignment.id}`);
+    return markup ? `<details class="lms-disclosure" open><summary>Workspace proyek (SQL, HTML, CSS)</summary>${markup}</details>` : '';
+  }
+
   function renderLearnerTask(assignment) {
     const submission = data.submissions.find(item=>item.assignmentId===assignment.id);
     const status = assignment.learnerStatus || submissionStatus(submission);
@@ -171,6 +182,7 @@ window.AH_LMS_READY = (async () => {
         <div class="lms-metric-row"><span>${dueText(assignment)}</span><span>Skor maksimum ${esc(assignment.maxScore)}</span>${statusPill(status)}</div>
         ${assignment.instructions ? `<h2>Instruksi</h2><p class="lms-user-text">${esc(assignment.instructions)}</p>` : ''}
         ${fileLink(assignment.attachmentFileId)}
+        ${projectWorkspace(assignment)}
         ${submission ? submissionDetails(submission,assignment) : ''}
         ${canSubmit ? submissionForm(assignment,label) : status==='graded' ? '' : `<p class="lms-muted">${closed}</p>`}
       </section>`;
@@ -307,7 +319,7 @@ window.AH_LMS_READY = (async () => {
     }
     if (role==='lecturer') {
       if (assignment) return head('',assignment.title,contextName(assignment),btn('Semua tugas','close-assignment',courseId))+
-        renderAssignmentCard(assignment)+renderReviewQueue([assignment],assignment);
+        renderAssignmentCard(assignment)+panel('','Pratinjau workspace mahasiswa',projectWorkspace(assignment))+renderReviewQueue([assignment],assignment);
       return head('','Tugas dan penilaian','Buka pengumpulan atau terbitkan tugas untuk kelas yang Anda ampu.')+
         renderReviewQueue(assignments)+
         panel('','Tugas terbit dan draf',assignments.map(renderAssignmentCard).join('')||empty('Belum ada tugas','Buat tugas untuk kelas yang Anda ampu.'))+
@@ -691,6 +703,7 @@ window.AH_LMS_READY = (async () => {
   }
   function bind(container,api){
     base.bind(container,api);
+    window.JWL_MULTI_FILE_PLAYGROUND?.bind(container);
     startCountdown(container);
     if(container.dataset.lmsBound==='1')return;
     container.dataset.lmsBound='1';

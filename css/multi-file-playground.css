@@ -92,3 +92,8 @@ body[data-theme="forest"] .mfp-editor { color: var(--ed-ink); }
   .mfp-source-only-panel { padding: 13px; }
 }
 }
+
+.mfp-sql-panel { margin-top: 14px; }
+.mfp-sql-panel .sql-lab-output { max-height: 420px; overflow: auto; }
+.mfp-sql-panel .sql-error { color: #ffd9d4; background: rgba(214, 69, 55, 0.28); border-left: 3px solid #e5604f; font-weight: 600; }
+@media (prefers-color-scheme: light) { .mfp-sql-panel .sql-error { color: #8a1f12; background: #fde4e0; } }
